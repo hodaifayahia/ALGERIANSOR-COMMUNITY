@@ -1,0 +1,109 @@
+{
+    "nav": {
+        "become_partner": "Devenir partenaire"
+    },
+    "apply": {
+        "title": "Devenir partenaire",
+        "eyebrow": "Partenariats",
+        "heading": "Devenir partenaire de la plateforme",
+        "intro": "Entreprises, associations, organismes publics, médias : parlez-nous de votre organisation et de ce que vous souhaitez apporter. Les administrateurs de la plateforme examinent les demandes ; les décisions sont envoyées par e-mail.",
+        "required_note": "Les champs marqués d’un astérisque sont obligatoires.",
+        "sections": {
+            "organization": {
+                "title": "Votre organisation",
+                "description": "L’organisation qui deviendrait partenaire."
+            },
+            "contact": {
+                "title": "Personne de contact",
+                "description": "La personne à qui les administrateurs écriront au sujet de cette demande."
+            },
+            "contribution": {
+                "title": "Votre contribution",
+                "description": "Choisissez tout ce que vous souhaitez proposer. Vous pouvez préciser dans le message."
+            },
+            "consent": {
+                "title": "Vos données",
+                "intro": "Les données de ce formulaire servent uniquement à examiner votre demande et à vous contacter à son sujet. Seuls les administrateurs de la plateforme les voient."
+            }
+        },
+        "fields": {
+            "organization_name": "Nom de l’organisation",
+            "organization_name_hint": "Le nom officiel de l’organisation.",
+            "organization_type": "Type d’organisation",
+            "organization_type_placeholder": "Choisissez un type",
+            "website": "Site web",
+            "website_hint": "Adresse complète, commençant par https:// ou http://.",
+            "city": "Ville ou wilaya",
+            "contact_name": "Nom complet",
+            "contact_name_ar": "Nom complet en caractères arabes",
+            "contact_name_ar_hint": "À renseigner si le nom ci-dessus est écrit en caractères latins.",
+            "contact_role": "Fonction dans l’organisation",
+            "contact_email": "Adresse e-mail professionnelle",
+            "contact_email_hint": "L’accusé de réception et l’éventuelle décision sont envoyés à cette adresse.",
+            "contact_phone": "Numéro de téléphone",
+            "contact_phone_hint": "Les numéros internationaux et les lignes fixes sont acceptés.",
+            "interests": "Ce que vous souhaitez apporter",
+            "message": "Message",
+            "message_hint": "Tout ce qui aide les administrateurs à comprendre votre proposition.",
+            "message_count": "{count} / {max}",
+            "honeypot": "Laissez ce champ vide"
+        },
+        "consent": {
+            "privacy": "J’accepte que les données de cette demande soient traitées uniquement pour l’examiner et me contacter à son sujet, comme le décrit la {link}.",
+            "privacy_link": "politique de confidentialité",
+            "terms": "J’accepte les {link}.",
+            "terms_link": "conditions d’utilisation",
+            "retention": "Si la demande est refusée, ses données sont effacées au bout de {days} jours. Tant que la demande est en attente d’examen, vous pouvez la retirer avec le lien de l’accusé de réception pendant sa durée de validité ; ensuite, vous pouvez demander le retrait par les coordonnées de contact de la politique de confidentialité."
+        },
+        "submit": "Envoyer la demande",
+        "closed": {
+            "title": "Les demandes sont fermées",
+            "text": "La plateforme n’accepte pas de demandes de partenariat pour le moment. Revenez plus tard."
+        },
+        "steps": {
+            "title": "La suite",
+            "privacy": "Comment vos données sont protégées",
+            "send": {
+                "title": "Vous envoyez la demande",
+                "text": "Vous recevez un accusé de réception par e-mail, avec un lien personnel pour retirer la demande si vous changez d’avis."
+            },
+            "review": {
+                "title": "Les administrateurs l’examinent",
+                "text": "Les administrateurs de la plateforme étudient votre demande et peuvent vous écrire pour obtenir des précisions."
+            },
+            "decision": {
+                "title": "Vous recevez la décision par e-mail",
+                "text": "Si la demande est acceptée, l’e-mail vous invite à définir votre mot de passe et à ouvrir l’espace partenaire de votre organisation."
+            }
+        },
+        "thanks": {
+            "title": "Merci pour votre demande",
+            "text": "Consultez votre boîte de réception : l’accusé de réception explique la suite et contient le lien pour retirer la demande.",
+            "home": "Retour à l’accueil"
+        }
+    },
+    "withdraw": {
+        "title": "Retirer une demande de partenariat",
+        "organization": "Organisation : {name}",
+        "pending": {
+            "heading": "Retirer votre demande ?",
+            "text": "Cette demande est en attente d’examen. Une fois retirée, elle ne sera plus examinée et ses données seront définitivement effacées.",
+            "confirm": "Retirer ma demande",
+            "keep": "Conserver ma demande"
+        },
+        "withdrawn": {
+            "heading": "Demande retirée",
+            "text": "Cette demande a été retirée ou supprimée. Elle ne sera pas examinée et ses données seront définitivement effacées."
+        },
+        "approved": {
+            "heading": "Cette demande a été acceptée",
+            "text": "Un compte a été créé pour votre organisation : la demande ne peut donc plus être retirée. Depuis la page « Confidentialité » de votre espace partenaire, vous pouvez télécharger ou supprimer vos données.",
+            "action": "Ouvrir ma page Confidentialité"
+        },
+        "rejected": {
+            "heading": "Cette demande a été examinée",
+            "text": "La demande n’a pas été retenue. Ses données sont effacées au bout de {days} jours après la décision."
+        },
+        "home": "Retour à l’accueil"
+    }
+}

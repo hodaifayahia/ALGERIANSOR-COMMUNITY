@@ -1,0 +1,25 @@
+{
+    "eyebrow": "Programme de la Responsabilité Sociale Algérienne",
+    "my_space": "Aller à mon espace",
+    "pillars": {
+        "heading": "Qu’est-ce que la Responsabilité Sociale Algérienne ?",
+        "description": "Un programme qui accompagne étudiants, enseignants et personnels de l’Université de Ghardaïa de la sensibilisation à l’action, jusqu’à un impact vérifié.",
+        "learn": {
+            "title": "Apprendre",
+            "text": "Découvrez les enjeux de votre communauté et les objectifs de développement durable, et suivez les réflexions de vos enseignants."
+        },
+        "act": {
+            "title": "Agir",
+            "text": "Participez à des initiatives de terrain, des événements et des campagnes de bénévolat à Ghardaïa et dans sa région."
+        },
+        "prove": {
+            "title": "Prouver",
+            "text": "Enregistrez vos heures de bénévolat et obtenez des certificats et des badges vérifiables."
+        }
+    },
+    "cta": {
+        "heading": "Commencez dès aujourd’hui",
+        "text": "Créez votre compte en quelques minutes, choisissez les causes qui vous tiennent à cœur et rejoignez une communauté qui fait la différence.",
+        "button": "Créer mon compte"
+    }
+}

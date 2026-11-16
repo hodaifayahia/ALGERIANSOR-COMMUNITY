@@ -39,6 +39,9 @@ const menuOpen = ref(false);
 const menuToggle = useTemplateRef<HTMLButtonElement>('menuToggle');
 const menuPanel = useTemplateRef<HTMLDivElement>('menuPanel');
 
+/** The "Become a partner" link (Phase 2) marks itself as the current page on the partner form. */
+const onPartnerApply = computed(() => page.url.split('?')[0] === routes.partnerApply);
+
 /** Phase 2 builds these pages; `available` turns each entry into a link once its page exists. */
 const navigation = computed(() =>
     (['about', 'initiatives', 'events', 'projects', 'talents', 'partners', 'news'] as const).map((key) => ({
@@ -104,6 +107,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
                                     {{ item.label }}
                                 </span>
                             </li>
+                            <li>
+                                <Link
+                                    :href="routes.partnerApply"
+                                    :aria-current="onPartnerApply ? 'page' : undefined"
+                                    class="inline-flex items-center rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-600 aria-[current=page]:bg-primary-50 dark:text-primary-300 dark:hover:bg-primary-950 dark:aria-[current=page]:bg-primary-950"
+                                >
+                                    {{ t('partners.nav.become_partner') }}
+                                </Link>
+                            </li>
                         </ul>
                     </nav>
 
@@ -161,6 +173,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
                                     </span>
                                 </span>
                             </li>
+                            <li>
+                                <Link
+                                    :href="routes.partnerApply"
+                                    :aria-current="onPartnerApply ? 'page' : undefined"
+                                    class="flex items-center rounded-lg px-3 py-2.5 text-sm font-semibold text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-600 dark:text-primary-300 dark:hover:bg-primary-950"
+                                    @click="closeMenu"
+                                >
+                                    {{ t('partners.nav.become_partner') }}
+                                </Link>
+                            </li>
                         </ul>
                     </nav>
                     <div class="mt-4 flex flex-col gap-3 md:hidden">
@@ -194,6 +216,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
                         <AppLogo size="md" with-name />
                         <p class="text-sm leading-relaxed text-ink-600 dark:text-ink-300">{{ t('footer.about') }}</p>
                         <p class="text-sm font-medium text-ink-800 dark:text-sand-100">{{ t('footer.partnership') }}</p>
+                        <Link
+                            :href="routes.partnerApply"
+                            class="w-fit text-sm font-semibold text-primary-700 underline-offset-4 hover:underline dark:text-primary-300"
+                        >
+                            {{ t('partners.nav.become_partner') }}
+                        </Link>
                     </div>
                     <nav :aria-label="t('footer.legal')" class="flex flex-col gap-2 text-sm">
                         <p class="font-semibold text-ink-900 dark:text-sand-50">{{ t('footer.legal') }}</p>

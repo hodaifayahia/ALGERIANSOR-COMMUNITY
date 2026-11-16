@@ -4,12 +4,16 @@ namespace App\Policies;
 
 use App\Models\Department;
 use App\Models\User;
+use App\Policies\Concerns\ChecksInstitution;
 
 /**
- * A department that still has members cannot be deleted.
+ * Departments of the user's institution only (national administrators: all). A department that still has members
+ * cannot be deleted.
  */
 class DepartmentPolicy
 {
+    use ChecksInstitution;
+
     public function viewAny(User $user): bool
     {
         return $user->checkPermissionTo('ViewAny:Department');
@@ -17,7 +21,7 @@ class DepartmentPolicy
 
     public function view(User $user, Department $department): bool
     {
-        return $user->checkPermissionTo('View:Department');
+        return $user->checkPermissionTo('View:Department') && $this->sameInstitution($user, $department);
     }
 
     public function create(User $user): bool
@@ -27,7 +31,7 @@ class DepartmentPolicy
 
     public function update(User $user, Department $department): bool
     {
-        return $user->checkPermissionTo('Update:Department');
+        return $user->checkPermissionTo('Update:Department') && $this->sameInstitution($user, $department);
     }
 
     /**
@@ -35,11 +39,13 @@ class DepartmentPolicy
      */
     public function delete(User $user, Department $department): bool
     {
-        return $user->checkPermissionTo('Delete:Department') && ! $department->hasMembers();
+        return $user->checkPermissionTo('Delete:Department')
+            && $this->sameInstitution($user, $department)
+            && ! $department->hasMembers();
     }
 
     /**
-     * Bulk actions cannot check each record: skip departments with members when deleting in bulk.
+     * Bulk deletes authorise each record (authorizeIndividualRecords('delete')); this only checks the permission.
      */
     public function deleteAny(User $user): bool
     {

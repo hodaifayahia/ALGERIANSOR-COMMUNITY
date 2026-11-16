@@ -28,6 +28,8 @@ interface Department {
 
 interface Faculty {
     id: number;
+    /** Id of the institution the faculty belongs to. */
+    institution: number;
     name: string;
     short_name: string | null;
     departments: Department[];
@@ -35,11 +37,23 @@ interface Faculty {
 
 interface Cause {
     id: number;
+    /** Id of the institution of a local cause; null for causes shared by every institution. */
+    institution: number | null;
     name: string;
     short_name: string | null;
     description: string | null;
     color: string;
     sdg_number: number | null;
+}
+
+/** An institution that accepts registrations, with its own registration rules (ADR-043). */
+interface Institution {
+    value: number;
+    label: string;
+    email_domains: string[];
+    restricted: boolean;
+    teachers_require_approval: boolean;
+    staff_require_approval: boolean;
 }
 
 interface Option {
@@ -50,13 +64,10 @@ interface Option {
 const props = defineProps<{
     registration: {
         open: boolean;
-        restrict_email_domains: boolean;
-        allowed_email_domains: string[];
-        teachers_require_approval: boolean;
-        staff_require_approval: boolean;
         max_causes: number;
         max_skills: number;
     };
+    institutions: Institution[];
     faculties: Faculty[];
     causes: Cause[];
     memberTypes: Option[];
@@ -77,6 +88,8 @@ const form = useForm({
     email: '',
     password: '',
     password_confirmation: '',
+    /** Preset (and the select hidden) when a single institution accepts registrations. */
+    institution_id: (props.institutions.length === 1 ? props.institutions[0].value : null) as number | null,
     member_type: props.initialMemberType ?? 'student',
     faculty_id: null as number | null,
     department_id: null as number | null,
@@ -93,7 +106,7 @@ const form = useForm({
 /** Fields of each step, used to bring the member back to the step holding a server error. */
 const stepFields: readonly (readonly string[])[] = [
     ['name_ar', 'name', 'email', 'password', 'password_confirmation'],
-    ['member_type', 'faculty_id', 'department_id', 'level', 'student_id', 'employee_id', 'phone'],
+    ['institution_id', 'member_type', 'faculty_id', 'department_id', 'level', 'student_id', 'employee_id', 'phone'],
     ['causes', 'skills', 'privacy_consent', 'terms', 'registration'],
 ];
 
@@ -145,19 +158,77 @@ const memberTypeOptions = computed<RadioCardOption[]>(() =>
     })),
 );
 
+/** The select is only shown when the member has a choice to make. */
+const choosesInstitution = computed(() => props.institutions.length > 1);
+
+const institutionOptions = computed(() =>
+    props.institutions.map((institution) => ({ value: institution.value, label: institution.label })),
+);
+
+const selectedInstitution = computed(
+    () => props.institutions.find((institution) => institution.value === form.institution_id) ?? null,
+);
+
+/** The institution chosen from the typed e-mail address (its domain belongs to at most one institution). */
+const detectedInstitutionId = ref<number | null>(null);
+
+function emailDomain(email: string): string {
+    const at = email.lastIndexOf('@');
+
+    return at === -1
+        ? ''
+        : email
+              .slice(at + 1)
+              .trim()
+              .toLowerCase();
+}
+
+watch(
+    () => form.email,
+    (email) => {
+        const domain = emailDomain(email);
+        const owner =
+            domain === ''
+                ? undefined
+                : props.institutions.find((institution) => institution.email_domains.includes(domain));
+
+        if (owner && owner.value !== detectedInstitutionId.value) {
+            form.institution_id = owner.value;
+            form.clearErrors('institution_id');
+        }
+
+        detectedInstitutionId.value = owner?.value ?? null;
+    },
+);
+
+const institutionHint = computed(() =>
+    selectedInstitution.value && selectedInstitution.value.value === detectedInstitutionId.value
+        ? t('auth.register.fields.institution_detected', { institution: selectedInstitution.value.label })
+        : t('auth.register.fields.institution_hint'),
+);
+
 const approvalNote = computed(() => {
-    if (form.member_type === 'teacher' && props.registration.teachers_require_approval) {
+    if (form.member_type === 'teacher' && selectedInstitution.value?.teachers_require_approval) {
         return t('auth.register.approval.teacher');
     }
 
-    if (form.member_type === 'staff' && props.registration.staff_require_approval) {
+    if (form.member_type === 'staff' && selectedInstitution.value?.staff_require_approval) {
         return t('auth.register.approval.staff');
     }
 
     return null;
 });
 
-const facultyOptions = computed(() => props.faculties.map((faculty) => ({ value: faculty.id, label: faculty.name })));
+const facultyOptions = computed(() =>
+    props.faculties
+        .filter((faculty) => faculty.institution === form.institution_id)
+        .map((faculty) => ({ value: faculty.id, label: faculty.name })),
+);
+
+/** Shared causes and the local causes of the chosen institution. */
+const visibleCauses = computed(() =>
+    props.causes.filter((cause) => cause.institution === null || cause.institution === form.institution_id),
+);
 
 const departmentOptions = computed(() =>
     (props.faculties.find((faculty) => faculty.id === form.faculty_id)?.departments ?? []).map((department) => ({
@@ -169,11 +240,33 @@ const departmentOptions = computed(() =>
 /** Level labels already name their cycle (licence, master, doctorate), so the cycle is not repeated after them. */
 const levelOptions = computed(() => props.levels.map((level) => ({ value: level.value, label: level.label })));
 
-const allowedDomains = computed(() =>
-    props.registration.allowed_email_domains.map((domain) => `@${domain.replace(/^@/, '')}`).join(', '),
-);
+/** Hint of the e-mail field: the domains of the chosen institution while it restricts registrations to them. */
+const emailHint = computed(() => {
+    const institution = selectedInstitution.value;
+
+    if (!institution?.restricted) {
+        return t('auth.register.fields.email_hint');
+    }
+
+    return t('auth.register.fields.email_domains_hint', {
+        institution: institution.label,
+        domains: institution.email_domains.map((domain) => `@${domain}`).join(', '),
+    });
+});
 
 const causesFull = computed(() => form.causes.length >= props.registration.max_causes);
+
+watch(
+    () => form.institution_id,
+    () => {
+        if (!facultyOptions.value.some((option) => option.value === form.faculty_id)) {
+            form.faculty_id = null;
+        }
+
+        const visibleIds = new Set(visibleCauses.value.map((cause) => cause.id));
+        form.causes = form.causes.filter((id) => visibleIds.has(id));
+    },
+);
 
 watch(
     () => form.faculty_id,
@@ -216,7 +309,13 @@ function validateStep(step: number): boolean {
         step === 0
             ? ['name_ar', 'name', 'email', 'password', 'password_confirmation']
             : step === 1
-              ? ['member_type', 'faculty_id', 'department_id', ...(isStudent.value ? ['level', 'student_id'] : [])]
+              ? [
+                    'institution_id',
+                    'member_type',
+                    'faculty_id',
+                    'department_id',
+                    ...(isStudent.value ? ['level', 'student_id'] : []),
+                ]
               : [];
 
     const data = form.data() as Record<string, unknown>;
@@ -397,11 +496,7 @@ function onSubmit(): void {
                             v-slot="{ id, describedBy, invalid }"
                             class="sm:col-span-2"
                             :label="t('auth.fields.email')"
-                            :hint="
-                                registration.restrict_email_domains
-                                    ? t('auth.register.fields.email_domains_hint', { domains: allowedDomains })
-                                    : t('auth.register.fields.email_hint')
-                            "
+                            :hint="emailHint"
                             :error="errorFor('email')"
                             required
                         >
@@ -458,6 +553,26 @@ function onSubmit(): void {
 
                     <!-- Step 2: academic profile -->
                     <div v-show="currentStep === 1" data-step="1" class="flex flex-col gap-5">
+                        <Field
+                            v-if="choosesInstitution"
+                            v-slot="{ id, describedBy, invalid }"
+                            :label="t('auth.register.fields.institution')"
+                            :hint="institutionHint"
+                            :error="errorFor('institution_id')"
+                            required
+                        >
+                            <Select
+                                :id="id"
+                                v-model="form.institution_id"
+                                name="institution_id"
+                                :options="institutionOptions"
+                                :placeholder="t('auth.register.fields.institution_placeholder')"
+                                :invalid="invalid"
+                                :described-by="describedBy"
+                            />
+                        </Field>
+                        <FieldError v-else :message="errorFor('institution_id')" />
+
                         <fieldset class="flex flex-col gap-3">
                             <legend
                                 id="member-type-legend"
@@ -465,6 +580,7 @@ function onSubmit(): void {
                             >
                                 {{ t('auth.register.fields.member_type') }}
                                 <span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
+                                <span class="sr-only">({{ t('app.required') }})</span>
                             </legend>
                             <RadioCards
                                 v-model="form.member_type"
@@ -483,6 +599,11 @@ function onSubmit(): void {
                             <Field
                                 v-slot="{ id, describedBy, invalid }"
                                 :label="t('auth.register.fields.faculty')"
+                                :hint="
+                                    choosesInstitution && form.institution_id === null
+                                        ? t('auth.register.fields.faculty_disabled')
+                                        : null
+                                "
                                 :error="errorFor('faculty_id')"
                                 required
                             >
@@ -492,6 +613,7 @@ function onSubmit(): void {
                                     name="faculty_id"
                                     :options="facultyOptions"
                                     :placeholder="t('auth.register.fields.faculty_placeholder')"
+                                    :disabled="form.institution_id === null"
                                     :invalid="invalid"
                                     :described-by="describedBy"
                                 />
@@ -609,7 +731,7 @@ function onSubmit(): void {
                                 {{ t('auth.register.fields.causes_hint', { max: registration.max_causes }) }}
                             </p>
                             <ul class="flex flex-wrap gap-2">
-                                <li v-for="cause in causes" :key="cause.id">
+                                <li v-for="cause in visibleCauses" :key="cause.id">
                                     <button
                                         type="button"
                                         :aria-pressed="form.causes.includes(cause.id)"

@@ -77,7 +77,14 @@ it('lists the settings pages and the custom permissions', function (): void {
         'View:ManageRegistrationSettings',
         'View:ManageFeatureSettings',
     )
-        ->and(array_keys(FilamentShield::getCustomPermissions()))->toBe(['Approve:User', 'Impersonate:User', 'Access:AdminPanel']);
+        ->and(array_keys(FilamentShield::getCustomPermissions()))->toBe([
+            'Approve:User',
+            'Impersonate:User',
+            'Graduate:User',
+            'Access:AdminPanel',
+            'Access:AllInstitutions',
+            'Approve:PartnerApplication',
+        ]);
 });
 
 it('shows the resources and custom permissions in the role editor', function (): void {

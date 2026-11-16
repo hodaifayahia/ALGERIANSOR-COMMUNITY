@@ -2,29 +2,48 @@
 
 namespace App\Filament\Admin\Resources\Activities\Support;
 
+use App\Enums\AcademicLevel;
 use App\Enums\AccountStatus;
 use App\Enums\Locale;
+use App\Enums\MemberType;
+use App\Enums\OrganizationType;
+use App\Enums\PartnerApplicationStatus;
+use App\Enums\PartnershipInterest;
+use App\Enums\PartnerTier;
+use App\Enums\ProfileVisibility;
 use App\Enums\Role;
 use App\Filament\Admin\Resources\Causes\CauseResource;
 use App\Filament\Admin\Resources\Departments\DepartmentResource;
 use App\Filament\Admin\Resources\Faculties\FacultyResource;
+use App\Filament\Admin\Resources\Institutions\InstitutionResource;
+use App\Filament\Admin\Resources\Organizations\OrganizationResource;
+use App\Filament\Admin\Resources\PartnerApplications\PartnerApplicationResource;
 use App\Filament\Admin\Resources\Roles\RoleResource;
+use App\Filament\Admin\Resources\Support\InstitutionFields;
 use App\Filament\Admin\Resources\Users\UserResource;
+use App\Models\Activity;
 use App\Models\Cause;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\Institution;
+use App\Models\Organization;
+use App\Models\PartnerApplication;
 use App\Models\User;
 use Filament\Resources\Resource as FilamentResource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Str;
-use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role as RoleModel;
 
 /**
  * Turns raw activity log entries into readable, translated information: event labels, subject and
  * causer names, links to the subject, and an attribute-by-attribute old → new comparison.
+ *
+ * Institution scoping (ADR-041, contract §7.2): entries are listed through the App\Models\Activity scope; subjects are
+ * resolved through their own model's scope, so a record of another institution is never named or linked (it reads
+ * as a deleted record); referenced faculties and departments are looked up through the scope too. The causer is
+ * always named (unscoped relation, D19): showing who acted is an audit need. Institution names are public.
  */
 final class ActivityPresenter
 {
@@ -35,14 +54,18 @@ final class ActivityPresenter
      */
     public const array SUBJECT_TYPES = [
         User::class => ['label' => 'models.user.singular', 'resource' => UserResource::class],
+        Institution::class => ['label' => 'models.institution.singular', 'resource' => InstitutionResource::class],
         Faculty::class => ['label' => 'models.faculty.singular', 'resource' => FacultyResource::class],
         Department::class => ['label' => 'models.department.singular', 'resource' => DepartmentResource::class],
         Cause::class => ['label' => 'models.cause.singular', 'resource' => CauseResource::class],
+        Organization::class => ['label' => 'models.organization.singular', 'resource' => OrganizationResource::class],
+        PartnerApplication::class => ['label' => 'models.partner_application.singular', 'resource' => PartnerApplicationResource::class],
         RoleModel::class => ['label' => 'models.role.singular', 'resource' => RoleResource::class],
     ];
 
     /**
-     * Events written by the models and by the admin workflows.
+     * Events written by the models, the admin workflows, the partner portal, the alumni actions and the institution
+     * layer (contract §7.2).
      *
      * @var list<string>
      */
@@ -60,7 +83,20 @@ final class ActivityPresenter
         'impersonation_ended',
         'permissions_granted',
         'permissions_revoked',
+        'invitation_sent',
+        'invitation_accepted',
+        'withdrawn',
+        'contact_anonymised',
+        'expired',
+        'graduated',
+        'graduation_reverted',
+        'institution_changed',
     ];
+
+    /**
+     * Event of a member moved to another institution (User::INSTITUTION_CHANGED_EVENT): `properties.from` / `to`.
+     */
+    public const string INSTITUTION_CHANGED = User::INSTITUTION_CHANGED_EVENT;
 
     /**
      * Log of the settings changes (SettingsServiceProvider::ACTIVITY_LOG): entries without a subject whose
@@ -73,7 +109,22 @@ final class ActivityPresenter
      *
      * @var list<string>
      */
-    private const array TRANSLATABLE_ATTRIBUTES = ['name', 'short_name', 'description'];
+    private const array TRANSLATABLE_ATTRIBUTES = ['name', 'short_name', 'description', 'city'];
+
+    /**
+     * Boolean attributes shown as yes/no.
+     *
+     * @var list<string>
+     */
+    private const array BOOLEAN_ATTRIBUTES = [
+        'is_active',
+        'is_public',
+        'email_verified',
+        'restrict_email_domains',
+        'registration_open',
+        'teachers_require_approval',
+        'staff_require_approval',
+    ];
 
     public static function eventLabel(?string $event): string
     {
@@ -89,10 +140,10 @@ final class ActivityPresenter
     public static function eventColor(?string $event): string
     {
         return match ($event) {
-            'created', 'approved', 'reactivated', 'restored', 'permissions_granted' => 'success',
-            'updated', 'access_updated' => 'info',
-            'deleted', 'rejected', 'suspended', 'permissions_revoked' => 'danger',
-            'impersonation_started', 'impersonation_ended' => 'warning',
+            'created', 'approved', 'reactivated', 'restored', 'permissions_granted', 'invitation_accepted', 'graduated' => 'success',
+            'updated', 'access_updated', 'invitation_sent', 'institution_changed', 'graduation_reverted' => 'info',
+            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn' => 'danger',
+            'impersonation_started', 'impersonation_ended', 'contact_anonymised', 'expired' => 'warning',
             default => 'gray',
         };
     }
@@ -117,7 +168,8 @@ final class ActivityPresenter
             return null;
         }
 
-        $label = self::SUBJECT_TYPES[$subjectType]['label'] ?? null;
+        $class = Relation::getMorphedModel($subjectType) ?? $subjectType;
+        $label = self::SUBJECT_TYPES[$class]['label'] ?? null;
 
         return $label !== null ? __($label) : class_basename($subjectType);
     }
@@ -163,8 +215,8 @@ final class ActivityPresenter
     }
 
     /**
-     * Name of the subject, or a placeholder when it has been deleted since. Settings entries are named after
-     * their settings group.
+     * Name of the subject, or a placeholder when it has been deleted since (or belongs to another institution).
+     * Settings entries are named after their settings group.
      */
     public static function subjectTitle(Activity $activity): ?string
     {
@@ -182,7 +234,9 @@ final class ActivityPresenter
 
         return match (true) {
             $subject instanceof User => $subject->display_name,
-            $subject instanceof Faculty, $subject instanceof Department, $subject instanceof Cause => $subject->name,
+            $subject instanceof Faculty, $subject instanceof Department, $subject instanceof Cause,
+            $subject instanceof Institution, $subject instanceof Organization => $subject->name,
+            $subject instanceof PartnerApplication => $subject->organization_name,
             $subject instanceof RoleModel => Role::tryFrom($subject->name)?->getLabel() ?? $subject->name,
             $subject instanceof Model => '#'.$subject->getKey(),
             default => __('admin.activities.deleted_subject'),
@@ -204,7 +258,7 @@ final class ActivityPresenter
     }
 
     /**
-     * Admin page of the subject (view page, else edit page) when the current member may open it.
+     * Admin page of the subject (view page, else edit page) when the current member may open it (resource policies).
      */
     public static function subjectUrl(Activity $activity): ?string
     {
@@ -239,9 +293,24 @@ final class ActivityPresenter
             return $causer->display_name;
         }
 
-        return filled($activity->causer_id)
-            ? __('admin.activities.deleted_causer')
+        if (filled($activity->causer_id)) {
+            return __('admin.activities.deleted_causer');
+        }
+
+        return self::isApplicantWithdrawal($activity)
+            ? __('admin.activities.applicant')
             : __('admin.activities.system');
+    }
+
+    /**
+     * Applicants withdraw through the signed link of their acknowledgement e-mail, without an account, so the
+     * `withdrawn` entry has no causer (WithdrawPartnerApplicationController): it is the applicant's own action.
+     */
+    protected static function isApplicantWithdrawal(Activity $activity): bool
+    {
+        return $activity->event === 'withdrawn'
+            && $activity->subject_type !== null
+            && (Relation::getMorphedModel($activity->subject_type) ?? $activity->subject_type) === PartnerApplication::class;
     }
 
     /**
@@ -282,8 +351,8 @@ final class ActivityPresenter
             $rows[] = [
                 'attribute' => $attribute,
                 'label' => self::activityAttributeLabel($activity, $attribute),
-                'old' => array_key_exists($attribute, $old) ? self::formatValue($attribute, $old[$attribute]) : [],
-                'new' => array_key_exists($attribute, $new) ? self::formatValue($attribute, $new[$attribute]) : [],
+                'old' => array_key_exists($attribute, $old) ? self::formatValue($attribute, $old[$attribute], $activity->subject_type) : [],
+                'new' => array_key_exists($attribute, $new) ? self::formatValue($attribute, $new[$attribute], $activity->subject_type) : [],
             ];
         }
 
@@ -307,10 +376,15 @@ final class ActivityPresenter
 
     public static function attributeLabel(string $attribute, ?string $subjectType = null): string
     {
+        $subjectClass = $subjectType !== null ? (Relation::getMorphedModel($subjectType) ?? $subjectType) : null;
+
         $key = match ($attribute) {
-            'name' => $subjectType === User::class ? 'models.attributes.name' : 'admin.fields.name',
+            'name' => $subjectClass === User::class ? 'models.attributes.name' : 'admin.fields.name',
+            'institution_id' => 'models.attributes.institution',
             'faculty_id' => 'models.attributes.faculty',
             'department_id' => 'models.attributes.department',
+            'organization_id' => 'models.attributes.organization',
+            'user_id' => 'models.user.singular',
             'email_verified' => 'admin.users.fields.email_verified',
             default => "models.attributes.{$attribute}",
         };
@@ -321,7 +395,7 @@ final class ActivityPresenter
     /**
      * @return list<array{text: string, locale: ?string, swatch: ?string}>
      */
-    public static function formatValue(string $attribute, mixed $value): array
+    public static function formatValue(string $attribute, mixed $value, ?string $subjectType = null): array
     {
         if ($value === null || $value === '' || $value === []) {
             return [self::line(__('admin.activities.changes.empty_value'))];
@@ -331,15 +405,31 @@ final class ActivityPresenter
             return $translations;
         }
 
+        if (in_array($attribute, self::BOOLEAN_ATTRIBUTES, true)) {
+            return [self::line((bool) $value ? __('admin.common.yes') : __('admin.common.no'))];
+        }
+
+        $subjectClass = $subjectType !== null ? (Relation::getMorphedModel($subjectType) ?? $subjectType) : null;
+
         return match ($attribute) {
-            'status' => [self::line(AccountStatus::tryFrom((string) $value)?->getLabel() ?? (string) $value)],
+            'status' => [self::line(self::statusLabel($value, $subjectClass))],
             'locale' => [self::line(Locale::tryFrom((string) $value)?->getLabel() ?? (string) $value)],
-            'is_active', 'email_verified' => [self::line((bool) $value ? __('admin.common.yes') : __('admin.common.no'))],
+            'member_type' => [self::line(MemberType::tryFrom((string) $value)?->getLabel() ?? (string) $value)],
+            'level' => [self::line(AcademicLevel::tryFrom((string) $value)?->getLabel() ?? (string) $value)],
+            'visibility' => [self::line(ProfileVisibility::tryFrom((string) $value)?->getLabel() ?? (string) $value)],
+            'type', 'organization_type' => [self::line(OrganizationType::tryFrom((string) $value)?->getLabel() ?? (string) $value)],
+            'tier' => [self::line(PartnerTier::tryFrom((string) $value)?->getLabel() ?? (string) $value)],
+            'interests' => [self::line(implode(__('admin.common.list_separator'), array_map(
+                fn (mixed $interest): string => PartnershipInterest::tryFrom((string) $interest)?->getLabel() ?? (string) $interest,
+                (array) $value,
+            )))],
             'roles' => [self::line(implode(__('admin.common.list_separator'), array_map(
                 fn (mixed $role): string => Role::tryFrom((string) $role)?->getLabel() ?? (string) $role,
                 (array) $value,
             )))],
+            'institution_id' => [self::line(self::institutionName($value))],
             'faculty_id' => [self::line(self::facultyName($value))],
+            'department_id' => [self::line(self::departmentName($value))],
             'color', 'primary_color', 'secondary_color', 'accent_color' => [self::line((string) $value, swatch: preg_match('/^#[0-9A-Fa-f]{6}$/', (string) $value) === 1 ? (string) $value : null)],
             default => self::genericValue($value),
         };
@@ -369,6 +459,18 @@ final class ActivityPresenter
     }
 
     /**
+     * Status of a member account or of a partner application, by subject type.
+     */
+    protected static function statusLabel(mixed $value, ?string $subjectClass): string
+    {
+        $status = $subjectClass === PartnerApplication::class
+            ? PartnerApplicationStatus::tryFrom((string) $value)
+            : AccountStatus::tryFrom((string) $value);
+
+        return $status?->getLabel() ?? (string) $value;
+    }
+
+    /**
      * Label of a settings property, as its settings page shows it (the `settings` translation group), or
      * null when the page has none.
      */
@@ -394,13 +496,34 @@ final class ActivityPresenter
     }
 
     /**
-     * Name of a faculty referenced by id (department entries), or the id when it no longer exists.
+     * Name of an institution referenced by id, or the id when it no longer exists. Institution names are public.
+     */
+    protected static function institutionName(mixed $id): string
+    {
+        $name = is_numeric($id) ? InstitutionFields::name((int) $id) : null;
+
+        return $name ?? '#'.(is_scalar($id) ? $id : '');
+    }
+
+    /**
+     * Name of a faculty referenced by id (department entries), or the id when it no longer exists or belongs to
+     * another institution (scoped look-up).
      */
     protected static function facultyName(mixed $id): string
     {
         $faculty = is_numeric($id) ? Faculty::query()->whereKey((int) $id)->first() : null;
 
         return $faculty instanceof Faculty ? $faculty->name : '#'.(is_scalar($id) ? $id : '');
+    }
+
+    /**
+     * Name of a department referenced by id, or the id when it no longer exists or belongs to another institution.
+     */
+    protected static function departmentName(mixed $id): string
+    {
+        $department = is_numeric($id) ? Department::query()->whereKey((int) $id)->first() : null;
+
+        return $department instanceof Department ? $department->name : '#'.(is_scalar($id) ? $id : '');
     }
 
     /**
@@ -417,10 +540,20 @@ final class ActivityPresenter
     }
 
     /**
+     * New and old values: the entry's attribute changes, or, for a move to another institution (written with
+     * `properties.from` / `to`), the institution change.
+     *
      * @return array{0: array<string, mixed>, 1: array<string, mixed>}
      */
     protected static function changeSets(Activity $activity): array
     {
+        if ($activity->event === self::INSTITUTION_CHANGED) {
+            return [
+                ['institution_id' => $activity->getProperty('to')],
+                ['institution_id' => $activity->getProperty('from')],
+            ];
+        }
+
         $changes = $activity->attribute_changes;
 
         $new = $changes?->get('attributes');

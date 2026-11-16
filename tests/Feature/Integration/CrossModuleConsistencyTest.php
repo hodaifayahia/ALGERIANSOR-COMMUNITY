@@ -6,6 +6,7 @@ use App\Filament\Admin\Resources\Activities\Pages\ListActivities;
 use App\Filament\Admin\Resources\Activities\Support\ActivityPresenter;
 use App\Filament\Admin\Resources\Users\Pages\EditUser;
 use App\Filament\Shared\Pages\Auth\EditProfile;
+use App\Models\Activity;
 use App\Models\Department;
 use App\Models\User;
 use BezhanSalleh\FilamentShield\Facades\FilamentShield;
@@ -14,7 +15,6 @@ use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Sleep;
 use Livewire\Livewire;
-use Spatie\Activitylog\Models\Activity;
 use Tests\Feature\Integration\Support\Journey;
 
 /*

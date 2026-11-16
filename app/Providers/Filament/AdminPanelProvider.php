@@ -11,6 +11,8 @@ use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Navigation\NavigationGroup as FilamentNavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\View\View;
 
 /**
  * `/admin` — programme management and the media cell (default panel).
@@ -29,6 +31,11 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->navigationGroups($this->navigationGroups())
+            // Institution switcher of national administrators (renders nothing for anyone else).
+            ->renderHook(
+                PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+                fn (): View => view('filament.admin.hooks.institution-switcher'),
+            )
             ->plugins([
                 FilamentShieldPlugin::make()
                     ->navigationGroup(NavigationGroup::Members)

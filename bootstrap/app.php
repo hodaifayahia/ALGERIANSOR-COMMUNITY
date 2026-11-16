@@ -2,6 +2,8 @@
 
 use App\Http\Middleware\EnsureUserCanAccessPanel;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\ResolveCurrentInstitution;
+use App\Http\Middleware\ServePublicPagesPlatformWide;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
@@ -20,8 +22,16 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
             SetLocale::class,
+            ResolveCurrentInstitution::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
+        ]);
+
+        // `institution`: future API route groups, placed after auth:sanctum. `institution.public`: every public
+        // page runs unrestricted, whatever the visitor's auth state (ADR-041, D20).
+        $middleware->alias([
+            'institution' => ResolveCurrentInstitution::class,
+            'institution.public' => ServePublicPagesPlatformWide::class,
         ]);
 
         // The panels have no Filament login page: guests go to Fortify's login.

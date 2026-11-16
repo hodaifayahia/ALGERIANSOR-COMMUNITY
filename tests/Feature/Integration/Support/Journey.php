@@ -30,6 +30,7 @@ final class Journey
             'email' => 'amina.benaissa@univ-ghardaia.dz',
             'password' => self::PASSWORD,
             'password_confirmation' => self::PASSWORD,
+            'institution_id' => $department->institution_id,
             'member_type' => 'student',
             'faculty_id' => $department->faculty_id,
             'department_id' => $department->id,

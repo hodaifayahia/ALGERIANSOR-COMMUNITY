@@ -10,6 +10,7 @@ return [
         'community' => 'Communauté',
         'activities' => 'Activités',
         'projects' => 'Projets',
+        'partnerships' => 'Partenariats',
         'members' => 'Membres',
         'communication' => 'Communication',
         'recognition' => 'Reconnaissance',
@@ -17,12 +18,13 @@ return [
     ],
 
     /*
-    | Titles of the core pages of the three panels.
+    | Titles of the core pages of the four panels.
     */
     'pages' => [
         'admin_dashboard' => 'Tableau de bord',
         'teacher_dashboard' => 'Espace enseignant',
         'student_dashboard' => 'Mon espace',
+        'partner_dashboard' => 'Espace partenaire',
         'profile' => 'Profil',
         'security' => 'Sécurité',
         'privacy' => 'Confidentialité et données',

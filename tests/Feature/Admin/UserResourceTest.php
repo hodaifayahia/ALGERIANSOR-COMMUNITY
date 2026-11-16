@@ -14,6 +14,7 @@ use App\Filament\Admin\Resources\Users\Support\AccountAccess;
 use App\Filament\Admin\Resources\Users\Support\AccountStatusWorkflow;
 use App\Filament\Admin\Resources\Users\UserResource;
 use App\Filament\Exports\UserExporter;
+use App\Models\Activity;
 use App\Models\Cause;
 use App\Models\Department;
 use App\Models\User;
@@ -36,7 +37,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
-use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role as PermissionRole;
 use STS\FilamentImpersonate\Facades\Impersonation;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -727,8 +727,9 @@ describe('form', function (): void {
         $administrator = User::factory()->admin()->create(['name' => 'Karim Hadj']);
         $this->actingAs($delegate);
 
+        // Phase 2: national administrators have no institution, so they are not even visible to the delegate.
         Livewire::test(EditUser::class, ['record' => $administrator->getRouteKey()])
-            ->assertForbidden();
+            ->assertNotFound();
 
         expect($administrator->fresh())
             ->name->toBe('Karim Hadj')

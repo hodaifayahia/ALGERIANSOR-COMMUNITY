@@ -42,6 +42,21 @@ return [
         'plural' => 'Activity log',
     ],
 
+    'institution' => [
+        'singular' => 'Institution',
+        'plural' => 'Institutions',
+    ],
+
+    'organization' => [
+        'singular' => 'Partner organisation',
+        'plural' => 'Partner organisations',
+    ],
+
+    'partner_application' => [
+        'singular' => 'Partner application',
+        'plural' => 'Partner applications',
+    ],
+
     /*
     | Shared field labels of the Phase 1 models (forms, tables, validation messages).
     */
@@ -91,6 +106,40 @@ return [
         'created_at' => 'Created at',
         'updated_at' => 'Updated at',
         'deleted_at' => 'Deleted at',
+        // Phase 2: institutions, partner organisations, partner applications and alumni.
+        'institution' => 'Institution',
+        'website' => 'Website',
+        'city' => 'City',
+        'logo' => 'Logo',
+        'email_domains' => 'E-mail domains',
+        'restrict_email_domains' => 'Registration limited to these domains',
+        'registration_open' => 'Registrations open',
+        'teachers_require_approval' => 'Teachers need approval',
+        'staff_require_approval' => 'Staff members need approval',
+        'users_count' => 'Members',
+        'faculties_count' => 'Faculties',
+        'type' => 'Type',
+        'tier' => 'Partnership tier',
+        'social_links' => 'Social media',
+        'is_public' => 'Shown on the public site',
+        'partnership_started_at' => 'Partnership start',
+        'organization' => 'Partner organisation',
+        'organization_name' => 'Organisation name',
+        'organization_type' => 'Organisation type',
+        'contact_name' => 'Contact person',
+        'contact_name_ar' => 'Contact person (Arabic script)',
+        'contact_role' => 'Contact person’s position',
+        'contact_email' => 'Contact e-mail',
+        'contact_phone' => 'Contact phone',
+        'interests' => 'Intended contributions',
+        'message' => 'Message',
+        'reviewed_by' => 'Reviewed by',
+        'reviewed_at' => 'Reviewed at',
+        'decision_note' => 'Reason for the decision',
+        'contact_anonymised_at' => 'Contact details anonymised at',
+        'graduation_year' => 'Graduation year',
+        'graduated_at' => 'Graduation recorded at',
+        'graduated_by' => 'Graduation recorded by',
     ],
 
 ];

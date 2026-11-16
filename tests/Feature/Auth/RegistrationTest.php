@@ -18,6 +18,8 @@ use Inertia\Testing\AssertableInertia;
 /*
  * Fortify registration (`/register`): the three-step wizard, account creation (role, status, profile, causes,
  * consent), administrator notification and the validation rules of App\Actions\Fortify\RegistrationRules.
+ * These cases register in the primary institution, the only one open (the request may then leave the institution
+ * out, like the form whose select is hidden); InstitutionRegistrationTest covers several institutions.
  */
 
 /**
@@ -59,16 +61,25 @@ it('renders the registration wizard with its reference data', function (): void 
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
             ->component('auth/Register')
             ->where('registration.open', true)
-            ->where('registration.restrict_email_domains', false)
-            ->where('registration.teachers_require_approval', true)
             ->where('registration.max_causes', 8)
             ->where('registration.max_skills', 10)
+            ->has('institutions', 1)
+            ->where('institutions.0', [
+                'value' => primaryInstitution()->id,
+                'label' => 'جامعة غرداية',
+                'email_domains' => ['univ-ghardaia.dz', 'univ-ghardaia.edu.dz'],
+                'restricted' => false,
+                'teachers_require_approval' => true,
+                'staff_require_approval' => false,
+            ])
             ->has('faculties', 1)
             ->where('faculties.0.id', $department->faculty_id)
+            ->where('faculties.0.institution', primaryInstitution()->id)
             ->where('faculties.0.departments.0.id', $department->id)
             ->where('faculties.0.departments.0.name', $department->getTranslation('name', 'ar'))
             ->has('causes', 1)
             ->where('causes.0.id', $cause->id)
+            ->where('causes.0.institution', null)
             ->where('causes.0.color', '#C5192D')
             ->where('causes.0.sdg_number', 4)
             ->has('memberTypes', 3)
@@ -167,7 +178,7 @@ it('registers a teacher as pending and notifies the active administrators', func
 
 it('activates teachers at once when their approval is not required', function (): void {
     Notification::fake();
-    RegistrationSettings::fake(['teachers_require_approval' => false]);
+    primaryInstitution()->update(['teachers_require_approval' => false]);
     $admin = createUser(Role::Admin);
     $department = Department::factory()->create();
 
@@ -179,7 +190,7 @@ it('activates teachers at once when their approval is not required', function ()
 
 it('gives staff members the student role, active unless their approval is required', function (bool $approvalRequired, AccountStatus $status): void {
     Notification::fake();
-    RegistrationSettings::fake(['staff_require_approval' => $approvalRequired]);
+    primaryInstitution()->update(['staff_require_approval' => $approvalRequired]);
     $admin = createUser(Role::Admin);
     $department = Department::factory()->create();
 
@@ -247,18 +258,21 @@ it('enforces the password rules', function (array $password): void {
 ]);
 
 it('only accepts the whitelisted e-mail domains while domains are restricted', function (): void {
-    RegistrationSettings::fake(['restrict_email_domains' => true, 'allowed_email_domains' => ['univ-ghardaia.dz']]);
+    primaryInstitution()->update(['restrict_email_domains' => true, 'email_domains' => ['univ-ghardaia.dz']]);
     $department = Department::factory()->create();
 
     $this->post(route('register.store'), studentRegistration($department, ['email' => 'amina.benaissa@gmail.com']))
-        ->assertSessionHasErrors(['email' => __('account.register.validation.email_domain', ['domains' => '@univ-ghardaia.dz'])]);
+        ->assertSessionHasErrors(['email' => __('account.register.validation.email_domain', [
+            'institution' => primaryInstitution()->name,
+            'domains' => '@univ-ghardaia.dz',
+        ])]);
 
     expect(User::query()->count())->toBe(0);
 });
 
 it('accepts a whitelisted e-mail domain while domains are restricted', function (): void {
     Notification::fake();
-    RegistrationSettings::fake(['restrict_email_domains' => true, 'allowed_email_domains' => ['univ-ghardaia.dz']]);
+    primaryInstitution()->update(['restrict_email_domains' => true, 'email_domains' => ['univ-ghardaia.dz']]);
     $department = Department::factory()->create();
 
     $this->post(route('register.store'), studentRegistration($department))->assertSessionHasNoErrors();

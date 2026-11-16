@@ -63,6 +63,7 @@ class MembersByFacultyChart extends ChartWidget
                 $dataset(MemberType::Student, ChartPalette::students()),
                 $dataset(MemberType::Teacher, ChartPalette::teachers()),
                 $dataset(MemberType::Staff, ChartPalette::staff()),
+                $dataset(MemberType::Alumni, ChartPalette::alumni()),
             ],
             'labels' => array_map(
                 fn (array $row): string => filled($row['faculty']->short_name) ? $row['faculty']->short_name : $row['faculty']->name,

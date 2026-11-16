@@ -3,10 +3,10 @@
 namespace App\Filament\Admin\Resources\Activities\Schemas;
 
 use App\Filament\Admin\Resources\Activities\Support\ActivityPresenter;
+use App\Models\Activity;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Components\ViewEntry;
 use Filament\Schemas\Schema;
-use Spatie\Activitylog\Models\Activity;
 
 /**
  * Details of one audit entry (view modal), with a readable old → new comparison of the changes.

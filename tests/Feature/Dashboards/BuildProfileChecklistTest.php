@@ -3,6 +3,7 @@
 use App\Actions\Account\BuildProfileChecklist;
 use App\Enums\Role;
 use App\Models\Cause;
+use App\Models\Department;
 use App\Models\User;
 use Filament\Facades\Filament;
 use Illuminate\Http\UploadedFile;
@@ -50,6 +51,36 @@ it('completes with a photo, interests and the about step, two-factor authenticat
     expect($checklist)->toMatchArray(['completed' => 3, 'total' => 3, 'percentage' => 100])
         ->and($twoFactor)->toMatchArray(['done' => false, 'optional' => true]);
 });
+
+it('gives alumni the same steps as students, without a current level', function (): void {
+    $alumnus = User::factory()->alumni(2025)->create();
+    $alumnus->profile->forceFill(['bio' => null, 'skills' => null, 'level' => null, 'student_id' => null])->save();
+
+    $checklist = app(BuildProfileChecklist::class)->handle($alumnus->refresh());
+
+    expect($checklist)->toMatchArray(['completed' => 0, 'total' => 3, 'percentage' => 0])
+        ->and(array_column($checklist['items'], 'key'))->toBe(['photo', 'interests', 'about', 'two_factor']);
+});
+
+it('counts the kept faculty and department as the academic details of alumni', function (?string $level, bool $hasDepartment, bool $isDone): void {
+    $alumnus = User::factory()->alumni(2025)->create();
+    $department = Department::factory()->create();
+    $alumnus->profile->forceFill([
+        'level' => $level,
+        'student_id' => null,
+        'faculty_id' => $department->faculty_id,
+        'department_id' => $hasDepartment ? $department->id : null,
+    ])->save();
+
+    $academic = collect(app(BuildProfileChecklist::class)->handle($alumnus->refresh(), includeAcademicDetails: true)['items'])
+        ->firstWhere('key', 'academic');
+
+    expect($academic['done'])->toBe($isDone);
+})->with([
+    'faculty and department, no level or student number' => [null, true, true],
+    'faculty, department and the level at graduation' => ['m2', true, true],
+    'no department' => [null, false, false],
+]);
 
 it('adds the academic details for teachers', function (): void {
     Filament::setCurrentPanel('teacher');

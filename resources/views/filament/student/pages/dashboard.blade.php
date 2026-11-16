@@ -33,6 +33,10 @@
             </x-slot>
         </x-asr.greeting>
 
+        @if ($showsAlumniCard)
+            @livewire(\App\Filament\Student\Widgets\AlumniCard::class, key('asr-alumni-card'))
+        @endif
+
         <section
             aria-labelledby="asr-level-journey"
             class="flex flex-col gap-4 rounded-card border border-gray-200/80 bg-white p-4 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-5 dark:border-white/10 dark:bg-gray-900"

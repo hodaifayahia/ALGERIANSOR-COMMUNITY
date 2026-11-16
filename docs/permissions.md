@@ -12,12 +12,15 @@ role holds every permission explicitly, so business rules apply to administrator
 | Role | Arabic label | Kind | Lands on |
 |---|---|---|---|
 | `admin` | مدير المنصة | primary | `/admin` |
+| `institution_admin` | مدير المؤسسة الجامعية | primary | `/admin` |
 | `teacher` | أستاذ | primary | `/teacher` |
 | `student` | طالب | primary | `/student` |
+| `partner` | شريك | primary | `/partner` |
 | `media_cell` | خلية الإعلام والاتصال | auxiliary | `/admin` (with `Access:AdminPanel`) |
 
 A user has exactly one primary role; `media_cell` is optional and held on top of it.
-Staff members (`member_type = staff`) get the `student` role.
+Staff members (`member_type = staff`) and alumni (`member_type = alumni`) have the `student` role.
+National administrators (`admin`) and partners (`partner`) belong to no institution; every other member belongs to one.
 
 ## Permissions
 
@@ -25,107 +28,155 @@ Legend: ✅ granted · — not granted.
 
 ### Users
 
-| Permission | Meaning | `admin` | `teacher` | `student` | `media_cell` |
-|---|---|---|---|---|---|
-| `ViewAny:User` | List users | ✅ | — | — | — |
-| `View:User` | View user details | ✅ | — | — | — |
-| `Create:User` | Create users | ✅ | — | — | — |
-| `Update:User` | Edit users | ✅ | — | — | — |
-| `Delete:User` | Delete users | ✅ | — | — | — |
-| `Restore:User` | Restore deleted users | ✅ | — | — | — |
-| `ForceDelete:User` | Permanently delete users | ✅ | — | — | — |
-| `DeleteAny:User` | Bulk delete users | ✅ | — | — | — |
-| `RestoreAny:User` | Bulk restore users | ✅ | — | — | — |
-| `ForceDeleteAny:User` | Bulk permanently delete users | ✅ | — | — | — |
-| `Approve:User` | Approve pending users | ✅ | — | — | — |
-| `Impersonate:User` | Impersonate users (support) | ✅ | — | — | — |
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:User` | List users | ✅ | ✅ | — | — | — | — |
+| `View:User` | View user details | ✅ | ✅ | — | — | — | — |
+| `Create:User` | Create users | ✅ | ✅ | — | — | — | — |
+| `Update:User` | Edit users | ✅ | ✅ | — | — | — | — |
+| `Delete:User` | Delete users | ✅ | ✅ | — | — | — | — |
+| `Restore:User` | Restore deleted users | ✅ | ✅ | — | — | — | — |
+| `ForceDelete:User` | Permanently delete users | ✅ | — | — | — | — | — |
+| `DeleteAny:User` | Bulk delete users | ✅ | ✅ | — | — | — | — |
+| `RestoreAny:User` | Bulk restore users | ✅ | ✅ | — | — | — | — |
+| `ForceDeleteAny:User` | Bulk permanently delete users | ✅ | — | — | — | — | — |
+| `Approve:User` | Approve pending users | ✅ | ✅ | — | — | — | — |
+| `Impersonate:User` | Impersonate users (support) | ✅ | ✅ | — | — | — | — |
+| `Graduate:User` | Graduate users (alumni status) | ✅ | ✅ | — | — | — | — |
+
+### Institutions
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Institution` | List institutions | ✅ | ✅ | — | — | — | — |
+| `View:Institution` | View institution details | ✅ | ✅ | — | — | — | — |
+| `Create:Institution` | Create institutions | ✅ | — | — | — | — | — |
+| `Update:Institution` | Edit institutions | ✅ | ✅ | — | — | — | — |
+| `Delete:Institution` | Delete institutions | ✅ | — | — | — | — | — |
+| `Access:AllInstitutions` | Enter every institution (national scope) | ✅ | — | — | — | — | — |
 
 ### Faculties
 
-| Permission | Meaning | `admin` | `teacher` | `student` | `media_cell` |
-|---|---|---|---|---|---|
-| `ViewAny:Faculty` | List faculties | ✅ | — | — | — |
-| `View:Faculty` | View faculty details | ✅ | — | — | — |
-| `Create:Faculty` | Create faculties | ✅ | — | — | — |
-| `Update:Faculty` | Edit faculties | ✅ | — | — | — |
-| `Delete:Faculty` | Delete faculties | ✅ | — | — | — |
-| `DeleteAny:Faculty` | Bulk delete faculties | ✅ | — | — | — |
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Faculty` | List faculties | ✅ | ✅ | — | — | — | — |
+| `View:Faculty` | View faculty details | ✅ | ✅ | — | — | — | — |
+| `Create:Faculty` | Create faculties | ✅ | ✅ | — | — | — | — |
+| `Update:Faculty` | Edit faculties | ✅ | ✅ | — | — | — | — |
+| `Delete:Faculty` | Delete faculties | ✅ | ✅ | — | — | — | — |
+| `DeleteAny:Faculty` | Bulk delete faculties | ✅ | ✅ | — | — | — | — |
 
 ### Departments
 
-| Permission | Meaning | `admin` | `teacher` | `student` | `media_cell` |
-|---|---|---|---|---|---|
-| `ViewAny:Department` | List departments | ✅ | — | — | — |
-| `View:Department` | View department details | ✅ | — | — | — |
-| `Create:Department` | Create departments | ✅ | — | — | — |
-| `Update:Department` | Edit departments | ✅ | — | — | — |
-| `Delete:Department` | Delete departments | ✅ | — | — | — |
-| `DeleteAny:Department` | Bulk delete departments | ✅ | — | — | — |
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Department` | List departments | ✅ | ✅ | — | — | — | — |
+| `View:Department` | View department details | ✅ | ✅ | — | — | — | — |
+| `Create:Department` | Create departments | ✅ | ✅ | — | — | — | — |
+| `Update:Department` | Edit departments | ✅ | ✅ | — | — | — | — |
+| `Delete:Department` | Delete departments | ✅ | ✅ | — | — | — | — |
+| `DeleteAny:Department` | Bulk delete departments | ✅ | ✅ | — | — | — | — |
 
 ### Causes
 
-| Permission | Meaning | `admin` | `teacher` | `student` | `media_cell` |
-|---|---|---|---|---|---|
-| `ViewAny:Cause` | List causes | ✅ | — | — | — |
-| `View:Cause` | View cause details | ✅ | — | — | — |
-| `Create:Cause` | Create causes | ✅ | — | — | — |
-| `Update:Cause` | Edit causes | ✅ | — | — | — |
-| `Delete:Cause` | Delete causes | ✅ | — | — | — |
-| `DeleteAny:Cause` | Bulk delete causes | ✅ | — | — | — |
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Cause` | List causes | ✅ | ✅ | — | — | — | — |
+| `View:Cause` | View cause details | ✅ | ✅ | — | — | — | — |
+| `Create:Cause` | Create causes | ✅ | ✅ | — | — | — | — |
+| `Update:Cause` | Edit causes | ✅ | ✅ | — | — | — | — |
+| `Delete:Cause` | Delete causes | ✅ | ✅ | — | — | — | — |
+| `DeleteAny:Cause` | Bulk delete causes | ✅ | ✅ | — | — | — | — |
+
+### Partner organisations
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Organization` | List partner organisations | ✅ | ✅ | — | — | — | — |
+| `View:Organization` | View partner organisation details | ✅ | ✅ | — | — | ✅ | — |
+| `Create:Organization` | Create partner organisations | ✅ | — | — | — | — | — |
+| `Update:Organization` | Edit partner organisations | ✅ | — | — | — | ✅ | — |
+| `Delete:Organization` | Delete partner organisations | ✅ | — | — | — | — | — |
+| `Restore:Organization` | Restore deleted partner organisations | ✅ | — | — | — | — | — |
+| `ForceDelete:Organization` | Permanently delete partner organisations | ✅ | — | — | — | — | — |
+| `DeleteAny:Organization` | Bulk delete partner organisations | ✅ | — | — | — | — | — |
+
+### Partner applications
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:PartnerApplication` | List partner applications | ✅ | — | — | — | — | — |
+| `View:PartnerApplication` | View partner application details | ✅ | — | — | — | — | — |
+| `Update:PartnerApplication` | Edit partner applications | ✅ | — | — | — | — | — |
+| `Delete:PartnerApplication` | Delete partner applications | ✅ | — | — | — | — | — |
+| `Restore:PartnerApplication` | Restore deleted partner applications | ✅ | — | — | — | — | — |
+| `ForceDelete:PartnerApplication` | Permanently delete partner applications | ✅ | — | — | — | — | — |
+| `Approve:PartnerApplication` | Approve pending partner applications | ✅ | — | — | — | — | — |
 
 ### Roles (Shield)
 
-| Permission | Meaning | `admin` | `teacher` | `student` | `media_cell` |
-|---|---|---|---|---|---|
-| `ViewAny:Role` | List roles | ✅ | — | — | — |
-| `View:Role` | View role details | ✅ | — | — | — |
-| `Create:Role` | Create roles | ✅ | — | — | — |
-| `Update:Role` | Edit roles | ✅ | — | — | — |
-| `Delete:Role` | Delete roles | ✅ | — | — | — |
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Role` | List roles | ✅ | — | — | — | — | — |
+| `View:Role` | View role details | ✅ | — | — | — | — | — |
+| `Create:Role` | Create roles | ✅ | — | — | — | — | — |
+| `Update:Role` | Edit roles | ✅ | — | — | — | — | — |
+| `Delete:Role` | Delete roles | ✅ | — | — | — | — | — |
 
 ### Activity log
 
-| Permission | Meaning | `admin` | `teacher` | `student` | `media_cell` |
-|---|---|---|---|---|---|
-| `ViewAny:Activity` | List activity log entries | ✅ | — | — | — |
-| `View:Activity` | View activity log entry details | ✅ | — | — | — |
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Activity` | List activity log entries | ✅ | ✅ | — | — | — | — |
+| `View:Activity` | View activity log entry details | ✅ | ✅ | — | — | — | — |
 
 ### Settings pages
 
-| Permission | Meaning | `admin` | `teacher` | `student` | `media_cell` |
-|---|---|---|---|---|---|
-| `View:ManageGeneralSettings` | Open the general settings page | ✅ | — | — | — |
-| `View:ManageBrandingSettings` | Open the branding settings page | ✅ | — | — | — |
-| `View:ManageHomepageSettings` | Open the homepage settings page | ✅ | — | — | — |
-| `View:ManageRegistrationSettings` | Open the registration settings page | ✅ | — | — | — |
-| `View:ManageFeatureSettings` | Open the feature settings page | ✅ | — | — | — |
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `View:ManageGeneralSettings` | Open the general settings page | ✅ | — | — | — | — | — |
+| `View:ManageBrandingSettings` | Open the branding settings page | ✅ | — | — | — | — | — |
+| `View:ManageHomepageSettings` | Open the homepage settings page | ✅ | — | — | — | — | — |
+| `View:ManageRegistrationSettings` | Open the registration settings page | ✅ | — | — | — | — | — |
+| `View:ManageFeatureSettings` | Open the feature settings page | ✅ | — | — | — | — | — |
 
 ### Panels
 
-| Permission | Meaning | `admin` | `teacher` | `student` | `media_cell` |
-|---|---|---|---|---|---|
-| `Access:AdminPanel` | Enter the admin panel | ✅ | — | — | ✅ |
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `Access:AdminPanel` | Enter the admin panel | ✅ | — | — | — | — | ✅ |
 
 ## Panel access
 
 - Every panel requires an **active** account (status `active`, not deleted) with a **verified e-mail** (`User::canAccessPanel()`).
-- `/admin` — `admin` role, or `media_cell` role holding `Access:AdminPanel`.
+- `/admin` — `admin` role (national), `institution_admin` role with an institution (restricted to it), or `media_cell` role holding `Access:AdminPanel`.
 - `/teacher` — `teacher` role.
-- `/student` — `student` role (students, and staff members who have `member_type = staff`).
+- `/student` — `student` role (students, alumni who have `member_type = alumni`, and staff members who have `member_type = staff`).
+- `/partner` — `partner` role whose organisation is active and not deleted; otherwise the partner panel answers 403.
 - Sign-in redirects with `User::homeUrl()`: unverified → e-mail verification notice, pending → `/account/pending`, otherwise the home panel (`User::homePanelId()`). Suspended and rejected accounts cannot sign in.
 - Teachers and students finish the onboarding wizard before using their panel (`User::needsOnboarding()`).
-- Administrators must confirm two-factor authentication when `asr.security.admin_two_factor_required` is on.
+- Administrators (`admin` and `institution_admin`) must confirm two-factor authentication when `asr.security.admin_two_factor_required` is on.
 - Profile, security, privacy and onboarding pages need no permission: every member of the panel uses them for their own account.
 
 ## Business rules enforced in policies
 
+- **Institutions** — institution administrators act only on records of their own institution; national administrators (the `admin` role holding `Access:AllInstitutions`) act on every institution and, while switched to one institution, see only it but may still move records and write platform-level data (`ChecksInstitution`, `InstitutionScope`).
+- **Institutions** — only the `admin` role is national: `Access:AllInstitutions` has no effect on any other role, even when ticked in the role editor (`User::canAccessAllInstitutions()`).
+- **Institutions** — institution administrators view and edit their own institution only; e-mail domains, the domain restriction, the code, `is_active` and `sort_order` are edited by national administrators only, and an e-mail domain belongs to at most one institution.
+- **Institutions** — only national administrators create or delete institutions; the primary institution and institutions that still have faculties, members or local causes cannot be deleted (`InstitutionPolicy::delete`, `Institution::hasDependents()`).
+- **Users** — every record action needs `User::canManageAccountOf()`: national administrators have no institution and are invisible to, and unmanageable by, institution administrators; institution administrators cannot edit, delete, restore or impersonate other administrators of their institution (only themselves where the action allows it); partners and other members without an institution are managed by national administrators only.
+- **Users** — only national administrators assign the roles `admin` and `institution_admin` and the auxiliary role `media_cell`; the role `partner` is only given by the partner approval.
 - **Users** — nobody can delete or permanently delete their own account (`delete`, `forceDelete`).
-- **Users** — nobody can impersonate themselves; administrators can never be impersonated; only active accounts can be impersonated (`impersonate`, `User::canBeImpersonated()`).
+- **Users** — nobody can impersonate themselves; administrators (platform and institution) can never be impersonated; only active accounts can be impersonated (`impersonate`, `User::canBeImpersonated()`).
 - **Users** — only pending accounts that are not deleted can be approved (`approve`).
-- **Faculties** — a faculty that still has departments or members cannot be deleted (`delete`, `Faculty::hasDependents()`).
-- **Departments** — a department that still has members cannot be deleted (`delete`, `Department::hasMembers()`).
-- **Roles** — the system roles `admin`, `teacher`, `student` and `media_cell` cannot be deleted or renamed (`RolePolicy::delete`, `AppServiceProvider::protectSystemRoles()`), and roles are never deleted in bulk (`RolePolicy::deleteAny`); the `admin` role cannot be edited, it always holds every permission (`RolePolicy::update`).
-- **Activity log** — read-only: nobody can create, edit or delete entries (`ActivityPolicy`).
-- **Bulk actions** (`deleteAny`, `restoreAny`, `forceDeleteAny`) only check the permission: bulk actions must skip records the per-record rules protect.
+- **Users** — only students (member type `student`, not deleted) can be graduated, and only alumni can be reverted (`graduate`, `revertGraduation`).
+- **Faculties** — a faculty that still has departments or members cannot be deleted (`delete`, `Faculty::hasDependents()`) nor change institution (`Faculty::booted()`).
+- **Departments** — a department that still has members cannot be deleted (`delete`, `Department::hasMembers()`) nor change faculty, and no department changes institution (`Department::booted()`).
+- **Causes** — shared causes (the SDGs and every cause without an institution) are edited and deleted by national administrators only (`CausePolicy`); local causes belong to one institution.
+- **Partner organisations** — a partner views and edits its own organisation only (`OrganizationPolicy`); creating, deleting and restoring organisations is administrative.
+- **Partner applications** — applications come from the public form only (`create` is never allowed); only pending applications can be edited, approved, rejected or withdrawn, and a rejection needs a reason (`PartnerApplicationPolicy`).
+- **Roles** — the system roles `admin`, `institution_admin`, `teacher`, `student`, `partner` and `media_cell` cannot be deleted or renamed (`RolePolicy::delete`, `AppServiceProvider::protectSystemRoles()`), and roles are never deleted in bulk (`RolePolicy::deleteAny`); the `admin` role cannot be edited, it always holds every permission (`RolePolicy::update`).
+- **Activity log** — read-only: nobody can create, edit or delete entries (`ActivityPolicy`); institution administrators see only the entries of their institution, and entries without an institution (platform-level) are national-only.
+- **Bulk actions** on institution-scoped resources authorise each record (`authorizeIndividualRecords()`), except exports, which are scoped by query.
 
-_43 permissions, 4 roles._
+_65 permissions, 6 roles._

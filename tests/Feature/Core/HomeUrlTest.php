@@ -45,6 +45,9 @@ it('sends members to the panel of their role', function (Closure $makeUser, stri
         ->and($expected)->toEndWith('/'.$panel);
 })->with([
     'admin' => [fn () => createUser(Role::Admin), 'admin'],
+    'institution admin' => [fn () => createUser(Role::InstitutionAdmin), 'admin'],
+    'partner' => [fn () => createUser(Role::Partner), 'partner'],
+    'alumni' => [fn () => User::factory()->alumni()->create(), 'student'],
     'teacher' => [fn () => createUser(Role::Teacher), 'teacher'],
     'student' => [fn () => createUser(Role::Student), 'student'],
     'staff' => [fn () => createStaff(), 'student'],

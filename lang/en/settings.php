@@ -35,7 +35,7 @@ return [
         'registration' => [
             'navigation' => 'Registration',
             'title' => 'Registration settings',
-            'subheading' => 'Who can create an account, with which e-mail address, and when an administrator must approve it.',
+            'subheading' => 'Open or close registration on the whole platform. The registration rules are set in each institution.',
         ],
         'features' => [
             'navigation' => 'Modules',
@@ -202,41 +202,34 @@ return [
                 'heading' => 'Open registration',
                 'description' => 'Decide whether the platform accepts new sign-ups.',
             ],
-            'domains' => [
-                'heading' => 'E-mail domains',
-                'description' => 'Limit sign-ups to university addresses, for example.',
-            ],
-            'approval' => [
-                'heading' => 'Administrator approval',
-                'description' => 'A student account becomes active once its e-mail address is confirmed. Accounts that need approval stay pending, and administrators are notified.',
+            'institutions' => [
+                'heading' => 'Registration rules of each institution',
+                'description' => 'Each institution has its own rules: registrations open or closed, limited to its e-mail domains, and administrator approval of teacher and staff accounts. They are set on each institution’s page; the switch above closes registration on the whole platform, whatever those rules say.',
             ],
         ],
         'fields' => [
             'registration_open' => [
                 'label' => 'Allow new accounts',
-                'helper' => 'When off, the sign-up page is closed; existing members can still sign in.',
+                'helper' => 'When off, the sign-up page is closed in every institution; existing members can still sign in.',
             ],
+            /*
+            | Former platform-wide rules, now set per institution: kept to label the older entries of the activity log.
+            */
             'restrict_email_domains' => [
                 'label' => 'Only accept certain domains',
-                'helper' => 'When on, only addresses ending with one of the allowed domains below are accepted.',
             ],
             'allowed_email_domains' => [
                 'label' => 'Allowed domains',
-                'helper' => 'Type a domain and press Enter, for example univ-ghardaia.dz. The domain must match what follows the @ exactly, so add a subdomain on its own. Domains are saved in lowercase and only apply when the option above is on.',
-                'placeholder' => 'Add a domain',
             ],
             'teachers_require_approval' => [
                 'label' => 'Teacher accounts need approval',
-                'helper' => 'A new teacher account stays pending until an administrator approves it.',
             ],
             'staff_require_approval' => [
                 'label' => 'Staff accounts need approval',
-                'helper' => 'A new staff account stays pending until an administrator approves it.',
             ],
         ],
-        'validation' => [
-            'domain' => '“:domain” is not a valid domain name. Enter the domain alone, for example univ-ghardaia.dz.',
-            'domains_required' => 'Add at least one domain, or stop limiting sign-ups to certain domains.',
+        'actions' => [
+            'manage_institutions' => 'Set the institutions’ rules',
         ],
     ],
 

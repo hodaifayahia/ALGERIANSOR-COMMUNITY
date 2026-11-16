@@ -24,7 +24,54 @@ final class TranslationCatalog
      */
     public const FRAMEWORK_GROUPS = ['actions', 'auth', 'http-statuses', 'pagination', 'passwords', 'validation'];
 
+    /**
+     * vue-i18n catalogues: one JSON file per top-level namespace and locale, `<locale>/<namespace>.json` (ADR-046).
+     */
     public const FRONTEND_DIRECTORY = 'resources/js/i18n/locales';
+
+    /**
+     * Relative path of a locale's frontend catalogue directory.
+     */
+    public static function frontendLocaleDirectory(string $locale): string
+    {
+        return self::FRONTEND_DIRECTORY.'/'.$locale;
+    }
+
+    /**
+     * Relative paths of a locale's namespace files, keyed by namespace (file name), sorted.
+     *
+     * @return array<string, string>
+     */
+    public static function frontendFiles(string $locale): array
+    {
+        $files = [];
+
+        foreach (glob(self::path(self::frontendLocaleDirectory($locale).'/*.json')) ?: [] as $file) {
+            $files[basename($file, '.json')] = self::frontendLocaleDirectory($locale).'/'.basename($file);
+        }
+
+        ksort($files);
+
+        return $files;
+    }
+
+    /**
+     * A locale's namespaces merged into one message tree (namespace => messages), like resources/js/i18n/index.ts.
+     *
+     * @return array<string, mixed>
+     *
+     * @throws \JsonException when a namespace file is malformed
+     */
+    public static function frontendCatalogue(string $locale): array
+    {
+        $catalogue = [];
+
+        foreach (self::frontendFiles($locale) as $namespace => $path) {
+            $catalogue[$namespace] = self::load($path);
+        }
+
+        return $catalogue;
+    }
 
     public static function path(string $relativePath = ''): string
     {
@@ -205,7 +252,7 @@ final class TranslationCatalog
     }
 
     /**
-     * Relative paths of the Arabic catalogues: lang/ar/*.php, lang/ar.json and the frontend ar.json when present.
+     * Relative paths of the Arabic catalogues: lang/ar/*.php, lang/ar.json and every frontend namespace file of ar.
      *
      * @return list<string>
      */
@@ -213,13 +260,11 @@ final class TranslationCatalog
     {
         $paths = array_map(static fn (string $group): string => "lang/ar/{$group}.php", self::phpGroups('ar'));
 
-        foreach (['lang/ar.json', self::FRONTEND_DIRECTORY.'/ar.json'] as $path) {
-            if (self::exists($path)) {
-                $paths[] = $path;
-            }
+        if (self::exists('lang/ar.json')) {
+            $paths[] = 'lang/ar.json';
         }
 
-        return $paths;
+        return [...$paths, ...array_values(self::frontendFiles('ar'))];
     }
 
     /**

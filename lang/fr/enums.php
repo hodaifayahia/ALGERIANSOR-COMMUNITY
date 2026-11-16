@@ -4,8 +4,10 @@ return [
 
     'role' => [
         'admin' => 'Administrateur',
+        'institution_admin' => 'Administrateur d’établissement',
         'teacher' => 'Enseignant',
         'student' => 'Étudiant',
+        'partner' => 'Partenaire',
         'media_cell' => 'Cellule médias et communication',
     ],
 
@@ -13,6 +15,46 @@ return [
         'student' => 'Étudiant',
         'teacher' => 'Enseignant',
         'staff' => 'Personnel',
+        'alumni' => 'Diplômé',
+    ],
+
+    'organization_type' => [
+        'company' => 'Entreprise',
+        'startup' => 'Start-up',
+        'association' => 'Association',
+        'ngo' => 'ONG',
+        'cooperative' => 'Coopérative',
+        'foundation' => 'Fondation',
+        'public_institution' => 'Institution publique',
+        'media' => 'Média',
+        'training' => 'Organisme de formation',
+        'other' => 'Autre',
+    ],
+
+    'partner_tier' => [
+        'strategic' => 'Partenaire stratégique',
+        'supporting' => 'Partenaire de soutien',
+        'media' => 'Partenaire média',
+    ],
+
+    'partner_application_status' => [
+        'pending' => 'En attente',
+        'approved' => 'Approuvée',
+        'rejected' => 'Refusée',
+    ],
+
+    'partnership_interest' => [
+        'host_volunteers' => 'Accueillir des bénévoles',
+        'publish_opportunities' => 'Publier des offres de stage ou de bénévolat',
+        'sponsor' => 'Parrainer des événements ou des défis',
+        'expertise' => 'Apporter expertise et mentorat',
+        'media_coverage' => 'Couverture médiatique',
+        'other' => 'Autre',
+    ],
+
+    'organization_member_role' => [
+        'owner' => 'Responsable',
+        'member' => 'Membre',
     ],
 
     'academic_level' => [

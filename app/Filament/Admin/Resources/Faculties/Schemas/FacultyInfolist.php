@@ -20,6 +20,8 @@ class FacultyInfolist
                     ->icon(Heroicon::OutlinedBuildingLibrary)
                     ->columnSpan(['lg' => 1])
                     ->schema([
+                        TextEntry::make('institution.name')
+                            ->label(__('models.attributes.institution')),
                         TextEntry::make('code')
                             ->label(__('models.attributes.code'))
                             ->badge()

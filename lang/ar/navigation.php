@@ -10,6 +10,7 @@ return [
         'community' => 'المجتمع',
         'activities' => 'الأنشطة',
         'projects' => 'المشاريع',
+        'partnerships' => 'الشراكات',
         'members' => 'الأعضاء',
         'communication' => 'الاتصال',
         'recognition' => 'الاعتراف',
@@ -17,12 +18,13 @@ return [
     ],
 
     /*
-    | Titles of the core pages of the three panels.
+    | Titles of the core pages of the four panels.
     */
     'pages' => [
         'admin_dashboard' => 'لوحة التحكم',
         'teacher_dashboard' => 'مساحة الأستاذ',
         'student_dashboard' => 'مساحتي',
+        'partner_dashboard' => 'مساحة الشريك',
         'profile' => 'الملف الشخصي',
         'security' => 'الأمان',
         'privacy' => 'الخصوصية والبيانات',

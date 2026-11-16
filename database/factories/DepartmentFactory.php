@@ -4,10 +4,13 @@ namespace Database\Factories;
 
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\Institution;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 /**
+ * The department's institution is copied from its faculty on save (Department::booted()).
+ *
  * @extends Factory<Department>
  */
 class DepartmentFactory extends Factory
@@ -36,6 +39,16 @@ class DepartmentFactory extends Factory
             'sort_order' => fake()->numberBetween(0, 20),
             'is_active' => true,
         ];
+    }
+
+    /**
+     * A department of a new faculty of the institution (the department copies its faculty's institution).
+     */
+    public function forInstitution(Institution $institution): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'faculty_id' => Faculty::factory()->forInstitution($institution),
+        ]);
     }
 
     public function inactive(): static

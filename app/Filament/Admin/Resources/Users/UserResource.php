@@ -26,6 +26,10 @@ use UnitEnum;
 /**
  * Members of the platform (Members group): approval of pending accounts, suspension, impersonation for
  * support, roles and university profile. Authorized by UserPolicy.
+ *
+ * Institution-scoped (ADR-041): lists, record pages, the navigation badge and the global search read through the
+ * User InstitutionScope, so an institution administrator never reaches a member of another institution or a
+ * national administrator (their URLs answer 404).
  */
 class UserResource extends Resource
 {
@@ -150,6 +154,6 @@ class UserResource extends Resource
             ->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ])
-            ->with(['roles', 'media', 'profile.faculty', 'profile.department', 'causes', 'approver']);
+            ->with(['roles', 'media', 'institution', 'organizations', 'profile.faculty', 'profile.department', 'causes', 'approver']);
     }
 }

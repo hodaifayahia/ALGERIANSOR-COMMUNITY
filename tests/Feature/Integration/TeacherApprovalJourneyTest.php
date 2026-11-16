@@ -6,6 +6,7 @@ use App\Enums\Role;
 use App\Filament\Admin\Resources\Users\Pages\ViewUser;
 use App\Filament\Shared\Pages\Onboarding;
 use App\Filament\Teacher\Pages\Dashboard as TeacherDashboard;
+use App\Models\Activity;
 use App\Models\Cause;
 use App\Models\Department;
 use App\Models\User;
@@ -15,7 +16,6 @@ use Filament\Facades\Filament;
 use Illuminate\Support\Sleep;
 use Inertia\Testing\AssertableInertia;
 use Livewire\Livewire;
-use Spatie\Activitylog\Models\Activity;
 use Tests\Feature\Integration\Support\Journey;
 
 /*

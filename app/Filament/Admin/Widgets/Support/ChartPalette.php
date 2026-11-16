@@ -26,6 +26,11 @@ final class ChartPalette
         return self::shade('accent', 500);
     }
 
+    public static function alumni(): string
+    {
+        return self::shade('gray', 500);
+    }
+
     public static function total(): string
     {
         return self::shade('primary', 600);

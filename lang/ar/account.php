@@ -35,6 +35,7 @@ return [
             'email' => 'البريد الإلكتروني',
             'password' => 'كلمة المرور',
             'password_confirmation' => 'تأكيد كلمة المرور',
+            'institution_id' => 'الجامعة',
             'member_type' => 'صفتك في الجامعة',
             'faculty_id' => 'الكلية',
             'department_id' => 'القسم',
@@ -53,8 +54,11 @@ return [
         'validation' => [
             'name_ar_script' => 'اكتب اسمك الكامل بالحروف العربية.',
             'name_latin_script' => 'اكتب اسمك الكامل بالحروف اللاتينية، كما يظهر في وثائقك الرسمية.',
-            'email_domain' => 'التسجيل متاح فقط بعناوين البريد الجامعية (:domains).',
+            'email_domain' => 'التسجيل في :institution متاح فقط بعناوين بريدها الجامعية (:domains).',
             'email_taken' => 'يوجد حساب مسجَّل بهذا البريد الإلكتروني. سجِّل الدخول أو استعِد كلمة المرور.',
+            'institution_required' => 'اختر الجامعة التي تنتمي إليها.',
+            'institution_unavailable' => 'اختر جامعة من الجامعات المفتوح فيها التسجيل حاليًا.',
+            'faculty_unavailable' => 'اختر كلية من كليات الجامعة المحددة.',
             'department_mismatch' => 'اختر قسمًا تابعًا للكلية المحددة.',
             'level_required' => 'اختر مستواك الدراسي.',
             'student_id_required' => 'رقم التسجيل مطلوب للطلبة.',
@@ -107,6 +111,7 @@ return [
         'new_member' => [
             'subject' => 'طلب انضمام جديد بانتظار موافقتك: :name',
             'intro' => 'سجَّل :name (:email) في المنصة بصفة «:member_type»، وحسابه بانتظار موافقتك.',
+            'institution' => 'الجامعة: :institution',
             'faculty' => 'الكلية: :faculty',
             'department' => 'القسم: :department',
             'action' => 'مراجعة الطلب',
@@ -117,7 +122,7 @@ return [
     'notifications' => [
         'new_member' => [
             'title' => 'طلب انضمام جديد بانتظار الموافقة',
-            'body' => ':name («:member_type») ينتظر موافقتك على حسابه.',
+            'body' => ':name («:member_type»، :institution) ينتظر موافقتك على حسابه.',
             'action' => 'مراجعة',
         ],
     ],

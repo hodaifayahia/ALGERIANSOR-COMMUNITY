@@ -2,6 +2,7 @@
 
 use App\Enums\Role;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Models\Institution;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -40,7 +41,9 @@ pest()->extend(TestCase::class)
 
 /**
  * Create an active, verified, onboarded user with the given role and a matching profile.
- * Role::MediaCell creates a student who is also in the media cell.
+ * Role::Admin creates an institution-less national administrator; Role::InstitutionAdmin an administrator of the
+ * primary institution (pass `institution_id` to choose another); Role::Partner a partner account owning a new
+ * active organisation (no profile); Role::MediaCell a student who is also in the media cell.
  *
  * @param  array<string, mixed>  $attributes  User attribute overrides
  * @param  array<string, mixed>  $profile  Profile attribute overrides
@@ -51,12 +54,32 @@ function createUser(Role $role, array $attributes = [], array $profile = []): Us
 
     $factory = match ($role) {
         Role::Admin => $factory->admin($profile),
+        Role::InstitutionAdmin => $factory->institutionAdmin($profile),
         Role::Teacher => $factory->teacher($profile),
         Role::Student => $factory->student($profile),
+        Role::Partner => $factory->partner(),
         Role::MediaCell => $factory->student($profile)->mediaCell(),
     };
 
-    return $factory->create($attributes)->load(['roles', 'profile']);
+    return $factory->create($attributes)->load(['roles', 'profile', 'organizations']);
+}
+
+/**
+ * A new active institution open to registrations.
+ *
+ * @param  array<string, mixed>  $attributes
+ */
+function createInstitution(array $attributes = []): Institution
+{
+    return Institution::factory()->create($attributes);
+}
+
+/**
+ * The primary institution (the University of Ghardaïa), created by the migrations.
+ */
+function primaryInstitution(): Institution
+{
+    return Institution::primary();
 }
 
 /**
@@ -91,6 +114,34 @@ function inertiaHeaders(): array
 function asAdmin(array $attributes = []): User
 {
     $user = createUser(Role::Admin, $attributes);
+    actingAs($user);
+
+    return $user;
+}
+
+/**
+ * Sign in as an administrator of an institution (the primary one unless `institution_id` is given).
+ *
+ * @param  array<string, mixed>  $attributes
+ */
+function asInstitutionAdmin(array $attributes = []): User
+{
+    $user = createUser(Role::InstitutionAdmin, $attributes);
+
+    actingAs($user);
+
+    return $user;
+}
+
+/**
+ * Sign in as a partner (institution-less, owner of a new active organisation).
+ *
+ * @param  array<string, mixed>  $attributes
+ */
+function asPartner(array $attributes = []): User
+{
+    $user = createUser(Role::Partner, $attributes);
+
     actingAs($user);
 
     return $user;

@@ -4,6 +4,10 @@ Every component of master prompt §2 ("TECH STACK"), checked against Laravel 13 
 (Packagist and npm). "Installed" versions come from `composer.lock` / `package-lock.json`; dependencies are fixed,
 so adding a package needs the orchestrator's approval. Decisions referenced as ADR-xxx are in `docs/decisions.md`.
 
+Phase 2 (v2 foundations: institutions, partners, alumni) added no dependency: everything it uses was already installed
+and was checked in `vendor/` (Filament 5.11 render hooks, actions and table widgets, `EloquentUserProvider::withQuery()`,
+Laravel Context, spatie activitylog 5 custom model, sluggable `extraScope`).
+
 Legend: ✅ installed and compatible · ⏳ compatible, installed in a later phase · ⚠️ installed with a caveat ·
 ❌ incompatible, replaced.
 
@@ -38,12 +42,12 @@ Legend: ✅ installed and compatible · ⏳ compatible, installed in a later pha
 | filament/spatie-laravel-media-library-plugin | Filament media plugin | 5.11.4 | 5.11.4 | ✅ | |
 | spatie/laravel-translatable | multilingual content | 6.15.0 | 6.15.0 (php ^8.4) | ✅ | Content falls back to Arabic (ADR-008) |
 | Filament translatable plugin | Filament-5-compatible | solution-forest/filament-translate-field 3.1.0 | 3.1.0 | ✅ | `filament/spatie-laravel-translatable-plugin` is abandoned; official successor `lara-zeus/spatie-translatable` 2.0.1 kept as the alternative (ADR-007) |
-| spatie/laravel-activitylog | audit trail | 5.1.5 | 5.1.5 (php ^8.4) | ⚠️ | v5 moved classes: `Spatie\Activitylog\Models\Concerns\LogsActivity`, `Spatie\Activitylog\Support\LogOptions`, `Spatie\Activitylog\Models\Activity` |
+| spatie/laravel-activitylog | audit trail | 5.1.5 | 5.1.5 (php ^8.4) | ⚠️ | v5 moved classes: `Spatie\Activitylog\Models\Concerns\LogsActivity`, `Spatie\Activitylog\Support\LogOptions`, `Spatie\Activitylog\Models\Activity`. Since Phase 2 the application model is `App\Models\Activity` (`activitylog.activity_model`, institution scope and tagging, ADR-041); v5 has no `table_name` key, the table stays `activity_log` |
 | spatie/laravel-sluggable | slugs | 6.0.0 | 6.0.0 (php ^8.4, laravel ^13) | ✅ | Slugs generated once, never regenerated |
 | spatie/laravel-settings | settings | 3.10.2 | 3.10.2 | ✅ | Settings classes registered explicitly |
 | filament/spatie-laravel-settings-plugin | Filament settings plugin | 5.11.4 | 5.11.4 | ✅ | |
 | spatie/laravel-pdf | Chromium PDFs (Arabic shaping) | — | 2.14.0 | ⏳ | Phase 9 (certificates, transcript); system libraries for headless Chromium and Arabic fonts installed by `scripts/setup-wsl.sh` |
-| simplesoftwareio/simple-qrcode | QR codes | — | 4.2.0 (2021) | ❌ | Requires bacon/bacon-qr-code ^2; Fortify requires ^3. Use bacon/bacon-qr-code 3.1.1 (already installed via Fortify) or chillerlan/php-qrcode 6.0.1; endroid/qr-code 6.2.0 needs PHP ^8.5. Decision in Phase 6 (ADR-012) |
+| simplesoftwareio/simple-qrcode | QR codes | — | 4.2.0 (2021) | ❌ | Requires bacon/bacon-qr-code ^2; Fortify requires ^3. Use bacon/bacon-qr-code 3.1.1 (already installed via Fortify) or chillerlan/php-qrcode (5.0.5 is installed, required by Filament; not 6.0 as first noted, ADR-047); endroid/qr-code 6.2.0 needs PHP ^8.5. Decision in Phase 6 (ADR-012) |
 | laravel-notification-channels/webpush | browser push | — | 13.0.1 | ⏳ | Phase 4–5 (urgent announcements) |
 | stechstudio/filament-impersonate | (support impersonation) | 5.7.0 | 5.7.0 | ✅ | Without lab404/laravel-impersonate (ADR-017) |
 | spatie/laravel-backup | daily encrypted backups (§12) | — | 10.4.0 | ⏳ | Phase 10 |
@@ -58,7 +62,7 @@ Legend: ✅ installed and compatible · ⏳ compatible, installed in a later pha
 | @inertiajs/vue3 | Inertia v2 | 2.3.29 | 3.11.0 | ✅ | v2 pinned (ADR-009); SSR rendered without the `render` option because of Vue 3.5.45 (ADR-031) |
 | tailwindcss + @tailwindcss/vite | Tailwind CSS v4 | 4.3.5 | 4.3.5 | ✅ | CSS-first `@theme` tokens shared with the Filament theme |
 | vite + laravel-vite-plugin | — | 8.3.8 + 3.2.1 | 8.3.8 + 3.2.1 | ✅ | |
-| vue-i18n | i18n | 11.4.20 | 11.4.20 | ✅ | Catalogues in `resources/js/i18n/locales/{ar,fr,en}.json` |
+| vue-i18n | i18n | 11.4.20 | 11.4.20 | ✅ | Catalogues per namespace in `resources/js/i18n/locales/<locale>/<namespace>.json`, merged with `import.meta.glob` (ADR-046) |
 | @vueuse/core | utilities | 15.0.0 | 15.0.0 | ✅ | |
 | lucide-vue-next | icons | @lucide/vue 1.73.0 | lucide-vue-next 1.0.0 is deprecated | ✅ | Replaced by `@lucide/vue` (ADR-011) |
 | reka-ui | headless components | 2.11.0 | 2.11.0 | ✅ | |

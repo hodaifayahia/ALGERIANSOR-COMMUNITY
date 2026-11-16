@@ -1,0 +1,20 @@
+{
+    "skip_to_content": "Skip to main content",
+    "loading": "Loading…",
+    "optional": "optional",
+    "required": "required",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "or": "or",
+    "show_password": "Show password",
+    "hide_password": "Hide password",
+    "remove": "Remove {item}",
+    "no_results": "No matching results.",
+    "search_placeholder": "Search…",
+    "select_placeholder": "Choose…",
+    "error_summary": "The form could not be sent. Fix the highlighted fields, then try again.",
+    "coming_soon": "Coming soon",
+    "new_tab": "(opens in a new tab)",
+    "copyright": "© {year} {name}. All rights reserved."
+}

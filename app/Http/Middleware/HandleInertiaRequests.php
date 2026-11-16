@@ -20,7 +20,8 @@ use Symfony\Component\HttpFoundation\Response;
  * Inertia root view and shared props of the public site and the account pages (contract §5):
  *
  * - `app`: site name, short name, tagline, locale, direction and the language switcher links;
- * - `auth.user`: the signed-in member (or null);
+ * - `auth.user`: the signed-in member (or null), with their institution (`uuid`, `name`, `short_name` in the current
+ *   language; null for national administrators and partners);
  * - `flash`: `success`, `error` and `status` messages from the session;
  * - `branding`: logo URLs and brand colours (BrandingSettings).
  *
@@ -119,6 +120,9 @@ class HandleInertiaRequests extends Middleware
             return null;
         }
 
+        // The relation is unscoped (BelongsToInstitution::institution()): a member always sees their own institution.
+        $institution = $user->loadMissing('institution')->institution;
+
         return [
             'uuid' => $user->uuid,
             'name' => $user->name,
@@ -131,6 +135,11 @@ class HandleInertiaRequests extends Middleware
             'home_url' => $user->homeUrl(),
             'email_verified' => $user->hasVerifiedEmail(),
             'status' => $user->status->value,
+            'institution' => $institution === null ? null : [
+                'uuid' => $institution->uuid,
+                'name' => (string) $institution->name,
+                'short_name' => filled($institution->short_name) ? (string) $institution->short_name : null,
+            ],
         ];
     }
 

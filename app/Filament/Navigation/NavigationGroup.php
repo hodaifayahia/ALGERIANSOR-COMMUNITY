@@ -17,6 +17,7 @@ enum NavigationGroup: string implements HasLabel
     case Community = 'community';
     case Activities = 'activities';
     case Projects = 'projects';
+    case Partnerships = 'partnerships';
     case Members = 'members';
     case Communication = 'communication';
     case Recognition = 'recognition';

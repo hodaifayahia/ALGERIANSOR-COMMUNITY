@@ -1,0 +1,27 @@
+{
+    "pending": {
+        "title": "Account under review",
+        "heading": "Your request is under review",
+        "description": "Thank you for joining! The programme team is reviewing your “{type}” account before activating it.",
+        "description_generic": "Thank you for joining! The programme team is reviewing your account before activating it.",
+        "details": "Request details",
+        "status": "Account status",
+        "submitted": "Requested on",
+        "email": "Email address",
+        "timeline": "Steps of your request",
+        "steps": {
+            "created": "Account created",
+            "verified": "Email address confirmed",
+            "review": "Review by the programme team",
+            "access": "Access to your space"
+        },
+        "step_done": "completed",
+        "step_current": "in progress",
+        "step_upcoming": "upcoming",
+        "next": "We will email you as soon as your account is approved; there is nothing you need to do now.",
+        "refresh": "Refresh status",
+        "support": "If you have questions, write to us at {email}.",
+        "support_generic": "If you have questions, contact the programme team.",
+        "logout": "Sign out"
+    }
+}

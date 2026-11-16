@@ -1,9 +1,9 @@
 <?php
 
 use App\Enums\Role;
+use App\Models\Activity;
 use App\Models\Faculty;
 use App\Models\User;
-use Spatie\Activitylog\Models\Activity;
 
 dataset('activity policy actors', [
     'admin' => [fn (): User => createUser(Role::Admin), true],

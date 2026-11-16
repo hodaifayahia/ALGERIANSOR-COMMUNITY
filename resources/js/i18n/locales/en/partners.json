@@ -1,0 +1,109 @@
+{
+    "nav": {
+        "become_partner": "Become a partner"
+    },
+    "apply": {
+        "title": "Become a partner",
+        "eyebrow": "Partnerships",
+        "heading": "Become a partner of the platform",
+        "intro": "Companies, associations, public bodies, media: tell us about your organisation and what you would like to contribute. The platform administrators review the applications; decisions are sent by e-mail.",
+        "required_note": "Fields marked with an asterisk are required.",
+        "sections": {
+            "organization": {
+                "title": "Your organisation",
+                "description": "The organisation that would become a partner."
+            },
+            "contact": {
+                "title": "Contact person",
+                "description": "The person the administrators will write to about this application."
+            },
+            "contribution": {
+                "title": "Your contribution",
+                "description": "Choose everything you would like to offer. You can add details in the message."
+            },
+            "consent": {
+                "title": "Your data",
+                "intro": "The data of this form are used only to review your application and to contact you about it. Only the platform administrators can see them."
+            }
+        },
+        "fields": {
+            "organization_name": "Organisation name",
+            "organization_name_hint": "The official name of the organisation.",
+            "organization_type": "Organisation type",
+            "organization_type_placeholder": "Choose a type",
+            "website": "Website",
+            "website_hint": "Full address, starting with https:// or http://.",
+            "city": "City or wilaya",
+            "contact_name": "Full name",
+            "contact_name_ar": "Full name in Arabic letters",
+            "contact_name_ar_hint": "Fill it in if the name above is written in Latin letters.",
+            "contact_role": "Position in the organisation",
+            "contact_email": "Work e-mail address",
+            "contact_email_hint": "The acknowledgment and any decision are sent to this address.",
+            "contact_phone": "Phone number",
+            "contact_phone_hint": "International and landline numbers are accepted.",
+            "interests": "What you would like to contribute",
+            "message": "Message",
+            "message_hint": "Anything that helps the administrators understand your proposal.",
+            "message_count": "{count} / {max}",
+            "honeypot": "Leave this field empty"
+        },
+        "consent": {
+            "privacy": "I agree that the data of this application are processed only to review it and to contact me about it, as described in the {link}.",
+            "privacy_link": "privacy policy",
+            "terms": "I accept the {link}.",
+            "terms_link": "terms of use",
+            "retention": "If the application is rejected, its data are erased after a period of {days} days. While the application is awaiting review, you can withdraw it with the link of the acknowledgment e-mail as long as the link is valid; after that, you can ask for the withdrawal through the contact details of the privacy policy."
+        },
+        "submit": "Send the application",
+        "closed": {
+            "title": "Applications are closed",
+            "text": "The platform is not accepting partnership applications at the moment. Please come back later."
+        },
+        "steps": {
+            "title": "What happens next",
+            "privacy": "How your data are protected",
+            "send": {
+                "title": "You send the application",
+                "text": "You receive an acknowledgment e-mail with a personal link to withdraw the application if you change your mind."
+            },
+            "review": {
+                "title": "The administrators review it",
+                "text": "The platform administrators study your application and may write to you for more details."
+            },
+            "decision": {
+                "title": "You receive the decision by e-mail",
+                "text": "If the application is approved, the e-mail invites you to set your password and open your organisation’s partner space."
+            }
+        },
+        "thanks": {
+            "title": "Thank you for your application",
+            "text": "Check your inbox: the acknowledgment e-mail explains the next steps and contains the link to withdraw the application.",
+            "home": "Back to the home page"
+        }
+    },
+    "withdraw": {
+        "title": "Withdraw a partnership application",
+        "organization": "Organisation: {name}",
+        "pending": {
+            "heading": "Withdraw your application?",
+            "text": "This application is awaiting review. Once withdrawn, it will no longer be reviewed and its data will be erased permanently.",
+            "confirm": "Withdraw my application",
+            "keep": "Keep my application"
+        },
+        "withdrawn": {
+            "heading": "Application withdrawn",
+            "text": "This application has been withdrawn or removed. It will not be reviewed, and its data will be erased permanently."
+        },
+        "approved": {
+            "heading": "This application has been approved",
+            "text": "An account was created for your organisation, so the application can no longer be withdrawn. From the “Privacy” page of your partner space, you can download or delete your data.",
+            "action": "Open my privacy page"
+        },
+        "rejected": {
+            "heading": "This application has been reviewed",
+            "text": "The application was not accepted. Its data are erased after a period of {days} days following the decision."
+        },
+        "home": "Back to the home page"
+    }
+}

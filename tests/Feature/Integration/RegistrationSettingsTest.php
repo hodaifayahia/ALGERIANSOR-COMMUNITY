@@ -10,8 +10,9 @@ use Livewire\Livewire;
 use Tests\Feature\Integration\Support\Journey;
 
 /*
- * Cross-module: the registration settings an administrator saves (B5) drive the public registration form and
- * its validation (B2): e-mail domain whitelist and closing the registration.
+ * Cross-module: the registration rules drive the public registration form and its validation. The e-mail domain
+ * whitelist belongs to the institution (ADR-043); the platform-wide switch an administrator saves on the settings
+ * page closes the registration everywhere.
  */
 
 beforeEach(function (): void {
@@ -21,27 +22,27 @@ beforeEach(function (): void {
     Filament::setCurrentPanel('admin');
 });
 
-it('enforces on /register the e-mail domains an administrator restricts registration to', function (): void {
+it('enforces on /register the e-mail domains an institution restricts registration to', function (): void {
     Notification::fake();
 
-    Livewire::test(ManageRegistrationSettings::class)
-        ->fillForm(['restrict_email_domains' => true, 'allowed_email_domains' => ['univ-ghardaia.edu.dz']])
-        ->call('save')
-        ->assertHasNoFormErrors();
+    primaryInstitution()->update(['restrict_email_domains' => true, 'email_domains' => ['univ-ghardaia.edu.dz']]);
 
     Journey::signOut();
 
     $this->get(route('register'))
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
-            ->where('registration.restrict_email_domains', true)
-            ->where('registration.allowed_email_domains', ['univ-ghardaia.edu.dz']));
+            ->where('institutions.0.restricted', true)
+            ->where('institutions.0.email_domains', ['univ-ghardaia.edu.dz']));
 
     foreach (['amina.benaissa@gmail.com', 'amina.benaissa@univ-ghardaia.dz'] as $refusedEmail) {
         $this->from(route('register'))
             ->post(route('register.store'), Journey::registration($this->department, ['email' => $refusedEmail]))
             ->assertRedirect(route('register'))
-            ->assertSessionHasErrors(['email' => __('account.register.validation.email_domain', ['domains' => '@univ-ghardaia.edu.dz'])]);
+            ->assertSessionHasErrors(['email' => __('account.register.validation.email_domain', [
+                'institution' => primaryInstitution()->name,
+                'domains' => '@univ-ghardaia.edu.dz',
+            ])]);
     }
 
     $this->assertGuest();
@@ -64,6 +65,12 @@ it('closes the registration form when an administrator closes registration', fun
 
     $this->get(route('login'))
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page->where('canRegister', false));
+
+    $this->get(route('register'))
+        ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
+            ->where('registration.open', false)
+            ->where('institutions', [])
+            ->where('faculties', []));
 
     $this->post(route('register.store'), Journey::registration($this->department))
         ->assertSessionHasErrors(['registration' => __('account.register.closed')]);

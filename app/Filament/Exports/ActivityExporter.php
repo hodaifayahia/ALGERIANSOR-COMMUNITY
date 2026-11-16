@@ -4,11 +4,11 @@ namespace App\Filament\Exports;
 
 use App\Filament\Admin\Resources\Activities\Support\ActivityPresenter;
 use App\Filament\Admin\Resources\Activities\Tables\ActivitiesTable;
+use App\Models\Activity;
 use Carbon\CarbonInterface;
 use Filament\Actions\Exports\ExportColumn;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Spatie\Activitylog\Models\Activity;
 
 /**
  * Audit trail export (CSV and XLSX), as the activity log table shows it: when, by whom, what happened and to

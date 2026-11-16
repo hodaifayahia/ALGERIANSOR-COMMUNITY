@@ -12,7 +12,6 @@ use App\Models\Faculty;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Rules\ProfileFields;
-use App\Settings\RegistrationSettings;
 use Filament\Auth\Notifications\NoticeOfEmailChangeRequest;
 use Filament\Auth\Notifications\VerifyEmailChange;
 use Filament\Facades\Filament;
@@ -345,11 +344,8 @@ it('refuses an e-mail address used by another account', function (): void {
         ->assertHasFormErrors(['email' => 'unique']);
 });
 
-it('refuses a new e-mail address outside the allowed university domains', function (): void {
-    $registration = app(RegistrationSettings::class);
-    $registration->restrict_email_domains = true;
-    $registration->allowed_email_domains = ['univ-ghardaia.dz'];
-    $registration->save();
+it('refuses a new e-mail address outside the allowed domains of the member institution', function (): void {
+    primaryInstitution()->update(['restrict_email_domains' => true, 'email_domains' => ['univ-ghardaia.dz']]);
     $student = createUser(Role::Student);
     Filament::setCurrentPanel('student');
     $this->actingAs($student);
@@ -358,7 +354,7 @@ it('refuses a new e-mail address outside the allowed university domains', functi
         ->fillForm(['email' => 'amina@example.com', 'currentPassword' => 'password'])
         ->call('save')
         ->assertHasFormErrors(['email'])
-        ->assertSeeText(__('profile.validation.email_domain', [], 'ar'));
+        ->assertSeeText(__('profile.validation.email_domain', ['institution' => 'جامعة غرداية'], 'ar'));
 });
 
 it('switches the interface language, stores it in the session and reloads the page', function (): void {

@@ -62,8 +62,10 @@ return [
     */
 
     'providers' => [
+        // ASR: `asr-eloquent` (App\Providers\InstitutionServiceProvider) is the Eloquent provider without the
+        // institution scope, so authentication finds users of every institution and national admins (ADR-041, D19).
         'users' => [
-            'driver' => 'eloquent',
+            'driver' => 'asr-eloquent',
             'model' => env('AUTH_MODEL', User::class),
         ],
 

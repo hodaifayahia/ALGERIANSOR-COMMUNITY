@@ -48,7 +48,11 @@ return [
             'primary_role' => 'Primary role',
             'primary_role_help' => 'Sets the member’s space: administration, teacher space or student space.',
             'own_role_help' => 'You cannot change your own role.',
-            'admin_role_help' => 'Only administrators can grant or remove the administrator role.',
+            'admin_role_help' => 'Only national administrators assign the administrator roles and the media cell.',
+            'partner_role_help' => 'Partner accounts keep this role: it is given only when a partner application is approved.',
+            'institution_help' => 'The institution the member belongs to. National administrators have none.',
+            'no_institution' => 'No institution (national account)',
+            'alumni_type_help' => 'Graduated member: the type changes only through the graduation actions.',
             'media_cell' => 'Member of the media and communication cell',
             'media_cell_help' => 'Additional role giving access to the admin panel to manage the cell’s content.',
             'email_verified' => 'Email address verified',
@@ -89,6 +93,7 @@ return [
             'teachers' => 'Teachers',
             'students' => 'Students',
             'staff' => 'Staff',
+            'alumni' => 'Alumni',
             'suspended' => 'Suspended accounts',
         ],
 
@@ -176,7 +181,8 @@ return [
             'translations' => 'Name and description',
         ],
         'fields' => [
-            'code_help' => 'Short, unique code, for example FSECG.',
+            'code_help' => 'Short code, unique within the institution, for example FSECG.',
+            'institution_locked' => 'A faculty that has departments or members cannot change institution.',
             'is_active_help' => 'Inactive faculties are not offered at registration.',
             'departments_count' => 'Departments',
         ],
@@ -191,6 +197,9 @@ return [
         'sections' => [
             'details' => 'Department details',
             'translations' => 'Department name',
+        ],
+        'fields' => [
+            'faculty_locked' => 'A department that has members cannot change faculty.',
         ],
         'delete_blocked' => 'A department that still has members cannot be deleted.',
         'empty_state' => [
@@ -211,11 +220,20 @@ return [
             'sdg' => 'SDG',
             'sdg_badge' => 'SDG :number',
             'local_cause' => 'Local cause',
+            'shared' => 'Shared by all institutions',
+            'institution_help' => 'Leave empty to share the cause with every institution.',
+        ],
+        'validation' => [
+            'sdg_shared' => 'Sustainable Development Goals are shared by every institution: leave the institution empty.',
+            'foreign_members' => 'Members of other institutions chose this cause, so it cannot become a cause of this institution. Create a new local cause instead.',
         ],
         'filters' => [
             'type' => 'Type of cause',
             'sdg_only' => 'Sustainable Development Goals',
             'local_only' => 'Local causes',
+            'scope' => 'Availability',
+            'shared_only' => 'Shared causes',
+            'institution_only' => 'Causes of one institution',
         ],
         'empty_state' => [
             'heading' => 'No causes',
@@ -243,6 +261,14 @@ return [
             'impersonation_ended' => 'Left member session',
             'permissions_granted' => 'Permissions granted',
             'permissions_revoked' => 'Permissions revoked',
+            'invitation_sent' => 'Invitation sent',
+            'invitation_accepted' => 'Invitation accepted',
+            'withdrawn' => 'Withdrawn',
+            'contact_anonymised' => 'Contact details anonymised',
+            'expired' => 'Expired',
+            'graduated' => 'Graduated',
+            'graduation_reverted' => 'Graduation reverted',
+            'institution_changed' => 'Institution changed',
         ],
         'fields' => [
             'date' => 'Date',
@@ -272,6 +298,7 @@ return [
         'deleted_subject' => 'Deleted record',
         'deleted_causer' => 'Deleted member',
         'system' => 'System',
+        'applicant' => 'Applicant',
         'empty_state' => [
             'heading' => 'The log is empty',
             'description' => 'Records created, updated and deleted, and decisions on accounts, will appear here.',
@@ -288,6 +315,8 @@ return [
             'teachers' => 'Teachers',
             'staff' => 'Staff',
             'active_members_description' => 'Active accounts',
+            'alumni' => 'Alumni',
+            'alumni_description' => 'Graduates with an active account',
             'pending' => 'Awaiting approval',
             'pending_description' => 'Waiting for your decision',
             'pending_none' => 'No pending requests',

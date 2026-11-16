@@ -95,10 +95,21 @@ class UserInfolist
                     ->columnSpan(['lg' => 2])
                     ->columns(['default' => 1, 'sm' => 2])
                     ->schema([
+                        TextEntry::make('institution.name')
+                            ->label(__('models.attributes.institution'))
+                            ->placeholder(__('admin.users.fields.no_institution')),
                         TextEntry::make('profile.member_type')
                             ->label(__('models.attributes.member_type'))
                             ->badge()
                             ->placeholder(__('admin.common.not_set')),
+                        TextEntry::make('profile.graduation_year')
+                            ->label(__('models.attributes.graduation_year'))
+                            ->visible(fn (User $record): bool => $record->profile?->isAlumni() ?? false)
+                            ->placeholder(__('admin.common.not_set')),
+                        TextEntry::make('profile.graduated_at')
+                            ->label(__('models.attributes.graduated_at'))
+                            ->isoDateTime()
+                            ->visible(fn (User $record): bool => $record->profile?->graduated_at !== null),
                         TextEntry::make('profile.level')
                             ->label(__('models.attributes.level'))
                             ->placeholder(__('admin.common.not_applicable')),

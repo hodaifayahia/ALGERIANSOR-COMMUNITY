@@ -14,9 +14,15 @@ use Illuminate\Support\Facades\DB;
 /**
  * Membership figures for the admin dashboard, computed with a few aggregate queries.
  *
- * "Members" are active accounts (status active, not deleted); students, teachers and staff are counted
- * by member type, which is what the programme reports on. Monthly series cover the last N months,
- * oldest first, the current month last. Deleted accounts are never counted.
+ * "Members" are active accounts (status active, not deleted); students, teachers, staff and alumni are counted
+ * by member type, which is what the programme reports on ("students" never include alumni, who have their own
+ * member type, ADR-045). Monthly series cover the last N months, oldest first, the current month last. Deleted
+ * accounts are never counted.
+ *
+ * Every query goes through Eloquent, so the institution scope applies (ADR-041): an institution administrator sees
+ * the figures of their institution, a national administrator those of the institution viewed or of all of them;
+ * national administrators (no institution) are counted only in the "all institutions" view. The scope qualifies its
+ * column (`users.institution_id` / `user_profiles.institution_id`), so the joins below stay unambiguous.
  */
 class MemberStatistics
 {
@@ -28,7 +34,7 @@ class MemberStatistics
     public function __construct(protected ?CarbonImmutable $now = null) {}
 
     /**
-     * @return array{members: int, registered: int, students: int, teachers: int, staff: int, pending: int, new_this_month: int}
+     * @return array{members: int, registered: int, students: int, teachers: int, staff: int, alumni: int, pending: int, new_this_month: int}
      */
     public function totals(): array
     {
@@ -39,6 +45,7 @@ class MemberStatistics
             ->selectRaw('sum(case when users.status = ? and user_profiles.member_type = ? then 1 else 0 end) as students', [AccountStatus::Active->value, MemberType::Student->value])
             ->selectRaw('sum(case when users.status = ? and user_profiles.member_type = ? then 1 else 0 end) as teachers', [AccountStatus::Active->value, MemberType::Teacher->value])
             ->selectRaw('sum(case when users.status = ? and user_profiles.member_type = ? then 1 else 0 end) as staff', [AccountStatus::Active->value, MemberType::Staff->value])
+            ->selectRaw('sum(case when users.status = ? and user_profiles.member_type = ? then 1 else 0 end) as alumni', [AccountStatus::Active->value, MemberType::Alumni->value])
             ->selectRaw('sum(case when users.status = ? then 1 else 0 end) as pending', [AccountStatus::Pending->value])
             ->selectRaw('sum(case when users.created_at >= ? then 1 else 0 end) as new_this_month', [$this->now()->startOfMonth()->toDateTimeString()])
             ->toBase()
@@ -50,6 +57,7 @@ class MemberStatistics
             'students' => (int) ($row->students ?? 0),
             'teachers' => (int) ($row->teachers ?? 0),
             'staff' => (int) ($row->staff ?? 0),
+            'alumni' => (int) ($row->alumni ?? 0),
             'pending' => (int) ($row->pending ?? 0),
             'new_this_month' => (int) ($row->new_this_month ?? 0),
         ];
@@ -153,7 +161,7 @@ class MemberStatistics
      * Active members per faculty and member type, faculties in their display order (inactive faculties
      * only when they still have members).
      *
-     * @return list<array{faculty: Faculty, student: int, teacher: int, staff: int, total: int}>
+     * @return list<array{faculty: Faculty, student: int, teacher: int, staff: int, alumni: int, total: int}>
      */
     public function membersByFaculty(): array
     {
@@ -185,13 +193,15 @@ class MemberStatistics
             $student = $values[MemberType::Student->value] ?? 0;
             $teacher = $values[MemberType::Teacher->value] ?? 0;
             $staff = $values[MemberType::Staff->value] ?? 0;
+            $alumni = $values[MemberType::Alumni->value] ?? 0;
 
             $rows[] = [
                 'faculty' => $faculty,
                 'student' => $student,
                 'teacher' => $teacher,
                 'staff' => $staff,
-                'total' => $student + $teacher + $staff,
+                'alumni' => $alumni,
+                'total' => $student + $teacher + $staff + $alumni,
             ];
         }
 

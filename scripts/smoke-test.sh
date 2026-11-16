@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Smoke test of a built, seeded local install (Phase 1): starts `php artisan serve` and the Inertia SSR service in
-# the background, checks the public pages (server-rendered Arabic, language switch) and the sign-in of the demo
-# accounts with curl (cookie jars + CSRF token), then stops both servers.
+# Smoke test of a built, seeded local install (Phases 1–2): starts `php artisan serve` and the Inertia SSR service in
+# the background, checks the public pages (server-rendered Arabic, language switch, the "Become a partner" form) and the
+# sign-in of the demo accounts (administrators, members, partner, graduate) with curl (cookie jars + CSRF token), then
+# stops both servers.
 #
 # Prerequisites: `npm run build` (client + SSR bundle) and `php artisan migrate --seed` (demo accounts) on the local
 # database; ports 8000 and 13714 free. Signing in updates last_login_at and the sessions table of that database.
@@ -110,7 +111,14 @@ for page in login register; do
     check "GET /$page is server-rendered" 'ssr_rendered "$WORK/$page.html"'
     check "GET /$page renders its form on the server" 'rendered_text "$WORK/$page.html" | grep -q "<form"'
 done
-check "public pages load no third-party fonts or avatars" '! grep -qE "fonts\.(bunny\.net|googleapis\.com)|ui-avatars\.com" "$WORK/home.html" "$WORK/login.html" "$WORK/register.html"'
+echo "--- become a partner (Phase 2)"
+APPLY_CODE=$(curl -s -o "$WORK/apply.html" -w '%{http_code}' "$BASE/partners/apply")
+check "GET /partners/apply returns 200" '[ "$APPLY_CODE" = "200" ]'
+check "GET /partners/apply is Arabic and right-to-left" 'grep -q "<html lang=\"ar\" dir=\"rtl\">" "$WORK/apply.html"'
+check "GET /partners/apply is server-rendered (SSR markup)" 'ssr_rendered "$WORK/apply.html"'
+check "GET /partners/apply renders its form on the server" 'rendered_text "$WORK/apply.html" | grep -q "<form"'
+check "GET /partners/apply renders the hidden honeypot field" 'rendered_text "$WORK/apply.html" | grep -q "name=\"homepage\""'
+check "public pages load no third-party fonts or avatars" '! grep -qE "fonts\.(bunny\.net|googleapis\.com)|ui-avatars\.com" "$WORK/home.html" "$WORK/login.html" "$WORK/register.html" "$WORK/apply.html"'
 
 echo "--- language switch (cookie jar)"
 JAR="$WORK/locale.jar"
@@ -156,6 +164,32 @@ check "GET /admin forces the admin to the 2FA security page ($ADMIN_PANEL)" '[ "
 SECURITY=$(curl -s -o "$WORK/security.html" -w '%{http_code}' -c "$ADMIN_JAR" -b "$ADMIN_JAR" "$BASE/admin/security")
 check "GET /admin/security returns 200" '[ "$SECURITY" = "200" ]'
 check "the security page explains that 2FA is mandatory for admins" 'grep -q "التحقق بخطوتين إلزامي لحسابات مديري المنصة" "$WORK/security.html"'
+
+echo "--- sign-in as institution.admin@univ-ghardaia.dz (institution administrator, no 2FA yet)"
+INSTITUTION_JAR="$WORK/institution.jar"
+INSTITUTION_LOGIN=$(login institution.admin@univ-ghardaia.dz "$INSTITUTION_JAR")
+check "POST /login redirects the institution administrator to /admin ($INSTITUTION_LOGIN)" '[ "$INSTITUTION_LOGIN" = "302 $BASE/admin" ]'
+INSTITUTION_PANEL=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$INSTITUTION_JAR" -b "$INSTITUTION_JAR" "$BASE/admin")
+check "GET /admin forces the institution administrator to the 2FA security page ($INSTITUTION_PANEL)" '[ "$INSTITUTION_PANEL" = "302 $BASE/admin/security" ]'
+
+echo "--- sign-in as partner@example.com (Phase 2)"
+PARTNER_JAR="$WORK/partner.jar"
+PARTNER_LOGIN=$(login partner@example.com "$PARTNER_JAR")
+check "POST /login redirects the partner to /partner ($PARTNER_LOGIN)" '[ "$PARTNER_LOGIN" = "302 $BASE/partner" ]'
+PARTNER_PANEL=$(curl -s -o "$WORK/partner.html" -w '%{http_code}' -c "$PARTNER_JAR" -b "$PARTNER_JAR" "$BASE/partner")
+check "GET /partner returns 200 for the partner" '[ "$PARTNER_PANEL" = "200" ]'
+check "the partner dashboard is right-to-left and uses the shared theme" 'grep -q "dir=\"rtl\"" "$WORK/partner.html" && grep -q "/build/assets/theme-" "$WORK/partner.html"'
+PARTNER_ORGANIZATION=$(curl -s -o /dev/null -w '%{http_code}' -c "$PARTNER_JAR" -b "$PARTNER_JAR" "$BASE/partner/organization")
+check "GET /partner/organization returns 200" '[ "$PARTNER_ORGANIZATION" = "200" ]'
+PARTNER_WRONG=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$PARTNER_JAR" -b "$PARTNER_JAR" "$BASE/admin")
+check "GET /admin sends the partner back to /partner ($PARTNER_WRONG)" '[ "$PARTNER_WRONG" = "302 $BASE/partner" ]'
+
+echo "--- sign-in as alumni@univ-ghardaia.dz (Phase 2)"
+ALUMNI_JAR="$WORK/alumni.jar"
+ALUMNI_LOGIN=$(login alumni@univ-ghardaia.dz "$ALUMNI_JAR")
+check "POST /login redirects the graduate to /student ($ALUMNI_LOGIN)" '[ "$ALUMNI_LOGIN" = "302 $BASE/student" ]'
+ALUMNI_PANEL=$(curl -s -o /dev/null -w '%{http_code}' -c "$ALUMNI_JAR" -b "$ALUMNI_JAR" "$BASE/student")
+check "GET /student returns 200 for the graduate" '[ "$ALUMNI_PANEL" = "200" ]'
 
 echo "--- pending teacher"
 PENDING_JAR="$WORK/pending.jar"

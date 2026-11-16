@@ -7,10 +7,15 @@ use App\Enums\AccountStatus;
 use App\Enums\Locale;
 use App\Enums\MemberType;
 use App\Enums\Role;
+use App\Filament\Admin\Resources\Support\InstitutionFields;
+use App\Filament\Admin\Resources\Users\Actions\GraduateAction;
+use App\Filament\Admin\Resources\Users\Actions\GraduateBulkAction;
+use App\Filament\Admin\Resources\Users\Actions\RevertGraduationAction;
 use App\Filament\Admin\Resources\Users\Actions\UserActions;
 use App\Models\Department;
 use App\Models\Faculty;
 use App\Models\User;
+use App\Models\UserProfile;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -36,13 +41,16 @@ use Illuminate\Database\Eloquent\Builder;
 /**
  * Members table. Searchable by Arabic and Latin names, e-mail, student id and employee id. Dates use the
  * locale's own ISO formats (e.g. "16 نوفمبر 2026", "16 novembre 2026").
+ *
+ * Rows, filter options and counts are institution-scoped (ADR-041); the institution column and filter appear while
+ * every institution is listed. Every bulk action except the export (query-scoped) authorises each record.
  */
 class UsersTable
 {
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with(['roles', 'media', 'profile.faculty', 'profile.department']))
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with(['roles', 'media', 'institution', 'profile.faculty', 'profile.department']))
             ->defaultSort('created_at', 'desc')
             ->searchable(['name', 'name_ar', 'email', 'profile.student_id', 'profile.employee_id'])
             ->searchPlaceholder(__('admin.users.search_placeholder'))
@@ -58,6 +66,8 @@ class UsersTable
                     UserActions::reactivate(),
                     UserActions::impersonate(),
                     UserActions::sendPasswordResetLink(),
+                    GraduateAction::make(),
+                    RevertGraduationAction::make(),
                     DeleteAction::make(),
                     RestoreAction::make(),
                     UserActions::forceDelete(),
@@ -69,9 +79,10 @@ class UsersTable
                 BulkActionGroup::make([
                     UserActions::approveBulk(),
                     UserActions::suspendBulk(),
+                    GraduateBulkAction::make(),
                     UserActions::exportBulk(),
                     DeleteBulkAction::make()->authorizeIndividualRecords('delete'),
-                    RestoreBulkAction::make(),
+                    RestoreBulkAction::make()->authorizeIndividualRecords('restore'),
                     UserActions::forceDeleteBulk(),
                 ]),
             ])
@@ -111,10 +122,15 @@ class UsersTable
                     $record->isMediaCell() ? Role::MediaCell : null,
                 ])))
                 ->badge(),
+            InstitutionFields::column('admin.users.fields.no_institution'),
             TextColumn::make('profile.member_type')
                 ->label(__('models.attributes.member_type'))
                 ->badge()
                 ->toggleable(),
+            TextColumn::make('profile.graduation_year')
+                ->label(__('models.attributes.graduation_year'))
+                ->placeholder(__('admin.common.not_applicable'))
+                ->toggleable(isToggledHiddenByDefault: true),
             TextColumn::make('faculty')
                 ->label(__('models.attributes.faculty'))
                 ->state(fn (User $record): ?string => static::facultyShortName($record))
@@ -164,6 +180,7 @@ class UsersTable
     protected static function filters(): array
     {
         return [
+            InstitutionFields::filter(),
             SelectFilter::make('role')
                 ->label(__('models.attributes.role'))
                 ->options(Role::class)
@@ -195,6 +212,10 @@ class UsersTable
                 ->label(__('models.attributes.level'))
                 ->options(AcademicLevel::class)
                 ->query(fn (Builder $query, array $data): Builder => static::whereProfile($query, 'level', $data['value'] ?? null)),
+            SelectFilter::make('graduation_year')
+                ->label(__('models.attributes.graduation_year'))
+                ->options(fn (): array => static::graduationYearOptions())
+                ->query(fn (Builder $query, array $data): Builder => static::whereProfile($query, 'graduation_year', $data['value'] ?? null)),
             TernaryFilter::make('email_verified_at')
                 ->label(__('admin.users.filters.verified'))
                 ->nullable()
@@ -228,6 +249,22 @@ class UsersTable
         }
 
         return $options;
+    }
+
+    /**
+     * Graduation years recorded in the institution(s) of the view, newest first.
+     *
+     * @return array<int, string>
+     */
+    public static function graduationYearOptions(): array
+    {
+        return UserProfile::query()
+            ->whereNotNull('graduation_year')
+            ->distinct()
+            ->orderByDesc('graduation_year')
+            ->pluck('graduation_year')
+            ->mapWithKeys(fn (mixed $year): array => [(int) $year => (string) $year])
+            ->all();
     }
 
     /**

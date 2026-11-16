@@ -5,7 +5,9 @@ namespace App\Models;
 use App\Enums\AccountStatus;
 use App\Enums\Locale;
 use App\Enums\Role;
+use App\Models\Concerns\BelongsToInstitution;
 use App\Models\Concerns\HasPublicUuid;
+use App\Models\Scopes\InstitutionScope;
 use App\Notifications\Auth\QueuedResetPassword;
 use App\Notifications\Auth\QueuedVerifyEmail;
 use Database\Factories\UserFactory;
@@ -21,6 +23,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -29,7 +32,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
@@ -41,11 +46,15 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
- * A platform member. Exactly one primary role (admin, teacher or student) plus the optional media_cell role.
+ * A platform member. Exactly one primary role (admin, institution_admin, teacher, student or partner) plus the
+ * optional media_cell role.
  *
- * Eager-load `roles` (role helpers) and `media` (avatar) when listing many users.
+ * Members belong to an institution (ADR-041); national administrators (admin role) and partners have none.
+ * Eager-load `roles` (role helpers), `media` (avatar), `profile` (isAlumni()) and `organizations`
+ * (primaryOrganization()) when listing many users.
  *
  * @property int $id
+ * @property int|null $institution_id
  * @property string $uuid
  * @property string $name Full name in Latin script
  * @property string $name_ar Full name in Arabic script
@@ -70,8 +79,10 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read string $initials
  * @property-read UserProfile|null $profile
  * @property-read User|null $approver
+ * @property-read Collection<int, Organization> $organizations
  */
 #[Fillable([
+    'institution_id',
     'name',
     'name_ar',
     'email',
@@ -92,9 +103,62 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocalePreference, HasMedia, HasName, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, HasPublicUuid, HasRoles, InteractsWithMedia, LogsActivity, Notifiable, SoftDeletes, TwoFactorAuthenticatable;
+    use BelongsToInstitution, HasApiTokens, HasFactory, HasPublicUuid, HasRoles, InteractsWithMedia, LogsActivity, Notifiable, SoftDeletes, TwoFactorAuthenticatable;
 
     public const string AVATAR_COLLECTION = 'avatar';
+
+    public const string INSTITUTION_CHANGED_EVENT = 'institution_changed';
+
+    /**
+     * Moving a member to another institution (national view or unrestricted code only: member-mode writes are
+     * fenced) keeps the profile's copy in sync and drops what belonged to the old institution (contract D7): faculty,
+     * department and local causes of another institution. One `institution_changed` audit entry is written.
+     * All look-ups are unscoped on purpose: they must not depend on the viewer.
+     */
+    protected static function booted(): void
+    {
+        static::updated(function (User $user): void {
+            if (! $user->wasChanged('institution_id')) {
+                return;
+            }
+
+            $from = $user->getOriginal('institution_id');
+            $to = $user->institution_id;
+
+            DB::transaction(function () use ($user, $from, $to): void {
+                UserProfile::withoutInstitutionScope()
+                    ->where('user_id', $user->getKey())
+                    ->update([
+                        'institution_id' => $to,
+                        'faculty_id' => null,
+                        'department_id' => null,
+                        'updated_at' => now(),
+                    ]);
+
+                $foreignCauseIds = DB::table('cause_user')
+                    ->join('causes', 'causes.id', '=', 'cause_user.cause_id')
+                    ->where('cause_user.user_id', $user->getKey())
+                    ->whereNotNull('causes.institution_id')
+                    ->when($to !== null, fn ($query) => $query->where('causes.institution_id', '!=', $to))
+                    ->pluck('causes.id')
+                    ->all();
+
+                if ($foreignCauseIds !== []) {
+                    $user->causes()->detach($foreignCauseIds);
+                }
+
+                // The causer is the signed-in user (activitylog's default causer resolution).
+                activity()
+                    ->performedOn($user)
+                    ->event(self::INSTITUTION_CHANGED_EVENT)
+                    ->withProperties(['from' => $from, 'to' => $to])
+                    ->log(self::INSTITUTION_CHANGED_EVENT);
+            });
+
+            $user->unsetRelation('profile');
+            $user->unsetRelation('causes');
+        });
+    }
 
     /**
      * Mirrors the database defaults so unsaved models report them too.
@@ -114,6 +178,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     protected function casts(): array
     {
         return [
+            'institution_id' => 'integer',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'status' => AccountStatus::class,
@@ -147,13 +212,24 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     }
 
     /**
-     * The administrator who approved the account.
+     * The administrator who approved the account. Unscoped (D19): national admins have no institution, and showing
+     * who acted is an audit need, not a leak.
      *
      * @return BelongsTo<User, $this>
      */
     public function approver(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'approved_by');
+        return $this->belongsTo(User::class, 'approved_by')->withoutGlobalScope(InstitutionScope::class);
+    }
+
+    /**
+     * Partner organisations the user belongs to (organisations are not institution-scoped).
+     *
+     * @return BelongsToMany<Organization, $this>
+     */
+    public function organizations(): BelongsToMany
+    {
+        return $this->belongsToMany(Organization::class)->withPivot('role')->withTimestamps();
     }
 
     /**
@@ -220,7 +296,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     }
 
     /**
-     * The primary role (admin > teacher > student precedence), or null when the user has none.
+     * The primary role (admin > institution_admin > teacher > student > partner precedence), or null when the user has none.
      */
     public function primaryRole(): ?Role
     {
@@ -253,6 +329,107 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     public function isMediaCell(): bool
     {
         return $this->hasRole(Role::MediaCell);
+    }
+
+    public function isInstitutionAdmin(): bool
+    {
+        return $this->hasRole(Role::InstitutionAdmin);
+    }
+
+    public function isPartner(): bool
+    {
+        return $this->hasRole(Role::Partner);
+    }
+
+    /**
+     * Platform (admin) or institution administrator.
+     */
+    public function isAdministrator(): bool
+    {
+        return $this->hasRole([Role::Admin, Role::InstitutionAdmin]);
+    }
+
+    /**
+     * Whether the member graduated (member type alumni). Eager-load `profile` when listing many users.
+     */
+    public function isAlumni(): bool
+    {
+        $this->loadMissing('profile');
+
+        return $this->profile?->isAlumni() ?? false;
+    }
+
+    /**
+     * National scope (ADR-042, D3): the admin role holding `Access:AllInstitutions`. The permission has no effect on
+     * any other role, which closes a silent escalation through the role editor.
+     */
+    public function canAccessAllInstitutions(): bool
+    {
+        return $this->isAdmin() && $this->checkPermissionTo('Access:AllInstitutions');
+    }
+
+    /**
+     * The partner's organisation: the first active, non-deleted one. A method, not a relation: eager-load
+     * `organizations` when listing many users. Never read `$user->organization`.
+     */
+    public function primaryOrganization(): ?Organization
+    {
+        $this->loadMissing('organizations');
+
+        return $this->organizations
+            ->filter(fn (Organization $organization): bool => $organization->is_active && ! $organization->trashed())
+            ->sortBy(fn (Organization $organization): int => (int) $organization->getKey())
+            ->first();
+    }
+
+    public function hasActiveOrganization(): bool
+    {
+        return $this->primaryOrganization() !== null;
+    }
+
+    /**
+     * Whether this user may manage the member's account (business rules of contract §5.3): national administrators
+     * manage everyone; nobody else manages a national administrator; others manage members of their own institution
+     * who are not administrators (or themselves). Partners and other institution-less members are therefore managed
+     * by national administrators only.
+     */
+    public function canManageAccountOf(User $member): bool
+    {
+        if ($this->canAccessAllInstitutions()) {
+            return true;
+        }
+
+        if ($member->canAccessAllInstitutions()) {
+            return false;
+        }
+
+        if ($this->institution_id === null || $member->institution_id !== $this->institution_id) {
+            return false;
+        }
+
+        return ! $member->isAdministrator() || $member->is($this);
+    }
+
+    /**
+     * Keyed hash of the account's id, e-mail address (case-insensitive) and current password hash, carried by the
+     * single-use invitation link (D12): rotating the password or changing the e-mail invalidates every link issued
+     * before, so a link sent to a mistyped address can no longer verify the corrected one.
+     */
+    public function invitationHash(): string
+    {
+        return hash_hmac(
+            'sha256',
+            $this->getKey().'|'.Str::lower((string) $this->email).'|'.$this->getAuthPassword(),
+            (string) config('app.key'),
+        );
+    }
+
+    /**
+     * Replaces the password with a new unusable random one (hashed by the cast), killing every invitation link.
+     */
+    public function rotateUnusablePassword(): void
+    {
+        $this->forceFill(['password' => Str::password(32)])->save();
     }
 
     /**
@@ -314,8 +491,9 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     }
 
     /**
-     * Active, verified accounts only, and only the panel of their role:
-     * admin ⇐ admin role, or media_cell role holding `Access:AdminPanel`; teacher ⇐ teacher; student ⇐ student.
+     * Active, verified accounts only, and only the panel of their role: admin ⇐ admin role, institution_admin role
+     * with an institution, or media_cell role holding `Access:AdminPanel`; teacher ⇐ teacher; student ⇐ student;
+     * partner ⇐ partner role with an active organisation.
      */
     public function canAccessPanel(Panel $panel): bool
     {
@@ -325,9 +503,11 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
 
         return match ($panel->getId()) {
             Role::Admin->panelId() => $this->isAdmin()
+                || ($this->isInstitutionAdmin() && $this->institution_id !== null)
                 || ($this->isMediaCell() && $this->checkPermissionTo('Access:AdminPanel')),
             Role::Teacher->panelId() => $this->isTeacher(),
             Role::Student->panelId() => $this->isStudent(),
+            Role::Partner->panelId() => $this->isPartner() && $this->hasActiveOrganization(),
             default => false,
         };
     }
@@ -384,12 +564,12 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
 
     /**
      * Used by stechstudio/filament-impersonate's Impersonate action and UserPolicy::impersonate():
-     * never an administrator; only active accounts with a verified e-mail address (an unverified member
-     * lands on the verification notice, where the impersonation banner and its way back are not shown).
+     * never an administrator (platform or institution); only active accounts with a verified e-mail address (an
+     * unverified member lands on the verification notice, where the impersonation banner and its way back are not shown).
      */
     public function canBeImpersonated(): bool
     {
-        return ! $this->isAdmin() && $this->isActive() && $this->hasVerifiedEmail();
+        return ! $this->isAdministrator() && $this->isActive() && $this->hasVerifiedEmail();
     }
 
     /**
@@ -478,7 +658,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['name', 'name_ar', 'email', 'status', 'locale'])
+            ->logOnly(['institution_id', 'name', 'name_ar', 'email', 'status', 'locale'])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
     }

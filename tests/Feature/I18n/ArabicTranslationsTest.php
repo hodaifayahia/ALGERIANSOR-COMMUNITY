@@ -13,6 +13,8 @@ $minimumArabicShare = 0.85;
 
 $latinStringsAllowedInArabic = [
     'ASR', 'ALGERIANSOR', 'ALGERIANSOR COMMUNITY', 'SDG', 'SRFP', 'MFI', 'MC',
+    // Language codes of the locale switcher (locale.short.fr / locale.short.en).
+    'FR', 'EN',
     'Français', 'English', 'Lean Canvas', 'PDF', 'CSV', 'Excel', 'QR',
     'Email', 'YouTube', 'Facebook', 'X', 'Instagram', 'TikTok', 'LinkedIn', 'Google',
 ];

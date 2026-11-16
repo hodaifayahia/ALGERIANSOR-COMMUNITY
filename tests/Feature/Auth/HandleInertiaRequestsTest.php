@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\Locale;
+use App\Enums\Role;
 use App\Settings\BrandingSettings;
 use App\Settings\GeneralSettings;
 use Illuminate\Support\Facades\Storage;
@@ -58,8 +60,40 @@ it('shares the signed-in member', function (): void {
                 'home_url' => url('/student'),
                 'email_verified' => true,
                 'status' => 'active',
+                'institution' => [
+                    'uuid' => primaryInstitution()->uuid,
+                    'name' => 'جامعة غرداية',
+                    'short_name' => 'جامعة غرداية',
+                ],
             ]));
 });
+
+it('shares the member institution in the current language', function (): void {
+    $institution = createInstitution([
+        'name' => ['ar' => 'جامعة تجريبية', 'fr' => 'Université test', 'en' => 'Test University'],
+        'short_name' => ['ar' => 'ج. تجريبية', 'fr' => 'Univ. test', 'en' => 'Test Univ.'],
+    ]);
+    asStudent(['institution_id' => $institution->id, 'locale' => Locale::Fr]);
+
+    $this->get(route('home'))
+        ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
+            ->where('auth.user.institution', [
+                'uuid' => $institution->uuid,
+                'name' => 'Université test',
+                'short_name' => 'Univ. test',
+            ]));
+});
+
+it('shares no institution for national administrators and partners', function (Role $role): void {
+    $this->actingAs(createUser($role))
+        ->get(route('home'))
+        ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
+            ->where('auth.user.role', $role->value)
+            ->where('auth.user.institution', null));
+})->with([
+    'national administrator' => [Role::Admin],
+    'partner' => [Role::Partner],
+]);
 
 it('shares the flash messages of the session', function (): void {
     $this->withSession(['success' => 'تم الحفظ.', 'error' => 'تعذّر الحفظ.', 'status' => 'verification-link-sent'])

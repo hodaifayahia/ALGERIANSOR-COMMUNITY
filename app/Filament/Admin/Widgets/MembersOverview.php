@@ -12,8 +12,9 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Number;
 
 /**
- * Membership KPIs with 12-month sparklines. Verified hours and initiatives join in Phase 6, when the
- * data exists; nothing is estimated here.
+ * Membership KPIs with 12-month sparklines, for the institution(s) of the view (MemberStatistics is scoped).
+ * Alumni have their own card; "students" are current students only. Verified hours and initiatives join in Phase 6,
+ * when the data exists; nothing is estimated here.
  */
 class MembersOverview extends StatsOverviewWidget
 {
@@ -62,6 +63,11 @@ class MembersOverview extends StatsOverviewWidget
                 ->descriptionIcon(Heroicon::OutlinedBriefcase)
                 ->chart(static::sparkline($statistics->activeMembersGrowth(memberType: MemberType::Staff)))
                 ->color('gray'),
+            Stat::make(__('admin.widgets.members_overview.alumni'), static::formatCount($totals['alumni']))
+                ->description(__('admin.widgets.members_overview.alumni_description'))
+                ->descriptionIcon(Heroicon::OutlinedCheckBadge)
+                ->chart(static::sparkline($statistics->activeMembersGrowth(memberType: MemberType::Alumni)))
+                ->color('warning'),
             Stat::make(__('admin.widgets.members_overview.pending'), static::formatCount($totals['pending']))
                 ->description($totals['pending'] > 0
                     ? __('admin.widgets.members_overview.pending_description')

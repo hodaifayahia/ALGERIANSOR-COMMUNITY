@@ -15,6 +15,9 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Members export (CSV and XLSX). Personal contact details (phone) are not selected by default:
  * export only what the report needs (Law 18-07, data minimisation).
+ *
+ * The rows are those of the institution(s) the exporting member sees: the queued job runs with the institution state
+ * of the request that started it (hidden Context, ADR-041), so the export query is scoped like the table.
  */
 class UserExporter extends LocalizedExporter
 {
@@ -44,6 +47,10 @@ class UserExporter extends LocalizedExporter
             ExportColumn::make('media_cell')
                 ->label(__('admin.users.fields.media_cell'))
                 ->state(fn (User $record): string => static::yesNo($record->isMediaCell())),
+            ExportColumn::make('institution')
+                ->label(__('models.attributes.institution'))
+                ->state(fn (User $record): ?string => $record->institution?->name)
+                ->preventFormulaInjection(),
             ExportColumn::make('profile.member_type')
                 ->label(__('models.attributes.member_type'))
                 ->formatStateUsing(fn (?MemberType $state): ?string => $state?->getLabel()),
@@ -64,6 +71,13 @@ class UserExporter extends LocalizedExporter
             ExportColumn::make('profile.employee_id')
                 ->label(__('models.attributes.employee_id'))
                 ->preventFormulaInjection(),
+            ExportColumn::make('profile.graduation_year')
+                ->label(__('models.attributes.graduation_year'))
+                ->enabledByDefault(false),
+            ExportColumn::make('profile.graduated_at')
+                ->label(__('models.attributes.graduated_at'))
+                ->formatStateUsing(fn (?CarbonInterface $state): ?string => $state?->format('Y-m-d'))
+                ->enabledByDefault(false),
             ExportColumn::make('profile.phone')
                 ->label(__('models.attributes.phone'))
                 ->enabledByDefault(false)
@@ -99,7 +113,7 @@ class UserExporter extends LocalizedExporter
      */
     public static function modifyQuery(Builder $query): Builder
     {
-        return $query->with(['roles', 'profile.faculty', 'profile.department']);
+        return $query->with(['roles', 'institution', 'profile.faculty', 'profile.department']);
     }
 
     protected static function exportedRecordsLabel(): string

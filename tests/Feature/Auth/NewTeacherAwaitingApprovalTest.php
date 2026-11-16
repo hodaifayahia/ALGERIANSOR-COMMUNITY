@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Notification;
 
 /*
  * App\Notifications\Auth\NewTeacherAwaitingApproval: database (Filament bell) and mail, in each administrator's
- * own language.
+ * own language, naming the member's institution.
  */
 
 it('is queued and goes to the notification bell and the mailbox', function (): void {
@@ -44,6 +44,7 @@ it('mails the teacher identity, faculty and department with a review link', func
     expect($mail->subject)->toBe('طلب انضمام جديد بانتظار موافقتك: يوسف باحمد')
         ->and($mail->greeting)->toBe('مرحبًا سعاد قاسمي،')
         ->and($mail->introLines)->toContain('سجَّل يوسف باحمد (youcef.bahmed@univ-ghardaia.dz) في المنصة بصفة «أستاذ»، وحسابه بانتظار موافقتك.')
+        ->and($mail->introLines)->toContain('الجامعة: جامعة غرداية')
         ->and($mail->introLines)->toContain('الكلية: '.$profile?->faculty?->getTranslation('name', 'ar'))
         ->and($mail->introLines)->toContain('القسم: '.$profile?->department?->getTranslation('name', 'ar'))
         ->and($mail->actionText)->toBe('مراجعة الطلب')
@@ -59,7 +60,7 @@ it('stores a Filament database notification with a review action', function (): 
     expect($payload)
         ->toHaveKey('format', 'filament')
         ->toHaveKey('title', 'Nouvelle demande d’inscription à valider')
-        ->toHaveKey('body', 'Youcef Bahmed (« Enseignant ») attend la validation de son compte.')
+        ->toHaveKey('body', 'Youcef Bahmed (« Enseignant », Université de Ghardaïa) attend la validation de son compte.')
         ->toHaveKey('status', 'warning')
         ->toHaveKey('viewData', ['member_uuid' => $teacher->uuid])
         ->and($payload['actions'][0]['label'])->toBe('Examiner')

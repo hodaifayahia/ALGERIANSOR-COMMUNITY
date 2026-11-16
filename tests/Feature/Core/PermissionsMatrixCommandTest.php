@@ -16,15 +16,27 @@ it('writes the permissions matrix grouped by subject with one column per role', 
     $markdown = File::get(base_path($this->matrixPath));
 
     expect($markdown)->toStartWith('# Permissions matrix')
-        ->toContain('| Permission | Meaning | `admin` | `teacher` | `student` | `media_cell` |')
+        ->toContain('| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |')
         ->toContain('### Users')
+        ->toContain('### Institutions')
         ->toContain('### Faculties')
+        ->toContain('### Partner organisations')
+        ->toContain('### Partner applications')
         ->toContain('### Settings pages')
-        ->toContain('| `Access:AdminPanel` | Enter the admin panel | ✅ | — | — | ✅ |')
-        ->toContain('| `Delete:User` | Delete users | ✅ | — | — | — |')
-        ->toContain('| `View:ManageGeneralSettings` | Open the general settings page | ✅ | — | — | — |')
+        ->toContain('| `Access:AdminPanel` | Enter the admin panel | ✅ | — | — | — | — | ✅ |')
+        ->toContain('| `Access:AllInstitutions` | Enter every institution (national scope) | ✅ | — | — | — | — | — |')
+        ->toContain('| `Delete:User` | Delete users | ✅ | ✅ | — | — | — | — |')
+        ->toContain('| `ForceDelete:User` | Permanently delete users | ✅ | — | — | — | — | — |')
+        ->toContain('| `Graduate:User` | Graduate users (alumni status) | ✅ | ✅ | — | — | — | — |')
+        ->toContain('| `Update:Organization` | Edit partner organisations | ✅ | — | — | — | ✅ | — |')
+        ->toContain('| `Approve:PartnerApplication` | Approve pending partner applications | ✅ | — | — | — | — | — |')
+        ->toContain('| `View:ManageGeneralSettings` | Open the general settings page | ✅ | — | — | — | — | — |')
+        ->toContain('| `institution_admin` | مدير المؤسسة الجامعية | primary | `/admin` |')
+        ->toContain('| `partner` | شريك | primary | `/partner` |')
         ->toContain('## Panel access')
+        ->toContain('`/partner` — `partner` role')
         ->toContain('## Business rules enforced in policies')
+        ->toContain('`Access:AllInstitutions` has no effect on any other role')
         ->toContain('مدير المنصة');
 
     foreach (config('asr-permissions.permissions') as $permission) {

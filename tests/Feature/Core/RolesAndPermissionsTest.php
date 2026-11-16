@@ -1,21 +1,27 @@
 <?php
 
 use App\Enums\Role;
+use App\Models\Activity;
 use App\Models\Cause;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\Institution;
+use App\Models\Organization;
+use App\Models\PartnerApplication;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Policies\ActivityPolicy;
 use App\Policies\CausePolicy;
 use App\Policies\DepartmentPolicy;
 use App\Policies\FacultyPolicy;
+use App\Policies\InstitutionPolicy;
+use App\Policies\OrganizationPolicy;
+use App\Policies\PartnerApplicationPolicy;
 use App\Policies\RolePolicy;
 use App\Policies\UserPolicy;
 use App\Policies\UserProfilePolicy;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Support\Facades\Gate;
-use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role as RoleModel;
 
@@ -107,7 +113,7 @@ test('permission checks see the seeded roles immediately', function (): void {
         ->and(createUser(Role::Teacher)->checkPermissionTo('ViewAny:User'))->toBeFalse();
 });
 
-test('policies are registered for every Phase 1 model', function (string $model, string $policy): void {
+test('policies are registered for every model', function (string $model, string $policy): void {
     expect(Gate::getPolicyFor($model))->toBeInstanceOf($policy);
 })->with([
     'user' => [User::class, UserPolicy::class],
@@ -117,4 +123,48 @@ test('policies are registered for every Phase 1 model', function (string $model,
     'cause' => [Cause::class, CausePolicy::class],
     'Shield role' => [RoleModel::class, RolePolicy::class],
     'activity' => [Activity::class, ActivityPolicy::class],
+    'institution' => [Institution::class, InstitutionPolicy::class],
+    'organization' => [Organization::class, OrganizationPolicy::class],
+    'partner application' => [PartnerApplication::class, PartnerApplicationPolicy::class],
 ]);
+
+test('the config covers the Phase 2 permissions', function (): void {
+    $groups = config('asr-permissions.groups');
+
+    expect(array_keys($groups))->toBe(['users', 'institutions', 'faculties', 'departments', 'causes', 'organizations', 'partner_applications', 'roles', 'activity', 'settings', 'panels'])
+        ->and($groups['users'])->toContain('Graduate:User')
+        ->and($groups['institutions'])->toBe(['ViewAny:Institution', 'View:Institution', 'Create:Institution', 'Update:Institution', 'Delete:Institution', 'Access:AllInstitutions'])
+        ->and($groups['organizations'])->toBe(['ViewAny:Organization', 'View:Organization', 'Create:Organization', 'Update:Organization', 'Delete:Organization', 'Restore:Organization', 'ForceDelete:Organization', 'DeleteAny:Organization'])
+        ->and($groups['partner_applications'])->toBe(['ViewAny:PartnerApplication', 'View:PartnerApplication', 'Update:PartnerApplication', 'Delete:PartnerApplication', 'Restore:PartnerApplication', 'ForceDelete:PartnerApplication', 'Approve:PartnerApplication']);
+});
+
+test('the seeder applies the Phase 2 role map', function (): void {
+    $permissionsOf = fn (Role $role): array => RoleModel::findByName($role->value)->permissions->pluck('name')->sort()->values()->all();
+    $institutionAdmin = $permissionsOf(Role::InstitutionAdmin);
+
+    expect(RoleModel::findByName(Role::Admin->value)->hasPermissionTo('Access:AllInstitutions'))->toBeTrue()
+        ->and($permissionsOf(Role::Partner))->toBe(['Update:Organization', 'View:Organization'])
+        ->and($institutionAdmin)->toEqualCanonicalizing(config('asr-permissions.roles.institution_admin'))
+        ->and($institutionAdmin)->toContain('Graduate:User', 'Impersonate:User', 'Approve:User', 'Update:Institution', 'DeleteAny:Cause', 'View:Activity')
+        ->and($institutionAdmin)->not->toContain('ForceDelete:User', 'ForceDeleteAny:User', 'Access:AllInstitutions', 'Create:Institution', 'Delete:Institution')
+        ->and(array_filter($institutionAdmin, fn (string $permission): bool => str_ends_with($permission, 'Settings') || str_ends_with($permission, ':Role') || str_ends_with($permission, ':PartnerApplication')))->toBe([])
+        ->and($permissionsOf(Role::Teacher))->toBe([])
+        ->and($permissionsOf(Role::Student))->toBe([]);
+});
+
+test('Shield lists the Phase 2 custom permissions, resources and excluded pages and widgets', function (): void {
+    expect(config('filament-shield.custom_permissions'))->toHaveKeys(['Graduate:User', 'Approve:PartnerApplication', 'Access:AllInstitutions'])
+        ->and(config('filament-shield.resources.manage'))->toHaveKeys([
+            'App\\Filament\\Admin\\Resources\\Institutions\\InstitutionResource',
+            'App\\Filament\\Admin\\Resources\\Organizations\\OrganizationResource',
+            'App\\Filament\\Admin\\Resources\\PartnerApplications\\PartnerApplicationResource',
+        ])
+        ->and(config('filament-shield.pages.exclude'))->toContain('App\\Filament\\Partner\\Pages\\Dashboard', 'App\\Filament\\Partner\\Pages\\OrganizationProfile')
+        ->and(config('filament-shield.widgets.exclude'))->toContain(
+            'App\\Filament\\Admin\\Widgets\\InstitutionsOverview',
+            'App\\Filament\\Admin\\Widgets\\PendingPartnerApplications',
+            'App\\Filament\\Partner\\Widgets\\PartnerWelcome',
+            'App\\Filament\\Partner\\Widgets\\OrganizationCompleteness',
+            'App\\Filament\\Student\\Widgets\\AlumniCard',
+        );
+});

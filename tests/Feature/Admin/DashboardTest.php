@@ -47,13 +47,16 @@ describe('member statistics', function (): void {
         User::factory()->teacher()->pending()->create();
         User::factory()->student()->suspended()->create(['created_at' => now()->subMonths(5)]);
         createUser(Role::Student)->delete();
+        User::factory()->alumni(2025)->create(['created_at' => now()->subYears(3)]);
 
+        // Alumni are counted apart: "students" are current students only.
         expect((new MemberStatistics)->totals())->toBe([
-            'members' => 4,
-            'registered' => 6,
+            'members' => 5,
+            'registered' => 7,
             'students' => 2,
             'teachers' => 1,
             'staff' => 1,
+            'alumni' => 1,
             'pending' => 1,
             'new_this_month' => 2,
         ]);
@@ -87,11 +90,13 @@ describe('member statistics', function (): void {
         createUser(Role::Student, [], $academic);
         createUser(Role::Teacher, [], $academic);
         User::factory()->student($academic)->suspended()->create();
+        $alumnus = User::factory()->alumni()->create();
+        $alumnus->profile?->update($academic);
         $emptyInactive = Faculty::factory()->inactive()->create();
 
         $rows = collect((new MemberStatistics)->membersByFaculty())->keyBy(fn (array $row): int => $row['faculty']->id);
 
-        expect($rows[$faculty->id])->toMatchArray(['student' => 2, 'teacher' => 1, 'staff' => 0, 'total' => 3])
+        expect($rows[$faculty->id])->toMatchArray(['student' => 2, 'teacher' => 1, 'staff' => 0, 'alumni' => 1, 'total' => 4])
             ->and($rows->has($emptyInactive->id))->toBeFalse();
     });
 });
@@ -156,6 +161,7 @@ describe('dashboard', function (): void {
             __('admin.widgets.members_overview.students') => '3',
             __('admin.widgets.members_overview.teachers') => '2',
             __('admin.widgets.members_overview.staff') => '1',
+            __('admin.widgets.members_overview.alumni') => '0',
             __('admin.widgets.members_overview.pending') => '4',
             __('admin.widgets.members_overview.new_this_month') => '9',
         ]);
@@ -205,7 +211,7 @@ describe('dashboard', function (): void {
         $data = invade($chart->instance())->getData();
 
         expect($data['labels'])->toHaveCount($months)
-            ->and($data['datasets'])->toHaveCount(4);
+            ->and($data['datasets'])->toHaveCount(5);
     })->with([
         'six months' => ['6', 6],
         'two years' => ['24', 24],

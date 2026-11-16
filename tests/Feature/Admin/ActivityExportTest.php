@@ -4,6 +4,7 @@ use App\Enums\Role;
 use App\Filament\Admin\Resources\Activities\Pages\ListActivities;
 use App\Filament\Admin\Resources\Users\Support\AccountStatusWorkflow;
 use App\Filament\Exports\ActivityExporter;
+use App\Models\Activity;
 use App\Models\Faculty;
 use App\Models\User;
 use Filament\Actions\ExportAction;
@@ -14,7 +15,6 @@ use Filament\Actions\Testing\TestAction;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
-use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role as PermissionRole;
 
 /*

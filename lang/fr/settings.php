@@ -35,7 +35,7 @@ return [
         'registration' => [
             'navigation' => 'Inscriptions',
             'title' => 'Paramètres d’inscription',
-            'subheading' => 'Qui peut créer un compte, avec quelle adresse e-mail, et quand l’accord de l’administration est requis.',
+            'subheading' => 'Ouvrir ou fermer les inscriptions sur toute la plateforme. Les règles d’inscription se règlent dans chaque établissement.',
         ],
         'features' => [
             'navigation' => 'Modules',
@@ -202,41 +202,34 @@ return [
                 'heading' => 'Ouverture des inscriptions',
                 'description' => 'Décidez si la plateforme accepte de nouvelles demandes d’inscription.',
             ],
-            'domains' => [
-                'heading' => 'Domaines des adresses e-mail',
-                'description' => 'Réservez par exemple les inscriptions aux adresses universitaires.',
-            ],
-            'approval' => [
-                'heading' => 'Validation par l’administration',
-                'description' => 'Le compte d’un étudiant est activé dès la confirmation de son adresse e-mail. Les comptes soumis à validation restent en attente et les administrateurs en sont avertis.',
+            'institutions' => [
+                'heading' => 'Règles d’inscription de chaque établissement',
+                'description' => 'Chaque établissement a ses propres règles : inscriptions ouvertes ou fermées, réservées aux domaines de ses adresses e-mail, validation des comptes des enseignants et du personnel. Elles se règlent sur la fiche de chaque établissement ; l’interrupteur ci-dessus ferme les inscriptions de toute la plateforme, quelles que soient ces règles.',
             ],
         ],
         'fields' => [
             'registration_open' => [
                 'label' => 'Autoriser la création de nouveaux comptes',
-                'helper' => 'Désactivée, la page d’inscription est fermée ; les membres existants peuvent toujours se connecter.',
+                'helper' => 'Désactivée, la page d’inscription est fermée dans tous les établissements ; les membres existants peuvent toujours se connecter.',
             ],
+            /*
+            | Former platform-wide rules, now set per institution: kept to label the older entries of the activity log.
+            */
             'restrict_email_domains' => [
                 'label' => 'Réserver l’inscription à certains domaines',
-                'helper' => 'Activée, seules les adresses se terminant par l’un des domaines autorisés ci-dessous sont acceptées.',
             ],
             'allowed_email_domains' => [
                 'label' => 'Domaines autorisés',
-                'helper' => 'Saisissez un domaine puis appuyez sur Entrée, par exemple univ-ghardaia.dz. Le domaine doit correspondre exactement à ce qui suit le @ : un sous-domaine s’ajoute séparément. Les domaines sont enregistrés en minuscules et ne s’appliquent que si l’option ci-dessus est activée.',
-                'placeholder' => 'Ajouter un domaine',
             ],
             'teachers_require_approval' => [
                 'label' => 'Valider les comptes des enseignants',
-                'helper' => 'Le compte d’un nouvel enseignant reste en attente jusqu’à sa validation par un administrateur.',
             ],
             'staff_require_approval' => [
                 'label' => 'Valider les comptes du personnel',
-                'helper' => 'Le compte d’un nouveau membre du personnel reste en attente jusqu’à sa validation par un administrateur.',
             ],
         ],
-        'validation' => [
-            'domain' => '« :domain » n’est pas un nom de domaine valide. Saisissez le domaine seul, par exemple univ-ghardaia.dz.',
-            'domains_required' => 'Ajoutez au moins un domaine, ou ne réservez plus l’inscription à certains domaines.',
+        'actions' => [
+            'manage_institutions' => 'Régler les règles des établissements',
         ],
     ],
 

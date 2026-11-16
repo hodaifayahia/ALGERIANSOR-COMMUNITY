@@ -35,6 +35,7 @@ return [
             'email' => 'adresse e-mail',
             'password' => 'mot de passe',
             'password_confirmation' => 'confirmation du mot de passe',
+            'institution_id' => 'université',
             'member_type' => 'statut à l’université',
             'faculty_id' => 'faculté',
             'department_id' => 'département',
@@ -53,8 +54,11 @@ return [
         'validation' => [
             'name_ar_script' => 'Écrivez votre nom complet en caractères arabes.',
             'name_latin_script' => 'Écrivez votre nom complet en caractères latins, tel qu’il figure sur vos documents officiels.',
-            'email_domain' => 'L’inscription est réservée aux adresses universitaires (:domains).',
+            'email_domain' => 'L’inscription à :institution est réservée à ses adresses universitaires (:domains).',
             'email_taken' => 'Un compte existe déjà avec cette adresse. Connectez-vous ou réinitialisez votre mot de passe.',
+            'institution_required' => 'Choisissez votre université.',
+            'institution_unavailable' => 'Choisissez l’une des universités qui acceptent actuellement les inscriptions.',
+            'faculty_unavailable' => 'Choisissez une faculté de l’université sélectionnée.',
             'department_mismatch' => 'Choisissez un département de la faculté sélectionnée.',
             'level_required' => 'Choisissez votre niveau d’études.',
             'student_id_required' => 'Le numéro d’inscription est obligatoire pour les étudiants.',
@@ -107,6 +111,7 @@ return [
         'new_member' => [
             'subject' => 'Nouvelle demande d’inscription à valider : :name',
             'intro' => ':name (:email) s’est inscrit(e) sur la plateforme en tant que « :member_type » et attend votre validation.',
+            'institution' => 'Université : :institution',
             'faculty' => 'Faculté : :faculty',
             'department' => 'Département : :department',
             'action' => 'Examiner la demande',
@@ -117,7 +122,7 @@ return [
     'notifications' => [
         'new_member' => [
             'title' => 'Nouvelle demande d’inscription à valider',
-            'body' => ':name (« :member_type ») attend la validation de son compte.',
+            'body' => ':name (« :member_type », :institution) attend la validation de son compte.',
             'action' => 'Examiner',
         ],
     ],

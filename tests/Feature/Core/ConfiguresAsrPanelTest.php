@@ -5,6 +5,7 @@ use App\Enums\Role;
 use App\Filament\Admin\Pages\Dashboard as AdminDashboard;
 use App\Filament\Admin\Resources\Roles\RoleResource;
 use App\Filament\Navigation\NavigationGroup;
+use App\Filament\Partner\Pages\Dashboard as PartnerDashboard;
 use App\Filament\Shared\Pages\Auth\EditProfile;
 use App\Filament\Shared\Pages\Onboarding;
 use App\Filament\Shared\Pages\Privacy;
@@ -14,6 +15,7 @@ use App\Filament\Teacher\Pages\Dashboard as TeacherDashboard;
 use App\Http\Middleware\EnsureOnboardingIsComplete;
 use App\Http\Middleware\EnsureTwoFactorIsConfigured;
 use App\Http\Middleware\EnsureUserCanAccessPanel;
+use App\Http\Middleware\ResolveCurrentInstitution;
 use App\Models\User;
 use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
@@ -21,18 +23,19 @@ use Filament\Pages\Dashboard as FilamentDashboard;
 use Livewire\Livewire;
 
 /*
- * Core wiring of the three panels (App\Filament\Concerns\ConfiguresAsrPanel) and the page stubs.
+ * Core wiring of the four panels (App\Filament\Concerns\ConfiguresAsrPanel) and the page stubs.
  */
 
-dataset('panel ids', ['admin', 'teacher', 'student']);
+dataset('panel ids', ['admin', 'teacher', 'student', 'partner']);
 
 dataset('panel members', [
     'admin' => [fn (): User => User::factory()->admin()->withTwoFactor()->create(), 'admin'],
     'teacher' => [fn (): User => createUser(Role::Teacher), 'teacher'],
     'student' => [fn (): User => createUser(Role::Student), 'student'],
+    'partner' => [fn (): User => createUser(Role::Partner), 'partner'],
 ]);
 
-it('registers the admin, teacher and student panels at their own path with admin as the default', function (string $id): void {
+it('registers the admin, teacher, student and partner panels at their own path with admin as the default', function (string $id): void {
     $panel = Filament::getPanel($id);
 
     expect($panel?->getPath())->toBe($id)
@@ -69,26 +72,28 @@ it('discovers the panel dashboard and the shared pages', function (string $id, s
     'admin' => ['admin', AdminDashboard::class],
     'teacher' => ['teacher', TeacherDashboard::class],
     'student' => ['student', StudentDashboard::class],
+    'partner' => ['partner', PartnerDashboard::class],
 ]);
 
-it('chains the access check, authentication and the panel specific check', function (string $id, string $panelCheck): void {
+it('chains the access check, authentication, the institution view and the panel specific checks', function (string $id, array $panelChecks): void {
     expect(Filament::getPanel($id)?->getAuthMiddleware())
-        ->toBe([EnsureUserCanAccessPanel::class, Authenticate::class, $panelCheck]);
+        ->toBe([EnsureUserCanAccessPanel::class, Authenticate::class, ResolveCurrentInstitution::class, ...$panelChecks]);
 })->with([
-    'admin' => ['admin', EnsureTwoFactorIsConfigured::class],
-    'teacher' => ['teacher', EnsureOnboardingIsComplete::class],
-    'student' => ['student', EnsureOnboardingIsComplete::class],
+    'admin' => ['admin', [EnsureTwoFactorIsConfigured::class]],
+    'teacher' => ['teacher', [EnsureOnboardingIsComplete::class]],
+    'student' => ['student', [EnsureOnboardingIsComplete::class]],
+    'partner (no onboarding, optional two-factor authentication)' => ['partner', []],
 ]);
 
 it('applies the panel access checks to Livewire requests as well', function (): void {
     expect(Livewire::getPersistentMiddleware())->toContain(
         EnsureUserCanAccessPanel::class,
         Authenticate::class,
+        ResolveCurrentInstitution::class,
         EnsureTwoFactorIsConfigured::class,
         EnsureOnboardingIsComplete::class,
     );
 });
-
 it('orders the admin navigation groups like the enum and translates them per request', function (): void {
     $groups = Filament::getPanel('admin')?->getNavigationGroups() ?? [];
 

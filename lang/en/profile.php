@@ -20,6 +20,7 @@ return [
         'preferences' => [
             'heading' => 'Preferences',
             'description' => 'The interface language and who can see your profile.',
+            'description_language_only' => 'The language of the interface and of your messages.',
         ],
         'password' => [
             'heading' => 'Password',
@@ -45,8 +46,14 @@ return [
             'placeholder' => '0550 12 34 56',
             'helper' => 'Optional. An Algerian mobile number starting with 05, 06 or 07.',
         ],
+        'institution' => [
+            'helper' => 'The university through which you joined the platform. To change it, contact the programme team.',
+        ],
         'member_type' => [
             'helper' => 'The member type is set at registration. To change it, contact the programme team.',
+        ],
+        'alumni_history' => [
+            'text' => 'You graduated with the class of :year. Your study level, student number, faculty and department are kept as they were when you graduated and cannot be changed here.',
         ],
         'department' => [
             'choose_faculty_first' => 'Choose a faculty first',
@@ -83,8 +90,8 @@ return [
     'causes' => [
         'groups' => [
             'local' => [
-                'heading' => 'Local causes of Ghardaïa',
-                'description' => 'Causes rooted in the life of the M’zab valley and its surroundings.',
+                'heading' => 'Local causes of your university',
+                'description' => 'Causes rooted in the life of your university and its region.',
             ],
             'sdg' => [
                 'heading' => 'Sustainable Development Goals',
@@ -102,7 +109,7 @@ return [
         'department_faculty' => 'The selected department does not belong to the selected faculty.',
         'identifier' => 'Only Latin letters, digits, dashes and slashes are allowed, from 2 to 32 characters.',
         'skills_max' => 'You can add up to :max skills.',
-        'email_domain' => 'The email address must belong to one of the university’s allowed domains.',
+        'email_domain' => 'The email address must belong to one of the allowed domains of :institution.',
     ],
 
     'notifications' => [

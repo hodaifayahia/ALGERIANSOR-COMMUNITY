@@ -6,6 +6,7 @@ use App\Actions\Account\BuildProfileChecklist;
 use App\Filament\Shared\Pages\Auth\EditProfile;
 use App\Filament\Shared\Pages\Privacy;
 use App\Filament\Shared\Pages\Security;
+use App\Filament\Student\Widgets\AlumniCard;
 use App\Http\Middleware\EnsureTwoFactorIsConfigured;
 use App\Models\Cause;
 use App\Models\User;
@@ -19,6 +20,7 @@ use LogicException;
  * Student panel home ("My hub"), for students and staff members: greeting, the starting level of the
  * Seed → Palm → Oasis journey (points and badges arrive with recognition, no fake numbers), profile
  * completion, interests, next steps that exist today and an honest preview of what is coming.
+ * Alumni (ADR-045) keep this hub; it adds the AlumniCard below the greeting for them.
  */
 class Dashboard extends BaseDashboard
 {
@@ -86,6 +88,7 @@ class Dashboard extends BaseDashboard
                 ['key' => 'projects', 'icon' => Heroicon::OutlinedLightBulb, 'color' => 'primary'],
             ],
             'profileUrl' => EditProfile::getUrl(),
+            'showsAlumniCard' => AlumniCard::canView(),
         ];
     }
 

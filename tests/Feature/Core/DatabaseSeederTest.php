@@ -4,9 +4,13 @@ use App\Enums\AcademicLevel;
 use App\Enums\AccountStatus;
 use App\Enums\MemberType;
 use App\Enums\Role;
+use App\Models\Activity;
 use App\Models\Cause;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\Institution;
+use App\Models\Organization;
+use App\Models\PartnerApplication;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Settings\GeneralSettings;
@@ -14,13 +18,15 @@ use Carbon\CarbonImmutable;
 use Database\Factories\Support\DemoData;
 use Database\Seeders\CauseSeeder;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\DemoInstitutionSeeder;
+use Database\Seeders\DemoPartnerSeeder;
 use Database\Seeders\DemoUserSeeder;
 use Database\Seeders\FacultySeeder;
 use Database\Seeders\Support\SeedData;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use Spatie\Activitylog\Models\Activity;
 
 /**
  * @return array<string, User>
@@ -35,28 +41,58 @@ function namedDemoAccounts(): array
         ->all();
 }
 
+/**
+ * Members of the primary institution (the demo institution and the partners are seeded by their own seeders).
+ *
+ * @return Builder<User>
+ */
+function primaryInstitutionMembers(): Builder
+{
+    return User::query()->where('institution_id', Institution::primaryId());
+}
+
 it('seeds the demo community with the contract composition', function (): void {
     $this->seed(DatabaseSeeder::class);
 
     $composition = DemoUserSeeder::COMPOSITION;
-    $students = User::query()->whereRelation('profile', 'member_type', MemberType::Student->value);
-    $staff = User::query()->whereRelation('profile', 'member_type', MemberType::Staff->value)->role(Role::Student->value);
+    $students = primaryInstitutionMembers()->whereRelation('profile', 'member_type', MemberType::Student->value);
+    $alumni = primaryInstitutionMembers()->whereRelation('profile', 'member_type', MemberType::Alumni->value)->role(Role::Student->value);
+    $staff = primaryInstitutionMembers()->whereRelation('profile', 'member_type', MemberType::Staff->value)->role(Role::Student->value);
 
-    expect(User::query()->count())->toBe($composition['admins'] + $composition['teachers'] + $composition['pending_teachers'] + $composition['students'] + $composition['staff'])
+    expect(primaryInstitutionMembers()->count())->toBe($composition['institution_admins'] + $composition['teachers'] + $composition['pending_teachers'] + $composition['students'] + $composition['alumni'] + $composition['staff'])
         ->and(User::role(Role::Admin->value)->count())->toBe($composition['admins'])
-        ->and(User::role(Role::Teacher->value)->active()->count())->toBe($composition['teachers'])
-        ->and(User::role(Role::Teacher->value)->pending()->count())->toBe($composition['pending_teachers'])
+        ->and(User::role(Role::Admin->value)->whereNull('institution_id')->count())->toBe($composition['admins'])
+        ->and(primaryInstitutionMembers()->role(Role::InstitutionAdmin->value)->count())->toBe($composition['institution_admins'])
+        ->and(primaryInstitutionMembers()->role(Role::Teacher->value)->active()->count())->toBe($composition['teachers'])
+        ->and(primaryInstitutionMembers()->role(Role::Teacher->value)->pending()->count())->toBe($composition['pending_teachers'])
         ->and($students->count())->toBe($composition['students'])
+        ->and($alumni->count())->toBe($composition['alumni'])
         ->and($staff->count())->toBe($composition['staff'])
         ->and(User::role(Role::MediaCell->value)->count())->toBe($composition['media_cell'])
         ->and(User::query()->where('status', AccountStatus::Suspended->value)->count())->toBe($composition['suspended']);
 
     foreach (DemoUserSeeder::STUDENTS_PER_LEVEL as $level => $count) {
-        expect(User::query()->whereRelation('profile', 'level', $level)->count())->toBe($count);
+        expect(primaryInstitutionMembers()->whereRelation('profile', fn ($query) => $query->where('member_type', MemberType::Student->value)->where('level', $level))->count())->toBe($count);
     }
 
     expect(DemoUserSeeder::STUDENTS_PER_LEVEL['l1'])->toBeGreaterThan(DemoUserSeeder::STUDENTS_PER_LEVEL['m1'])
         ->and(User::query()->whereNull('onboarded_at')->count())->toBeLessThan(User::query()->count() / 5);
+});
+
+it('keeps every alumnus a former student with a graduation year and the academic history', function (): void {
+    $this->seed(DatabaseSeeder::class);
+
+    $alumni = UserProfile::query()->alumni()->where('institution_id', Institution::primaryId())->get();
+
+    expect($alumni)->toHaveCount(DemoUserSeeder::COMPOSITION['alumni']);
+
+    foreach ($alumni as $profile) {
+        expect($profile->graduation_year)->toBeIn(DemoUserSeeder::ALUMNI_GRADUATION_YEARS)
+            ->and($profile->level)->toBeIn([AcademicLevel::L3, AcademicLevel::M2])
+            ->and($profile->student_id)->not->toBeNull()
+            ->and($profile->faculty_id)->not->toBeNull()
+            ->and($profile->graduated_at)->not->toBeNull();
+    }
 });
 
 it('creates the named demo accounts with the documented roles and states', function (): void {
@@ -69,11 +105,25 @@ it('creates the named demo accounts with the documented roles and states', funct
 
     foreach ($accounts as $account) {
         expect(Hash::check(DemoUserSeeder::PASSWORD, $account->password))->toBeTrue()
-            ->and($account->hasVerifiedEmail())->toBeTrue()
-            ->and($account->profile)->not->toBeNull();
+            ->and($account->hasVerifiedEmail())->toBeTrue();
+
+        if ($account->email === $email['admin']) {
+            expect($account->institution_id)->toBeNull()
+                ->and($account->profile)->toBeNull();
+        } else {
+            expect($account->institution_id)->toBe(Institution::primaryId())
+                ->and($account->profile)->not->toBeNull();
+        }
     }
 
     expect($accounts[$email['admin']]->primaryRole())->toBe(Role::Admin)
+        ->and($accounts[$email['admin']]->canAccessAllInstitutions())->toBeTrue()
+        ->and($accounts[$email['institution_admin']]->primaryRole())->toBe(Role::InstitutionAdmin)
+        ->and($accounts[$email['institution_admin']]->canAccessAllInstitutions())->toBeFalse()
+        ->and($accounts[$email['alumni']]->primaryRole())->toBe(Role::Student)
+        ->and($accounts[$email['alumni']]->isAlumni())->toBeTrue()
+        ->and($accounts[$email['alumni']]->profile?->graduation_year)->toBe(2025)
+        ->and($accounts[$email['alumni']]->profile?->level)->toBe(AcademicLevel::M2)
         ->and($accounts[$email['admin']]->isActive())->toBeTrue()
         ->and($accounts[$email['teacher']]->primaryRole())->toBe(Role::Teacher)
         ->and($accounts[$email['teacher']]->approved_by)->toBe($accounts[$email['admin']]->id)
@@ -92,7 +142,7 @@ it('creates the named demo accounts with the documented roles and states', funct
 it('gives every student a complete, realistic profile', function (): void {
     $this->seed(DatabaseSeeder::class);
 
-    $students = User::query()
+    $students = primaryInstitutionMembers()
         ->with(['profile.department', 'causes'])
         ->whereRelation('profile', 'member_type', MemberType::Student->value)
         ->get();
@@ -159,7 +209,7 @@ it('builds every demo e-mail address from the first and family names', function 
     $names = DemoData::names();
     $firstNames = array_column([...$names['male_first_names'], ...$names['female_first_names']], 'latin');
     $familyNames = array_column($names['family_names'], 'latin');
-    $members = User::query()->whereNotIn('email', DemoUserSeeder::NAMED_ACCOUNTS)->get(['name', 'email']);
+    $members = primaryInstitutionMembers()->whereNotIn('email', DemoUserSeeder::NAMED_ACCOUNTS)->get(['name', 'email']);
 
     expect($members)->not->toBeEmpty();
 
@@ -205,11 +255,15 @@ it('seeds the faculties, departments and causes of the datasets', function (): v
     $causes = SeedData::load('causes.json');
     $departmentCount = array_sum(array_map(fn (array $faculty): int => count($faculty['departments']), $faculties));
 
-    expect(Faculty::query()->count())->toBe(count($faculties))
-        ->and(Department::query()->count())->toBe($departmentCount)
-        ->and(Faculty::query()->pluck('code')->all())->toEqualCanonicalizing(array_column($faculties, 'code'))
+    $primaryId = Institution::primaryId();
+
+    expect(Faculty::query()->where('institution_id', $primaryId)->count())->toBe(count($faculties))
+        ->and(Department::query()->where('institution_id', $primaryId)->count())->toBe($departmentCount)
+        ->and(Faculty::query()->where('institution_id', $primaryId)->pluck('code')->all())->toEqualCanonicalizing(array_column($faculties, 'code'))
         ->and(Cause::query()->whereNotNull('sdg_number')->count())->toBe(17)
-        ->and(Cause::query()->whereNull('sdg_number')->count())->toBe(count($causes['local']));
+        ->and(Cause::query()->whereNotNull('sdg_number')->whereNotNull('institution_id')->count())->toBe(0)
+        ->and(Cause::query()->whereNull('sdg_number')->count())->toBe(count($causes['local']))
+        ->and(Cause::query()->whereNull('sdg_number')->where('institution_id', $primaryId)->count())->toBe(count($causes['local']));
 
     foreach ($causes['sdgs'] as $sdg) {
         $cause = Cause::query()->where('sdg_number', $sdg['number'])->sole();
@@ -266,7 +320,7 @@ it('skips the demo users when the database seeder runs in production', function 
         ->and(User::query()->count())->toBe(0);
 });
 
-it('never seeds demo users outside the local and testing environments', function (string $environment): void {
+it('never seeds demo users outside the local, testing and demo environments', function (string $environment): void {
     $this->seed([FacultySeeder::class, CauseSeeder::class]);
     $this->app->detectEnvironment(fn (): string => $environment);
 
@@ -274,9 +328,9 @@ it('never seeds demo users outside the local and testing environments', function
 
     expect(app()->environment())->toBe($environment)
         ->and(User::query()->count())->toBe(0);
-})->with(['staging', 'demo']);
+})->with(['staging', 'preview']);
 
-it('skips the demo users when the database seeder runs outside the local and testing environments', function (string $environment): void {
+it('skips the demo content when the database seeder runs outside the local, testing and demo environments', function (string $environment): void {
     $this->app->detectEnvironment(fn (): string => $environment);
 
     $this->app->make(DatabaseSeeder::class)->__invoke();
@@ -284,17 +338,22 @@ it('skips the demo users when the database seeder runs outside the local and tes
     expect(app()->environment())->toBe($environment)
         ->and(Faculty::query()->count())->toBeGreaterThan(0)
         ->and(Cause::query()->count())->toBeGreaterThan(0)
-        ->and(User::query()->count())->toBe(0);
-})->with(['staging', 'demo']);
+        ->and(User::query()->count())->toBe(0)
+        ->and(Institution::withoutGlobalScopes()->count())->toBe(1)
+        ->and(Organization::query()->count())->toBe(0)
+        ->and(PartnerApplication::query()->count())->toBe(0);
+})->with(['staging', 'preview']);
 
-it('seeds the demo users when the database seeder runs in the local environment', function (): void {
-    $this->app->detectEnvironment(fn (): string => 'local');
+it('seeds the demo content when the database seeder runs in the local or demo environment', function (string $environment): void {
+    $this->app->detectEnvironment(fn (): string => $environment);
 
     $this->app->make(DatabaseSeeder::class)->__invoke();
 
-    expect(app()->isLocal())->toBeTrue()
-        ->and(User::query()->where('email', DemoUserSeeder::NAMED_ACCOUNTS['admin'])->exists())->toBeTrue();
-});
+    expect(app()->environment())->toBe($environment)
+        ->and(User::query()->where('email', DemoUserSeeder::NAMED_ACCOUNTS['admin'])->exists())->toBeTrue()
+        ->and(Institution::withoutGlobalScopes()->where('code', DemoInstitutionSeeder::CODE)->exists())->toBeTrue()
+        ->and(User::query()->where('email', DemoPartnerSeeder::PARTNER_EMAIL)->exists())->toBeTrue();
+})->with(['local', 'demo']);
 
 it('keeps the default settings after seeding', function (): void {
     $this->seed(DatabaseSeeder::class);

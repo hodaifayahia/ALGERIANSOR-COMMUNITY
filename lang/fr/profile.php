@@ -20,6 +20,7 @@ return [
         'preferences' => [
             'heading' => 'Préférences',
             'description' => 'La langue de l’interface et les personnes qui peuvent voir votre profil.',
+            'description_language_only' => 'La langue de l’interface et des messages.',
         ],
         'password' => [
             'heading' => 'Mot de passe',
@@ -45,8 +46,14 @@ return [
             'placeholder' => '0550 12 34 56',
             'helper' => 'Facultatif. Numéro de mobile algérien commençant par 05, 06 ou 07.',
         ],
+        'institution' => [
+            'helper' => 'L’université par laquelle vous avez rejoint la plateforme. Pour la modifier, contactez l’équipe du programme.',
+        ],
         'member_type' => [
             'helper' => 'Le type de membre est fixé à l’inscription. Pour le modifier, contactez l’équipe du programme.',
+        ],
+        'alumni_history' => [
+            'text' => 'Vous êtes diplômé(e) de la promotion :year. Votre niveau d’études, votre numéro d’inscription, votre faculté et votre département sont conservés tels qu’ils étaient à l’obtention de votre diplôme et ne se modifient pas ici.',
         ],
         'department' => [
             'choose_faculty_first' => 'Choisissez d’abord une faculté',
@@ -83,8 +90,8 @@ return [
     'causes' => [
         'groups' => [
             'local' => [
-                'heading' => 'Causes locales de Ghardaïa',
-                'description' => 'Des causes ancrées dans la réalité de la vallée du M’Zab et de ses environs.',
+                'heading' => 'Causes locales de votre université',
+                'description' => 'Des causes ancrées dans la réalité de votre université et de sa région.',
             ],
             'sdg' => [
                 'heading' => 'Objectifs de développement durable',
@@ -102,7 +109,7 @@ return [
         'department_faculty' => 'Le département choisi n’appartient pas à la faculté choisie.',
         'identifier' => 'Ce champ n’accepte que des lettres latines, des chiffres, des tirets et des barres obliques, entre 2 et 32 caractères.',
         'skills_max' => 'Vous pouvez ajouter :max compétences au maximum.',
-        'email_domain' => 'L’adresse e-mail doit appartenir à l’un des domaines autorisés de l’université.',
+        'email_domain' => 'L’adresse e-mail doit appartenir à l’un des domaines autorisés de :institution.',
     ],
 
     'notifications' => [

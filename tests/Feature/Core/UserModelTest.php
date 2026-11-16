@@ -4,6 +4,7 @@ use App\Enums\AccountStatus;
 use App\Enums\Locale;
 use App\Enums\MemberType;
 use App\Enums\Role;
+use App\Models\Activity;
 use App\Models\Cause;
 use App\Models\User;
 use App\Models\UserProfile;
@@ -11,7 +12,6 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role as RoleModel;
 
 it('casts status, locale and timestamps', function (): void {
@@ -255,11 +255,11 @@ it('scopes active and pending accounts', function (): void {
         ->and(User::query()->pending()->pluck('id')->all())->toBe([$pending->id]);
 });
 
-it('logs identity, status and locale changes but never secrets', function (): void {
+it('logs institution, identity, status and locale changes but never secrets', function (): void {
     $user = User::factory()->create(['name' => 'Amina Kacemi']);
 
     $created = Activity::query()->where('subject_id', $user->id)->where('event', 'created')->sole();
-    expect(array_keys($created->attribute_changes['attributes']))->toEqualCanonicalizing(['name', 'name_ar', 'email', 'status', 'locale']);
+    expect(array_keys($created->attribute_changes['attributes']))->toEqualCanonicalizing(['institution_id', 'name', 'name_ar', 'email', 'status', 'locale']);
 
     $user->update(['password' => 'Another-secret-42', 'last_login_at' => now()]);
     expect(Activity::query()->where('subject_id', $user->id)->where('event', 'updated')->count())->toBe(0);

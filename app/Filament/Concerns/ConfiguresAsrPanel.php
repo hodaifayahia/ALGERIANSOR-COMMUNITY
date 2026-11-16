@@ -6,6 +6,7 @@ use App\Filament\Shared\Pages\Auth\EditProfile;
 use App\Filament\Shared\Pages\Privacy;
 use App\Filament\Shared\Pages\Security;
 use App\Http\Middleware\EnsureUserCanAccessPanel;
+use App\Http\Middleware\ResolveCurrentInstitution;
 use App\Http\Middleware\SetLocale;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
@@ -24,9 +25,10 @@ use Illuminate\Support\Str;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /**
- * Core wiring shared by the three ASR panels (admin, teacher, student): id and path, discovery
+ * Core wiring shared by the four ASR panels (admin, teacher, student, partner): id and path, discovery
  * (`App\Filament\<Panel>\{Resources,Pages,Widgets}` plus the shared pages), middleware, the auth
- * middleware chain, the profile page, database notifications, the user menu and global search.
+ * middleware chain (which resolves the institution view again on every Livewire update), the profile page,
+ * database notifications, the user menu and global search.
  *
  * A new e-mail address entered on the profile page replaces the current one only once its owner opens the
  * signed link sent to it (Filament's e-mail change verification); the current address is told and can block it.
@@ -87,6 +89,7 @@ trait ConfiguresAsrPanel
             ->authMiddleware([
                 EnsureUserCanAccessPanel::class,
                 Authenticate::class,
+                ResolveCurrentInstitution::class,
                 ...$authMiddleware,
             ], isPersistent: true);
     }

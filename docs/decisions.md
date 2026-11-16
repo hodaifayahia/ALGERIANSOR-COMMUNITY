@@ -175,6 +175,7 @@ Status values: **accepted** (in force), **deferred** (decided, applies in a late
 - **Decision:** generate QR codes with bacon/bacon-qr-code 3.1 directly (already installed through Fortify, SVG output)
   or chillerlan/php-qrcode 6.0 if raster formats or logos are needed. endroid/qr-code 6.2 is excluded for now because it
   requires PHP ^8.5 (ADR-004).
+- **Note (Phase 2):** the installed chillerlan/php-qrcode is 5.0.5 (required by Filament), not 6.0 — see ADR-047.
 
 ## ADR-013 — Self-hosted fonts and local avatars
 
@@ -504,3 +505,200 @@ rewritten in place and is not repeated here.
 - Failed Inertia form submissions move focus to the first invalid field or announce its error (`focusFirstInvalid()`), guarded by `tests/Unit/Auth/FormErrorFocusTest.php`.
 - Public header: the menu button shows below `lg`, Escape returns focus to it; the progress ring starts at 12 o'clock in both directions (SVG transform); the public body inherits the page language's font; `theme-color`, the Inertia progress bar and the HTML e-mail logo follow BrandingSettings (PNG/JPEG logos only in e-mails).
 - `composer.json` declares `php: ^8.4` (ADR-004); `composer update --lock` only refreshed the lock's content-hash and platform line.
+
+## ADR-041 — Institution layer: single database, row-level scoping
+
+- **Status:** accepted · Phase 2 (contract D1, D2, D5–D7, D10, D15, D17–D20)
+- **Context:** Prompt #2 §3.13 asks for several universities on one platform, isolated by global scopes and policies.
+  Filament tenancy would put the tenant in every URL and fight the single login; spatie permission teams would duplicate
+  roles per institution.
+- **Decision:** one database, row-level scoping by `institution_id`. `App\Models\Institution` (the University of
+  Ghardaïa is the primary institution, code `UGHARDAIA`, inserted by the migration that creates the table so the next
+  migrations backfill with the query builder and then add NOT NULL and composite unique constraints). Faculties,
+  departments, users, profiles, local causes (SDGs and shared causes stay null) and activity entries carry the column.
+  `App\Support\Institutions\CurrentInstitution` (scoped singleton, mirrored into hidden Laravel Context so queued jobs
+  run with the dispatching request's view) has four modes: unrestricted (guests, console, jobs without context, national
+  admin "all institutions"), member (own institution, writes fenced), national (a national admin viewing one
+  institution: reads filtered, writes not fenced), closed (fail-closed for a non-national user without institution).
+  `App\Models\Scopes\InstitutionScope` (qualified column) and `App\Models\Concerns\BelongsToInstitution` (fills the
+  institution on create, refuses foreign creates and moves in member/closed mode; listed before `HasSlug`) implement it;
+  `ScopedRules` gives the institution-limited `exists`/`unique` validation rules (database rules are never scoped).
+  `user_profiles.institution_id` and `departments.institution_id` are denormalised copies kept by model events; moving a
+  member clears the old faculty, department and local causes and logs `institution_changed`; a faculty with dependents
+  cannot move. National administrators are institution-less. User look-ups that serve authentication or show an actor
+  bypass the scope: the `asr-eloquent` user provider (`EloquentUserProvider::withQuery()`), `App\Models\Export` bound over
+  Filament's export model, the unscoped `causer` of `App\Models\Activity` and the actor relations (approver,
+  graduatedBy, reviewer, organisation members). Audit entries are tagged by a fixed rule (subject's institution,
+  institution itself, null for platform-level subjects, member-mode actor for subject-less entries); institution
+  admins see their institution's entries, null entries are national-only. Public routes carry `institution.public`
+  (the rest of the pipeline runs unrestricted), so public pages are platform-wide whatever the visitor's auth state.
+  Deactivating an institution closes its registrations; it does not block its members from signing in.
+- **Consequences:** every new module adds `institution_id` with the trait from its first migration (a coverage test
+  enforces it), declares actor relations unscoped and authorises bulk actions per record. Cross-institution code uses
+  `withoutInstitutionScope()`, `Institution::withoutGlobalScopes()` or `runUnrestricted()` deliberately.
+
+## ADR-042 — National and institution administrators
+
+- **Status:** accepted · Phase 2 (contract D3, D4, D23)
+- **Decision:** "national" means the `admin` role holding `Access:AllInstitutions` (`User::canAccessAllInstitutions()`
+  checks both; no `Gate::before`, ADR-006 stays): ticking the permission on another role in Shield's editor has no
+  effect. A new primary role `institution_admin` lands on `/admin` restricted to its institution (precedence admin >
+  institution_admin > teacher > student > partner) and must confirm two-factor authentication like administrators
+  (amends ADR-025: two-factor authentication is required for both administrator roles; optional for partners).
+  `User::canManageAccountOf()` binds every record action of `UserPolicy`: national admins manage everyone; nobody else
+  manages a national admin; institution admins manage the non-administrator members of their institution and
+  themselves. Only national admins assign `admin`, `institution_admin` and `media_cell`; `partner` is given by the
+  partner approval only. Administrators (platform or institution) can never be impersonated.
+
+## ADR-043 — Registration rules per institution
+
+- **Status:** accepted · Phase 2 (contract D8, domain uniqueness of D6)
+- **Decision:** e-mail domains, the domain restriction, open/closed registrations and the teacher/staff approval
+  switches move to the institution (copied from the `registration` settings by the migration that creates the table);
+  `RegistrationSettings` keeps only `registration_open` as the platform-wide switch. An e-mail domain belongs to at most
+  one institution, so it can preselect the institution at registration. Faculty and department codes and slugs and
+  student/employee numbers are unique per institution; `users.email`, `causes.slug` and `causes.sdg_number` stay global.
+- **Amended at the Phase 2 gate:** registration is closed (register page, POST and the login page's link) when the
+  platform-wide switch is off **or** no institution accepts registrations (`CreateNewUser::registrationIsOpen()` is the
+  single source); when the request leaves `institution_id` out and exactly one institution is open, that institution is
+  filled in (the form hides the select in that case); with several open institutions the field is required.
+
+## ADR-044 — Partners, organisations, applications and invitations
+
+- **Status:** accepted · Phase 2 (contract D11, D12, D16, D21, D22)
+- **Decision:** partners are national: organisations, partner applications and partner users have no institution and
+  are reviewed by national administrators. A 4th primary role `partner` opens the `/partner` panel while the partner's
+  organisation is active and not deleted. The public "Become a partner" form stores a pending application with explicit
+  consent (timestamps + `consent_version`) and no IP address or user agent; anti-spam without CAPTCHA (third-party,
+  Law 18-07): an accessible honeypot, rate limits counted on successful submissions (3/hour/IP, 3/day/e-mail) plus a
+  loose request limit (20/hour/IP) and one pending application per e-mail. Partner phone numbers accept international
+  and landline formats — an exception to ADR-038, which governs members' Algerian mobiles. Approval creates the
+  organisation and the partner account with an unusable random password and e-mails a single-use temporary signed
+  invitation (7 days, keyed hash of the password hash) that verifies the e-mail, rotates the password (killing every
+  older link) and forwards to the password reset page. Vocabulary follows Prompt #1 §5.11 and the Phase 3 dataset: display
+  tiers strategic/supporting/media (`PartnerTier`, nullable), organisation types (`OrganizationType`), `short_name`,
+  `social_links`, contributions (`PartnershipInterest`). Applicants get Law 18-07 rights: a signed withdrawal link,
+  retention limits for pending, rejected, withdrawn and approved applications, two new privacy notice sections and a
+  consent version bump to `2026-11.2`.
+
+## ADR-045 — Alumni as a member type
+
+- **Status:** accepted · Phase 2 (contract D13)
+- **Decision:** alumni are `MemberType::Alumni`, not a role and not an account status: they keep the `student` role and
+  panel; level, student number, faculty and department are kept as history; `graduation_year`, `graduated_at` and
+  `graduated_by` are added. Nobody registers as an alumnus (`MemberType::registrable()`); administrators graduate
+  students and can revert a graduation. Later phases check `User::isAlumni()` / `UserProfile::alumni()`.
+
+## ADR-046 — vue-i18n catalogues per namespace
+
+- **Status:** accepted · Phase 2 (contract D14)
+- **Decision:** the flat `resources/js/i18n/locales/{ar,fr,en}.json` catalogues are split into one file per top-level
+  namespace and locale (`locales/<locale>/<namespace>.json`), merged by `import.meta.glob` in `resources/js/i18n/index.ts`.
+  Parallel work adds or owns whole files. The parity, keys and Arabic gates read the directories and fail (never skip)
+  when a locale directory is missing or the namespace sets differ; the Arabic share is checked per namespace file, with
+  the language codes of the switcher (`FR`, `EN`) allowed like the brand names.
+
+## ADR-047 — QR libraries (correction of ADR-012)
+
+- **Status:** accepted · Phase 2
+- **Decision:** the installed chillerlan/php-qrcode is **5.0.5** (required by Filament), not 6.0 as ADR-012 says.
+  ADR-012 stays deferred to Phase 6; when QR codes are built, bacon/bacon-qr-code 3.1 (SVG, through Fortify) remains the
+  first choice and chillerlan/php-qrcode 5.0 the raster option, unless a dependency change is approved then.
+
+## Phase 2 stage 1 notes (Core)
+
+- The activity log table keeps its Phase 1 name `activity_log`: spatie/laravel-activitylog 5 has no `table_name` config
+  key, so the migration adding `institution_id` names the table (contract §3.5 said `config('activitylog.table_name')`).
+- National administrators created by the factory keep a staff profile without faculty (Phase 1 tests read admins'
+  profiles); the demo `admin@` and accounts created later by the admin form have no profile (contract §7.4).
+- Until the registration track ships, new registrations join the primary institution and the faculty create page
+  defaults to the current institution (else the primary one); the admin-scoping track adds the institution selects.
+- Policies of the new models refuse bulk actions their permission list does not name (`InstitutionPolicy::deleteAny`,
+  `OrganizationPolicy::restoreAny/forceDeleteAny`, `PartnerApplicationPolicy::deleteAny/restoreAny/forceDeleteAny` are
+  false), because Filament allows a bulk action whose policy method is missing.
+
+## Phase 2 tracks and integration notes
+
+Deviations from the Phase 2 contract reported by the six tracks and decided by the Integrator (2026-11-16). One line
+each; the rationale is in the code docblocks and in the tests named after each behaviour.
+
+**Institutions (T1)**
+
+- National administrators see every institution in the institutions resource whatever institution the switcher shows (the institution list is platform-level; a record created while switched must not 404); institution administrators reach their own record only (other records 404, create 403). Member and faculty counts are unscoped and limited to the institution itself.
+- Switcher: a select plus an explicit apply button (WCAG 3.2.2); inactive institutions can be chosen and the one being viewed is listed even when inactive; after switching, only admin URLs of this site are followed, a record page sends back to its resource list (the record may not belong to the new view), a failed switch returns to the same safe URL with a danger notification (never to a foreign Referer).
+- Institution codes are stored in capitals, limited to letters, digits, `-` and `_`, and unique whatever the letter case (closure rule, identical on MySQL and SQLite); e-mail domains are bare, lower-cased and unique across institutions.
+- The delete action is hidden from everyone but national administrators, and disabled with the reason for the primary institution and for institutions that still have faculties, members or local causes (local causes added by the review fixes).
+- The overview widget includes inactive institutions (badge), an alumni column, an active-members total and a totals row, in four queries whatever the number of institutions; the resource sorts at 15 in the Members group (after users, before faculties).
+
+**Admin scoping (T2)**
+
+- The users form shows a partner's role read-only (no institution, profile or causes section) and an alumnus's member type, level and student number read-only; partner and alumni are never offered in the selects.
+- A national administrator creating or keeping a national administrator saves unrestricted (`CreateUser::create()`, `EditUser::save()`), so the new account never inherits the institution being viewed; a member's move to another institution happens before the profile and causes are saved, and student/staff numbers about to change are cleared first.
+- `AccountAccess` (server side): `canManageAccountOf()` first; only national administrators grant or remove `admin`, `institution_admin` and `media_cell` (`canManageAdministratorRoles()` and `assignableRoles()` replace the Phase 1 `canManageAdminRole()`); `partner` is neither given nor removed there; granting `admin` clears the institution (D17).
+- Institution names are read without the scope in selects, exports and the audit trail (they are public through the registration form); faculty and department names in the audit trail stay scoped (another institution's records show as `#id`).
+- Causes: an empty institution means a shared cause, which only national administrators create or edit; creating one runs unrestricted so it stays shared while an institution is viewed.
+- Alumni are counted apart in the dashboard (KPI card, members-by-faculty and registrations datasets, users tab, `ChartPalette::alumni()`); the faculty, department and cause exports gain an opt-in institution column.
+- The export isolation test runs the queue worker with `--memory 4096`: with the default 128 MB the worker stopped before its first job when the test ran late in a long suite.
+
+**Partner portal (T3)**
+
+- `AcceptInvitationController` looks the account up by UUID itself (unscoped, deleted accounts included) instead of implicit route binding, which ran before the `guest` middleware and through the institution scope; every invalid link gets the same explanatory 403.
+- Resending an invitation e-mails the partner account's current address and language (an administrator may have corrected it after approval); the first approval e-mail goes to the application. Resend needs `Approve:PartnerApplication` plus the policy's `view`, and kills older links by rotating the unusable password.
+- Approval copies the website and city to the organisation but not the applicant's personal e-mail (minimal data: the partner fills a generic organisation address); `partnership_started_at` is the approval date. Approve, reject and resend re-check authorisation inside the action classes, behind the Filament actions.
+- Erasing an application also erases its audit entries (decision notes may hold personal data, as in `PurgeDeletedAccount`); expired pending applications go to the trash with an `expired` entry and no generic `deleted` entry.
+- `PendingPartnerApplications` is a table widget with approve, reject and view actions (Core's stub view is gone); the partner dashboard's "coming later" cards are a view component of `Dashboard::content()`, because Shield's widget list allows only the two partner widgets.
+- The fields shared by the admin organisation form and the partner profile page live in `OrganizationForm`; the profile page saves an allow-list of fields only and shows type, tier, public listing and start date read-only (it is reachable only while the organisation is active, so `is_active` is not shown).
+
+**Registration and profile (T4)**
+
+- The registration `institutions` prop also carries each institution's teacher and staff approval switches (the approval note follows the chosen institution); see the ADR-043 amendment for closing rules and the sole open institution.
+- Messages gained the institution: `account.register.validation.email_domain` and `profile.validation.email_domain` take `:institution`, the new-member notification names the institution; copy no longer names Ghardaïa where it now means "your university".
+- The settings migration `2026_11_17_100100` has a working `down()` that restores the four registration properties from the primary institution (Phase 1 defaults without one); `settings.registration.fields.*.label` stays for older audit entries; `Settings/Support/EmailDomains.php` was removed.
+- Members without an institution see only photo, names, e-mail, language and password on their profile page (phone and visibility are stored on the profile and hidden too); no profile is created for them. Alumni edit only phone, bio, skills and visibility; level, student number, faculty and department are kept even against forged state.
+- The last-administrator rule of account deletion counts active `admin` users holding `Access:AllInstitutions`, without the scope: institution administrators never count and may delete their own account.
+- The personal data export runs unrestricted and gains `institution`, `organizations` and `partner_application` (decision note included, reviewer identity excluded).
+
+**Public partner form (T5)**
+
+- The withdrawal link's Form Request looks the application up by UUID with trashed rows, so an already-withdrawn application gets an explanation instead of a 404 (unknown UUIDs still 404); withdrawing soft-deletes without a generic `deleted` entry and writes one `withdrawn` entry with no causer, shown as "Applicant" in the activity log.
+- `partners/Apply` gets two extra props, `submitted` (a one-shot session flag for the thank-you state) and `messageMaxLength`; `partners/Withdraw` gets `state`, `organizationName`, `actionUrl`, `rejectedRetentionDays` and `privacyUrl`.
+- A filled honeypot skips validation and gets the normal success redirect; nothing is stored or sent and the rate limits are not counted. With the module flag off the page shows a closed state and POST answers 403.
+- Reviewers notified of a new application are active `admin` users holding `Approve:PartnerApplication` and `Access:AllInstitutions` (unscoped), so institution administrators are never told even if given the permission.
+- The "Become a partner" link appears in the desktop header, the mobile menu and the footer (reachable at every width); the Arabic contact-name pattern is duplicated from `ProfileFields::NAME_AR_PATTERN` so the two tracks stay independent.
+
+**Alumni (T6)**
+
+- `GraduateMember` and `RevertGraduation` also authorise (`Gate::authorize('graduate' | 'revertGraduation')`) after their eligibility checks, so isolation holds even when the scope is bypassed; they read the profile unscoped under a row lock.
+- `MemberGraduated` (database + mail) is sent to active accounts only; `graduation_reverted` carries the cleared `graduation_year`.
+- The alumni card is rendered by the student hub's own view (`@livewire(AlumniCard::class)`, not lazy), since the hub does not render the widget grid.
+- The graduate and revert actions reload the edit page when run from it, so a later save cannot write the old member type back. The bulk action reads the selection in chunks of 100 and reports "N graduated, M skipped" with its own titles.
+
+**Integration**
+
+- An audit entry about an institution that no longer exists (the `deleted` entry Spatie writes after the row is gone) gets a null institution instead of breaking the foreign key — the value `nullOnDelete` would leave anyway (`Activity::existingInstitutionId()`).
+- `UserProfileFactory`'s default faculty and department follow the user's institution, and are null for an institution-less user.
+- `PartnerApplicationPolicy::update` refuses a trashed (withdrawn or expired) application.
+- The partner application retention command also erases the reviewers' `NewPartnerApplication` bell entries (matched by `viewData.partner_application_uuid`).
+- `Journey::registration()` passes the department's `institution_id` explicitly.
+
+**Open risks at the Phase 2 gate**
+
+- MySQL 8.4 has not run the Phase 2 migrations (`2026_11_17_100001`, `100002`, `100004`): no server locally and no git remote for the CI job. The MySQL statements were produced with a pretend connection and reviewed; run the CI MySQL job as soon as a remote exists.
+
+## Phase 2 review fixes
+
+Fixes of the four Phase 2 review rounds, applied by the fixers and the final gate (2026-11-16). Deviations from the
+contract are marked; the contract lines concerned are annotated.
+
+- **Invitation hash bound to the e-mail (deviation from contract §3, `invitationHash()`).** The keyed hash now covers `id | lower(email) | password hash` instead of `id | password hash`. A link e-mailed to a mistyped address stops working as soon as a national administrator corrects the address, so it can no longer mark the corrected address verified or take the account over; resending the invitation issues a link that reaches the right mailbox. A change of letter case alone keeps outstanding links valid.
+- **Local causes block an institution's deletion.** `Institution::hasDependents()` also counts causes whose `institution_id` is the institution (unscoped), because `causes.institution_id` restricts deletes: the delete action is disabled with the dependents message instead of failing on the foreign key. Causes are not switched to `nullOnDelete`, which would silently turn local causes into shared ones. A positive unscoped `faculties_count`/`users_count` preloaded by the institutions table answers without a query.
+- **No cross-institution moves of departments.** The department form offers only the faculties of the department's own institution and locks the faculty while profiles point at it; `Department::booted()` refuses the same at model level (any `institution_id` change, any faculty change while members exist) and `Department::hasMembers()` counts without the scope, so an institution's view never hides another institution's members. This closes the `(institution_id, slug)` collision that answered 500.
+- **Faculty moves keep a unique slug.** Moving an empty faculty to another institution makes its slug unique there (spatie sluggable's `GenerateSlugAction::makeUnique` with the faculty's institution scope) instead of failing on the composite unique index.
+- **Causes cannot be split across institutions.** An SDG never gets an institution (D9), and a cause chosen by members of no or another institution cannot become an institution's local cause; members' interests are never detached silently (the alternative of detaching them was refused as data loss).
+- **E-mail domains required with the restriction.** A national administrator cannot turn the domain restriction on without at least one domain (it would block every registration).
+- **Resend only before acceptance (deviation from contract §7.3).** Resending an invitation now also requires that no invitation was accepted (`invitation_accepted` entry): a partner who chose a password without signing in yet would otherwise get it overwritten. The application page shows "invitation accepted, never signed in"; "Forgot password" is the way back. Open edge case for the owner: a partner who never opens the invitation but sets a password through "Forgot password" without signing in can still have it replaced by a resend; closing it would change the Phase 1 password reset for every member.
+- **Purging an account erases its partner applications (deviation from contract §7.4).** `PurgeDeletedAccount` force-deletes the account's applications with their audit entries and the reviewers' bell entries; the organisation and its own audit trail stay. Erasure was preferred over placeholders in the NOT NULL contact columns. As a safety net, the retention command erases approved applications that lost their account (`user_id` null) after the approved-contact retention period.
+- **IP rate-limit key pseudonymised (deviation from contract §5.4).** The per-success IP limiter key is `partner-application-ip|hmac-sha256(ip, app.key)`, so the cache never holds an applicant's address in clear (an unkeyed hash of an IPv4 address is reversible by enumeration); the privacy notice says the address is used temporarily, pseudonymised, for about an hour.
+- **Copy no longer over-promises.** The partner form, acknowledgement e-mail and privacy notice no longer promise withdrawal "at any time" (the link is valid `withdraw_link_days`, then the privacy contact applies) nor a reply to every application. The withdrawal link keeps the contract's 30-day validity; extending it to the pending retention period is left to the owner. Arabic copy of the public partner form uses the plural polite form throughout (a test guards it).
+- **Accessibility.** Required radio and checkbox groups announce "required" to screen readers (registration member type, partner interests); the withdrawal page moves focus to its result heading; the registration faculty select explains why it is disabled until a university is chosen.
+- **Audit trail eager loading.** Member subjects of activity entries are loaded with their roles (`morphWith`), trashed members included.

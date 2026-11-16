@@ -4,6 +4,8 @@ namespace App\Filament\Admin\Resources\Activities\Tables;
 
 use App\Filament\Admin\Resources\Activities\Support\ActivityPresenter;
 use App\Filament\Exports\ActivityExporter;
+use App\Models\Activity;
+use App\Models\Scopes\InstitutionScope;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Filament\Actions\BulkActionGroup;
@@ -20,13 +22,18 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Spatie\Activitylog\Models\Activity;
 
 /**
  * Audit trail table, newest first. The columns are shared with the activity tab of the member page.
  * Read-only: the only bulk action is the export (spec 7.1), offered to whoever may read the log.
+ *
+ * Institution scoping (ADR-041, D10): the entries come through the App\Models\Activity scope, so an institution
+ * administrator reads only the entries of their institution (never the platform-level entries, which have none).
+ * The causer is resolved without the institution scope (D19): a national administrator acting in an institution is
+ * named, and searching entries by causer name finds them; the causer filter only offers members of the view.
  */
 class ActivitiesTable
 {
@@ -60,7 +67,9 @@ class ActivitiesTable
      * Causers and subjects in one query each, deleted members included. The soft-delete scope is removed on the
      * relation itself, as Spatie's `Activity::subject()` does, rather than in a per-type `constrain()` callback:
      * the exports serialize this query for their queued jobs, and such callbacks cannot be serialized. Only
-     * members are soft-deleted, so the other subject types are unaffected.
+     * members are soft-deleted, so the other subject types are unaffected. Member subjects also bring their roles
+     * (a plain `morphWith()` array, no callback): the subject link checks UserPolicy::view, which reads the subject's
+     * roles for institution administrators, and would otherwise run one roles query per member row.
      *
      * @template TModel of Model
      *
@@ -73,7 +82,13 @@ class ActivitiesTable
 
         return $query->with([
             'causer' => $withTrashed,
-            'subject' => $withTrashed,
+            'subject' => function (Relation $relation) use ($withTrashed): Relation {
+                if ($relation instanceof MorphTo) {
+                    $relation->morphWith([User::class => ['roles']]);
+                }
+
+                return $withTrashed($relation);
+            },
         ]);
     }
 
@@ -96,7 +111,7 @@ class ActivitiesTable
                     'causer',
                     [User::class],
                     fn (Builder $users): Builder => $users
-                        ->withoutGlobalScope(SoftDeletingScope::class)
+                        ->withoutGlobalScopes([SoftDeletingScope::class, InstitutionScope::class])
                         ->where(fn (Builder $users): Builder => $users
                             ->where('name', 'like', '%'.trim($search).'%')
                             ->orWhere('name_ar', 'like', '%'.trim($search).'%')

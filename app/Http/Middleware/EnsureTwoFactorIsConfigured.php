@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Admin panel (after Filament's Authenticate): while `asr.security.admin_two_factor_required` is on,
- * administrators without confirmed two-factor authentication can only open the Security page
+ * administrators (admin and institution_admin) without confirmed two-factor authentication can only open the Security page
  * (to set it up) and sign out; every other admin page redirects to the Security page.
  */
 class EnsureTwoFactorIsConfigured
@@ -40,12 +40,12 @@ class EnsureTwoFactorIsConfigured
     }
 
     /**
-     * Two-factor authentication is mandatory for administrators (spec §5.1), unless switched off
-     * for local development with ASR_ADMIN_2FA_REQUIRED=false.
+     * Two-factor authentication is mandatory for administrators, platform and institution (spec §5.1, ADR-042),
+     * unless switched off for local development with ASR_ADMIN_2FA_REQUIRED=false.
      */
     public static function isRequiredFor(User $user): bool
     {
-        return (bool) config('asr.security.admin_two_factor_required') && $user->isAdmin();
+        return (bool) config('asr.security.admin_two_factor_required') && $user->isAdministrator();
     }
 
     /**

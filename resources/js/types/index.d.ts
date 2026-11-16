@@ -23,6 +23,14 @@ export interface SharedApp {
     locales: AppLocaleOption[];
 }
 
+/** The member's institution (ADR-041); null for national administrators and partners. */
+export interface AuthUserInstitution {
+    uuid: string;
+    /** Translated name in the current locale. */
+    name: string;
+    short_name: string | null;
+}
+
 export interface AuthUser {
     uuid: string;
     name: string;
@@ -31,10 +39,11 @@ export interface AuthUser {
     initials: string;
     email: string;
     avatar_url: string | null;
-    role: 'admin' | 'teacher' | 'student' | null;
+    role: 'admin' | 'institution_admin' | 'teacher' | 'student' | 'partner' | null;
     home_url: string;
     email_verified: boolean;
     status: 'pending' | 'active' | 'suspended' | 'rejected';
+    institution: AuthUserInstitution | null;
 }
 
 export interface SharedFlash {

@@ -1,8 +1,8 @@
 <?php
 
+use App\Models\Activity;
 use Spatie\Activitylog\Actions\CleanActivityLogAction;
 use Spatie\Activitylog\Actions\LogActivityAction;
-use Spatie\Activitylog\Models\Activity;
 
 return [
 
@@ -39,6 +39,8 @@ return [
      * This model will be used to log activity.
      * It should implement the Spatie\Activitylog\Contracts\Activity interface
      * and extend Illuminate\Database\Eloquent\Model.
+     *
+     * ASR: App\Models\Activity tags each entry with an institution and scopes reads (ADR-041).
      */
     'activity_model' => Activity::class,
 

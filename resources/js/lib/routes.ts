@@ -15,4 +15,5 @@ export const routes = {
     confirmPassword: '/user/confirm-password',
     privacy: '/privacy',
     terms: '/terms',
+    partnerApply: '/partners/apply',
 } as const;

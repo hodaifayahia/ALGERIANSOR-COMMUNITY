@@ -2,9 +2,11 @@
 
 namespace App\Filament\Admin\Pages;
 
+use App\Filament\Admin\Widgets\InstitutionsOverview;
 use App\Filament\Admin\Widgets\MembersByFacultyChart;
 use App\Filament\Admin\Widgets\MembersOverview;
 use App\Filament\Admin\Widgets\PendingApprovals;
+use App\Filament\Admin\Widgets\PendingPartnerApplications;
 use App\Filament\Admin\Widgets\RegistrationsChart;
 use App\Filament\Admin\Widgets\WelcomeCard;
 use Filament\Pages\Dashboard as BaseDashboard;
@@ -34,8 +36,10 @@ class Dashboard extends BaseDashboard
     {
         return [
             WelcomeCard::class,
+            InstitutionsOverview::class,
             MembersOverview::class,
             PendingApprovals::class,
+            PendingPartnerApplications::class,
             RegistrationsChart::class,
             MembersByFacultyChart::class,
         ];

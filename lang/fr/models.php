@@ -42,6 +42,21 @@ return [
         'plural' => 'Journal d’activité',
     ],
 
+    'institution' => [
+        'singular' => 'Établissement',
+        'plural' => 'Établissements',
+    ],
+
+    'organization' => [
+        'singular' => 'Organisation partenaire',
+        'plural' => 'Organisations partenaires',
+    ],
+
+    'partner_application' => [
+        'singular' => 'Demande de partenariat',
+        'plural' => 'Demandes de partenariat',
+    ],
+
     /*
     | Shared field labels of the Phase 1 models (forms, tables, validation messages).
     */
@@ -91,6 +106,40 @@ return [
         'created_at' => 'Créé le',
         'updated_at' => 'Modifié le',
         'deleted_at' => 'Supprimé le',
+        // Phase 2: institutions, partner organisations, partner applications and alumni.
+        'institution' => 'Établissement',
+        'website' => 'Site web',
+        'city' => 'Ville',
+        'logo' => 'Logo',
+        'email_domains' => 'Domaines de messagerie',
+        'restrict_email_domains' => 'Inscription réservée à ces domaines',
+        'registration_open' => 'Inscriptions ouvertes',
+        'teachers_require_approval' => 'Approbation des enseignants requise',
+        'staff_require_approval' => 'Approbation du personnel requise',
+        'users_count' => 'Nombre de membres',
+        'faculties_count' => 'Nombre de facultés',
+        'type' => 'Type',
+        'tier' => 'Niveau de partenariat',
+        'social_links' => 'Réseaux sociaux',
+        'is_public' => 'Affiché sur le site public',
+        'partnership_started_at' => 'Début du partenariat',
+        'organization' => 'Organisation partenaire',
+        'organization_name' => 'Nom de l’organisation',
+        'organization_type' => 'Type d’organisation',
+        'contact_name' => 'Nom de la personne de contact',
+        'contact_name_ar' => 'Nom de la personne de contact (en arabe)',
+        'contact_role' => 'Fonction de la personne de contact',
+        'contact_email' => 'E-mail de contact',
+        'contact_phone' => 'Téléphone de contact',
+        'interests' => 'Contributions envisagées',
+        'message' => 'Message',
+        'reviewed_by' => 'Examinée par',
+        'reviewed_at' => 'Examinée le',
+        'decision_note' => 'Motif de la décision',
+        'contact_anonymised_at' => 'Coordonnées anonymisées le',
+        'graduation_year' => 'Année d’obtention du diplôme',
+        'graduated_at' => 'Diplômé enregistré le',
+        'graduated_by' => 'Diplôme enregistré par',
     ],
 
 ];

@@ -2,25 +2,30 @@
 
 namespace App\Actions\Account;
 
+use App\Enums\PartnershipInterest;
 use App\Http\Middleware\EnsureTwoFactorIsConfigured;
+use App\Models\Activity;
 use App\Models\Cause;
+use App\Models\Organization;
+use App\Models\PartnerApplication;
 use App\Models\User;
 use App\Notifications\Admin\TeacherAccountApproved;
 use App\Notifications\Admin\TeacherAccountRejected;
 use App\Providers\AdministrationServiceProvider;
+use App\Support\Institutions\CurrentInstitution;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
-use Spatie\Activitylog\Models\Activity;
 
 /**
  * "Download my data" (Law 18-07, right of access): everything the platform stores about a member, as
- * a JSON-ready array: account, profile, causes, roles, consents, the activity log entries about the
- * member or made by them (with the reason recorded for decisions about the account) and the
- * notifications the member received.
+ * a JSON-ready array: account, institution, profile (with the graduation fields of alumni), causes, roles,
+ * partner organisation memberships and the partner application that created the account, consents, the
+ * activity log entries about the member or made by them (with the reason recorded for decisions about the
+ * account) and the notifications the member received.
  *
  * Never exported: the password hash, remember-me token, two-factor secret and recovery codes, API
  * tokens, internal ids, and other members' data. Entries the member made on someone else's record only
@@ -59,11 +64,22 @@ class ExportPersonalData
     ];
 
     /**
-     * @return array{meta: array<string, mixed>, account: array<string, mixed>, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>}
+     * Everything is read for the member whatever the institution view (unscoped look-ups, limited to the member's own
+     * records): the right of access covers the whole account, including entries tagged with no institution.
+     *
+     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>}
      */
     public function handle(User $user): array
     {
-        $user->loadMissing(['profile.faculty', 'profile.department', 'causes', 'roles', 'media']);
+        return CurrentInstitution::instance()->runUnrestricted(fn (): array => $this->export($user));
+    }
+
+    /**
+     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>}
+     */
+    private function export(User $user): array
+    {
+        $user->loadMissing(['institution', 'profile.faculty', 'profile.department', 'causes', 'roles', 'media', 'organizations']);
 
         return [
             'meta' => [
@@ -73,9 +89,12 @@ class ExportPersonalData
                 'notice' => __('privacy.export.file_notice'),
             ],
             'account' => $this->account($user),
+            'institution' => $this->institution($user),
             'profile' => $this->profile($user),
             'causes' => $this->causes($user),
             'roles' => $user->getRoleNames()->values()->all(),
+            'organizations' => $this->organizations($user),
+            'partner_application' => $this->partnerApplication($user),
             'consents' => [
                 'privacy_policy_accepted_at' => $this->date($user->privacy_consent_at),
                 'terms_accepted_at' => $this->date($user->terms_accepted_at),
@@ -147,7 +166,92 @@ class ExportPersonalData
             'bio' => $profile->bio,
             'skills' => $profile->skills ?? [],
             'visibility' => $profile->visibility->value,
+            'graduation_year' => $profile->graduation_year,
+            'graduated_at' => $this->date($profile->graduated_at),
             'updated_at' => $this->date($profile->updated_at),
+        ];
+    }
+
+    /**
+     * The institution the member belongs to (null for national administrators and partners).
+     *
+     * @return array<string, mixed>|null
+     */
+    private function institution(User $user): ?array
+    {
+        $institution = $user->institution;
+
+        if ($institution === null) {
+            return null;
+        }
+
+        return [
+            'code' => $institution->code,
+            'name' => (string) $institution->name,
+        ];
+    }
+
+    /**
+     * The partner organisations the member belongs to, with the member's role in each.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function organizations(User $user): array
+    {
+        return $user->organizations
+            ->sortBy(fn (Organization $organization): int => (int) $organization->getKey())
+            ->map(function (Organization $organization): array {
+                $membership = $organization->getRelation('pivot');
+
+                return [
+                    'name' => (string) $organization->name,
+                    'type' => $organization->type->value,
+                    'role' => $membership?->getAttribute('role'),
+                    'member_since' => $this->date($membership?->getAttribute('created_at')),
+                ];
+            })
+            ->values()
+            ->all();
+    }
+
+    /**
+     * The "Become a partner" application that created the member's partner account, if any: what the applicant sent
+     * and what became of it (the reviewer is not named; the reason is kept for a rejection).
+     *
+     * @return array<string, mixed>|null
+     */
+    private function partnerApplication(User $user): ?array
+    {
+        $application = PartnerApplication::withTrashed()
+            ->where('user_id', $user->getKey())
+            ->latest('id')
+            ->first();
+
+        if ($application === null) {
+            return null;
+        }
+
+        return [
+            'status' => $application->status->value,
+            'organization_name' => $application->organization_name,
+            'organization_type' => $application->organization_type->value,
+            'website' => $application->website,
+            'city' => $application->city,
+            'contact_name' => $application->contact_name,
+            'contact_name_ar' => $application->contact_name_ar,
+            'contact_role' => $application->contact_role,
+            'contact_email' => $application->contact_email,
+            'contact_phone' => $application->contact_phone,
+            'interests' => $application->interests->map(fn (PartnershipInterest $interest): string => $interest->value)->values()->all(),
+            'message' => $application->message,
+            'locale' => $application->locale,
+            'privacy_consent_at' => $this->date($application->privacy_consent_at),
+            'terms_accepted_at' => $this->date($application->terms_accepted_at),
+            'consent_version' => $application->consent_version,
+            'submitted_at' => $this->date($application->created_at),
+            'reviewed_at' => $this->date($application->reviewed_at),
+            'decision_note' => $application->decision_note,
+            'contact_anonymised_at' => $this->date($application->contact_anonymised_at),
         ];
     }
 

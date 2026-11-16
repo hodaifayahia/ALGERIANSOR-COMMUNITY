@@ -6,7 +6,8 @@ use Illuminate\Database\Seeder;
 
 /**
  * Model events stay enabled while seeding: slugs (spatie/laravel-sluggable) are generated in
- * `creating` listeners. The seeders switch the activity log off themselves.
+ * `creating` listeners. The seeders switch the activity log off themselves and run unrestricted
+ * (CurrentInstitution::runUnrestricted()).
  */
 class DatabaseSeeder extends Seeder
 {
@@ -17,12 +18,17 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             RolesAndPermissionsSeeder::class,
+            InstitutionSeeder::class,
             FacultySeeder::class,
             CauseSeeder::class,
         ]);
 
         if (app()->environment(DemoUserSeeder::ENVIRONMENTS)) {
-            $this->call(DemoUserSeeder::class);
+            $this->call([
+                DemoUserSeeder::class,
+                DemoInstitutionSeeder::class,
+                DemoPartnerSeeder::class,
+            ]);
         }
     }
 }

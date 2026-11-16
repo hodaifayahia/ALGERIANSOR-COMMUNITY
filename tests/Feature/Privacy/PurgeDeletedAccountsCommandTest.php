@@ -4,9 +4,12 @@ use App\Actions\Account\PurgeDeletedAccount;
 use App\Enums\Role;
 use App\Models\Cause;
 use App\Models\Faculty;
+use App\Models\Organization;
+use App\Models\PartnerApplication;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Notifications\Auth\NewTeacherAwaitingApproval;
+use App\Notifications\Partners\NewPartnerApplication;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Artisan;
@@ -93,6 +96,44 @@ it('erases the notifications other members received about the account', function
     $this->assertModelMissing($withoutReviewLink);
     $this->assertModelExists($aboutOtherMember);
     $this->assertModelExists($unrelated);
+});
+
+it('erases the partner application that created a purged partner account, with its audit entries and bell entries', function (): void {
+    $this->freezeTime();
+    config(['asr.privacy.account_purge_after_days' => 30]);
+    $admin = createUser(Role::Admin);
+    $organization = Organization::factory()->create();
+    $partner = User::factory()->partner($organization)->create(['email' => 'nadia.partner@example.com']);
+    $application = PartnerApplication::factory()->approved($organization, $partner)->create([
+        'contact_name' => 'Nadia Belkacem',
+        'contact_name_ar' => 'نادية بلقاسم',
+        'contact_email' => 'nadia.partner@example.com',
+    ]);
+    $otherApplication = PartnerApplication::factory()->approved()->create();
+    $reviewEntry = activity()->performedOn($application)->causedBy($admin)->event('approved')->log('approved');
+    $bellEntry = $admin->notifications()->create([
+        'id' => (string) Str::uuid(),
+        'type' => NewPartnerApplication::class,
+        'data' => (new NewPartnerApplication($application))->toDatabase($admin),
+    ]);
+    $bellEntryAboutOther = $admin->notifications()->create([
+        'id' => (string) Str::uuid(),
+        'type' => NewPartnerApplication::class,
+        'data' => (new NewPartnerApplication($otherApplication))->toDatabase($admin),
+    ]);
+    deleteAccountDaysAgo($partner, 31);
+
+    $this->artisan('asr:purge-deleted-accounts')->assertSuccessful();
+
+    $this->assertDatabaseMissing('users', ['id' => $partner->id]);
+    $this->assertDatabaseMissing('partner_applications', ['id' => $application->id]);
+    $this->assertDatabaseMissing('partner_applications', ['contact_email' => 'nadia.partner@example.com']);
+    $this->assertDatabaseMissing('partner_applications', ['contact_name' => 'Nadia Belkacem']);
+    $this->assertModelMissing($reviewEntry);
+    $this->assertModelMissing($bellEntry);
+    $this->assertModelExists($bellEntryAboutOther);
+    $this->assertModelExists($otherApplication);
+    $this->assertModelExists($organization);
 });
 
 it('keeps accounts that are still within the retention period', function (): void {

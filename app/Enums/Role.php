@@ -9,16 +9,21 @@ use Filament\Support\Contracts\HasLabel;
 use Filament\Support\Icons\Heroicon;
 
 /**
- * Spatie roles. Admin, Teacher and Student are primary (exactly one per user);
+ * Spatie roles. Admin, InstitutionAdmin, Teacher, Student and Partner are primary (exactly one per user);
  * MediaCell is an optional auxiliary role (held on top of a primary role).
+ *
+ * Only the Admin role is national (with `Access:AllInstitutions`, ADR-042); institution administrators are
+ * restricted to their own institution.
  */
 enum Role: string implements HasColor, HasIcon, HasLabel
 {
     use HasTranslatedLabel;
 
     case Admin = 'admin';
+    case InstitutionAdmin = 'institution_admin';
     case Teacher = 'teacher';
     case Student = 'student';
+    case Partner = 'partner';
     case MediaCell = 'media_cell';
 
     /**
@@ -28,7 +33,7 @@ enum Role: string implements HasColor, HasIcon, HasLabel
      */
     public static function primary(): array
     {
-        return [self::Admin, self::Teacher, self::Student];
+        return [self::Admin, self::InstitutionAdmin, self::Teacher, self::Student, self::Partner];
     }
 
     public function isPrimary(): bool
@@ -37,14 +42,23 @@ enum Role: string implements HasColor, HasIcon, HasLabel
     }
 
     /**
+     * Platform (admin) or institution administrator.
+     */
+    public function isAdministrator(): bool
+    {
+        return in_array($this, [self::Admin, self::InstitutionAdmin], true);
+    }
+
+    /**
      * The Filament panel id this role lands on (null for auxiliary roles).
      */
     public function panelId(): ?string
     {
         return match ($this) {
-            self::Admin => 'admin',
+            self::Admin, self::InstitutionAdmin => 'admin',
             self::Teacher => 'teacher',
             self::Student => 'student',
+            self::Partner => 'partner',
             self::MediaCell => null,
         };
     }
@@ -52,9 +66,10 @@ enum Role: string implements HasColor, HasIcon, HasLabel
     public function getColor(): string
     {
         return match ($this) {
-            self::Admin => 'primary',
+            self::Admin, self::InstitutionAdmin => 'primary',
             self::Teacher => 'success',
             self::Student => 'info',
+            self::Partner => 'accent',
             self::MediaCell => 'warning',
         };
     }
@@ -63,8 +78,10 @@ enum Role: string implements HasColor, HasIcon, HasLabel
     {
         return match ($this) {
             self::Admin => Heroicon::OutlinedShieldCheck,
+            self::InstitutionAdmin => Heroicon::OutlinedBuildingLibrary,
             self::Teacher => Heroicon::OutlinedPresentationChartBar,
             self::Student => Heroicon::OutlinedAcademicCap,
+            self::Partner => Heroicon::OutlinedBuildingOffice2,
             self::MediaCell => Heroicon::OutlinedMegaphone,
         };
     }

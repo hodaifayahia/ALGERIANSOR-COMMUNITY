@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
  * the data for good after `asr.privacy.account_purge_after_days` days; until then an administrator can
  * restore the account.
  *
- * Refused for the last active administrator, so the platform always keeps one.
+ * Refused for the last active national administrator, so the platform always keeps one.
  */
 class DeleteAccount
 {
@@ -41,7 +41,10 @@ class DeleteAccount
     }
 
     /**
-     * Whether the member is an administrator and no other active administrator exists.
+     * Whether the member is a national administrator and no other active national administrator exists (D3: the
+     * admin role holding `Access:AllInstitutions`). Counted without the institution scope on purpose: national
+     * administrators belong to no institution, so a scoped count (a national admin switched to one institution's
+     * view) would never find them. Institution administrators are not counted: they cannot replace a national one.
      */
     public function isLastActiveAdministrator(User $user): bool
     {
@@ -49,8 +52,9 @@ class DeleteAccount
             return false;
         }
 
-        return ! User::query()
+        return ! User::withoutInstitutionScope()
             ->role(Role::Admin->value)
+            ->permission('Access:AllInstitutions')
             ->active()
             ->whereKeyNot($user->getKey())
             ->exists();

@@ -1,0 +1,20 @@
+{
+    "skip_to_content": "تخطَّ إلى المحتوى الرئيسي",
+    "loading": "جارٍ التحميل…",
+    "optional": "اختياري",
+    "required": "مطلوب",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "next": "التالي",
+    "or": "أو",
+    "show_password": "إظهار كلمة المرور",
+    "hide_password": "إخفاء كلمة المرور",
+    "remove": "إزالة {item}",
+    "no_results": "لا توجد نتائج مطابقة.",
+    "search_placeholder": "ابحث…",
+    "select_placeholder": "اختر…",
+    "error_summary": "تعذّر إرسال النموذج. صحِّح الحقول المشار إليها ثم أعد المحاولة.",
+    "coming_soon": "قريبًا",
+    "new_tab": "(تُفتح في نافذة جديدة)",
+    "copyright": "© {year} {name}. جميع الحقوق محفوظة."
+}

@@ -4,8 +4,10 @@ return [
 
     'role' => [
         'admin' => 'Administrator',
+        'institution_admin' => 'Institution administrator',
         'teacher' => 'Teacher',
         'student' => 'Student',
+        'partner' => 'Partner',
         'media_cell' => 'Media & Communication Cell',
     ],
 
@@ -13,6 +15,46 @@ return [
         'student' => 'Student',
         'teacher' => 'Teacher',
         'staff' => 'Staff',
+        'alumni' => 'Alumni',
+    ],
+
+    'organization_type' => [
+        'company' => 'Company',
+        'startup' => 'Startup',
+        'association' => 'Association',
+        'ngo' => 'NGO',
+        'cooperative' => 'Cooperative',
+        'foundation' => 'Foundation',
+        'public_institution' => 'Public institution',
+        'media' => 'Media',
+        'training' => 'Training organisation',
+        'other' => 'Other',
+    ],
+
+    'partner_tier' => [
+        'strategic' => 'Strategic partner',
+        'supporting' => 'Supporting partner',
+        'media' => 'Media partner',
+    ],
+
+    'partner_application_status' => [
+        'pending' => 'Pending',
+        'approved' => 'Approved',
+        'rejected' => 'Rejected',
+    ],
+
+    'partnership_interest' => [
+        'host_volunteers' => 'Hosting volunteers',
+        'publish_opportunities' => 'Posting internship or volunteering offers',
+        'sponsor' => 'Sponsoring events or challenges',
+        'expertise' => 'Providing expertise and mentoring',
+        'media_coverage' => 'Media coverage',
+        'other' => 'Other',
+    ],
+
+    'organization_member_role' => [
+        'owner' => 'Owner',
+        'member' => 'Member',
     ],
 
     'academic_level' => [

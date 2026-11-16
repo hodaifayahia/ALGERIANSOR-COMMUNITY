@@ -7,12 +7,13 @@ use App\Models\User;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 
 /**
  * Form components shared by the onboarding wizard and the profile page: the profile photo upload and
- * the cause picker (local causes of Ghardaïa and the UN SDGs, rendered as cards in their own colours).
+ * the cause picker (local causes of the member's institution and the UN SDGs, rendered as cards in their own colours).
  *
  * Causes are loaded and synced by hand (not through `relationship()`) so the card view gets the full
  * cause data and causes deactivated by an administrator are kept instead of being silently detached.
@@ -69,11 +70,32 @@ trait InteractsWithProfileForm
     }
 
     /**
+     * The member whose profile the page edits.
+     */
+    abstract protected function getMember(): User;
+
+    /**
+     * Active shared causes (SDGs and causes shared by every institution) and the active local causes of the member's
+     * own institution (ADR-041). The scope would already do it for a member; the explicit filter keeps the choice
+     * the member's own whatever the institution view (a member without institution only sees shared causes).
+     *
      * @return Collection<int, Cause>
      */
     protected function getSelectableCauses(): Collection
     {
-        return $this->selectableCauses ??= Cause::query()->active()->ordered()->get();
+        $institutionId = $this->getMember()->institution_id;
+
+        return $this->selectableCauses ??= Cause::withoutInstitutionScope()
+            ->where(function (Builder $query) use ($institutionId): void {
+                $query->whereNull('institution_id');
+
+                if ($institutionId !== null) {
+                    $query->orWhere('institution_id', $institutionId);
+                }
+            })
+            ->active()
+            ->ordered()
+            ->get();
     }
 
     /**

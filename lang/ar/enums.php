@@ -4,8 +4,10 @@ return [
 
     'role' => [
         'admin' => 'مدير المنصة',
+        'institution_admin' => 'مدير المؤسسة الجامعية',
         'teacher' => 'أستاذ',
         'student' => 'طالب',
+        'partner' => 'شريك',
         'media_cell' => 'خلية الإعلام والاتصال',
     ],
 
@@ -13,6 +15,46 @@ return [
         'student' => 'طالب',
         'teacher' => 'أستاذ',
         'staff' => 'موظف',
+        'alumni' => 'خرّيج',
+    ],
+
+    'organization_type' => [
+        'company' => 'شركة',
+        'startup' => 'مؤسسة ناشئة',
+        'association' => 'جمعية',
+        'ngo' => 'منظمة غير حكومية',
+        'cooperative' => 'تعاونية',
+        'foundation' => 'مؤسسة خيرية',
+        'public_institution' => 'هيئة عمومية',
+        'media' => 'وسيلة إعلام',
+        'training' => 'هيئة تكوين',
+        'other' => 'أخرى',
+    ],
+
+    'partner_tier' => [
+        'strategic' => 'شريك استراتيجي',
+        'supporting' => 'شريك داعم',
+        'media' => 'شريك إعلامي',
+    ],
+
+    'partner_application_status' => [
+        'pending' => 'قيد المراجعة',
+        'approved' => 'مقبول',
+        'rejected' => 'مرفوض',
+    ],
+
+    'partnership_interest' => [
+        'host_volunteers' => 'استقبال متطوعين',
+        'publish_opportunities' => 'نشر فرص تدريب أو تطوع',
+        'sponsor' => 'رعاية فعاليات أو تحديات',
+        'expertise' => 'تقديم الخبرة والإرشاد',
+        'media_coverage' => 'التغطية الإعلامية',
+        'other' => 'أخرى',
+    ],
+
+    'organization_member_role' => [
+        'owner' => 'المسؤول عن الحساب',
+        'member' => 'عضو',
     ],
 
     'academic_level' => [

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
+use App\Actions\Fortify\RegistrationRules;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Enums\AcademicLevel;
 use App\Enums\AccountStatus;
@@ -17,15 +18,17 @@ use App\Http\Responses\VerifyEmailResponse;
 use App\Models\Cause;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\Institution;
+use App\Models\Scopes\InstitutionScope;
 use App\Models\User;
 use App\Settings\GeneralSettings;
-use App\Settings\RegistrationSettings;
 use Closure;
 use Database\Seeders\Support\SeedData;
 use Filament\Auth\Http\Responses\Contracts\LogoutResponse as PanelLogoutResponseContract;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -185,29 +188,45 @@ class FortifyServiceProvider extends ServiceProvider
     /**
      * Reference data of the registration wizard, in the current locale (translatable names fall back to Arabic).
      *
+     * Registration happens in one institution (ADR-043): `institutions` lists the active institutions that accept
+     * registrations (with their e-mail domains, so the form preselects the institution owning the typed address, and
+     * their approval switches); faculties carry their `institution` and causes theirs (null for shared causes), so the
+     * form only offers those of the chosen institution. Every query is unscoped and limited to the open institutions
+     * explicitly: the page shows the same data whoever opens it.
+     *
      * @return array<string, mixed>
      */
     protected function registrationProps(Request $request): array
     {
-        $setting = fn (string $property): mixed => RegistrationSettings::valueOrDefault($property);
+        $institutions = CreateNewUser::registrationIsOpen() ? RegistrationRules::openInstitutions() : new EloquentCollection;
+        $institutionIds = $institutions->modelKeys();
 
         return [
             'registration' => [
-                'open' => (bool) $setting('registration_open'),
-                'restrict_email_domains' => (bool) $setting('restrict_email_domains'),
-                'allowed_email_domains' => array_values(array_filter((array) $setting('allowed_email_domains'), 'is_string')),
-                'teachers_require_approval' => (bool) $setting('teachers_require_approval'),
-                'staff_require_approval' => (bool) $setting('staff_require_approval'),
+                'open' => $institutions->isNotEmpty(),
                 'max_causes' => (int) config('asr.registration.max_causes', 8),
                 'max_skills' => (int) config('asr.registration.max_skills', 10),
             ],
-            'faculties' => Faculty::query()
+            'institutions' => $institutions
+                ->map(fn (Institution $institution): array => [
+                    'value' => $institution->id,
+                    'label' => (string) $institution->name,
+                    'email_domains' => $institution->normalizedEmailDomains(),
+                    'restricted' => $institution->restrict_email_domains,
+                    'teachers_require_approval' => $institution->teachers_require_approval,
+                    'staff_require_approval' => $institution->staff_require_approval,
+                ])
+                ->values()
+                ->all(),
+            'faculties' => Faculty::withoutInstitutionScope()
+                ->whereIn('institution_id', $institutionIds)
                 ->active()
                 ->ordered()
-                ->with(['departments' => fn ($query) => $query->active()->ordered()])
+                ->with(['departments' => fn ($query) => $query->withoutGlobalScope(InstitutionScope::class)->active()->ordered()])
                 ->get()
                 ->map(fn (Faculty $faculty): array => [
                     'id' => $faculty->id,
+                    'institution' => $faculty->institution_id,
                     'name' => $faculty->name,
                     'short_name' => $faculty->short_name,
                     'departments' => $faculty->departments
@@ -216,12 +235,14 @@ class FortifyServiceProvider extends ServiceProvider
                         ->all(),
                 ])
                 ->all(),
-            'causes' => Cause::query()
+            'causes' => Cause::withoutInstitutionScope()
+                ->where(fn ($query) => $query->whereNull('institution_id')->orWhereIn('institution_id', $institutionIds))
                 ->active()
                 ->ordered()
                 ->get()
                 ->map(fn (Cause $cause): array => [
                     'id' => $cause->id,
+                    'institution' => $cause->institution_id,
                     'name' => $cause->name,
                     'short_name' => $cause->short_name,
                     'description' => $cause->description,
@@ -232,13 +253,15 @@ class FortifyServiceProvider extends ServiceProvider
             'memberTypes' => array_map(fn (MemberType $type): array => [
                 'value' => $type->value,
                 'label' => $type->getLabel(),
-            ], MemberType::cases()),
+            ], MemberType::registrable()),
             'levels' => array_map(fn (AcademicLevel $level): array => [
                 'value' => $level->value,
                 'label' => $level->getLabel(),
             ], AcademicLevel::cases()),
             'skillSuggestions' => $this->skillSuggestions(),
-            'initialMemberType' => MemberType::tryFrom((string) $request->query('type', ''))?->value,
+            'initialMemberType' => ($initial = MemberType::tryFrom((string) $request->query('type', ''))) !== null && $initial->isRegistrable()
+                ? $initial->value
+                : null,
             'legal' => [
                 'privacy_url' => route('privacy'),
                 'terms_url' => route('terms'),
@@ -248,7 +271,7 @@ class FortifyServiceProvider extends ServiceProvider
 
     protected function registrationIsOpen(): bool
     {
-        return (bool) RegistrationSettings::valueOrDefault('registration_open');
+        return CreateNewUser::registrationIsOpen();
     }
 
     /**

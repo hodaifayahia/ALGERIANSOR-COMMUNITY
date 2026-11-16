@@ -42,6 +42,21 @@ return [
         'plural' => 'سجل النشاط',
     ],
 
+    'institution' => [
+        'singular' => 'مؤسسة جامعية',
+        'plural' => 'المؤسسات الجامعية',
+    ],
+
+    'organization' => [
+        'singular' => 'جهة شريكة',
+        'plural' => 'الجهات الشريكة',
+    ],
+
+    'partner_application' => [
+        'singular' => 'طلب شراكة',
+        'plural' => 'طلبات الشراكة',
+    ],
+
     /*
     | Shared field labels of the Phase 1 models (forms, tables, validation messages).
     */
@@ -91,6 +106,40 @@ return [
         'created_at' => 'تاريخ الإنشاء',
         'updated_at' => 'تاريخ آخر تعديل',
         'deleted_at' => 'تاريخ الحذف',
+        // Phase 2: institutions, partner organisations, partner applications and alumni.
+        'institution' => 'المؤسسة الجامعية',
+        'website' => 'الموقع الإلكتروني',
+        'city' => 'المدينة',
+        'logo' => 'الشعار',
+        'email_domains' => 'نطاقات البريد الإلكتروني',
+        'restrict_email_domains' => 'حصر التسجيل في هذه النطاقات',
+        'registration_open' => 'التسجيل مفتوح',
+        'teachers_require_approval' => 'اشتراط اعتماد حسابات الأساتذة',
+        'staff_require_approval' => 'اشتراط اعتماد حسابات الموظفين',
+        'users_count' => 'عدد الأعضاء',
+        'faculties_count' => 'عدد الكليات',
+        'type' => 'النوع',
+        'tier' => 'مستوى الشراكة',
+        'social_links' => 'حسابات التواصل الاجتماعي',
+        'is_public' => 'معروضة في الموقع العام',
+        'partnership_started_at' => 'تاريخ بدء الشراكة',
+        'organization' => 'الجهة الشريكة',
+        'organization_name' => 'اسم الجهة',
+        'organization_type' => 'نوع الجهة',
+        'contact_name' => 'اسم الشخص المسؤول عن التواصل',
+        'contact_name_ar' => 'اسم الشخص المسؤول عن التواصل (بالعربية)',
+        'contact_role' => 'صفة الشخص المسؤول عن التواصل',
+        'contact_email' => 'بريد التواصل الإلكتروني',
+        'contact_phone' => 'هاتف التواصل',
+        'interests' => 'أوجه المساهمة المقترحة',
+        'message' => 'الرسالة',
+        'reviewed_by' => 'راجعه',
+        'reviewed_at' => 'تاريخ المراجعة',
+        'decision_note' => 'سبب القرار',
+        'contact_anonymised_at' => 'تاريخ إخفاء بيانات التواصل',
+        'graduation_year' => 'سنة التخرّج',
+        'graduated_at' => 'تاريخ تسجيل التخرّج',
+        'graduated_by' => 'سجّل التخرّج',
     ],
 
 ];

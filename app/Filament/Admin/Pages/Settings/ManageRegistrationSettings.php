@@ -2,20 +2,20 @@
 
 namespace App\Filament\Admin\Pages\Settings;
 
-use App\Filament\Admin\Pages\Settings\Support\EmailDomains;
+use App\Filament\Admin\Resources\Institutions\InstitutionResource;
 use App\Settings\RegistrationSettings;
 use BackedEnum;
-use Closure;
-use Filament\Forms\Components\TagsInput;
+use Filament\Actions\Action;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
 /**
- * Sign-up rules: registration open or closed, the e-mail domain whitelist (stored lowercase, exact match,
- * see RegistrationSettings::allowsEmail()) and which member types wait for an administrator's approval.
+ * Platform-wide sign-up switch. The registration rules (e-mail domains, domain restriction, open/closed
+ * registrations, approval of teachers and staff) belong to each institution since Phase 2 (ADR-043): a second
+ * section explains it and links to the institutions resource for those who may open it.
  */
 class ManageRegistrationSettings extends AsrSettingsPage
 {
@@ -41,60 +41,26 @@ class ManageRegistrationSettings extends AsrSettingsPage
                 ->key('access', isInheritable: false)
                 ->columnSpanFull()
                 ->schema([
-                    $this->toggle('registration_open'),
+                    Toggle::make('registration_open')
+                        ->label(__('settings.registration.fields.registration_open.label'))
+                        ->helperText(__('settings.registration.fields.registration_open.helper')),
                 ]),
 
-            Section::make(__('settings.registration.sections.domains.heading'))
-                ->description(__('settings.registration.sections.domains.description'))
-                ->icon(Heroicon::OutlinedAtSymbol)
-                ->key('domains', isInheritable: false)
+            Section::make(__('settings.registration.sections.institutions.heading'))
+                ->description(__('settings.registration.sections.institutions.description'))
+                ->icon(Heroicon::OutlinedBuildingLibrary)
+                ->key('institutions', isInheritable: false)
                 ->columnSpanFull()
                 ->schema([
-                    $this->toggle('restrict_email_domains')->live(),
-                    TagsInput::make('allowed_email_domains')
-                        ->label(__('settings.registration.fields.allowed_email_domains.label'))
-                        ->helperText(__('settings.registration.fields.allowed_email_domains.helper'))
-                        ->placeholder(__('settings.registration.fields.allowed_email_domains.placeholder'))
-                        ->splitKeys(['Tab', ',', ' '])
-                        ->trim()
-                        ->required(fn (Get $get): bool => (bool) $get('restrict_email_domains'))
-                        ->validationMessages([
-                            'required' => __('settings.registration.validation.domains_required'),
-                        ])
-                        ->nestedRecursiveRules([
-                            'string',
-                            'max:253',
-                            static fn (): Closure => static function (string $attribute, mixed $value, Closure $fail): void {
-                                if (is_string($value) && EmailDomains::isValid($value)) {
-                                    return;
-                                }
-
-                                $fail(__('settings.registration.validation.domain', [
-                                    'domain' => is_scalar($value) ? (string) $value : '',
-                                ]));
-                            },
-                        ])
-                        ->extraInputAttributes(['dir' => 'ltr'])
-                        ->dehydrateStateUsing(static fn (mixed $state): array => EmailDomains::normalizeList(is_array($state) ? $state : [])),
-                ]),
-
-            Section::make(__('settings.registration.sections.approval.heading'))
-                ->description(__('settings.registration.sections.approval.description'))
-                ->icon(Heroicon::OutlinedShieldCheck)
-                ->key('approval', isInheritable: false)
-                ->columnSpanFull()
-                ->columns(['default' => 1, 'md' => 2])
-                ->schema([
-                    $this->toggle('teachers_require_approval'),
-                    $this->toggle('staff_require_approval'),
+                    Actions::make([
+                        Action::make('manageInstitutions')
+                            ->label(__('settings.registration.actions.manage_institutions'))
+                            ->icon(Heroicon::OutlinedAdjustmentsHorizontal)
+                            ->color('gray')
+                            ->url(fn (): string => InstitutionResource::getUrl())
+                            ->visible(fn (): bool => InstitutionResource::canViewAny()),
+                    ]),
                 ]),
         ]);
-    }
-
-    protected function toggle(string $property): Toggle
-    {
-        return Toggle::make($property)
-            ->label(__("settings.registration.fields.{$property}.label"))
-            ->helperText(__("settings.registration.fields.{$property}.helper"));
     }
 }

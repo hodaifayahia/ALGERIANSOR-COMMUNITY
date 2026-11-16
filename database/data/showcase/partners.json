@@ -1,0 +1,259 @@
+{
+  "_meta": {
+    "dataset": "partners",
+    "demo": true,
+    "environments": ["local", "demo"],
+    "fictional": true,
+    "notes": "DEMO partner organisations for the homepage logo marquee, the /partners directory and /for-partners. Seeded only in local/demo environments. Every organisation is invented: no website, phone, e-mail, address or logo. The public site renders a monogram badge (monogram letters on the color background, white text) instead of a logo. Names were chosen to be descriptive and unlikely to collide with real bodies, but they were not checked against company or association registers, which is one more reason never to seed them in production. Arabic is the source text.",
+    "conventions": {
+      "type": "association | company | cooperative | media | training | public_body",
+      "tier": "strategic | partner | supporter (display tier for the marquee and directory ordering)",
+      "since_days_ago": "integer days before the seeding day when the partnership started",
+      "monogram": "2 Latin capital letters for the badge",
+      "color": "badge background from the brand palette in docs/architecture/phase-1-contract.md section 6; only 600-800 shades (and ink/sand 700) are used so white monogram text keeps at least 3:1 contrast (large text, WCAG 2.2 AA). The token is given in color_token."
+    },
+    "cross_references": "agreements.json (partner), testimonials.json (organization) and initiatives.json (organizer names) reference these slugs/names."
+  },
+  "items": [
+    {
+      "slug": "friends-of-the-foggara",
+      "name": {
+        "ar": "جمعية أصدقاء الفقارة للتراث المائي",
+        "fr": "Association des amis de la foggara",
+        "en": "Friends of the Foggara Association"
+      },
+      "short_name": {
+        "ar": "أصدقاء الفقارة",
+        "fr": "Amis de la foggara",
+        "en": "Foggara Friends"
+      },
+      "type": "association",
+      "tier": "strategic",
+      "description": {
+        "ar": "جمعية محلية تُعنى بصون نظام تقسيم مياه السيول التقليدي وتوثيقه ونقل معارفه إلى الأجيال الجديدة. تشارك في تأطير الخرجات الميدانية للطلبة وتفتح لهم أبواب البساتين والسواقي.",
+        "fr": "Association locale dédiée à la sauvegarde, à la documentation et à la transmission du système traditionnel de partage des eaux de crue. Elle encadre les sorties de terrain des étudiants et leur ouvre jardins et canaux.",
+        "en": "A local association devoted to safeguarding, documenting and passing on the traditional flood-water sharing system. It co-supervises students' field trips and opens gardens and channels to them."
+      },
+      "since_days_ago": 900,
+      "monogram": "AF",
+      "color": "#0E7C86",
+      "color_token": "primary-600"
+    },
+    {
+      "slug": "nakhla-solidarity-foundation",
+      "name": {
+        "ar": "مؤسسة نخلة للتضامن الاجتماعي",
+        "fr": "Fondation Nakhla pour la solidarité",
+        "en": "Nakhla Solidarity Foundation"
+      },
+      "short_name": {
+        "ar": "مؤسسة نخلة",
+        "fr": "Fondation Nakhla",
+        "en": "Nakhla Foundation"
+      },
+      "type": "association",
+      "tier": "strategic",
+      "description": {
+        "ar": "مؤسسة خيرية تعمل على مرافقة الأسر المحتاجة بكرامة، من خلال المساعدات العينية والدعم المدرسي ومشاريع الإدماج. تتعاون مع الطلبة المتطوعين في حملات التضامن الموسمية.",
+        "fr": "Fondation caritative qui accompagne dignement les familles dans le besoin par des aides en nature, du soutien scolaire et des projets d'insertion. Elle s'appuie sur les étudiants bénévoles lors des campagnes de solidarité.",
+        "en": "A charitable foundation that supports families in need with dignity through in-kind aid, tutoring and inclusion projects. It works with student volunteers on its solidarity campaigns."
+      },
+      "since_days_ago": 760,
+      "monogram": "FN",
+      "color": "#1F6F4A",
+      "color_token": "secondary-700"
+    },
+    {
+      "slug": "oasis-sun-renewables",
+      "name": {
+        "ar": "شمس الواحة للطاقات المتجددة",
+        "fr": "Soleil de l'oasis – énergies renouvelables",
+        "en": "Oasis Sun Renewables"
+      },
+      "short_name": {
+        "ar": "شمس الواحة",
+        "fr": "Soleil de l'oasis",
+        "en": "Oasis Sun"
+      },
+      "type": "company",
+      "tier": "strategic",
+      "description": {
+        "ar": "شركة ناشئة متخصصة في تركيب منظومات الطاقة الشمسية للمنازل والمزارع والمؤسسات التربوية. تستقبل الطلبة في تربصات ميدانية وترافق مشاريعهم في الطاقة النظيفة.",
+        "fr": "Jeune entreprise spécialisée dans l'installation de systèmes solaires pour les maisons, les exploitations agricoles et les établissements scolaires. Elle accueille des stagiaires et accompagne les projets étudiants en énergie propre.",
+        "en": "A young company specialising in solar installations for homes, farms and schools. It hosts student interns and supports student clean-energy projects."
+      },
+      "since_days_ago": 610,
+      "monogram": "SO",
+      "color": "#AB710E",
+      "color_token": "accent-600"
+    },
+    {
+      "slug": "inara-training-centre",
+      "name": {
+        "ar": "مركز إنارة للتكوين والاستشارة",
+        "fr": "Centre Inara de formation et de conseil",
+        "en": "Inara Training and Consulting Centre"
+      },
+      "short_name": {
+        "ar": "مركز إنارة",
+        "fr": "Centre Inara",
+        "en": "Inara Centre"
+      },
+      "type": "training",
+      "tier": "partner",
+      "description": {
+        "ar": "مركز تكوين يقدّم دورات في المهارات الحياتية والمهنية وريادة الأعمال. يؤطّر ورشات لفائدة الطلبة المتطوعين ويرافق حاملي المشاريع في خطواتهم الأولى.",
+        "fr": "Centre de formation proposant des cours en compétences de vie, compétences professionnelles et entrepreneuriat. Il anime des ateliers pour les étudiants bénévoles et accompagne les porteurs de projets dans leurs premiers pas.",
+        "en": "A training centre offering courses in life skills, professional skills and entrepreneurship. It runs workshops for student volunteers and supports project founders in their first steps."
+      },
+      "since_days_ago": 380,
+      "monogram": "CI",
+      "color": "#03666F",
+      "color_token": "primary-700"
+    },
+    {
+      "slug": "ksar-hands-cooperative",
+      "name": {
+        "ar": "تعاونية أنامل القصر للحرف التقليدية",
+        "fr": "Coopérative Mains du ksar",
+        "en": "Ksar Hands Crafts Cooperative"
+      },
+      "short_name": {
+        "ar": "أنامل القصر",
+        "fr": "Mains du ksar",
+        "en": "Ksar Hands"
+      },
+      "type": "cooperative",
+      "tier": "partner",
+      "description": {
+        "ar": "تعاونية نسوية تجمع حرفيات النسيج والزربية والفخار في القصور، وتعمل على تثمين المنتوج التقليدي وتحسين دخل المنخرطات. تتعاون مع طلبة العلوم التجارية في التسويق الرقمي.",
+        "fr": "Coopérative de femmes réunissant des artisanes du tissage, du tapis et de la poterie des ksour, qui valorise l'artisanat traditionnel et améliore le revenu de ses membres. Elle travaille avec des étudiants en sciences commerciales sur la vente en ligne.",
+        "en": "A women's cooperative bringing together weavers, rug makers and potters from the ksour to add value to traditional crafts and improve members' income. It works with commercial-sciences students on online sales."
+      },
+      "since_days_ago": 520,
+      "monogram": "MK",
+      "color": "#8C5A01",
+      "color_token": "accent-700"
+    },
+    {
+      "slug": "dune-guardians-association",
+      "name": {
+        "ar": "جمعية حماة الكثبان للبيئة",
+        "fr": "Association des gardiens des dunes",
+        "en": "Dune Guardians Association"
+      },
+      "short_name": {
+        "ar": "حماة الكثبان",
+        "fr": "Gardiens des dunes",
+        "en": "Dune Guardians"
+      },
+      "type": "association",
+      "tier": "partner",
+      "description": {
+        "ar": "جمعية بيئية شبابية تنشط في مكافحة زحف الرمال وغرس مصدّات الرياح والتوعية بالإدارة المستدامة للأراضي. تفتح حملاتها الميدانية للطلبة طوال السنة.",
+        "fr": "Association environnementale de jeunes engagée contre l'ensablement, pour la plantation de brise-vent et la sensibilisation à la gestion durable des terres. Ses campagnes de terrain sont ouvertes aux étudiants toute l'année.",
+        "en": "A youth environmental association working against sand encroachment, planting windbreaks and promoting sustainable land management. Its field campaigns are open to students all year round."
+      },
+      "since_days_ago": 420,
+      "monogram": "GD",
+      "color": "#2D875C",
+      "color_token": "secondary-600"
+    },
+    {
+      "slug": "pixel-wadi-digital",
+      "name": {
+        "ar": "وادي بيكسل للحلول الرقمية",
+        "fr": "Pixel Wadi – solutions numériques",
+        "en": "Pixel Wadi Digital"
+      },
+      "short_name": {
+        "ar": "وادي بيكسل",
+        "fr": "Pixel Wadi",
+        "en": "Pixel Wadi"
+      },
+      "type": "company",
+      "tier": "partner",
+      "description": {
+        "ar": "شركة صغيرة لتطوير التطبيقات والمواقع، يقودها خرّيجون شباب. تقدّم موجّهين للهاكاثونات الطلابية وتستقبل متربصين في البرمجة والتصميم.",
+        "fr": "Petite entreprise de développement d'applications et de sites web fondée par de jeunes diplômés. Elle fournit des mentors aux hackathons étudiants et accueille des stagiaires en développement et en design.",
+        "en": "A small app and web development company run by young graduates. It provides mentors for student hackathons and takes on interns in development and design."
+      },
+      "since_days_ago": 300,
+      "monogram": "PW",
+      "color": "#3A4553",
+      "color_token": "ink-700"
+    },
+    {
+      "slug": "palm-grove-gardens-cooperative",
+      "name": {
+        "ar": "تعاونية بساتين الغابة الفلاحية",
+        "fr": "Coopérative agricole des jardins de la palmeraie",
+        "en": "Palm Grove Gardens Farming Cooperative"
+      },
+      "short_name": {
+        "ar": "بساتين الغابة",
+        "fr": "Jardins de la palmeraie",
+        "en": "Palm Grove Gardens"
+      },
+      "type": "cooperative",
+      "tier": "supporter",
+      "description": {
+        "ar": "تعاونية تجمع فلاحين صغارًا من بساتين النخيل، تتقاسم المعدّات وتنظّم تسويق التمور. تستقبل الطلبة في حملات الغرس والتنظيف وتجريب حلول الري الموفّر للماء.",
+        "fr": "Coopérative de petits agriculteurs de la palmeraie qui partagent leur matériel et organisent la vente des dattes. Elle accueille les étudiants pour les plantations, les nettoyages et l'essai de solutions d'irrigation économe.",
+        "en": "A cooperative of smallholders from the palm groves who share equipment and organise date sales. It welcomes students for planting and clean-up campaigns and for trials of water-saving irrigation."
+      },
+      "since_days_ago": 210,
+      "monogram": "JP",
+      "color": "#025158",
+      "color_token": "primary-800"
+    },
+    {
+      "slug": "oases-wave-radio",
+      "name": {
+        "ar": "موجة الواحات – إذاعة رقمية",
+        "fr": "Onde des oasis – radio web",
+        "en": "Oases Wave web radio"
+      },
+      "short_name": {
+        "ar": "موجة الواحات",
+        "fr": "Onde des oasis",
+        "en": "Oases Wave"
+      },
+      "type": "media",
+      "tier": "supporter",
+      "description": {
+        "ar": "إذاعة رقمية مستقلة تهتم بأخبار الجنوب وثقافته وشبابه. تخصّص فقرة دورية للمبادرات الطلابية وتدرّب طلبة الإعلام على العمل الإذاعي.",
+        "fr": "Radio web indépendante consacrée à l'actualité, à la culture et à la jeunesse du Sud. Elle consacre une rubrique régulière aux initiatives étudiantes et forme des étudiants en communication au travail radiophonique.",
+        "en": "An independent web radio covering the news, culture and youth of the South. It runs a regular slot on student initiatives and trains communication students in radio work."
+      },
+      "since_days_ago": 150,
+      "monogram": "OO",
+      "color": "#6D4500",
+      "color_token": "accent-800"
+    },
+    {
+      "slug": "palm-district-youth-house",
+      "name": {
+        "ar": "دار الشباب حي النخيل",
+        "fr": "Maison de jeunes du quartier des Palmiers",
+        "en": "Palm District Youth House"
+      },
+      "short_name": {
+        "ar": "دار الشباب",
+        "fr": "Maison de jeunes",
+        "en": "Youth House"
+      },
+      "type": "public_body",
+      "tier": "supporter",
+      "description": {
+        "ar": "فضاء شبابي عمومي يضع قاعاته في خدمة المبادرات الطلابية، من حصص الدعم المدرسي إلى الورشات الثقافية والعيادة القانونية المتنقلة.",
+        "fr": "Espace public pour les jeunes qui met ses salles à la disposition des initiatives étudiantes, des cours de soutien aux ateliers culturels et à la clinique juridique mobile.",
+        "en": "A public youth venue that opens its rooms to student initiatives, from tutoring sessions to cultural workshops and the mobile legal clinic."
+      },
+      "since_days_ago": 90,
+      "monogram": "MJ",
+      "color": "#47433D",
+      "color_token": "sand-700"
+    }
+  ]
+}

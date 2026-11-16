@@ -410,7 +410,8 @@ binding; Export binding; the `asr-eloquent` provider; the listeners above.
   `canAccessPanel()` arms: `admin` ⇐ `isAdmin()` or (`isInstitutionAdmin()` and `institution_id !== null`) or (media cell with
   `Access:AdminPanel`); `teacher`, `student` unchanged; **`partner` ⇐ `isPartner() && hasActiveOrganization()`**; default false.
   `canBeImpersonated()` → `! $this->isAdministrator() && $this->isActive()`. `needsOnboarding()` unchanged (teacher/student only).
-  Invitation helpers (D12): `invitationHash(): string` = `hash_hmac('sha256', $this->getKey().'|'.$this->getAuthPassword(), (string) config('app.key'))`;
+  Invitation helpers (D12): `invitationHash(): string` = `hash_hmac('sha256', $this->getKey().'|'.Str::lower($this->email).'|'.$this->getAuthPassword(), (string) config('app.key'))`
+  (amended by the review fixes, see `docs/decisions.md` "Phase 2 review fixes": an e-mail correction also invalidates outstanding links);
   `rotateUnusablePassword(): void` (`forceFill(['password' => Str::password(32)])->save()`; the `hashed` cast hashes it).
 
 ### 4.4 Factories (Core) — `database/factories`
@@ -544,7 +545,8 @@ roles, access messages `access.no_institution`, `access.organization_inactive`, 
   (`vendor/filament/filament/src/Panel/Concerns/HasRenderHooks.php`); the view renders nothing for users without `Access:AllInstitutions`.
 - Rate limiters (Core, `AppServiceProvider`): `RateLimiter::for('partner-application', fn (Request $r) => Limit::perHour(config('asr.partners.request_limit_per_hour'))->by('partner-application|'.$r->ip()))`
   (loose abuse limit on every request); the per-success limits (D16) are counted by T5's controller with `RateLimiter::tooManyAttempts()`/`hit()`
-  on keys `partner-application-ip|<ip>` (decay 3600 s) and `partner-application-email|<sha256(lower-cased e-mail)>` (decay 86400 s).
+  on keys `partner-application-ip|<hmac-sha256(ip, app.key)>` (decay 3600 s; amended by the review fixes: the cache never holds the IP in
+  clear) and `partner-application-email|<sha256(lower-cased e-mail)>` (decay 86400 s).
 - Routes added to `routes/web.php` by Core (controllers stubbed by Core, implemented by the named track); every public route also gets
   `institution.public`, and Core adds it to the existing `home` and legal routes:
 
@@ -675,7 +677,8 @@ Make every existing admin resource, widget, export and support class institution
     `URL::temporarySignedRoute('invitation.accept', now()->addDays(config('asr.partners.invitation_expires_days')), ['user' => $user->uuid, 'h' => $user->invitationHash()])`.
   - **Reject** (reason required) → `App\Actions\Partners\RejectPartnerApplication::handle(PartnerApplication, string $reason, User $reviewer): void`
     (status rejected, decision_note, reviewer, activity `rejected`, `PartnerApplicationRejected` mail with the reason).
-  - **Resend invitation** (approved applications whose user has `last_login_at` null): `rotateUnusablePassword()` (kills every older link),
+  - **Resend invitation** (approved applications whose user has `last_login_at` null and has not accepted an invitation yet — amended by the
+    review fixes): `rotateUnusablePassword()` (kills every older link),
     new link, same notification, activity `invitation_sent`.
 - `AcceptInvitationController` (single use, D12): signed + guest; the bound user must be active, a partner, not trashed, `last_login_at`
   null, and `hash_equals($user->invitationHash(), (string) $request->query('h'))`; otherwise `abort(403, __('asr.access.invitation_invalid'))`

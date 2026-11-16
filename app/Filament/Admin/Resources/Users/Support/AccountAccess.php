@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\Users\Support;
 
 use App\Enums\Role;
 use App\Models\User;
+use App\Support\Institutions\CurrentInstitution;
 
 /**
  * Applies the access settings of the user form: exactly one primary role, the optional media-cell role
@@ -11,24 +12,68 @@ use App\Models\User;
  * are kept. Changes are written to the audit trail as one `access_updated` entry, because role and
  * verification changes are not covered by the model's own activity log.
  *
- * Only administrators grant or remove the admin role (spec §3 and §5.12): a member who was given
- * Create:User or Update:User in the role editor can manage accounts, but cannot make anyone an
- * administrator or demote one. The form offers the same rule (UserForm), and it is enforced again here.
+ * Server-side role rules (contract §5.3, D3, D23), whatever the form sent:
+ * - the actor must be allowed to manage the member's account (User::canManageAccountOf());
+ * - only national administrators grant or remove the `admin` and `institution_admin` roles and the auxiliary
+ *   `media_cell` role: for anyone else the media-cell membership is kept as it is;
+ * - the `partner` role is only given by the approval of a partner application, and a partner account keeps it;
+ * - national administrators have no institution (D17): granting the `admin` role removes the member's institution.
+ *
+ * The form offers the same rules (UserForm).
  */
 class AccountAccess
 {
     public const string EVENT = 'access_updated';
 
-    public static function canManageAdminRole(?User $actor): bool
+    /**
+     * Roles only national administrators grant or remove.
+     *
+     * @var list<Role>
+     */
+    public const array ADMINISTRATOR_ROLES = [Role::Admin, Role::InstitutionAdmin];
+
+    /**
+     * Whether the actor may grant or remove the administrator roles and the media cell: national administrators only.
+     */
+    public static function canManageAdministratorRoles(?User $actor): bool
     {
-        return $actor?->isAdmin() ?? false;
+        return $actor?->canAccessAllInstitutions() ?? false;
+    }
+
+    /**
+     * Primary roles the actor may give in the user form: national administrators give every primary role except
+     * `partner`; everyone else gives teacher and student.
+     *
+     * @return list<Role>
+     */
+    public static function assignableRoles(?User $actor): array
+    {
+        $roles = static::canManageAdministratorRoles($actor)
+            ? [Role::Admin, Role::InstitutionAdmin, Role::Teacher, Role::Student]
+            : [Role::Teacher, Role::Student];
+
+        return array_values(array_filter(Role::primary(), fn (Role $role): bool => in_array($role, $roles, true)));
     }
 
     public function apply(User $member, Role $primaryRole, bool $isMediaCell, bool $isEmailVerified, ?User $actor = null): void
     {
-        $changesAdminRole = ($primaryRole === Role::Admin) !== $member->isAdmin();
+        $isNational = static::canManageAdministratorRoles($actor);
 
-        abort_if($changesAdminRole && ! static::canManageAdminRole($actor), 403);
+        abort_if($actor !== null && ! $actor->canManageAccountOf($member), 403);
+
+        foreach (self::ADMINISTRATOR_ROLES as $role) {
+            abort_if(($primaryRole === $role) !== $member->hasRole($role) && ! $isNational, 403);
+        }
+
+        abort_if(($primaryRole === Role::Partner) !== $member->isPartner(), 403);
+
+        if (! $isNational) {
+            $isMediaCell = $member->isMediaCell();
+        }
+
+        if ($primaryRole === Role::Admin && $member->institution_id !== null) {
+            CurrentInstitution::instance()->runUnrestricted(fn (): bool => $member->update(['institution_id' => null]));
+        }
 
         $previousRoles = $this->roleNames($member);
         $wasEmailVerified = $member->hasVerifiedEmail();

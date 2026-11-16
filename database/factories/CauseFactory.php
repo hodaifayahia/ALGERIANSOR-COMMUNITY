@@ -3,10 +3,11 @@
 namespace Database\Factories;
 
 use App\Models\Cause;
+use App\Models\Institution;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * Default state: a local (non-SDG) cause.
+ * Default state: a non-SDG cause shared by every institution (no institution).
  *
  * @extends Factory<Cause>
  */
@@ -29,6 +30,7 @@ class CauseFactory extends Factory
         $suffix = fake()->unique()->numberBetween(1, 99_999);
 
         return [
+            'institution_id' => null,
             'slug' => null,
             'sdg_number' => null,
             'name' => [
@@ -57,6 +59,16 @@ class CauseFactory extends Factory
             'sdg_number' => $number,
             'slug' => 'sdg-'.$number,
             'sort_order' => $number,
+        ]);
+    }
+
+    /**
+     * A local cause of the institution (the default is shared by every institution).
+     */
+    public function forInstitution(Institution $institution): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'institution_id' => $institution->getKey(),
         ]);
     }
 

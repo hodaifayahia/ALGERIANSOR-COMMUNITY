@@ -4,16 +4,18 @@ namespace Database\Seeders;
 
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\Institution;
+use App\Support\Institutions\CurrentInstitution;
 use Database\Seeders\Support\SeedData;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Spatie\Activitylog\Support\ActivityLogStatus;
 
 /**
- * Faculties and departments of the University of Ghardaïa (database/data/faculties.json).
+ * Faculties and departments of the University of Ghardaïa, the primary institution (database/data/faculties.json).
  *
- * Idempotent: faculties are matched by code, departments by their derived code `<FACULTY>-<NN>`
- * (position in the dataset). Slugs are generated once (from the French name) and never change.
+ * Idempotent: faculties are matched by (institution, code), departments by (institution, derived code
+ * `<FACULTY>-<NN>`, position in the dataset). Slugs are generated once (from the French name) and never change.
  */
 class FacultySeeder extends Seeder
 {
@@ -39,10 +41,14 @@ class FacultySeeder extends Seeder
         $activityLog->disable();
 
         try {
-            DB::transaction(function () use ($dataset): void {
-                foreach (SeedData::list($dataset['faculties'] ?? null) as $position => $facultyData) {
-                    $this->seedFaculty($facultyData, $position + 1);
-                }
+            CurrentInstitution::instance()->runUnrestricted(function () use ($dataset): void {
+                $institutionId = Institution::primaryId();
+
+                DB::transaction(function () use ($dataset, $institutionId): void {
+                    foreach (SeedData::list($dataset['faculties'] ?? null) as $position => $facultyData) {
+                        $this->seedFaculty($facultyData, $position + 1, $institutionId);
+                    }
+                });
             });
         } finally {
             if ($wasLogging) {
@@ -54,7 +60,7 @@ class FacultySeeder extends Seeder
     /**
      * @param  array<string, mixed>  $data
      */
-    protected function seedFaculty(array $data, int $sortOrder): void
+    protected function seedFaculty(array $data, int $sortOrder, int $institutionId): void
     {
         $code = strtoupper(trim((string) ($data['code'] ?? '')));
         $name = SeedData::translations($data['name'] ?? null);
@@ -63,7 +69,7 @@ class FacultySeeder extends Seeder
             return;
         }
 
-        $faculty = Faculty::query()->firstOrNew(['code' => $code]);
+        $faculty = Faculty::query()->firstOrNew(['institution_id' => $institutionId, 'code' => $code]);
         SeedData::fillTranslations($faculty, 'name', $name);
         SeedData::fillTranslations(
             $faculty,
@@ -86,7 +92,7 @@ class FacultySeeder extends Seeder
             $departmentCode = strtoupper(trim((string) ($departmentData['code'] ?? '')))
                 ?: sprintf('%s-%02d', $code, $position + 1);
 
-            $department = Department::query()->firstOrNew(['code' => $departmentCode]);
+            $department = Department::query()->firstOrNew(['institution_id' => $institutionId, 'code' => $departmentCode]);
             SeedData::fillTranslations($department, 'name', $departmentName);
             $department->fill([
                 'faculty_id' => $faculty->getKey(),

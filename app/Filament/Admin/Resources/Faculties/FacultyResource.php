@@ -23,8 +23,9 @@ use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
 /**
- * Faculties of the University of Ghardaïa with their departments. Translatable names (Arabic required).
- * A faculty that still has departments or members cannot be deleted (FacultyPolicy).
+ * Faculties of the institutions with their departments. Translatable names (Arabic required).
+ * A faculty that still has departments or members cannot be deleted (FacultyPolicy) nor change institution.
+ * Institution-scoped (ADR-041): faculties of another institution answer 404.
  */
 class FacultyResource extends Resource
 {
@@ -98,6 +99,6 @@ class FacultyResource extends Resource
      */
     public static function getRecordRouteBindingEloquentQuery(): Builder
     {
-        return parent::getRecordRouteBindingEloquentQuery()->withCount(['departments', 'profiles']);
+        return parent::getRecordRouteBindingEloquentQuery()->with('institution')->withCount(['departments', 'profiles']);
     }
 }

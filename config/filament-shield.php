@@ -192,6 +192,9 @@ return [
             'App\\Filament\\Admin\\Resources\\Departments\\DepartmentResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'deleteAny'],
             'App\\Filament\\Admin\\Resources\\Causes\\CauseResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'deleteAny'],
             'App\\Filament\\Admin\\Resources\\Activities\\ActivityResource' => ['viewAny', 'view'],
+            'App\\Filament\\Admin\\Resources\\Institutions\\InstitutionResource' => ['viewAny', 'view', 'create', 'update', 'delete'],
+            'App\\Filament\\Admin\\Resources\\Organizations\\OrganizationResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\PartnerApplications\\PartnerApplicationResource' => ['viewAny', 'view', 'update', 'delete', 'restore', 'forceDelete'],
         ],
         'exclude' => [
             //
@@ -216,6 +219,8 @@ return [
             'App\\Filament\\Admin\\Pages\\Dashboard',
             'App\\Filament\\Teacher\\Pages\\Dashboard',
             'App\\Filament\\Student\\Pages\\Dashboard',
+            'App\\Filament\\Partner\\Pages\\Dashboard',
+            'App\\Filament\\Partner\\Pages\\OrganizationProfile',
             'App\\Filament\\Shared\\Pages\\Security',
             'App\\Filament\\Shared\\Pages\\Privacy',
             'App\\Filament\\Shared\\Pages\\Onboarding',
@@ -247,6 +252,11 @@ return [
             'App\\Filament\\Admin\\Widgets\\RegistrationsChart',
             'App\\Filament\\Admin\\Widgets\\MembersByFacultyChart',
             'App\\Filament\\Admin\\Widgets\\WelcomeCard',
+            'App\\Filament\\Admin\\Widgets\\InstitutionsOverview',
+            'App\\Filament\\Admin\\Widgets\\PendingPartnerApplications',
+            'App\\Filament\\Partner\\Widgets\\PartnerWelcome',
+            'App\\Filament\\Partner\\Widgets\\OrganizationCompleteness',
+            'App\\Filament\\Student\\Widgets\\AlumniCard',
         ],
     ],
 
@@ -263,7 +273,10 @@ return [
     'custom_permissions' => [
         'Approve:User' => 'Approve users',
         'Impersonate:User' => 'Impersonate users',
+        'Graduate:User' => 'Graduate students (alumni)',
         'Access:AdminPanel' => 'Access the admin panel',
+        'Access:AllInstitutions' => 'Every institution (national scope)',
+        'Approve:PartnerApplication' => 'Approve or reject partner applications',
     ],
 
     /*
@@ -271,7 +284,7 @@ return [
     | Entity Discovery
     |--------------------------------------------------------------------------
     |
-    | ASR has three panels (admin, teacher, student): discover entities in all of them.
+    | ASR has four panels (admin, teacher, student, partner): discover entities in all of them.
     |
     */
 

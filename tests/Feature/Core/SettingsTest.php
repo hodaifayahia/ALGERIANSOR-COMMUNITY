@@ -79,22 +79,11 @@ test('feature toggles are all on and unknown features are off', function (): voi
         ->and($features->enabled('teleportation'))->toBeFalse();
 });
 
-test('registration settings accept every domain until domains are restricted', function (): void {
+test('registration settings keep only the platform-wide switch (ADR-043)', function (): void {
     $registration = app(RegistrationSettings::class);
 
     expect($registration->registration_open)->toBeTrue()
-        ->and($registration->teachers_require_approval)->toBeTrue()
-        ->and($registration->staff_require_approval)->toBeFalse()
-        ->and($registration->allowed_email_domains)->toContain('univ-ghardaia.dz')
-        ->and($registration->allowsEmail('someone@gmail.com'))->toBeTrue();
-
-    $registration->restrict_email_domains = true;
-
-    expect($registration->allowsEmail('youcef.bahmed@univ-ghardaia.dz'))->toBeTrue()
-        ->and($registration->allowsEmail('Youcef.Bahmed@UNIV-GHARDAIA.DZ'))->toBeTrue()
-        ->and($registration->allowsEmail('someone@gmail.com'))->toBeFalse()
-        ->and($registration->allowsEmail('someone@fake.univ-ghardaia.dz'))->toBeFalse()
-        ->and($registration->allowsEmail('not-an-email'))->toBeFalse();
+        ->and($registration->toArray())->toBe(['registration_open' => true]);
 });
 
 test('saved settings are read back', function (): void {

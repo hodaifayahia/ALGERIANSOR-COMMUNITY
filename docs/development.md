@@ -44,9 +44,10 @@ Edit files from Windows through `\\wsl.localhost\Ubuntu\home\houdaifa\app\...`. 
 | `npm run build` | Production build of the client and the SSR bundle (`bootstrap/ssr`); `build:client` and `build:ssr` build one side. |
 | `php artisan inertia:start-ssr` | Starts the SSR service after a build; without it pages fall back to client rendering. |
 | `bash scripts/smoke-test.sh` | After `npm run build` and `migrate --seed`: starts `php artisan serve` and the SSR service, checks the server-rendered public pages, the language switch and the sign-in of the demo accounts with curl, then stops both servers. |
-| `php artisan migrate --seed` | Creates the schema, reference data (roles, faculties, causes) and, only when `APP_ENV` is `local` (or `testing`), the demo members: staging, demo or preview servers never receive the shared-password accounts. |
+| `php artisan migrate --seed` | Creates the schema, reference data (roles, the primary institution, faculties, causes) and, only when `APP_ENV` is `local`, `testing` or `demo` (`DemoUserSeeder::ENVIRONMENTS`), the demo content: members of the primary institution (alumni included), the second demo institution, the showcase partner organisations (never public), a partner account and fictional partner applications. Staging or preview servers never receive the shared-password accounts. |
 | `php artisan asr:permissions-matrix` | Regenerates `docs/permissions.md` from `config/asr-permissions.php` (`--check` fails when it is stale; CI runs it). |
 | `php artisan asr:purge-deleted-accounts` | Erases accounts deleted more than `ASR_ACCOUNT_PURGE_AFTER_DAYS` days ago (scheduled). |
+| `php artisan asr:purge-partner-applications` | Retention of partner applications (ADR-044, daily at 03:30): erases withdrawn and rejected applications after their periods, expires unreviewed ones, anonymises the contact details of approved ones. |
 
 Never run `config:cache`, `route:cache`, `optimize` or `filament:optimize` in development, and never `migrate:fresh` on
 someone else's database. If the browser says "Unable to locate file in Vite manifest", run `npm run build` or
@@ -85,12 +86,19 @@ someone else's database. If the browser says "Unable to locate file in Vite mani
 - Pest feature tests live in `tests/Feature/<Area>/` (one folder per owner), unit tests in `tests/Unit/<Area>/` for
   framework-free logic. Feature tests run on in-memory SQLite with `RefreshDatabase`, the roles and permissions seeded
   and Vite disabled (`tests/Pest.php`); `phpunit.xml` turns Inertia SSR off. Use the factories and their states
-  (`User::factory()->teacher()`, `->pending()`, `->withTwoFactor()`…) and the helpers `createUser()`, `asAdmin()`,
-  `asTeacher()`, `asStudent()`, `asStaff()`. A test that simulates an Inertia visit sends `inertiaHeaders()` (Inertia
-  flag + asset version), otherwise a GET answers 409 as soon as `npm run build` has produced a manifest.
+  (`User::factory()->teacher()`, `->pending()`, `->withTwoFactor()`, `->forInstitution($institution)`, `->partner()`,
+  `->alumni()`…) and the helpers `createUser()`, `createInstitution()`, `primaryInstitution()`, `asAdmin()` (an
+  institution-less national administrator), `asInstitutionAdmin()`, `asPartner()`, `asTeacher()`, `asStudent()`,
+  `asStaff()`. `TestCase::be()` forgets the resolved institution view whenever a test switches users. A test that
+  simulates an Inertia visit sends `inertiaHeaders()` (Inertia flag + asset version), otherwise a GET answers 409 as
+  soon as `npm run build` has produced a manifest.
 - Cross-module journeys (registration → verification → onboarding, teacher approval, admin 2FA, settings that drive
   other modules, the language switch, media cell access) live in `tests/Feature/Integration`, with their helpers in
   `tests/Feature/Integration/Support/Journey.php`. Extend them when a change crosses module boundaries.
+- Institution isolation: the admin isolation suite lives in `tests/Feature/Admin/Isolation` (two-institution fixture
+  `Support/TwoInstitutions.php`, export round trip through a real queue worker), the cross-institution and partner
+  journeys in `tests/Feature/Isolation`. A journey that signs a new member in over HTTP and then acts as another user
+  calls `Journey::signOut()` and `$this->flushSession()` (the session otherwise keeps the first password hash).
 - Cover every policy (full permission matrix), endpoint (authentication, authorization, validation) and workflow
   transition. Control time, randomness and outbound HTTP.
 - Run the narrowest tests, with a private compiled-view folder when several people test at once:
@@ -117,7 +125,8 @@ someone else's database. If the browser says "Unable to locate file in Vite mani
 1. **Groups and ownership.** PHP strings live in `lang/{ar,fr,en}/<group>.php`; each group has one owner (contract §7).
    Shared groups: `asr`, `enums`, `navigation`, `models` (Core). Framework groups (`auth`, `pagination`, `passwords`,
    `validation`, `actions`, `http-statuses`) and `lang/{ar,fr}.json` belong to tooling (B6). The public site uses
-   vue-i18n catalogues in `resources/js/i18n/locales/{ar,fr,en}.json`.
+   vue-i18n catalogues split per namespace, `resources/js/i18n/locales/<locale>/<namespace>.json` (ADR-046): a new
+   namespace is a new file in each of the three locale folders, merged by `resources/js/i18n/index.ts`.
 2. **Write Arabic first**, in natural Modern Standard Arabic, then French and English that read naturally. Keep the
    same keys in the three files.
 3. **Placeholders** (`:name` in PHP, `{name}` in vue-i18n) must appear in every locale. An Arabic letter may be attached
@@ -170,14 +179,35 @@ fail the test.
 5. **Permissions** in `config/asr-permissions.php`, re-seed, `php artisan asr:permissions-matrix`; a **policy** with
    `checkPermissionTo()` + business rules, registered with `Gate::policy`.
 6. **Writes** through Form Requests (HTTP) or field rules (Filament).
-7. **Filament**: resource in the right panel namespace (`App\Filament\{Admin,Teacher,Student}`), navigation group from
-   `App\Filament\Navigation\NavigationGroup`, translated labels, table search/filters/bulk actions/export.
+7. **Filament**: resource in the right panel namespace (`App\Filament\{Admin,Teacher,Student,Partner}`), navigation
+   group from `App\Filament\Navigation\NavigationGroup`, translated labels, table search/filters/bulk actions/export.
 8. **Public pages** (Inertia + Vue): i18n keys in the three catalogues, logical utilities, dark mode, accessible markup,
    360 px layout, SSR-safe code.
-9. **Translations** in ar → fr → en with identical keys.
-10. **Tests**: policies (full matrix), endpoints (auth, authorization, validation), workflow transitions, notifications;
+9. **Institutions** (ADR-041), decided for every new table and every new code path:
+   - **Trait or explicit decision:** a table that holds institution data gets `institution_id` from its first
+     migration and the model uses `App\Models\Concerns\BelongsToInstitution`; a platform-level table (like
+     organisations and partner applications) says so in the model's PHPDoc. `InstitutionCoverageTest` checks the trait
+     against the schema.
+   - **Scoped rules:** Eloquent queries are scoped automatically; `Rule::exists`/`Rule::unique`, `DB::table()` and raw
+     SQL are not. Use `App\Support\Institutions\ScopedRules` or an explicit `where('institution_id', …)`.
+   - **Deliberate bypasses:** cross-institution code (national counts, notifications to national administrators,
+     console commands, public pages) uses `withoutInstitutionScope()`, `Institution::withoutGlobalScopes()` or
+     `CurrentInstitution::runUnrestricted()`, with a PHPDoc line saying why; code that creates institution-less rows
+     runs in `runUnrestricted()`.
+   - **Unscoped actor relations:** relations that name who acted (causer, approver, reviewer, `graduatedBy`, members)
+     drop `InstitutionScope`, so a national administrator acting in an institution is still shown.
+   - **Bulk actions** authorise each record (`authorizeIndividualRecords()`), so a selection can never touch another
+     institution's rows.
+   - **Context-safe jobs:** queued work relies on the hidden Context that mirrors the dispatching request's view; never
+     cache the institution in a static or a singleton, and test queued exports through a real worker (not `sync`).
+   - **Public routes** carry the `institution.public` middleware, so public pages are platform-wide whatever the
+     visitor's auth state.
+   - **Isolation tests:** an institution administrator of A cannot list, open, search, select, export or change a
+     record of B (extend `tests/Feature/Admin/Isolation` or add your own two-institution test).
+10. **Translations** in ar → fr → en with identical keys.
+11. **Tests**: policies (full matrix), endpoints (auth, authorization, validation), workflow transitions, notifications;
     the I18n gates stay green.
-11. **Quality**: Pint on your PHP files, Larastan on your paths, `npm run lint`, `npm run format:check` and
+12. **Quality**: Pint on your PHP files, Larastan on your paths, `npm run lint`, `npm run format:check` and
     `npm run types` for front-end changes.
-12. **Docs**: log deviations in `docs/decisions.md`; update `docs/stack-compatibility.md` when an approved package is
+13. **Docs**: log deviations in `docs/decisions.md`; update `docs/stack-compatibility.md` when an approved package is
     added; keep `.env.example` in sync with new `env()` calls.

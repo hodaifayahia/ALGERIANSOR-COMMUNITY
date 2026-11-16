@@ -48,7 +48,11 @@ return [
             'primary_role' => 'Rôle principal',
             'primary_role_help' => 'Détermine l’espace du membre : administration, espace enseignant ou espace étudiant.',
             'own_role_help' => 'Vous ne pouvez pas modifier votre propre rôle.',
-            'admin_role_help' => 'Seuls les administrateurs peuvent attribuer ou retirer le rôle d’administrateur.',
+            'admin_role_help' => 'Seuls les administrateurs nationaux attribuent les rôles d’administrateur et la cellule média.',
+            'partner_role_help' => 'Les comptes partenaires gardent ce rôle : il n’est attribué qu’à l’approbation d’une demande de partenariat.',
+            'institution_help' => 'L’établissement auquel appartient le membre. Les administrateurs nationaux n’en ont pas.',
+            'no_institution' => 'Aucun établissement (compte national)',
+            'alumni_type_help' => 'Membre diplômé : ce type ne change que par les actions de diplomation.',
             'media_cell' => 'Membre de la cellule média et communication',
             'media_cell_help' => 'Rôle complémentaire qui donne accès au panneau d’administration pour gérer les contenus de la cellule.',
             'email_verified' => 'Adresse e-mail vérifiée',
@@ -89,6 +93,7 @@ return [
             'teachers' => 'Enseignants',
             'students' => 'Étudiants',
             'staff' => 'Personnel',
+            'alumni' => 'Diplômés',
             'suspended' => 'Comptes suspendus',
         ],
 
@@ -176,7 +181,8 @@ return [
             'translations' => 'Nom et description',
         ],
         'fields' => [
-            'code_help' => 'Code court et unique, par exemple FSECG.',
+            'code_help' => 'Code court, unique dans l’établissement, par exemple FSECG.',
+            'institution_locked' => 'Une faculté qui a des départements ou des membres ne peut pas changer d’établissement.',
             'is_active_help' => 'Les facultés désactivées ne sont pas proposées à l’inscription.',
             'departments_count' => 'Départements',
         ],
@@ -191,6 +197,9 @@ return [
         'sections' => [
             'details' => 'Informations du département',
             'translations' => 'Nom du département',
+        ],
+        'fields' => [
+            'faculty_locked' => 'Un département qui a des membres ne peut pas changer de faculté.',
         ],
         'delete_blocked' => 'Un département qui compte encore des membres ne peut pas être supprimé.',
         'empty_state' => [
@@ -211,11 +220,20 @@ return [
             'sdg' => 'ODD',
             'sdg_badge' => 'ODD :number',
             'local_cause' => 'Cause locale',
+            'shared' => 'Commune à tous les établissements',
+            'institution_help' => 'Laissez vide pour partager la cause avec tous les établissements.',
+        ],
+        'validation' => [
+            'sdg_shared' => 'Les objectifs de développement durable sont communs à tous les établissements : laissez l’établissement vide.',
+            'foreign_members' => 'Des membres d’autres établissements ont choisi cette cause : elle ne peut pas devenir une cause de cet établissement. Créez plutôt une nouvelle cause locale.',
         ],
         'filters' => [
             'type' => 'Type de cause',
             'sdg_only' => 'Objectifs de développement durable',
             'local_only' => 'Causes locales',
+            'scope' => 'Portée',
+            'shared_only' => 'Causes communes',
+            'institution_only' => 'Causes d’un établissement',
         ],
         'empty_state' => [
             'heading' => 'Aucune cause',
@@ -243,6 +261,14 @@ return [
             'impersonation_ended' => 'Fin de connexion en tant que',
             'permissions_granted' => 'Attribution de permissions',
             'permissions_revoked' => 'Retrait de permissions',
+            'invitation_sent' => 'Invitation envoyée',
+            'invitation_accepted' => 'Invitation acceptée',
+            'withdrawn' => 'Retrait de la demande',
+            'contact_anonymised' => 'Coordonnées anonymisées',
+            'expired' => 'Expiration',
+            'graduated' => 'Diplomation',
+            'graduation_reverted' => 'Diplomation annulée',
+            'institution_changed' => 'Changement d’établissement',
         ],
         'fields' => [
             'date' => 'Date',
@@ -272,6 +298,7 @@ return [
         'deleted_subject' => 'Élément supprimé',
         'deleted_causer' => 'Membre supprimé',
         'system' => 'Système',
+        'applicant' => 'Candidat',
         'empty_state' => [
             'heading' => 'Journal vide',
             'description' => 'Les créations, modifications, suppressions et décisions sur les comptes apparaîtront ici.',
@@ -288,6 +315,8 @@ return [
             'teachers' => 'Enseignants',
             'staff' => 'Personnel',
             'active_members_description' => 'Comptes actifs',
+            'alumni' => 'Diplômés',
+            'alumni_description' => 'Diplômés dont le compte est actif',
             'pending' => 'En attente d’approbation',
             'pending_description' => 'Attendent votre décision',
             'pending_none' => 'Aucune demande en attente',

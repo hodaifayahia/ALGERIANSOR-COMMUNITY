@@ -2,6 +2,7 @@
 
 use App\Enums\Role;
 use App\Models\User;
+use Illuminate\Support\Arr;
 
 /*
  * Admin panel: administrators must confirm two-factor authentication (asr.security.admin_two_factor_required).
@@ -75,4 +76,21 @@ it('does not require two-factor authentication from media cell members', functio
     $member = createUser(Role::MediaCell);
 
     $this->actingAs($member)->get('/admin')->assertOk();
+});
+
+it('requires two-factor authentication from institution administrators too', function (): void {
+    $administrator = createUser(Role::InstitutionAdmin);
+
+    $this->actingAs($administrator)->get('/admin')->assertRedirect(route('filament.admin.pages.security'));
+
+    $administrator->forceFill(Arr::only(
+        User::factory()->withTwoFactor()->raw(),
+        ['two_factor_secret', 'two_factor_recovery_codes', 'two_factor_confirmed_at'],
+    ))->save();
+
+    $this->actingAs($administrator->fresh())->get('/admin')->assertOk();
+});
+
+it('leaves two-factor authentication optional for partners', function (): void {
+    $this->actingAs(createUser(Role::Partner))->get('/partner')->assertOk();
 });

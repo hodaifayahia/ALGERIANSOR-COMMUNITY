@@ -4,6 +4,7 @@ use App\Enums\Locale;
 use App\Enums\Role;
 use App\Http\Middleware\EnsureUserCanAccessPanel;
 use App\Http\Middleware\SetLocale;
+use App\Models\Organization;
 use App\Models\User;
 use Filament\Http\Middleware\Authenticate;
 use Illuminate\Support\Facades\Auth;
@@ -16,7 +17,7 @@ use Spatie\Permission\Models\Role as RoleModel;
  * sign-outs) in front of Filament's Authenticate. The two-factor and onboarding checks have their own files.
  */
 
-dataset('panels', ['admin', 'teacher', 'student']);
+dataset('panels', ['admin', 'teacher', 'student', 'partner']);
 
 /**
  * Fortify registers `verification.notice` once email verification is enabled (B2); until then the
@@ -42,6 +43,9 @@ it('opens the panels of the member role and sends the others to the home panel',
     }
 })->with([
     'admin' => [fn (): User => User::factory()->admin()->withTwoFactor()->create(), ['admin'], 'admin'],
+    'institution admin' => [fn (): User => User::factory()->institutionAdmin()->withTwoFactor()->create(), ['admin'], 'admin'],
+    'partner' => [fn (): User => createUser(Role::Partner), ['partner'], 'partner'],
+    'alumni' => [fn (): User => User::factory()->alumni()->create(), ['student'], 'student'],
     'teacher' => [fn (): User => createUser(Role::Teacher), ['teacher'], 'teacher'],
     'student' => [fn (): User => createUser(Role::Student), ['student'], 'student'],
     'staff' => [fn (): User => createStaff(), ['student'], 'student'],
@@ -151,6 +155,21 @@ it('forbids the home panel of a member it refuses instead of redirecting in a lo
 
     $this->actingAs($member)->get('/admin')->assertForbidden();
 });
+
+it('forbids the partner panel to a partner whose organisation is inactive instead of redirecting in a loop', function (Closure $breakOrganization): void {
+    $organization = Organization::factory()->create();
+    $partner = User::factory()->partner($organization)->create();
+    $breakOrganization($organization);
+
+    $this->actingAs($partner)->get('/partner')->assertForbidden();
+})->with([
+    'inactive' => [fn (Organization $organization) => $organization->update(['is_active' => false])],
+    'deleted' => [fn (Organization $organization) => $organization->delete()],
+]);
+
+it('keeps partners out of the other panels', function (string $panel): void {
+    $this->actingAs(createUser(Role::Partner))->get("/{$panel}")->assertRedirect('/partner');
+})->with(['admin', 'teacher', 'student']);
 
 it('runs the access check before Filament authentication', function (string $panel): void {
     $route = Route::getRoutes()->getByName("filament.{$panel}.pages.dashboard");

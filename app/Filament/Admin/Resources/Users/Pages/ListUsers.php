@@ -14,7 +14,7 @@ use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
- * Members list with quick tabs (pending approvals, teachers, students, staff, suspended accounts).
+ * Members list with quick tabs (pending approvals, teachers, students, staff, alumni, suspended accounts).
  */
 class ListUsers extends ListRecords
 {
@@ -51,6 +51,9 @@ class ListUsers extends ListRecords
             'staff' => Tab::make(__('admin.users.tabs.staff'))
                 ->icon(Heroicon::OutlinedBriefcase)
                 ->modifyQueryUsing(fn (Builder $query): Builder => static::whereMemberType($query, MemberType::Staff)),
+            'alumni' => Tab::make(__('admin.users.tabs.alumni'))
+                ->icon(Heroicon::OutlinedCheckBadge)
+                ->modifyQueryUsing(fn (Builder $query): Builder => static::whereMemberType($query, MemberType::Alumni)),
             'suspended' => Tab::make(__('admin.users.tabs.suspended'))
                 ->icon(Heroicon::OutlinedNoSymbol)
                 ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', AccountStatus::Suspended->value))

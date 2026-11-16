@@ -2,6 +2,7 @@
 
 use App\Filament\Admin\Pages\Settings\ManageBrandingSettings;
 use App\Filament\Admin\Pages\Settings\ManageGeneralSettings;
+use App\Models\Activity;
 use App\Models\User;
 use App\Providers\SettingsServiceProvider;
 use App\Settings\BrandingSettings;
@@ -10,7 +11,6 @@ use App\Settings\HomepageSettings;
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Livewire;
-use Spatie\Activitylog\Models\Activity;
 use Spatie\LaravelSettings\Settings;
 
 /**

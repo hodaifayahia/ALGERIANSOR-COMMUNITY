@@ -4,14 +4,15 @@ use App\Enums\Role;
 use App\Filament\Admin\Resources\Activities\ActivityResource;
 use App\Filament\Admin\Resources\Activities\Pages\ListActivities;
 use App\Filament\Admin\Resources\Activities\Support\ActivityPresenter;
+use App\Filament\Admin\Resources\Activities\Tables\ActivitiesTable;
 use App\Filament\Admin\Resources\Users\Support\AccountStatusWorkflow;
+use App\Models\Activity;
 use App\Models\Faculty;
 use App\Models\User;
 use Filament\Actions\Testing\TestAction;
 use Filament\Actions\ViewAction;
 use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
-use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role as RoleModel;
 
 beforeEach(function (): void {
@@ -31,6 +32,24 @@ it('lists audit entries with their causer, event and subject', function (): void
         ->assertTableColumnStateSet('causer_name', $this->admin->display_name, record: $updated)
         ->assertTableColumnFormattedStateSet('event', __('admin.activities.events.updated'), record: $updated)
         ->assertTableColumnFormattedStateSet('subject_type', __('models.faculty.singular'), record: $updated);
+});
+
+it('loads the roles of member subjects with the entries, deleted members included', function (): void {
+    $member = createUser(Role::Student);
+    $member->update(['name_ar' => 'اسم معدَّل']);
+    $member->delete();
+
+    $entries = ActivitiesTable::withRelations(Activity::query())
+        ->where('subject_type', $member->getMorphClass())
+        ->where('subject_id', $member->id)
+        ->get();
+
+    expect($entries)->not->toBeEmpty();
+
+    foreach ($entries as $entry) {
+        expect($entry->subject)->toBeInstanceOf(User::class)
+            ->and($entry->subject->relationLoaded('roles'))->toBeTrue();
+    }
 });
 
 it('filters entries by event, subject type, causer and date', function (): void {

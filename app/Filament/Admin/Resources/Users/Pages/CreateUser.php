@@ -4,11 +4,15 @@ namespace App\Filament\Admin\Resources\Users\Pages;
 
 use App\Enums\AccountStatus;
 use App\Enums\Role;
+use App\Filament\Admin\Resources\Support\InstitutionFields;
+use App\Filament\Admin\Resources\Users\Schemas\UserForm;
 use App\Filament\Admin\Resources\Users\Support\AccountAccess;
 use App\Filament\Admin\Resources\Users\UserResource;
 use App\Models\User;
+use App\Support\Institutions\CurrentInstitution;
 use Filament\Facades\Filament;
 use Filament\Resources\Pages\CreateRecord;
+use Filament\Support\Components\Attributes\Exposed;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
@@ -21,6 +25,11 @@ use Illuminate\Support\Str;
  * The account, its roles, profile and causes are written in one database transaction: a refused role
  * (AccountAccess) or any other failure leaves no half-created account, and the link is only sent once
  * the account is committed.
+ *
+ * Institution (contract §7.2): a national administrator chooses it; everyone else creates members in their own
+ * institution (BelongsToInstitution fills it). A national administrator account has no institution (D17), so its
+ * creation runs unrestricted: otherwise a national administrator viewing one institution would give that
+ * institution to the new account's profile.
  */
 class CreateUser extends CreateRecord
 {
@@ -29,6 +38,20 @@ class CreateUser extends CreateRecord
     protected ?bool $hasDatabaseTransactions = true;
 
     protected bool $sendsPasswordSetupLink = false;
+
+    #[Exposed]
+    public function create(bool $another = false): void
+    {
+        if (! $this->createsNationalAdministrator()) {
+            parent::create($another);
+
+            return;
+        }
+
+        CurrentInstitution::instance()->runUnrestricted(function () use ($another): void {
+            parent::create($another);
+        });
+    }
 
     /**
      * @param  array<string, mixed>  $data
@@ -40,6 +63,12 @@ class CreateUser extends CreateRecord
         $isEmailVerified = (bool) ($data['email_verified'] ?? false);
 
         unset($data['primary_role'], $data['is_media_cell'], $data['email_verified']);
+
+        if (! InstitutionFields::actorIsNational()) {
+            unset($data['institution_id']);
+        } elseif ($primaryRole === Role::Admin) {
+            $data['institution_id'] = null;
+        }
 
         if (blank($data['password'] ?? null)) {
             $data['password'] = Str::password(32);
@@ -82,5 +111,14 @@ class CreateUser extends CreateRecord
     protected function getRedirectUrl(): string
     {
         return static::getResource()::getUrl('view', ['record' => $this->getRecord()]);
+    }
+
+    /**
+     * A national administrator creating another national administrator.
+     */
+    protected function createsNationalAdministrator(): bool
+    {
+        return InstitutionFields::actorIsNational()
+            && UserForm::roleFromState($this->data['primary_role'] ?? null) === Role::Admin;
     }
 }

@@ -4,12 +4,16 @@ namespace App\Policies;
 
 use App\Models\Faculty;
 use App\Models\User;
+use App\Policies\Concerns\ChecksInstitution;
 
 /**
- * A faculty that still has departments or members cannot be deleted.
+ * Faculties of the user's institution only (national administrators: all). A faculty that still has departments
+ * or members cannot be deleted.
  */
 class FacultyPolicy
 {
+    use ChecksInstitution;
+
     public function viewAny(User $user): bool
     {
         return $user->checkPermissionTo('ViewAny:Faculty');
@@ -17,7 +21,7 @@ class FacultyPolicy
 
     public function view(User $user, Faculty $faculty): bool
     {
-        return $user->checkPermissionTo('View:Faculty');
+        return $user->checkPermissionTo('View:Faculty') && $this->sameInstitution($user, $faculty);
     }
 
     public function create(User $user): bool
@@ -27,7 +31,7 @@ class FacultyPolicy
 
     public function update(User $user, Faculty $faculty): bool
     {
-        return $user->checkPermissionTo('Update:Faculty');
+        return $user->checkPermissionTo('Update:Faculty') && $this->sameInstitution($user, $faculty);
     }
 
     /**
@@ -35,11 +39,13 @@ class FacultyPolicy
      */
     public function delete(User $user, Faculty $faculty): bool
     {
-        return $user->checkPermissionTo('Delete:Faculty') && ! $faculty->hasDependents();
+        return $user->checkPermissionTo('Delete:Faculty')
+            && $this->sameInstitution($user, $faculty)
+            && ! $faculty->hasDependents();
     }
 
     /**
-     * Bulk actions cannot check each record: skip faculties with dependents when deleting in bulk.
+     * Bulk deletes authorise each record (authorizeIndividualRecords('delete')); this only checks the permission.
      */
     public function deleteAny(User $user): bool
     {

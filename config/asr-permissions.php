@@ -32,6 +32,18 @@ $groups = [
         'ForceDeleteAny:User',
         'Approve:User',
         'Impersonate:User',
+        'Graduate:User',
+    ],
+
+    // Institutions (ADR-041/042). Not soft-deleted. Access:AllInstitutions = national scope, effective only on the
+    // admin role (User::canAccessAllInstitutions()).
+    'institutions' => [
+        'ViewAny:Institution',
+        'View:Institution',
+        'Create:Institution',
+        'Update:Institution',
+        'Delete:Institution',
+        'Access:AllInstitutions',
     ],
 
     // Faculties, departments and causes are not soft-deleted: no restore / force delete.
@@ -62,6 +74,29 @@ $groups = [
         'DeleteAny:Cause',
     ],
 
+    // Partner organisations (ADR-044), soft-deleted. Partners update their own organisation only (policy).
+    'organizations' => [
+        'ViewAny:Organization',
+        'View:Organization',
+        'Create:Organization',
+        'Update:Organization',
+        'Delete:Organization',
+        'Restore:Organization',
+        'ForceDelete:Organization',
+        'DeleteAny:Organization',
+    ],
+
+    // "Become a partner" applications, soft-deleted. Approve:PartnerApplication approves and rejects.
+    'partner_applications' => [
+        'ViewAny:PartnerApplication',
+        'View:PartnerApplication',
+        'Update:PartnerApplication',
+        'Delete:PartnerApplication',
+        'Restore:PartnerApplication',
+        'ForceDelete:PartnerApplication',
+        'Approve:PartnerApplication',
+    ],
+
     // Shield's role resource (Spatie\Permission\Models\Role).
     'roles' => [
         'ViewAny:Role',
@@ -71,7 +106,7 @@ $groups = [
         'Delete:Role',
     ],
 
-    // Audit trail (Spatie\Activitylog\Models\Activity) — read-only.
+    // Audit trail (App\Models\Activity) — read-only.
     'activity' => [
         'ViewAny:Activity',
         'View:Activity',
@@ -117,14 +152,62 @@ return [
      */
     'roles' => [
 
-        // The admin role holds every permission (the seeder syncs Permission::all()).
+        // The admin role holds every permission (the seeder syncs Permission::all()), so it is national
+        // (Access:AllInstitutions).
         'admin' => $permissions,
+
+        // Administrators of one institution (ADR-042): members, academic structure and audit trail of their
+        // institution only (policies + scope). No settings, roles or partner-application permission.
+        'institution_admin' => [
+            'ViewAny:User',
+            'View:User',
+            'Create:User',
+            'Update:User',
+            'Delete:User',
+            'Restore:User',
+            'DeleteAny:User',
+            'RestoreAny:User',
+            'Approve:User',
+            'Impersonate:User',
+            'Graduate:User',
+            'ViewAny:Institution',
+            'View:Institution',
+            'Update:Institution',
+            'ViewAny:Faculty',
+            'View:Faculty',
+            'Create:Faculty',
+            'Update:Faculty',
+            'Delete:Faculty',
+            'DeleteAny:Faculty',
+            'ViewAny:Department',
+            'View:Department',
+            'Create:Department',
+            'Update:Department',
+            'Delete:Department',
+            'DeleteAny:Department',
+            'ViewAny:Cause',
+            'View:Cause',
+            'Create:Cause',
+            'Update:Cause',
+            'Delete:Cause',
+            'DeleteAny:Cause',
+            'ViewAny:Organization',
+            'View:Organization',
+            'ViewAny:Activity',
+            'View:Activity',
+        ],
 
         // Phase 1: teachers and students only use their own profile, security, privacy and onboarding
         // pages in their panel. Those are guarded by panel access and ownership, so they need no permission.
         'teacher' => [],
 
         'student' => [],
+
+        // Partner organisations' accounts (ADR-044): their own organisation only (OrganizationPolicy).
+        'partner' => [
+            'View:Organization',
+            'Update:Organization',
+        ],
 
         // Auxiliary role: may enter the admin panel; content permissions (news, albums…) arrive in Phase 8.
         'media_cell' => [

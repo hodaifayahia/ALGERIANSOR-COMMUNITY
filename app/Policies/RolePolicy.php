@@ -9,7 +9,8 @@ use Spatie\Permission\Models\Role as RoleModel;
 /**
  * Shield's role resource (Spatie\Permission\Models\Role).
  *
- * The four system roles (admin, teacher, student, media_cell) cannot be deleted, singly or in bulk,
+ * The system roles of App\Enums\Role (admin, institution_admin, teacher, student, partner, media_cell) cannot be
+ * deleted, singly or in bulk,
  * and the admin role cannot be edited: it always holds every permission (RolesAndPermissionsSeeder
  * keeps it in sync). Their names and guards are locked by AppServiceProvider::protectSystemRoles().
  */

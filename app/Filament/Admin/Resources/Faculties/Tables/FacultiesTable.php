@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Faculties\Tables;
 
+use App\Filament\Admin\Resources\Support\InstitutionFields;
 use App\Filament\Admin\Resources\Support\TranslatableSearch;
 use App\Filament\Exports\FacultyExporter;
 use App\Models\Faculty;
@@ -19,12 +20,16 @@ use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
+/**
+ * Faculties table, institution-scoped (ADR-041). The institution column and filter appear while every institution
+ * is listed; the bulk deletion authorises each faculty (FacultyPolicy), the export is query-scoped.
+ */
 class FacultiesTable
 {
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $query): Builder => $query->withCount(['departments', 'profiles']))
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with('institution')->withCount(['departments', 'profiles']))
             ->defaultSort(fn (Builder $query): Builder => $query->orderBy('sort_order')->orderBy('id'))
             ->columns([
                 TextColumn::make('code')
@@ -38,6 +43,7 @@ class FacultiesTable
                     ->description(fn (Faculty $record): ?string => filled($record->short_name) ? $record->short_name : null)
                     ->searchable(query: fn (Builder $query, string $search): Builder => TranslatableSearch::apply($query, ['name', 'short_name'], $search))
                     ->wrap(),
+                InstitutionFields::column(),
                 TextColumn::make('departments_count')
                     ->label(__('admin.faculties.fields.departments_count'))
                     ->numeric()
@@ -63,6 +69,7 @@ class FacultiesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
+                InstitutionFields::filter(),
                 TernaryFilter::make('is_active')
                     ->label(__('models.attributes.is_active')),
             ])

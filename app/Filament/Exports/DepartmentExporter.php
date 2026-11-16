@@ -30,6 +30,11 @@ class DepartmentExporter extends LocalizedExporter
                 ->label(__('models.attributes.faculty'))
                 ->state(fn (Department $record): string => $record->faculty->name)
                 ->preventFormulaInjection(),
+            ExportColumn::make('institution')
+                ->label(__('models.attributes.institution'))
+                ->state(fn (Department $record): ?string => $record->institution?->name)
+                ->enabledByDefault(false)
+                ->preventFormulaInjection(),
             ExportColumn::make('profiles_count')
                 ->label(__('models.attributes.members_count'))
                 ->counts('profiles'),
@@ -50,7 +55,7 @@ class DepartmentExporter extends LocalizedExporter
      */
     public static function modifyQuery(Builder $query): Builder
     {
-        return $query->with('faculty');
+        return $query->with(['faculty', 'institution']);
     }
 
     protected static function exportedRecordsLabel(): string

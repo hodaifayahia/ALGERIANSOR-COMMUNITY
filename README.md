@@ -71,19 +71,24 @@ wsl -d Ubuntu --cd /home/houdaifa/app -- bash scripts/run php artisan migrate --
 
 ## الحسابات التجريبية
 
-تُنشأ هذه الحسابات في البيئة المحلية فقط (لا يعمل مُولِّد البيانات التجريبية في الإنتاج)، وكلمة مرور جميعها: `password`.
+تُنشأ هذه الحسابات في البيئات `local` و`testing` و`demo` فقط (لا يعمل مُولِّد البيانات التجريبية في الإنتاج)، وكلمة مرور
+جميعها: `password`. وتُنشأ معها مؤسسة جامعية تجريبية ثانية ومنظمات شريكة للعرض (غير منشورة للعموم) وطلبات شراكة وهمية.
 
 | البريد الإلكتروني | الوصف |
 |---|---|
-| `admin@univ-ghardaia.dz` | مدير المنصة — يُطلب منه تفعيل التحقق بخطوتين عند أول دخول |
+| `admin@univ-ghardaia.dz` | مدير المنصة على المستوى الوطني (لا ينتمي إلى مؤسسة، ويرى كل المؤسسات ويتنقّل بينها) — يُطلب منه تفعيل التحقق بخطوتين عند أول دخول |
+| `institution.admin@univ-ghardaia.dz` | مدير مؤسسة جامعة غرداية (يرى مؤسسته وحدها) — يُطلب منه تفعيل التحقق بخطوتين أيضًا |
 | `teacher@univ-ghardaia.dz` | أستاذ |
 | `student@univ-ghardaia.dz` | طالب في السنة الثالثة ليسانس (كلية العلوم الاقتصادية والتجارية وعلوم التسيير) |
 | `newstudent@univ-ghardaia.dz` | طالب جديد في السنة الأولى لم يُكمل إعداد حسابه بعد |
 | `pending.teacher@univ-ghardaia.dz` | أستاذ حسابه قيد المراجعة |
 | `media@univ-ghardaia.dz` | طالب عضو في خلية الإعلام والاتصال |
 | `staff@univ-ghardaia.dz` | موظف |
+| `alumni@univ-ghardaia.dz` | خرّيج يحتفظ بلوحة الطالب وبسجلّه الأكاديمي |
+| `admin@demo-university.test` / `teacher@demo-university.test` | مدير المؤسسة التجريبية الثانية وأحد أساتذتها |
+| `partner@example.com` | حساب شريك يفتح اللوحة `/partner` لمنظمته |
 
-لا يملك حساب المدير تحققًا بخطوتين بعد، لذا تُفتح له صفحة «الأمان» وحدها حتى يمسح رمز QR بتطبيق مصادقة. ويمكن للمطوّرين
+لا يملك حسابا المديرين تحققًا بخطوتين بعد، لذا تُفتح لهما صفحة «الأمان» وحدها حتى يمسحا رمز QR بتطبيق مصادقة. ويمكن للمطوّرين
 تعطيل هذا الشرط محليًا بالسطر <span dir="ltr">`ASR_ADMIN_2FA_REQUIRED=false`</span> في ملف `.env` (لا يُعطَّل أبدًا في الإنتاج).
 
 ## الأوامر الأساسية
@@ -101,6 +106,7 @@ wsl -d Ubuntu --cd /home/houdaifa/app -- bash scripts/run php artisan migrate --
 | `npm run build` | بناء ملفات الواجهة وحزمة العرض من جهة الخادم (`bootstrap/ssr`) |
 | `php artisan inertia:start-ssr` | يشغّل خدمة العرض من جهة الخادم بعد البناء |
 | `php artisan asr:permissions-matrix` | يُحدّث جدول الصلاحيات في `docs/permissions.md` |
+| `bash scripts/smoke-test.sh` | فحص سريع لنسخة مبنية ومُعبّأة بالبيانات التجريبية: الصفحات العامة المعروضة من الخادم وتسجيل الدخول |
 
 دليل التطوير الكامل (الاصطلاحات، الاختبارات، سير عمل الترجمة، إضافة وحدة جديدة): [`docs/development.md`](docs/development.md).
 
@@ -111,7 +117,8 @@ wsl -d Ubuntu --cd /home/houdaifa/app -- bash scripts/run php artisan migrate --
 ```text
 app/Enums                  حالات وأنواع (enums) بتسميات مترجمة
 app/Models, app/Policies   النماذج وسياسات الصلاحيات
-app/Filament/{Admin,Teacher,Student,Shared}   لوحات Filament الثلاث والصفحات المشتركة
+app/Filament/{Admin,Teacher,Student,Partner,Shared}   لوحات Filament الأربع والصفحات المشتركة
+app/Support/Institutions   طبقة المؤسسات (عزل البيانات بين الجامعات)
 app/Settings               إعدادات المنصة (spatie/laravel-settings)
 resources/js               الموقع العام (Vue 3 + Inertia + TypeScript)
 resources/css              رموز الهوية البصرية المشتركة وثيم Filament
@@ -126,23 +133,20 @@ scripts                    أدوات بيئة WSL
 
 ## خارطة الطريق
 
+الخارطة الكاملة بمراحلها العشرين ومصادرها في [`docs/ROADMAP.md`](docs/ROADMAP.md)، وسجل التغييرات في [`CHANGELOG.md`](CHANGELOG.md).
+
 | المرحلة | المحتوى | الحالة |
 |---|---|---|
-| 1 | الأساس: التقنيات، المصادقة، الأدوار، اللوحات الثلاث، الثيم المشترك (RTL + الوضع الداكن)، الكليات، الملفات الشخصية، معالج الإعداد، الإعدادات، المستخدمون التجريبيون | مكتملة، بانتظار المراجعة |
-| 2 | الموقع العام بكل أقسامه، الترجمة، العرض من جهة الخادم، تحسين محركات البحث | مخطَّط |
-| 3 | المجتمع: المساحات، المنشورات، التعليقات، التفاعلات، الاستطلاعات، الإشراف | مخطَّط |
-| 4 | المراسلة الفورية ومركز الإشعارات والتفضيلات | مخطَّط |
-| 5 | الإعلانات: الاستهداف، الجدولة، الإقرار بالاطلاع، الإحصاءات | مخطَّط |
-| 6 | الفعاليات (التسجيل، قائمة الانتظار، الحضور برمز QR) والمبادرات وساعات التطوع | مخطَّط |
-| 7 | المشاريع المستقبلية SRFP ومسار «استثماري المستقبلي» MFI | مخطَّط |
-| 8 | المواهب، الشركاء، الاتفاقيات، خلية الإعلام، النشرة الإخبارية | مخطَّط |
-| 9 | التحفيز، الشهادات، كشف المشاركة، صفحة التحقق وصفحة الأثر | مخطَّط |
-| 10 | البحث، لوحات التحليل، التصدير، التأمين، الأداء، وثائق النشر | مخطَّط |
+| 1 | الأساس: التقنيات، المصادقة، الأدوار، اللوحات الثلاث، الثيم المشترك (RTL + الوضع الداكن)، الكليات، الملفات الشخصية، معالج الإعداد، الإعدادات، المستخدمون التجريبيون | مكتملة |
+| 2 | أسس الإصدار الثاني: طبقة المؤسسات (عزل البيانات واختباراته)، دور الشريك ولوحة `/partner` وطلبات الشراكة، الخرّيجون | مكتملة، بانتظار المراجعة |
+| 3 | الموقع العام (الصفحة الرئيسية الجديدة وصفحات الجمهور، تحسين محركات البحث) | التالية |
+| 4–15 | المجتمع، المراسلة، الإعلانات، الفعاليات والمبادرات، المشاريع، المواهب والشركاء، التحفيز والشهادات، الأكاديمية، الفرص والإرشاد، الدعم، الذكاء الاصطناعي، البحث والتحليل | مخطَّطة |
+| 16–20 | التدقيق الشامل، واجهة API، تطبيق أندرويد، الأدلّة، الإصدار 2.0.0 | مخطَّطة |
 
 ## الوثائق
 
-- المواصفات المرجعية: [`docs/spec/master-prompt.md`](docs/spec/master-prompt.md)
-- عقد المرحلة الأولى: [`docs/architecture/phase-1-contract.md`](docs/architecture/phase-1-contract.md)
+- المواصفات المرجعية: [`docs/spec/master-prompt.md`](docs/spec/master-prompt.md) و[`docs/spec/master-prompt-2.md`](docs/spec/master-prompt-2.md)
+- عقدا المرحلتين الأولى والثانية: [`docs/architecture/phase-1-contract.md`](docs/architecture/phase-1-contract.md) و[`docs/architecture/phase-2-contract.md`](docs/architecture/phase-2-contract.md)
 - سجل القرارات: [`docs/decisions.md`](docs/decisions.md)
 - جدول الصلاحيات: [`docs/permissions.md`](docs/permissions.md)
 - ملخص القانون 18-07: [`docs/research/law-18-07.md`](docs/research/law-18-07.md)
@@ -215,21 +219,26 @@ wsl -d Ubuntu --cd /home/houdaifa/app -- bash scripts/run php artisan migrate --
 
 ## Demo accounts
 
-Created in local environments only (the demo seeder never runs in production). The password of every account is
-`password`.
+Created in the `local`, `testing` and `demo` environments only (the demo seeder never runs in production). The password
+of every account is `password`. The seeder also creates a second, fictional institution, the showcase partner
+organisations (never public) and fictional partner applications.
 
 | E-mail | Description |
 |---|---|
-| `admin@univ-ghardaia.dz` | Platform administrator — must set up two-factor authentication on first sign-in |
+| `admin@univ-ghardaia.dz` | National platform administrator (no institution; sees every institution and can switch between them) — must set up two-factor authentication on first sign-in |
+| `institution.admin@univ-ghardaia.dz` | Institution administrator of the University of Ghardaïa (sees its own institution only) — two-factor authentication required too |
 | `teacher@univ-ghardaia.dz` | Teacher |
 | `student@univ-ghardaia.dz` | Third-year licence student (Faculty of Economic, Commercial and Management Sciences) |
 | `newstudent@univ-ghardaia.dz` | New first-year student who has not completed onboarding |
 | `pending.teacher@univ-ghardaia.dz` | Teacher whose account awaits approval |
 | `media@univ-ghardaia.dz` | Student who belongs to the Media & Communication cell |
 | `staff@univ-ghardaia.dz` | Staff member |
+| `alumni@univ-ghardaia.dz` | Graduate who keeps the student hub and the academic history |
+| `admin@demo-university.test` / `teacher@demo-university.test` | Administrator and a teacher of the second, fictional institution |
+| `partner@example.com` | Partner account that opens the `/partner` panel of its organisation |
 
-The administrator account has no two-factor authentication yet, so only its Security page opens until it scans the QR
-code with an authenticator app. Developers can lift the requirement locally with `ASR_ADMIN_2FA_REQUIRED=false` in
+The two administrator accounts have no two-factor authentication yet, so only their Security page opens until they scan
+the QR code with an authenticator app. Developers can lift the requirement locally with `ASR_ADMIN_2FA_REQUIRED=false` in
 `.env` (never in production).
 
 ## Commands
@@ -247,6 +256,7 @@ code with an authenticator app. Developers can lift the requirement locally with
 | `npm run build` | Builds the front end and the server-side rendering bundle (`bootstrap/ssr`) |
 | `php artisan inertia:start-ssr` | Starts the server-side rendering service after a build |
 | `php artisan asr:permissions-matrix` | Regenerates the permissions table in `docs/permissions.md` |
+| `bash scripts/smoke-test.sh` | Quick check of a built, seeded install: server-rendered public pages and the demo sign-ins |
 
 Full development guide (conventions, tests, translation workflow, adding a module): [`docs/development.md`](docs/development.md).
 
@@ -255,7 +265,8 @@ Full development guide (conventions, tests, translation workflow, adding a modul
 ```text
 app/Enums                  statuses and types (enums) with translated labels
 app/Models, app/Policies   models and authorization policies
-app/Filament/{Admin,Teacher,Student,Shared}   the three Filament panels and shared pages
+app/Filament/{Admin,Teacher,Student,Partner,Shared}   the four Filament panels and shared pages
+app/Support/Institutions   the institution layer (data isolation between universities)
 app/Settings               platform settings (spatie/laravel-settings)
 resources/js               public site (Vue 3 + Inertia + TypeScript)
 resources/css              shared brand tokens and the Filament theme
@@ -268,23 +279,21 @@ scripts                    WSL environment helpers
 
 ## Roadmap
 
+The full 20-phase roadmap and its sources are in [`docs/ROADMAP.md`](docs/ROADMAP.md); changes are listed in
+[`CHANGELOG.md`](CHANGELOG.md).
+
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Foundation: stack, authentication, roles, three panels, shared theme (RTL + dark), faculties, profiles, onboarding wizard, settings, demo users | Complete, awaiting review |
-| 2 | Public site: all landing sections, i18n, SSR, SEO | Planned |
-| 3 | Community: spaces, posts, comments, reactions, polls, moderation | Planned |
-| 4 | Real-time messaging, notification centre and preferences | Planned |
-| 5 | Announcements: targeting, scheduling, acknowledgement, analytics | Planned |
-| 6 | Events (RSVP, waitlist, QR check-in) and initiatives with volunteer hours | Planned |
-| 7 | SRFP projects and the MFI "My Future Investment" journey | Planned |
-| 8 | Talents, partners, agreements, media cell, newsletter | Planned |
-| 9 | Gamification, certificates, transcript, verification and impact pages | Planned |
-| 10 | Search, analytics, exports, security hardening, performance, deployment guide | Planned |
+| 1 | Foundation: stack, authentication, roles, three panels, shared theme (RTL + dark), faculties, profiles, onboarding wizard, settings, demo users | Complete |
+| 2 | v2 foundations: institution layer (data isolation and its tests), partner role, `/partner` panel and partner applications, alumni | Complete, awaiting review |
+| 3 | Public site (Landing v2 and audience pages, SEO) | Next |
+| 4–15 | Community, messaging, announcements, events and initiatives, projects, talents and partners, gamification and certificates, academy, opportunities and mentoring, support, AI features, search and analytics | Planned |
+| 16–20 | Full audit, API v1, Android app, manuals, v2.0.0 release | Planned |
 
 ## Documentation
 
-- Specification: [`docs/spec/master-prompt.md`](docs/spec/master-prompt.md)
-- Phase 1 contract: [`docs/architecture/phase-1-contract.md`](docs/architecture/phase-1-contract.md)
+- Specification: [`docs/spec/master-prompt.md`](docs/spec/master-prompt.md) and [`docs/spec/master-prompt-2.md`](docs/spec/master-prompt-2.md)
+- Phase contracts: [`docs/architecture/phase-1-contract.md`](docs/architecture/phase-1-contract.md), [`docs/architecture/phase-2-contract.md`](docs/architecture/phase-2-contract.md)
 - Decision log: [`docs/decisions.md`](docs/decisions.md)
 - Permissions matrix: [`docs/permissions.md`](docs/permissions.md)
 - Law 18-07 summary: [`docs/research/law-18-07.md`](docs/research/law-18-07.md)

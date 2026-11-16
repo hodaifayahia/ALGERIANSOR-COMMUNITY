@@ -22,9 +22,12 @@ class PermissionsMatrixCommand extends Command
      */
     private const array GROUP_TITLES = [
         'users' => 'Users',
+        'institutions' => 'Institutions',
         'faculties' => 'Faculties',
         'departments' => 'Departments',
         'causes' => 'Causes',
+        'organizations' => 'Partner organisations',
+        'partner_applications' => 'Partner applications',
         'roles' => 'Roles (Shield)',
         'activity' => 'Activity log',
         'settings' => 'Settings pages',
@@ -49,6 +52,7 @@ class PermissionsMatrixCommand extends Command
         'ForceDeleteAny' => 'Bulk permanently delete {subject}',
         'Approve' => 'Approve pending {subject}',
         'Impersonate' => 'Impersonate {subject} (support)',
+        'Graduate' => 'Graduate {subject} (alumni status)',
         'Access' => 'Enter {subject}',
     ];
 
@@ -59,7 +63,9 @@ class PermissionsMatrixCommand extends Command
      */
     private const array SUBJECTS = [
         'AdminPanel' => ['the admin panel', 'the admin panel'],
+        'AllInstitutions' => ['every institution (national scope)', 'every institution (national scope)'],
         'Activity' => ['activity log entries', 'activity log entry'],
+        'Organization' => ['partner organisations', 'partner organisation'],
     ];
 
     /**
@@ -68,14 +74,24 @@ class PermissionsMatrixCommand extends Command
      * @var list<string>
      */
     private const array BUSINESS_RULES = [
+        '**Institutions** — institution administrators act only on records of their own institution; national administrators (the `admin` role holding `Access:AllInstitutions`) act on every institution and, while switched to one institution, see only it but may still move records and write platform-level data (`ChecksInstitution`, `InstitutionScope`).',
+        '**Institutions** — only the `admin` role is national: `Access:AllInstitutions` has no effect on any other role, even when ticked in the role editor (`User::canAccessAllInstitutions()`).',
+        '**Institutions** — institution administrators view and edit their own institution only; e-mail domains, the domain restriction, the code, `is_active` and `sort_order` are edited by national administrators only, and an e-mail domain belongs to at most one institution.',
+        '**Institutions** — only national administrators create or delete institutions; the primary institution and institutions that still have faculties, members or local causes cannot be deleted (`InstitutionPolicy::delete`, `Institution::hasDependents()`).',
+        '**Users** — every record action needs `User::canManageAccountOf()`: national administrators have no institution and are invisible to, and unmanageable by, institution administrators; institution administrators cannot edit, delete, restore or impersonate other administrators of their institution (only themselves where the action allows it); partners and other members without an institution are managed by national administrators only.',
+        '**Users** — only national administrators assign the roles `admin` and `institution_admin` and the auxiliary role `media_cell`; the role `partner` is only given by the partner approval.',
         '**Users** — nobody can delete or permanently delete their own account (`delete`, `forceDelete`).',
-        '**Users** — nobody can impersonate themselves; administrators can never be impersonated; only active accounts can be impersonated (`impersonate`, `User::canBeImpersonated()`).',
+        '**Users** — nobody can impersonate themselves; administrators (platform and institution) can never be impersonated; only active accounts can be impersonated (`impersonate`, `User::canBeImpersonated()`).',
         '**Users** — only pending accounts that are not deleted can be approved (`approve`).',
-        '**Faculties** — a faculty that still has departments or members cannot be deleted (`delete`, `Faculty::hasDependents()`).',
-        '**Departments** — a department that still has members cannot be deleted (`delete`, `Department::hasMembers()`).',
-        '**Roles** — the system roles `admin`, `teacher`, `student` and `media_cell` cannot be deleted or renamed (`RolePolicy::delete`, `AppServiceProvider::protectSystemRoles()`), and roles are never deleted in bulk (`RolePolicy::deleteAny`); the `admin` role cannot be edited, it always holds every permission (`RolePolicy::update`).',
-        '**Activity log** — read-only: nobody can create, edit or delete entries (`ActivityPolicy`).',
-        '**Bulk actions** (`deleteAny`, `restoreAny`, `forceDeleteAny`) only check the permission: bulk actions must skip records the per-record rules protect.',
+        '**Users** — only students (member type `student`, not deleted) can be graduated, and only alumni can be reverted (`graduate`, `revertGraduation`).',
+        '**Faculties** — a faculty that still has departments or members cannot be deleted (`delete`, `Faculty::hasDependents()`) nor change institution (`Faculty::booted()`).',
+        '**Departments** — a department that still has members cannot be deleted (`delete`, `Department::hasMembers()`) nor change faculty, and no department changes institution (`Department::booted()`).',
+        '**Causes** — shared causes (the SDGs and every cause without an institution) are edited and deleted by national administrators only (`CausePolicy`); local causes belong to one institution.',
+        '**Partner organisations** — a partner views and edits its own organisation only (`OrganizationPolicy`); creating, deleting and restoring organisations is administrative.',
+        '**Partner applications** — applications come from the public form only (`create` is never allowed); only pending applications can be edited, approved, rejected or withdrawn, and a rejection needs a reason (`PartnerApplicationPolicy`).',
+        '**Roles** — the system roles `admin`, `institution_admin`, `teacher`, `student`, `partner` and `media_cell` cannot be deleted or renamed (`RolePolicy::delete`, `AppServiceProvider::protectSystemRoles()`), and roles are never deleted in bulk (`RolePolicy::deleteAny`); the `admin` role cannot be edited, it always holds every permission (`RolePolicy::update`).',
+        '**Activity log** — read-only: nobody can create, edit or delete entries (`ActivityPolicy`); institution administrators see only the entries of their institution, and entries without an institution (platform-level) are national-only.',
+        '**Bulk actions** on institution-scoped resources authorise each record (`authorizeIndividualRecords()`), except exports, which are scoped by query.',
     ];
 
     /**
@@ -83,12 +99,13 @@ class PermissionsMatrixCommand extends Command
      */
     private const array PANEL_RULES = [
         'Every panel requires an **active** account (status `active`, not deleted) with a **verified e-mail** (`User::canAccessPanel()`).',
-        '`/admin` — `admin` role, or `media_cell` role holding `Access:AdminPanel`.',
+        '`/admin` — `admin` role (national), `institution_admin` role with an institution (restricted to it), or `media_cell` role holding `Access:AdminPanel`.',
         '`/teacher` — `teacher` role.',
-        '`/student` — `student` role (students, and staff members who have `member_type = staff`).',
+        '`/student` — `student` role (students, alumni who have `member_type = alumni`, and staff members who have `member_type = staff`).',
+        '`/partner` — `partner` role whose organisation is active and not deleted; otherwise the partner panel answers 403.',
         'Sign-in redirects with `User::homeUrl()`: unverified → e-mail verification notice, pending → `/account/pending`, otherwise the home panel (`User::homePanelId()`). Suspended and rejected accounts cannot sign in.',
         'Teachers and students finish the onboarding wizard before using their panel (`User::needsOnboarding()`).',
-        'Administrators must confirm two-factor authentication when `asr.security.admin_two_factor_required` is on.',
+        'Administrators (`admin` and `institution_admin`) must confirm two-factor authentication when `asr.security.admin_two_factor_required` is on.',
         'Profile, security, privacy and onboarding pages need no permission: every member of the panel uses them for their own account.',
     ];
 
@@ -160,7 +177,8 @@ class PermissionsMatrixCommand extends Command
 
         $lines[] = '';
         $lines[] = 'A user has exactly one primary role; `media_cell` is optional and held on top of it.';
-        $lines[] = 'Staff members (`member_type = staff`) get the `student` role.';
+        $lines[] = 'Staff members (`member_type = staff`) and alumni (`member_type = alumni`) have the `student` role.';
+        $lines[] = 'National administrators (`admin`) and partners (`partner`) belong to no institution; every other member belongs to one.';
         $lines[] = '';
         $lines[] = '## Permissions';
         $lines[] = '';

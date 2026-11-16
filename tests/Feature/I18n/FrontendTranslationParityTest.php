@@ -3,25 +3,14 @@
 use Tests\Feature\I18n\Support\TranslationCatalog;
 
 /*
- * The vue-i18n catalogues of the public site (resources/js/i18n/locales/{ar,fr,en}.json) must have
- * identical keys, no empty message and the same interpolations, and must be valid vue-i18n messages.
+ * The vue-i18n catalogues (resources/js/i18n/locales/<locale>/<namespace>.json, ADR-046) must exist for every locale
+ * with the same namespace files, identical keys, no empty message and the same interpolations, and must be valid
+ * vue-i18n messages. A missing locale directory or namespace fails (it never skips).
  */
 
-// Not static: Pest binds skip conditions to the test case.
-$frontendCataloguesAreAbsent = function (): bool {
-    foreach (TranslationCatalog::LOCALES as $locale) {
-        if (TranslationCatalog::exists(TranslationCatalog::FRONTEND_DIRECTORY."/{$locale}.json")) {
-            return false;
-        }
-    }
-
-    return true;
-};
-
-$skipReason = 'resources/js/i18n/locales/{ar,fr,en}.json does not exist yet: the vue-i18n catalogues are created with the public shell.';
-
 /**
- * Flattened frontend catalogues keyed by locale; problems collects the files that are missing or invalid.
+ * Flattened frontend catalogues keyed by locale (namespace prefix included); problems collects the directories
+ * and files that are missing or invalid.
  *
  * @param  list<string>  $problems
  * @return array<string, array<array-key, mixed>>
@@ -31,31 +20,49 @@ function frontendCatalogues(array &$problems = []): array
     $catalogues = [];
 
     foreach (TranslationCatalog::LOCALES as $locale) {
-        $path = TranslationCatalog::FRONTEND_DIRECTORY."/{$locale}.json";
+        $directory = TranslationCatalog::frontendLocaleDirectory($locale);
 
-        if (! TranslationCatalog::exists($path)) {
-            $problems[] = "{$path} is missing.";
+        if (TranslationCatalog::frontendFiles($locale) === []) {
+            $problems[] = "{$directory}/ has no namespace file.";
 
             continue;
         }
 
         try {
-            $catalogues[$locale] = TranslationCatalog::flatten(TranslationCatalog::load($path));
+            $catalogues[$locale] = TranslationCatalog::flatten(TranslationCatalog::frontendCatalogue($locale));
         } catch (JsonException $exception) {
-            $problems[] = "{$path} is not valid JSON: {$exception->getMessage()}";
+            $problems[] = "{$directory}/ holds invalid JSON: {$exception->getMessage()}";
         }
     }
 
     return $catalogues;
 }
 
-test('every locale has a valid frontend catalogue', function (): void {
+test('every locale has a valid frontend catalogue directory', function (): void {
     $problems = [];
-
     frontendCatalogues($problems);
 
     expect($problems)->toBeEmpty(implode(PHP_EOL, $problems));
-})->skip($frontendCataloguesAreAbsent, $skipReason);
+});
+
+test('the flat catalogues of Phase 1 are gone', function (): void {
+    foreach (TranslationCatalog::LOCALES as $locale) {
+        expect(TranslationCatalog::exists(TranslationCatalog::FRONTEND_DIRECTORY."/{$locale}.json"))
+            ->toBeFalse("{$locale}.json was split into {$locale}/<namespace>.json files (ADR-046).");
+    }
+});
+
+test('every locale has the same namespace files', function (): void {
+    $namespaces = [];
+
+    foreach (TranslationCatalog::LOCALES as $locale) {
+        $namespaces[$locale] = array_keys(TranslationCatalog::frontendFiles($locale));
+    }
+
+    expect($namespaces['ar'])->not->toBeEmpty()
+        ->and($namespaces['fr'])->toBe($namespaces['ar'])
+        ->and($namespaces['en'])->toBe($namespaces['ar']);
+});
 
 test('the frontend catalogues have the same keys', function (): void {
     $catalogues = frontendCatalogues();
@@ -66,16 +73,17 @@ test('the frontend catalogues have the same keys', function (): void {
     $allKeys = array_unique(array_merge(...array_values($keysByLocale)));
     $problems = [];
 
-    foreach ($keysByLocale as $locale => $keys) {
-        $missing = array_diff($allKeys, $keys);
+    foreach (TranslationCatalog::LOCALES as $locale) {
+        $missing = array_diff($allKeys, $keysByLocale[$locale] ?? []);
 
         if ($missing !== []) {
-            $problems[] = "{$locale}.json lacks: ".implode(', ', $missing);
+            $problems[] = "{$locale}/ lacks: ".implode(', ', $missing);
         }
     }
 
-    expect($problems)->toBeEmpty(implode(PHP_EOL, $problems));
-})->skip($frontendCataloguesAreAbsent, $skipReason);
+    expect($catalogues)->toHaveCount(count(TranslationCatalog::LOCALES))
+        ->and($problems)->toBeEmpty(implode(PHP_EOL, $problems));
+});
 
 test('the frontend catalogues have no empty message', function (): void {
     $problems = [];
@@ -83,15 +91,15 @@ test('the frontend catalogues have no empty message', function (): void {
     foreach (frontendCatalogues() as $locale => $messages) {
         foreach ($messages as $key => $message) {
             if (TranslationCatalog::isEmptyValue($message)) {
-                $problems[] = "{$locale}.json: {$key} is empty.";
+                $problems[] = "{$locale}/: {$key} is empty.";
             } elseif (! is_string($message)) {
-                $problems[] = "{$locale}.json: {$key} is not a string.";
+                $problems[] = "{$locale}/: {$key} is not a string.";
             }
         }
     }
 
     expect($problems)->toBeEmpty(implode(PHP_EOL, $problems));
-})->skip($frontendCataloguesAreAbsent, $skipReason);
+});
 
 test('the frontend messages use the same interpolations in every locale', function (): void {
     $catalogues = frontendCatalogues();
@@ -119,8 +127,9 @@ test('the frontend messages use the same interpolations in every locale', functi
         }
     }
 
-    expect($problems)->toBeEmpty(implode(PHP_EOL, $problems));
-})->skip($frontendCataloguesAreAbsent, $skipReason);
+    expect($catalogues)->toHaveKey('ar')
+        ->and($problems)->toBeEmpty(implode(PHP_EOL, $problems));
+});
 
 test('frontend messages write a literal @ as {\'@\'}', function (): void {
     $problems = [];
@@ -128,10 +137,10 @@ test('frontend messages write a literal @ as {\'@\'}', function (): void {
     foreach (frontendCatalogues() as $locale => $messages) {
         foreach ($messages as $key => $message) {
             if (is_string($message) && TranslationCatalog::hasUnescapedAt($message)) {
-                $problems[] = "{$locale}.json: {$key} — vue-i18n reads @ as a linked message; write {'@'} instead.";
+                $problems[] = "{$locale}/: {$key} — vue-i18n reads @ as a linked message; write {'@'} instead.";
             }
         }
     }
 
     expect($problems)->toBeEmpty(implode(PHP_EOL, $problems));
-})->skip($frontendCataloguesAreAbsent, $skipReason);
+});

@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Cause;
+use App\Models\Institution;
+use App\Support\Institutions\CurrentInstitution;
 use Database\Seeders\Support\SeedData;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -10,7 +12,8 @@ use Spatie\Activitylog\Support\ActivityLogStatus;
 
 /**
  * The 17 UN Sustainable Development Goals (official colours) and the local causes of Ghardaïa
- * (database/data/causes.json), each with a Heroicon. Idempotent (matched by slug).
+ * (database/data/causes.json), each with a Heroicon. Idempotent (matched by slug). SDGs are shared by every
+ * institution (no institution); the local causes belong to the primary institution.
  * Local causes are listed first, then the SDGs in goal order.
  */
 class CauseSeeder extends Seeder
@@ -67,14 +70,18 @@ class CauseSeeder extends Seeder
         $activityLog->disable();
 
         try {
-            DB::transaction(function () use ($dataset): void {
-                foreach (SeedData::list($dataset['local'] ?? null) as $position => $cause) {
-                    $this->seedLocalCause($cause, $position + 1);
-                }
+            CurrentInstitution::instance()->runUnrestricted(function () use ($dataset): void {
+                $institutionId = Institution::primaryId();
 
-                foreach (SeedData::list($dataset['sdgs'] ?? null) as $sdg) {
-                    $this->seedSdg($sdg);
-                }
+                DB::transaction(function () use ($dataset, $institutionId): void {
+                    foreach (SeedData::list($dataset['local'] ?? null) as $position => $cause) {
+                        $this->seedLocalCause($cause, $position + 1, $institutionId);
+                    }
+
+                    foreach (SeedData::list($dataset['sdgs'] ?? null) as $sdg) {
+                        $this->seedSdg($sdg);
+                    }
+                });
             });
         } finally {
             if ($wasLogging) {
@@ -104,6 +111,7 @@ class CauseSeeder extends Seeder
         SeedData::fillTranslations($cause, 'short_name', SeedData::translations($data['short_name'] ?? null));
         SeedData::fillTranslations($cause, 'description', SeedData::translations($data['description'] ?? null));
         $cause->fill([
+            'institution_id' => null,
             'slug' => $slug,
             'sdg_number' => $number,
             'color' => strtoupper((string) ($data['color'] ?? '#0E7C86')),
@@ -116,7 +124,7 @@ class CauseSeeder extends Seeder
     /**
      * @param  array<string, mixed>  $data
      */
-    protected function seedLocalCause(array $data, int $sortOrder): void
+    protected function seedLocalCause(array $data, int $sortOrder, int $institutionId): void
     {
         $slug = trim((string) ($data['slug'] ?? ''));
         $name = SeedData::translations($data['name'] ?? null);
@@ -130,6 +138,7 @@ class CauseSeeder extends Seeder
         SeedData::fillTranslations($cause, 'short_name', SeedData::translations($data['short_name'] ?? null));
         SeedData::fillTranslations($cause, 'description', SeedData::translations($data['description'] ?? null));
         $cause->fill([
+            'institution_id' => $institutionId,
             'sdg_number' => null,
             'color' => strtoupper((string) ($data['color'] ?? '#0E7C86')),
             'icon' => self::LOCAL_ICONS[$slug] ?? self::DEFAULT_LOCAL_ICON,

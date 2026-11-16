@@ -35,6 +35,7 @@ return [
             'email' => 'email address',
             'password' => 'password',
             'password_confirmation' => 'password confirmation',
+            'institution_id' => 'university',
             'member_type' => 'role at the university',
             'faculty_id' => 'faculty',
             'department_id' => 'department',
@@ -53,8 +54,11 @@ return [
         'validation' => [
             'name_ar_script' => 'Write your full name in Arabic letters.',
             'name_latin_script' => 'Write your full name in Latin letters, as it appears on your official documents.',
-            'email_domain' => 'Registration is limited to university email addresses (:domains).',
+            'email_domain' => 'Registration at :institution is limited to its university email addresses (:domains).',
             'email_taken' => 'An account already uses this email address. Sign in or reset your password.',
+            'institution_required' => 'Choose your university.',
+            'institution_unavailable' => 'Choose one of the universities that currently accept registrations.',
+            'faculty_unavailable' => 'Choose a faculty of the selected university.',
             'department_mismatch' => 'Choose a department of the selected faculty.',
             'level_required' => 'Choose your study level.',
             'student_id_required' => 'Students must enter their student number.',
@@ -107,6 +111,7 @@ return [
         'new_member' => [
             'subject' => 'New membership request awaiting your approval: :name',
             'intro' => ':name (:email) signed up on the platform as “:member_type” and is waiting for your approval.',
+            'institution' => 'University: :institution',
             'faculty' => 'Faculty: :faculty',
             'department' => 'Department: :department',
             'action' => 'Review the request',
@@ -117,7 +122,7 @@ return [
     'notifications' => [
         'new_member' => [
             'title' => 'New membership request awaiting approval',
-            'body' => ':name (“:member_type”) is waiting for you to approve their account.',
+            'body' => ':name (“:member_type”, :institution) is waiting for you to approve their account.',
             'action' => 'Review',
         ],
     ],

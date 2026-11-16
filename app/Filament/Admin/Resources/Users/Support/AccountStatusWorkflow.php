@@ -13,6 +13,10 @@ use Illuminate\Support\Facades\DB;
  * Account status decisions taken by administrators: approve or reject a pending account, suspend an
  * active one, reactivate a suspended or rejected one.
  *
+ * Every decision needs User::canManageAccountOf() (contract §5.3: institution administrators decide on the members
+ * of their own institution who are not administrators; only national administrators decide on national administrators,
+ * partners and other institution-less accounts), through UserPolicy and checked again here.
+ *
  * Every change is authorized again here (defence in depth behind the Filament actions), stores the
  * reason on the account, writes one audit entry (event, old → new status, reason) instead of the
  * generic "updated" entry, and decisions on pending accounts notify the member (database + mail), as
@@ -33,7 +37,7 @@ class AccountStatusWorkflow
      */
     public static function canApprove(User $actor, User $member): bool
     {
-        return $actor->can('approve', $member);
+        return $actor->canManageAccountOf($member) && $actor->can('approve', $member);
     }
 
     /**
@@ -52,6 +56,7 @@ class AccountStatusWorkflow
         return $member->status === AccountStatus::Active
             && ! $member->trashed()
             && ! $actor->is($member)
+            && $actor->canManageAccountOf($member)
             && $actor->can('update', $member);
     }
 
@@ -62,6 +67,7 @@ class AccountStatusWorkflow
     public static function canReactivate(User $actor, User $member): bool
     {
         return ! $member->trashed()
+            && $actor->canManageAccountOf($member)
             && $actor->can('update', $member)
             && match ($member->status) {
                 AccountStatus::Suspended => true,

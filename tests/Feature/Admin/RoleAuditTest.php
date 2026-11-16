@@ -1,11 +1,11 @@
 <?php
 
 use App\Enums\Role;
+use App\Models\Activity;
 use App\Models\User;
 use BezhanSalleh\FilamentShield\Resources\Roles\Pages\EditRole;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Livewire\Livewire;
-use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role as RoleModel;
 
 /*

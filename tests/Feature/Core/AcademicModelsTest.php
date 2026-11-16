@@ -4,6 +4,7 @@ use App\Enums\AcademicLevel;
 use App\Enums\MemberType;
 use App\Enums\ProfileVisibility;
 use App\Enums\Role;
+use App\Models\Activity;
 use App\Models\Cause;
 use App\Models\Department;
 use App\Models\Faculty;
@@ -12,7 +13,6 @@ use App\Models\UserProfile;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Str;
-use Spatie\Activitylog\Models\Activity;
 
 describe('faculties', function (): void {
     it('generates the slug from the French name and keeps it when the name changes', function (): void {

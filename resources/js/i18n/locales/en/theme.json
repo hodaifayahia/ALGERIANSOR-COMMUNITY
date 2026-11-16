@@ -1,0 +1,7 @@
+{
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Match device",
+    "switch": "Current appearance: {current}. Press to switch to: {next}"
+}

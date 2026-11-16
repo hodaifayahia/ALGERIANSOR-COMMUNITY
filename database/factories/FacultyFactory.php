@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Faculty;
+use App\Models\Institution;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -39,12 +40,20 @@ class FacultyFactory extends Factory
         ]);
 
         return [
+            'institution_id' => fn (): int => Institution::primaryId(),
             'code' => 'F'.Str::upper(fake()->unique()->bothify('??##')),
             'name' => $faculty['name'],
             'short_name' => $faculty['short_name'],
             'sort_order' => fake()->numberBetween(0, 20),
             'is_active' => true,
         ];
+    }
+
+    public function forInstitution(Institution $institution): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'institution_id' => $institution->getKey(),
+        ]);
     }
 
     public function inactive(): static

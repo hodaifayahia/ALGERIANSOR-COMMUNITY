@@ -15,8 +15,10 @@ use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Route;
 
 /**
- * Sent to every active administrator when a member who needs approval signs up: a teacher while
- * `teachers_require_approval` is on (and a staff member while `staff_require_approval` is on).
+ * Sent when a member who needs approval signs up: a teacher while their institution's `teachers_require_approval`
+ * is on (and a staff member while `staff_require_approval` is on). The recipients are that institution's active
+ * administrators who may approve accounts, else the active national administrators (CreateNewUser::approversFor()),
+ * so the message names the institution.
  *
  * Database (Filament bell of the admin panel) + mail. Laravel renders both in each administrator's own
  * language (User implements HasLocalePreference), after the registration transaction has committed.
@@ -52,6 +54,10 @@ class NewTeacherAwaitingApproval extends Notification implements ShouldQueue
                 'member_type' => $this->memberTypeLabel(),
             ]));
 
+        if (($institution = $this->institutionName()) !== null) {
+            $message->line(__('account.mail.new_member.institution', ['institution' => $institution]));
+        }
+
         if ($profile?->faculty !== null) {
             $message->line(__('account.mail.new_member.faculty', ['faculty' => $profile->faculty->name]));
         }
@@ -80,6 +86,7 @@ class NewTeacherAwaitingApproval extends Notification implements ShouldQueue
             ->body(__('account.notifications.new_member.body', [
                 'name' => $this->member->display_name,
                 'member_type' => $this->memberTypeLabel(),
+                'institution' => $this->institutionName() ?? '',
             ]))
             ->icon(Heroicon::OutlinedUserPlus)
             ->warning()
@@ -91,6 +98,17 @@ class NewTeacherAwaitingApproval extends Notification implements ShouldQueue
             ])
             ->viewData(['member_uuid' => $this->member->uuid])
             ->getDatabaseMessage();
+    }
+
+    /**
+     * The member's institution, in the recipient's language (the relation is unscoped: naming one's institution is
+     * never a leak, and the queue worker may run without an institution view).
+     */
+    protected function institutionName(): ?string
+    {
+        $name = $this->member->loadMissing('institution')->institution?->name;
+
+        return is_string($name) && $name !== '' ? $name : null;
     }
 
     protected function memberTypeLabel(): string

@@ -4,29 +4,38 @@ namespace App\Providers;
 
 use App\Enums\Locale;
 use App\Enums\Role;
+use App\Models\Activity;
 use App\Models\Cause;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\Institution;
+use App\Models\Organization;
+use App\Models\PartnerApplication;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Policies\ActivityPolicy;
 use App\Policies\CausePolicy;
 use App\Policies\DepartmentPolicy;
 use App\Policies\FacultyPolicy;
+use App\Policies\InstitutionPolicy;
+use App\Policies\OrganizationPolicy;
+use App\Policies\PartnerApplicationPolicy;
 use App\Policies\RolePolicy;
 use App\Policies\UserPolicy;
 use App\Policies\UserProfilePolicy;
 use BezhanSalleh\FilamentShield\Facades\FilamentShield;
 use Carbon\Carbon;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Events\LocaleUpdated;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
-use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role as RoleModel;
 use Spatie\Translatable\Translatable;
 
@@ -48,6 +57,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureModels();
         $this->configurePasswords();
         $this->configureAuthorization();
+        $this->configureRateLimiting();
         $this->protectSystemRoles();
         $this->configureLocalization();
         $this->configureDestructiveCommands();
@@ -88,6 +98,20 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Cause::class, CausePolicy::class);
         Gate::policy(RoleModel::class, RolePolicy::class);
         Gate::policy(Activity::class, ActivityPolicy::class);
+        Gate::policy(Institution::class, InstitutionPolicy::class);
+        Gate::policy(Organization::class, OrganizationPolicy::class);
+        Gate::policy(PartnerApplication::class, PartnerApplicationPolicy::class);
+    }
+
+    /**
+     * Loose abuse limit on every request of the public partner form (contract D16). The per-success limits
+     * (per IP and per e-mail) are counted by the form's controller after a successful submission.
+     */
+    protected function configureRateLimiting(): void
+    {
+        RateLimiter::for('partner-application', fn (Request $request): Limit => Limit::perHour(
+            (int) config('asr.partners.request_limit_per_hour'),
+        )->by('partner-application|'.$request->ip()));
     }
 
     /**

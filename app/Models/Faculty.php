@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Locale;
+use App\Models\Concerns\BelongsToInstitution;
 use App\Models\Concerns\HasPublicUuid;
 use Database\Factories\FacultyFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Carbon;
+use Illuminate\Validation\ValidationException;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Sluggable\HasSlug;
@@ -21,10 +23,11 @@ use Spatie\Sluggable\SlugOptions;
 use Spatie\Translatable\HasTranslations;
 
 /**
- * A faculty of the University of Ghardaïa. `name`, `short_name` and `description` are translatable (ar|fr|en),
+ * A faculty of an institution (codes and slugs are unique per institution). `name`, `short_name` and `description` are translatable (ar|fr|en),
  * falling back to Arabic. The slug is generated once from the French name (or the code) and then stays stable.
  *
  * @property int $id
+ * @property int $institution_id
  * @property string $uuid
  * @property string $code
  * @property string $slug
@@ -38,11 +41,11 @@ use Spatie\Translatable\HasTranslations;
  * @property-read int|null $departments_count
  * @property-read int|null $profiles_count
  */
-#[Fillable(['code', 'slug', 'name', 'short_name', 'description', 'sort_order', 'is_active'])]
+#[Fillable(['institution_id', 'code', 'slug', 'name', 'short_name', 'description', 'sort_order', 'is_active'])]
 class Faculty extends Model
 {
     /** @use HasFactory<FacultyFactory> */
-    use HasFactory, HasPublicUuid, HasSlug, HasTranslations, LogsActivity {
+    use BelongsToInstitution, HasFactory, HasPublicUuid, HasSlug, HasTranslations, LogsActivity {
         HasSlug::resolveRouteBindingQuery insteadof HasPublicUuid;
         HasPublicUuid::resolveRouteBindingQuery as protected resolveUuidRouteBindingQuery;
     }
@@ -63,11 +66,34 @@ class Faculty extends Model
     ];
 
     /**
+     * A faculty with departments or members cannot change institution (its dependents would be split across two
+     * institutions). Counted without the institution scope: the answer must not depend on the viewer.
+     */
+    protected static function booted(): void
+    {
+        static::updating(function (Faculty $faculty): void {
+            if (! $faculty->isDirty('institution_id')) {
+                return;
+            }
+
+            $hasDependents = Department::withoutInstitutionScope()->where('faculty_id', $faculty->getKey())->exists()
+                || UserProfile::withoutInstitutionScope()->where('faculty_id', $faculty->getKey())->exists();
+
+            if ($hasDependents) {
+                throw ValidationException::withMessages([
+                    'institution_id' => __('asr.access.institution_locked'),
+                ]);
+            }
+        });
+    }
+
+    /**
      * @return array<string, string>
      */
     protected function casts(): array
     {
         return [
+            'institution_id' => 'integer',
             'sort_order' => 'integer',
             'is_active' => 'boolean',
         ];
@@ -142,7 +168,8 @@ class Faculty extends Model
             ->generateSlugsFrom(fn (Faculty $faculty): string => $faculty->slugSource())
             ->saveSlugsTo('slug')
             ->slugsShouldBeNoLongerThan(120)
-            ->doNotGenerateSlugsOnUpdate();
+            ->doNotGenerateSlugsOnUpdate()
+            ->extraScope(fn (Builder $query) => $query->where('institution_id', $this->institution_id));
     }
 
     protected function slugSource(): string
@@ -166,7 +193,7 @@ class Faculty extends Model
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['code', 'name', 'short_name', 'description', 'sort_order', 'is_active'])
+            ->logOnly(['institution_id', 'code', 'name', 'short_name', 'description', 'sort_order', 'is_active'])
             ->useAttributeRawValues(['name', 'short_name', 'description'])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();

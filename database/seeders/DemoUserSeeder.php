@@ -11,7 +11,9 @@ use App\Enums\Role;
 use App\Models\Cause;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\Institution;
 use App\Models\User;
+use App\Support\Institutions\CurrentInstitution;
 use Carbon\CarbonImmutable;
 use Database\Factories\Support\DemoData;
 use Faker\Generator;
@@ -25,26 +27,28 @@ use Spatie\Activitylog\Support\ActivityLogStatus;
 use Spatie\Permission\Models\Role as RoleModel;
 
 /**
- * Demo members (local and testing environments only): 1 admin, 15 active + 2 pending teachers,
- * 300 students across faculties and levels (L1–L3 heavier, 2 of them in the media cell, 1 suspended)
- * and 25 staff members, with Arabic + Latin names, @univ-ghardaia.dz e-mails, Algerian mobiles,
- * 2–5 causes and curated Arabic skills, registered over the last 12 months (first-year students
- * since 1 September). Deterministic (seeded Faker).
+ * Demo members of the University of Ghardaïa (local, testing and demo environments only): 1 national admin
+ * (no institution, D17), 1 institution admin, 15 active + 2 pending teachers, 300 students across faculties and
+ * levels (L1–L3 heavier, 2 of them in the media cell, 1 suspended), 30 alumni (graduated 2023–2025, L3/M2) and
+ * 25 staff members, with Arabic + Latin names, @univ-ghardaia.dz e-mails, Algerian mobiles, 2–5 causes and curated
+ * Arabic skills, registered over the last 12 months (first-year students since 1 September). Deterministic
+ * (seeded Faker).
  *
- * Named accounts (password "password"): admin@, teacher@, student@, newstudent@ (not onboarded),
- * pending.teacher@, media@ (student + media_cell), staff@ — all @univ-ghardaia.dz.
+ * Named accounts (password "password"): admin@ (national), institution.admin@, teacher@, student@, newstudent@
+ * (not onboarded), pending.teacher@, media@ (student + media_cell), staff@, alumni@ — all @univ-ghardaia.dz.
  */
 class DemoUserSeeder extends Seeder
 {
     public const string PASSWORD = 'password';
 
     /**
-     * The only environments seeded with demo members: every account shares the documented password,
-     * so a staging, demo or preview server must never receive them.
+     * The only environments seeded with demo content (owner decision: demo content in local and demo
+     * environments; `testing` for the test suite). Every account shares the documented password, so a
+     * staging, preview or production server must never receive them. Every demo seeder checks this list.
      *
      * @var list<string>
      */
-    public const array ENVIRONMENTS = ['local', 'testing'];
+    public const array ENVIRONMENTS = ['local', 'testing', 'demo'];
 
     public const int FAKER_SEED = 20261116;
 
@@ -53,12 +57,14 @@ class DemoUserSeeder extends Seeder
      */
     public const array NAMED_ACCOUNTS = [
         'admin' => 'admin@univ-ghardaia.dz',
+        'institution_admin' => 'institution.admin@univ-ghardaia.dz',
         'teacher' => 'teacher@univ-ghardaia.dz',
         'student' => 'student@univ-ghardaia.dz',
         'new_student' => 'newstudent@univ-ghardaia.dz',
         'pending_teacher' => 'pending.teacher@univ-ghardaia.dz',
         'media' => 'media@univ-ghardaia.dz',
         'staff' => 'staff@univ-ghardaia.dz',
+        'alumni' => 'alumni@univ-ghardaia.dz',
     ];
 
     /**
@@ -68,13 +74,22 @@ class DemoUserSeeder extends Seeder
      */
     public const array COMPOSITION = [
         'admins' => 1,
+        'institution_admins' => 1,
         'teachers' => 15,
         'pending_teachers' => 2,
         'students' => 300,
+        'alumni' => 30,
         'staff' => 25,
         'media_cell' => 2,
         'suspended' => 1,
     ];
+
+    /**
+     * Graduation years of the demo alumni (the named alumnus graduated in 2025).
+     *
+     * @var list<int>
+     */
+    public const array ALUMNI_GRADUATION_YEARS = [2023, 2024, 2025];
 
     /**
      * Students per level (sums to COMPOSITION['students']).
@@ -134,7 +149,17 @@ class DemoUserSeeder extends Seeder
         'staff.female' => [
             'موظفة في {faculty}، أساهم في تنظيم الأنشطة الطلابية ودعم المبادرات التطوعية.',
         ],
+        'alumni.male' => [
+            'خرّيج {department}، ما زلت أتابع مبادرات المسؤولية الاجتماعية في الجامعة وأرغب في مرافقة الطلبة الجدد.',
+            'تخرّجت وما زالت قضية «{cause}» تشغلني، وأحرص على نقل تجربتي إلى زملائي في غرداية.',
+        ],
+        'alumni.female' => [
+            'خرّيجة {department}، ما زلت أتابع مبادرات المسؤولية الاجتماعية في الجامعة وأرغب في مرافقة الطالبات الجدد.',
+            'تخرّجت وما زالت قضية «{cause}» تشغلني، وأحرص على نقل تجربتي إلى زميلاتي في غرداية.',
+        ],
     ];
+
+    private int $primaryInstitutionId;
 
     private Generator $faker;
 
@@ -166,13 +191,14 @@ class DemoUserSeeder extends Seeder
         if (! app()->environment(self::ENVIRONMENTS)) {
             $this->command?->warn(sprintf(
                 'DemoUserSeeder skipped: demo accounts are only seeded in the %s environments.',
-                implode(' and ', self::ENVIRONMENTS),
+                implode(', ', self::ENVIRONMENTS),
             ));
 
             return;
         }
 
-        if (User::withTrashed()->where('email', self::NAMED_ACCOUNTS['admin'])->exists()) {
+        // E-mail addresses are unique platform-wide: look the account up without the institution scope.
+        if (User::withoutInstitutionScope()->withTrashed()->where('email', self::NAMED_ACCOUNTS['admin'])->exists()) {
             $this->command?->info('Demo users already exist: skipping DemoUserSeeder.');
 
             return;
@@ -189,11 +215,15 @@ class DemoUserSeeder extends Seeder
         $activityLog->disable();
 
         try {
-            DB::transaction(function (): void {
-                $this->seedNamedAccounts();
-                $this->seedTeachers();
-                $this->seedStudents();
-                $this->seedStaff();
+            // National admins have no institution and demo members belong to the primary one: write unrestricted.
+            CurrentInstitution::instance()->runUnrestricted(function (): void {
+                DB::transaction(function (): void {
+                    $this->seedNamedAccounts();
+                    $this->seedTeachers();
+                    $this->seedStudents();
+                    $this->seedAlumni();
+                    $this->seedStaff();
+                });
             });
         } finally {
             if ($wasLogging) {
@@ -201,7 +231,7 @@ class DemoUserSeeder extends Seeder
             }
         }
 
-        $this->command?->info(sprintf('Seeded %d demo users.', User::query()->count()));
+        $this->command?->info(sprintf('Seeded %d demo users.', User::withoutInstitutionScope()->count()));
     }
 
     protected function prepare(): void
@@ -211,12 +241,18 @@ class DemoUserSeeder extends Seeder
         $this->now = CarbonImmutable::now();
         $this->academicYear = DemoData::currentAcademicYear();
         $this->passwordHash = Hash::make(self::PASSWORD);
+        $this->primaryInstitutionId = Institution::primaryId();
 
-        $this->faculties = Faculty::query()
+        $this->faculties = Faculty::withoutInstitutionScope()
+            ->where('institution_id', $this->primaryInstitutionId)
             ->with(['departments' => fn ($query) => $query->ordered()])
             ->ordered()
             ->get();
-        $this->causes = Cause::query()->active()->ordered()->get();
+        $this->causes = Cause::withoutInstitutionScope()
+            ->where(fn ($query) => $query->whereNull('institution_id')->orWhere('institution_id', $this->primaryInstitutionId))
+            ->active()
+            ->ordered()
+            ->get();
 
         if ($this->faculties->isEmpty() || $this->causes->isEmpty()) {
             throw new RuntimeException('Run FacultySeeder and CauseSeeder before DemoUserSeeder.');
@@ -235,14 +271,24 @@ class DemoUserSeeder extends Seeder
     {
         $programmeStart = $this->now->subYear()->startOfDay()->addHours(9);
 
+        // National administrator: no institution and no university profile (D17).
         $this->admin = $this->createMember([
             'email' => self::NAMED_ACCOUNTS['admin'],
             'person' => ['name' => 'Slimane Hadj Brahim', 'name_ar' => 'سليمان حاج إبراهيم', 'gender' => 'male'],
             'role' => Role::Admin,
             'member_type' => MemberType::Staff,
+            'without_institution' => true,
+            'created_at' => $programmeStart,
+        ]);
+
+        $this->createMember([
+            'email' => self::NAMED_ACCOUNTS['institution_admin'],
+            'person' => ['name' => 'Khadidja Bouameur', 'name_ar' => 'خديجة بوعامر', 'gender' => 'female'],
+            'role' => Role::InstitutionAdmin,
+            'member_type' => MemberType::Staff,
             'faculty' => $this->faculty('FSECG'),
             'without_department' => true,
-            'created_at' => $programmeStart,
+            'created_at' => $programmeStart->addDay(),
         ]);
 
         $this->createMember([
@@ -310,6 +356,37 @@ class DemoUserSeeder extends Seeder
             'department' => $this->department($faculty, 'commerciales'),
             'created_at' => $programmeStart->addDays(9),
         ]);
+
+        $this->createMember([
+            'email' => self::NAMED_ACCOUNTS['alumni'],
+            'person' => ['name' => 'Nour El Houda Benmansour', 'name_ar' => 'نور الهدى بن منصور', 'gender' => 'female'],
+            'role' => Role::Student,
+            'member_type' => MemberType::Alumni,
+            'level' => AcademicLevel::M2,
+            'graduation_year' => 2025,
+            'faculty' => $faculty = $this->faculty('FSECG'),
+            'department' => $this->department($faculty, 'sciences économiques'),
+            'created_at' => $programmeStart->addDays(11),
+        ]);
+    }
+
+    /**
+     * Former students (ADR-045): level L3 or M2 kept as history, graduated 2023–2025 by the national admin.
+     */
+    protected function seedAlumni(): void
+    {
+        for ($i = 1; $i < self::COMPOSITION['alumni']; $i++) {
+            /** @var int $year */
+            $year = $this->faker->randomElement(self::ALUMNI_GRADUATION_YEARS);
+
+            $this->createMember([
+                'role' => Role::Student,
+                'member_type' => MemberType::Alumni,
+                'level' => $this->faker->boolean(55) ? AcademicLevel::M2 : AcademicLevel::L3,
+                'graduation_year' => $year,
+                'onboarded' => true,
+            ]);
+        }
     }
 
     protected function seedTeachers(): void
@@ -385,6 +462,8 @@ class DemoUserSeeder extends Seeder
      *     faculty?: Faculty,
      *     department?: Department|null,
      *     without_department?: bool,
+     *     without_institution?: bool,
+     *     graduation_year?: int,
      *     status?: AccountStatus,
      *     verified?: bool,
      *     onboarded?: bool|null,
@@ -395,7 +474,9 @@ class DemoUserSeeder extends Seeder
     {
         $person = $spec['person'] ?? $this->randomPerson();
         $memberType = $spec['member_type'];
-        $level = $memberType === MemberType::Student ? ($spec['level'] ?? AcademicLevel::L1) : null;
+        $hasStudentRecord = in_array($memberType, [MemberType::Student, MemberType::Alumni], true);
+        $level = $hasStudentRecord ? ($spec['level'] ?? AcademicLevel::L1) : null;
+        $withoutInstitution = $spec['without_institution'] ?? false;
         $status = $spec['status'] ?? AccountStatus::Active;
         $createdAt = $spec['created_at'] ?? $this->randomRegistrationDate($level);
         $verifiedAt = ($spec['verified'] ?? true) ? $this->after($createdAt, 3, 180) : null;
@@ -410,6 +491,7 @@ class DemoUserSeeder extends Seeder
             : null;
 
         $user = User::query()->forceCreate([
+            'institution_id' => $withoutInstitution ? null : $this->primaryInstitutionId,
             'name' => $person['name'],
             'name_ar' => $person['name_ar'],
             'email' => $spec['email'] ?? $this->uniqueEmail($person),
@@ -437,19 +519,27 @@ class DemoUserSeeder extends Seeder
             $user->assignRole($this->roles[Role::MediaCell->value]);
         }
 
+        // Institution-less members (national admins) have no university profile and no causes.
+        if ($withoutInstitution) {
+            return $user;
+        }
+
         $faculty = $spec['faculty'] ?? $this->randomFaculty();
         $department = ($spec['without_department'] ?? false)
             ? null
             : ($spec['department'] ?? $this->randomDepartment($faculty, $level, $memberType));
         $causes = $this->randomCauses();
+        $graduationYear = $memberType === MemberType::Alumni
+            ? ($spec['graduation_year'] ?? (int) $this->now->subYear()->year)
+            : null;
 
         $user->profile()->forceCreate([
             'member_type' => $memberType,
             'level' => $level,
-            'student_id' => $memberType === MemberType::Student
-                ? DemoData::studentId(DemoData::enrolmentYear($level, $this->academicYear), $this->faker->unique()->numberBetween(1_000, 999_999))
+            'student_id' => $hasStudentRecord
+                ? DemoData::studentId(DemoData::enrolmentYear($level, $graduationYear !== null ? $graduationYear - 1 : $this->academicYear), $this->faker->unique()->numberBetween(1_000, 999_999))
                 : null,
-            'employee_id' => $memberType === MemberType::Student
+            'employee_id' => $hasStudentRecord
                 ? null
                 : DemoData::employeeId($memberType === MemberType::Teacher, ++$this->employeeSequence + 120),
             'faculty_id' => $faculty->getKey(),
@@ -458,6 +548,10 @@ class DemoUserSeeder extends Seeder
             'bio' => $this->faker->boolean(55) ? $this->bio($person['gender'], $memberType, $faculty, $department, $causes) : null,
             'skills' => $this->faker->boolean(92) ? DemoData::randomSkills($this->faker, 2, 5) : null,
             'visibility' => $this->randomVisibility(),
+            'graduation_year' => $graduationYear,
+            // When the graduation was recorded on the platform (the year is the academic fact).
+            'graduated_at' => $graduationYear !== null ? $this->between($createdAt, $this->now) : null,
+            'graduated_by' => $graduationYear !== null ? $this->admin?->getKey() : null,
             'created_at' => $createdAt,
             'updated_at' => $onboardedAt ?? $createdAt,
         ]);
@@ -504,7 +598,7 @@ class DemoUserSeeder extends Seeder
 
         $candidate = $localPart;
 
-        for ($suffix = 2; isset($this->usedEmails[$candidate]) || in_array($candidate, ['admin', 'teacher', 'student', 'newstudent', 'pending.teacher', 'media', 'staff'], true); $suffix++) {
+        for ($suffix = 2; isset($this->usedEmails[$candidate]) || in_array($candidate, ['admin', 'institution.admin', 'teacher', 'student', 'newstudent', 'pending.teacher', 'media', 'staff', 'alumni'], true); $suffix++) {
             $candidate = $localPart.$suffix;
         }
 
@@ -571,13 +665,15 @@ class DemoUserSeeder extends Seeder
 
         $commonCore = $departments->filter(fn (Department $department): bool => $this->isCommonCore($department));
 
-        if ($memberType === MemberType::Student && $level === AcademicLevel::L1 && $commonCore->isNotEmpty()) {
+        $hasStudentRecord = in_array($memberType, [MemberType::Student, MemberType::Alumni], true);
+
+        if ($hasStudentRecord && $level === AcademicLevel::L1 && $commonCore->isNotEmpty()) {
             return $commonCore->first();
         }
 
         $specialised = $departments->reject(fn (Department $department): bool => $this->isCommonCore($department))->values();
 
-        if ($memberType === MemberType::Student && $level !== null && $level->cycle() !== 'licence') {
+        if ($hasStudentRecord && $level !== null && $level->cycle() !== 'licence') {
             $specialised = $specialised->reject(fn (Department $department): bool => $this->isOutsideLmd($department))->values();
         }
 

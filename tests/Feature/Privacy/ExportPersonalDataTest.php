@@ -3,6 +3,7 @@
 use App\Actions\Account\ExportPersonalData;
 use App\Enums\Role;
 use App\Filament\Admin\Resources\Users\Support\AccountStatusWorkflow;
+use App\Models\Activity;
 use App\Models\Cause;
 use App\Models\Faculty;
 use App\Models\User;
@@ -10,7 +11,6 @@ use App\Notifications\Admin\TeacherAccountRejected;
 use App\Notifications\Auth\NewTeacherAwaitingApproval;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Spatie\Activitylog\Models\Activity;
 
 /*
  * "Download my data" (App\Actions\Account\ExportPersonalData).

@@ -1,0 +1,20 @@
+{
+    "skip_to_content": "Aller au contenu principal",
+    "loading": "Chargement…",
+    "optional": "facultatif",
+    "required": "obligatoire",
+    "close": "Fermer",
+    "back": "Retour",
+    "next": "Suivant",
+    "or": "ou",
+    "show_password": "Afficher le mot de passe",
+    "hide_password": "Masquer le mot de passe",
+    "remove": "Retirer {item}",
+    "no_results": "Aucun résultat.",
+    "search_placeholder": "Rechercher…",
+    "select_placeholder": "Choisir…",
+    "error_summary": "Le formulaire n’a pas pu être envoyé. Corrigez les champs signalés, puis réessayez.",
+    "coming_soon": "Bientôt",
+    "new_tab": "(s’ouvre dans un nouvel onglet)",
+    "copyright": "© {year} {name}. Tous droits réservés."
+}

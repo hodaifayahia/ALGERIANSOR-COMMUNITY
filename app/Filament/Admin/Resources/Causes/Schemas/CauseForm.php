@@ -2,20 +2,30 @@
 
 namespace App\Filament\Admin\Resources\Causes\Schemas;
 
+use App\Filament\Admin\Resources\Support\InstitutionFields;
 use App\Filament\Admin\Resources\Support\Translations;
+use App\Models\Cause;
+use Closure;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
- * Cause form: SDG number, colour, icon (a Heroicon case name), order and activation, then the names
- * and description in Arabic (required), French and English. The slug is generated from the English name.
+ * Cause form: institution (national administrators only; empty = shared by every institution), SDG number, colour,
+ * icon (a Heroicon case name), order and activation, then the names and description in Arabic (required), French
+ * and English. The slug is generated from the English name.
+ *
+ * Shared causes (SDGs and national causes) are edited by national administrators only (CausePolicy); an institution
+ * administrator's causes are local causes of their own institution (BelongsToInstitution fills it). SDGs stay
+ * shared, and a cause chosen by members of other institutions cannot be given an institution (institutionRule()).
  */
 class CauseForm
 {
@@ -28,6 +38,12 @@ class CauseForm
                     ->icon(Heroicon::OutlinedHeart)
                     ->columns(['default' => 1, 'sm' => 2, 'lg' => 3])
                     ->schema([
+                        InstitutionFields::select()
+                            ->default(fn (): ?int => InstitutionFields::currentId())
+                            ->placeholder(__('admin.causes.fields.shared'))
+                            ->helperText(__('admin.causes.fields.institution_help'))
+                            ->rule(static fn (Get $get, ?Cause $record): Closure => static::institutionRule($get, $record))
+                            ->columnSpanFull(),
                         TextInput::make('sdg_number')
                             ->label(__('models.attributes.sdg_number'))
                             ->integer()
@@ -80,6 +96,41 @@ class CauseForm
                         ]),
                     ]),
             ]);
+    }
+
+    /**
+     * A cause given an institution must be one its members may hold (contract D7, D9): SDGs stay shared, and a cause
+     * chosen by members of another institution (or by institution-less accounts) cannot become a local cause of this
+     * one. Leaving the institution empty (shared) is always allowed. The holders are read from the pivot without the
+     * institution scope, trashed accounts included, so the answer does not depend on the viewer.
+     */
+    public static function institutionRule(Get $get, ?Cause $record): Closure
+    {
+        return static function (string $attribute, mixed $value, Closure $fail) use ($get, $record): void {
+            if (blank($value) || ! is_numeric($value)) {
+                return;
+            }
+
+            if (filled($get('sdg_number'))) {
+                $fail(__('admin.causes.validation.sdg_shared'));
+
+                return;
+            }
+
+            if (! $record?->exists || InstitutionFields::of($record) === (int) $value) {
+                return;
+            }
+
+            $hasForeignHolders = DB::table('cause_user')
+                ->join('users', 'users.id', '=', 'cause_user.user_id')
+                ->where('cause_user.cause_id', $record->getKey())
+                ->where(fn ($query) => $query->whereNull('users.institution_id')->orWhere('users.institution_id', '!=', (int) $value))
+                ->exists();
+
+            if ($hasForeignHolders) {
+                $fail(__('admin.causes.validation.foreign_members'));
+            }
+        };
     }
 
     /**

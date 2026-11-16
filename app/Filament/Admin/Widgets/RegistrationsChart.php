@@ -95,6 +95,7 @@ class RegistrationsChart extends ChartWidget
                 $line(MemberType::Student->getLabel(), $statistics->registrations($months, MemberType::Student), ChartPalette::students()),
                 $line(MemberType::Teacher->getLabel(), $statistics->registrations($months, MemberType::Teacher), ChartPalette::teachers()),
                 $line(MemberType::Staff->getLabel(), $statistics->registrations($months, MemberType::Staff), ChartPalette::staff()),
+                $line(MemberType::Alumni->getLabel(), $statistics->registrations($months, MemberType::Alumni), ChartPalette::alumni()),
             ],
             'labels' => array_map(
                 fn (string $month): string => CarbonImmutable::createFromFormat('!Y-m', $month)?->translatedFormat('M Y') ?? $month,

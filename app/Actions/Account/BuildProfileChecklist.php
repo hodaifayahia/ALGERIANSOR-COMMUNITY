@@ -6,11 +6,14 @@ use App\Filament\Shared\Pages\Auth\EditProfile;
 use App\Filament\Shared\Pages\Security;
 use App\Http\Middleware\EnsureTwoFactorIsConfigured;
 use App\Models\User;
+use App\Models\UserProfile;
 
 /**
  * The profile-completion checklist shown on the member hubs (labels in the current locale, links to
  * the pages of the current panel). Required items make up the completion percentage; optional items
  * (two-factor authentication) are suggested without counting.
+ *
+ * Alumni (ADR-045) get the same steps as students: their level and student number are history, never a step.
  */
 class BuildProfileChecklist
 {
@@ -31,7 +34,7 @@ class BuildProfileChecklist
         ];
 
         if ($includeAcademicDetails) {
-            $checks['academic'] = [$profile?->isComplete() ?? false, false];
+            $checks['academic'] = [$this->hasAcademicDetails($profile), false];
         }
 
         $checks['two_factor'] = [EnsureTwoFactorIsConfigured::hasConfirmedTwoFactor($user), true];
@@ -60,5 +63,22 @@ class BuildProfileChecklist
             'total' => $total,
             'percentage' => $total > 0 ? (int) round($completed / $total * 100) : 100,
         ];
+    }
+
+    /**
+     * Alumni keep their faculty and department as history: those are all they are asked for. A current level or
+     * student number is never requested from them, whatever the profile's completeness rules for students say.
+     */
+    protected function hasAcademicDetails(?UserProfile $profile): bool
+    {
+        if ($profile === null) {
+            return false;
+        }
+
+        if ($profile->isAlumni()) {
+            return $profile->faculty_id !== null && $profile->department_id !== null;
+        }
+
+        return $profile->isComplete();
     }
 }

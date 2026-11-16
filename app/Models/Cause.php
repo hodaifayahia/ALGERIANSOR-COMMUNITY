@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Locale;
+use App\Models\Concerns\BelongsToInstitution;
 use App\Models\Concerns\HasPublicUuid;
 use Database\Factories\CauseFactory;
 use Filament\Support\Icons\Heroicon;
@@ -23,8 +24,10 @@ use Spatie\Translatable\HasTranslations;
 /**
  * An SDG-style cause (the 17 UN goals plus local causes of Ghardaïa), picked as interests and reused by
  * initiatives later. `name`, `short_name` and `description` are translatable (ar|fr|en), falling back to Arabic.
+ * SDGs and shared causes have no institution (visible to everyone); local causes belong to an institution (D9).
  *
  * @property int $id
+ * @property int|null $institution_id
  * @property string $uuid
  * @property string $slug
  * @property int|null $sdg_number
@@ -38,11 +41,11 @@ use Spatie\Translatable\HasTranslations;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['slug', 'sdg_number', 'name', 'short_name', 'description', 'color', 'icon', 'sort_order', 'is_active'])]
+#[Fillable(['institution_id', 'slug', 'sdg_number', 'name', 'short_name', 'description', 'color', 'icon', 'sort_order', 'is_active'])]
 class Cause extends Model
 {
     /** @use HasFactory<CauseFactory> */
-    use HasFactory, HasPublicUuid, HasSlug, HasTranslations, LogsActivity {
+    use BelongsToInstitution, HasFactory, HasPublicUuid, HasSlug, HasTranslations, LogsActivity {
         HasSlug::resolveRouteBindingQuery insteadof HasPublicUuid;
         HasPublicUuid::resolveRouteBindingQuery as protected resolveUuidRouteBindingQuery;
     }
@@ -68,6 +71,7 @@ class Cause extends Model
     protected function casts(): array
     {
         return [
+            'institution_id' => 'integer',
             'sdg_number' => 'integer',
             'sort_order' => 'integer',
             'is_active' => 'boolean',
@@ -105,6 +109,22 @@ class Cause extends Model
     public function isSdg(): bool
     {
         return $this->sdg_number !== null;
+    }
+
+    /**
+     * SDGs and shared causes (null institution) are visible to every institution (contract D9).
+     */
+    public static function institutionScopeIncludesShared(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Shared by every institution (SDGs and national causes), edited by national administrators only.
+     */
+    public function isShared(): bool
+    {
+        return $this->institution_id === null;
     }
 
     /**
@@ -167,7 +187,7 @@ class Cause extends Model
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['slug', 'sdg_number', 'name', 'short_name', 'description', 'color', 'icon', 'sort_order', 'is_active'])
+            ->logOnly(['institution_id', 'slug', 'sdg_number', 'name', 'short_name', 'description', 'color', 'icon', 'sort_order', 'is_active'])
             ->useAttributeRawValues(['name', 'short_name', 'description'])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();

@@ -16,7 +16,7 @@ it('shows the consents of the member', function (): void {
     $student = createUser(Role::Student, [
         'privacy_consent_at' => now()->setDate(2026, 11, 2),
         'terms_accepted_at' => now()->setDate(2026, 11, 2),
-        'consent_version' => '2026-11',
+        'consent_version' => config('asr.privacy.consent_version'),
         'locale' => 'en',
     ]);
 
@@ -26,7 +26,7 @@ it('shows the consents of the member', function (): void {
         ->assertSeeText(__('privacy.heading', [], 'en'))
         ->assertSeeText(__('privacy.consents.heading', [], 'en'))
         ->assertSeeText('November 2, 2026')
-        ->assertSeeText('2026-11')
+        ->assertSeeText((string) config('asr.privacy.consent_version'))
         ->assertDontSeeText(__('privacy.consents.newer_version.heading', [], 'en'));
 });
 

@@ -2,11 +2,12 @@
 
 namespace App\Filament\Admin\Resources\Departments\Tables;
 
+use App\Filament\Admin\Resources\Departments\Schemas\DepartmentForm;
 use App\Filament\Admin\Resources\Faculties\RelationManagers\DepartmentsRelationManager;
+use App\Filament\Admin\Resources\Support\InstitutionFields;
 use App\Filament\Admin\Resources\Support\TranslatableSearch;
 use App\Filament\Exports\DepartmentExporter;
 use App\Models\Department;
-use App\Models\Faculty;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -22,14 +23,16 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
- * Departments table, shared with the departments tab of the faculty pages.
+ * Departments table, shared with the departments tab of the faculty pages. Institution-scoped (ADR-041): the
+ * institution column and filter appear while every institution is listed; the bulk deletion authorises each
+ * department (DepartmentPolicy), the export is query-scoped.
  */
 class DepartmentsTable
 {
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with('faculty')->withCount('profiles'))
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with(['faculty', 'institution'])->withCount('profiles'))
             ->defaultSort(fn (Builder $query): Builder => $query->orderBy('sort_order')->orderBy('id'))
             ->columns([
                 TextColumn::make('code')
@@ -48,6 +51,8 @@ class DepartmentsTable
                     ->state(fn (Department $record): string => filled($record->faculty->short_name) ? $record->faculty->short_name : $record->faculty->name)
                     ->tooltip(fn (Department $record): string => $record->faculty->name)
                     ->hiddenOn(DepartmentsRelationManager::class),
+                InstitutionFields::column()
+                    ->hiddenOn(DepartmentsRelationManager::class),
                 TextColumn::make('profiles_count')
                     ->label(__('models.attributes.members_count'))
                     ->numeric()
@@ -63,13 +68,11 @@ class DepartmentsTable
                     ->alignCenter(),
             ])
             ->filters([
+                InstitutionFields::filter()
+                    ->hiddenOn(DepartmentsRelationManager::class),
                 SelectFilter::make('faculty_id')
                     ->label(__('models.attributes.faculty'))
-                    ->options(fn (): array => Faculty::query()
-                        ->ordered()
-                        ->get()
-                        ->mapWithKeys(fn (Faculty $faculty): array => [$faculty->getKey() => $faculty->name])
-                        ->all())
+                    ->options(fn (): array => DepartmentForm::facultyOptions())
                     ->searchable()
                     ->hiddenOn(DepartmentsRelationManager::class),
                 TernaryFilter::make('is_active')

@@ -11,11 +11,12 @@ use App\Filament\Shared\Pages\Auth\Concerns\InteractsWithProfileForm;
 use App\Http\Middleware\SetLocale;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\Institution;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Rules\AlgerianPhoneNumber;
 use App\Rules\ProfileFields;
-use App\Settings\RegistrationSettings;
+use App\Support\Institutions\ScopedRules;
 use Closure;
 use Filament\Auth\Pages\EditProfile as BaseEditProfile;
 use Filament\Facades\Filament;
@@ -38,18 +39,26 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\Rules\Unique;
 use LogicException;
 use SensitiveParameter;
 
 /**
  * Profile page of every panel (registered with `->profile(EditProfile::class, isSimple: false)`).
  *
- * Sections: identity (photo, names, e-mail, phone), academic details (member type is read-only; the
- * department must belong to the faculty), interests and skills, preferences (language, profile
- * visibility) and password. Fields use the rules shared with registration and the admin user form
- * (ProfileFields, AlgerianPhoneNumber), so data entered there can be saved here again unchanged.
+ * Sections: identity (photo, names, e-mail, phone), academic details (institution and member type are read-only;
+ * the department must belong to the faculty), interests and skills, preferences (language, profile visibility) and
+ * password. Fields use the rules shared with registration and the admin user form (ProfileFields,
+ * AlgerianPhoneNumber), so data entered there can be saved here again unchanged.
+ *
+ * Institutions (ADR-041, ADR-043): faculty and department options are those of the member's own institution,
+ * student and staff numbers are unique inside it, and a new e-mail address must satisfy its domain restriction.
+ * Members without an institution (national administrators, partners) only see their identity (photo, names, e-mail),
+ * language and password: no academic profile is shown, created or changed for them.
+ *
+ * Alumni (ADR-045) keep their level, student number, faculty and department as history: the page shows them
+ * read-only and never changes them on save.
  *
  * Changing the e-mail address or the password needs the current password. A new e-mail address is not
  * saved directly: Filament's e-mail change verification sends a signed link to the new address (and a
@@ -172,7 +181,8 @@ class EditProfile extends BaseEditProfile
                     ->placeholder(__('profile.fields.phone.placeholder'))
                     ->helperText(__('profile.fields.phone.helper'))
                     ->autocomplete('tel')
-                    ->extraInputAttributes(['dir' => 'ltr']),
+                    ->extraInputAttributes(['dir' => 'ltr'])
+                    ->visible(fn (): bool => $this->hasInstitution()),
             ]);
     }
 
@@ -182,19 +192,33 @@ class EditProfile extends BaseEditProfile
             ->description(__('profile.sections.academic.description'))
             ->icon(Heroicon::OutlinedAcademicCap)
             ->columns(2)
+            ->visible(fn (): bool => $this->hasInstitution())
             ->schema([
+                TextEntry::make('institution_label')
+                    ->label(__('models.attributes.institution'))
+                    ->state(fn (): ?string => $this->getInstitution()?->name)
+                    ->belowContent(__('profile.fields.institution.helper')),
                 TextEntry::make('member_type_label')
                     ->label(__('models.attributes.member_type'))
                     ->state(fn (): string => $this->getMemberType()->getLabel())
                     ->badge()
                     ->color('primary')
-                    ->belowContent(__('profile.fields.member_type.helper'))
+                    ->belowContent(__('profile.fields.member_type.helper')),
+                TextEntry::make('alumni_history')
+                    ->hiddenLabel()
+                    ->state(fn (): string => __('profile.fields.alumni_history.text', [
+                        'year' => (string) ($this->getMember()->profile->graduation_year ?? ''),
+                    ]))
+                    ->icon(Heroicon::OutlinedCheckBadge)
+                    ->color('gray')
+                    ->visible(fn (): bool => $this->isAlumni())
                     ->columnSpanFull(),
                 Select::make('faculty_id')
                     ->label(__('models.attributes.faculty'))
                     ->options(fn (): array => $this->getFacultyOptions())
                     ->searchable()
                     ->required(fn (): bool => $this->requiresAcademicPlacement())
+                    ->disabled(fn (): bool => $this->isAlumni())
                     ->live()
                     ->afterStateUpdated(fn (Set $set): mixed => $set('department_id', null)),
                 Select::make('department_id')
@@ -202,9 +226,9 @@ class EditProfile extends BaseEditProfile
                     ->options(fn (Get $get): array => $this->getDepartmentOptions($get('faculty_id')))
                     ->searchable()
                     ->required(fn (): bool => $this->requiresAcademicPlacement())
-                    ->disabled(fn (Get $get): bool => blank($get('faculty_id')))
+                    ->disabled(fn (Get $get): bool => $this->isAlumni() || blank($get('faculty_id')))
                     ->placeholder(fn (Get $get): ?string => blank($get('faculty_id')) ? __('profile.fields.department.choose_faculty_first') : null)
-                    ->rule(fn (Get $get) => Rule::exists('departments', 'id')->where('faculty_id', $get('faculty_id')))
+                    ->rule(fn (Get $get) => ScopedRules::exists('departments', $this->getInstitutionId())->where('faculty_id', $get('faculty_id')))
                     ->validationMessages([
                         'exists' => __('profile.validation.department_faculty'),
                         'in' => __('profile.validation.department_faculty'),
@@ -212,18 +236,24 @@ class EditProfile extends BaseEditProfile
                 Select::make('level')
                     ->label(__('models.attributes.level'))
                     ->options(AcademicLevel::class)
-                    ->required()
-                    ->visible(fn (): bool => $this->getMemberType() === MemberType::Student),
+                    ->required(fn (): bool => $this->getMemberType() === MemberType::Student)
+                    ->disabled(fn (): bool => $this->isAlumni())
+                    ->visible(fn (): bool => $this->hasStudentRecord()),
                 TextInput::make('student_id')
                     ->label(__('models.attributes.student_id'))
-                    ->required()
+                    ->required(fn (): bool => $this->getMemberType() === MemberType::Student)
+                    ->disabled(fn (): bool => $this->isAlumni())
                     ->maxLength(ProfileFields::IDENTIFIER_MAX_LENGTH)
                     ->mutateStateForValidationUsing(fn (mixed $state): ?string => ProfileFields::normalizeIdentifier($state))
                     ->dehydrateStateUsing(fn (mixed $state): ?string => ProfileFields::normalizeIdentifier($state))
                     ->regex(ProfileFields::IDENTIFIER_PATTERN)
                     ->validationMessages(['regex' => __('profile.validation.identifier')])
-                    ->unique(table: UserProfile::class, ignorable: fn (): ?UserProfile => $this->getMember()->profile)
-                    ->visible(fn (): bool => $this->getMemberType() === MemberType::Student)
+                    ->unique(
+                        table: UserProfile::class,
+                        ignorable: fn (): ?UserProfile => $this->getMember()->profile,
+                        modifyRuleUsing: fn (Unique $rule): Unique => $rule->where('institution_id', $this->getInstitutionId()),
+                    )
+                    ->visible(fn (): bool => $this->hasStudentRecord())
                     ->extraInputAttributes(['dir' => 'ltr']),
                 TextInput::make('employee_id')
                     ->label(__('models.attributes.employee_id'))
@@ -232,9 +262,13 @@ class EditProfile extends BaseEditProfile
                     ->dehydrateStateUsing(fn (mixed $state): ?string => ProfileFields::normalizeIdentifier($state))
                     ->regex(ProfileFields::IDENTIFIER_PATTERN)
                     ->validationMessages(['regex' => __('profile.validation.identifier')])
-                    ->unique(table: UserProfile::class, ignorable: fn (): ?UserProfile => $this->getMember()->profile)
+                    ->unique(
+                        table: UserProfile::class,
+                        ignorable: fn (): ?UserProfile => $this->getMember()->profile,
+                        modifyRuleUsing: fn (Unique $rule): Unique => $rule->where('institution_id', $this->getInstitutionId()),
+                    )
                     ->helperText(__('profile.fields.employee_id.helper'))
-                    ->visible(fn (): bool => $this->getMemberType() !== MemberType::Student)
+                    ->visible(fn (): bool => ! $this->hasStudentRecord())
                     ->extraInputAttributes(['dir' => 'ltr']),
             ]);
     }
@@ -246,6 +280,7 @@ class EditProfile extends BaseEditProfile
         return Section::make(__('profile.sections.interests.heading'))
             ->description(__('profile.sections.interests.description'))
             ->icon(Heroicon::OutlinedHeart)
+            ->visible(fn (): bool => $this->hasInstitution())
             ->schema([
                 $this->getCausesFormComponent()
                     ->helperText(__('profile.fields.causes.helper', ['max' => (int) config('asr.registration.max_causes')])),
@@ -269,7 +304,9 @@ class EditProfile extends BaseEditProfile
     protected function getPreferencesSection(): Section
     {
         return Section::make(__('profile.sections.preferences.heading'))
-            ->description(__('profile.sections.preferences.description'))
+            ->description(fn (): string => $this->hasInstitution()
+                ? __('profile.sections.preferences.description')
+                : __('profile.sections.preferences.description_language_only'))
             ->icon(Heroicon::OutlinedAdjustmentsHorizontal)
             ->schema([
                 ToggleButtons::make('locale')
@@ -284,7 +321,8 @@ class EditProfile extends BaseEditProfile
                     ->label(__('models.attributes.visibility'))
                     ->options(ProfileVisibility::class)
                     ->required()
-                    ->helperText(__('profile.fields.visibility.helper')),
+                    ->helperText(__('profile.fields.visibility.helper'))
+                    ->visible(fn (): bool => $this->hasInstitution()),
             ]);
     }
 
@@ -341,7 +379,7 @@ class EditProfile extends BaseEditProfile
     protected function mutateFormDataBeforeFill(array $data): array
     {
         $member = $this->getMember();
-        $profile = $member->profile;
+        $profile = $this->hasInstitution() ? $member->profile : null;
 
         return [
             'name_ar' => $member->name_ar,
@@ -353,7 +391,7 @@ class EditProfile extends BaseEditProfile
             'level' => $profile?->level?->value,
             'student_id' => $profile?->student_id,
             'employee_id' => $profile?->employee_id,
-            'causes' => $this->getCauseState($member),
+            'causes' => $this->hasInstitution() ? $this->getCauseState($member) : [],
             'bio' => $profile?->bio,
             'skills' => $profile->skills ?? [],
             'locale' => $member->locale->value,
@@ -365,6 +403,8 @@ class EditProfile extends BaseEditProfile
      * The e-mail address is never written here: a new address goes through Filament's e-mail change
      * verification (sendEmailChangeVerification()), sent last so that a failed save sends nothing, and the
      * account keeps its current, verified address until the new one is confirmed.
+     *
+     * Members without an institution have no academic profile: only their account is saved.
      *
      * @param  array<string, mixed>  $data
      */
@@ -379,8 +419,11 @@ class EditProfile extends BaseEditProfile
         $record->fill(Arr::only($data, ['name_ar', 'name', 'locale', 'password']));
         $record->save();
 
-        $this->saveProfile($record, $data);
-        $this->syncCauses($record, (array) ($data['causes'] ?? []));
+        if ($this->hasInstitution()) {
+            $this->saveProfile($record, $data);
+            $this->syncCauses($record, (array) ($data['causes'] ?? []));
+        }
+
         $this->form->model($record)->saveRelationships();
 
         if ($record->locale !== $previousLocale) {
@@ -401,6 +444,9 @@ class EditProfile extends BaseEditProfile
     }
 
     /**
+     * Alumni keep their level, student number, faculty and department as history (whatever the submitted state);
+     * teachers and staff have no level or student number.
+     *
      * @param  array<string, mixed>  $data
      */
     protected function saveProfile(User $member, array $data): void
@@ -409,7 +455,6 @@ class EditProfile extends BaseEditProfile
             'member_type' => $this->getMemberType(),
         ]);
 
-        $isStudent = $profile->member_type === MemberType::Student;
         $bio = trim((string) ($data['bio'] ?? ''));
         $skills = array_values(array_unique(array_filter(
             array_map(static fn (mixed $skill): string => trim((string) $skill), (array) ($data['skills'] ?? [])),
@@ -418,15 +463,22 @@ class EditProfile extends BaseEditProfile
 
         $profile->fill([
             'phone' => $data['phone'] ?? null,
-            'faculty_id' => $data['faculty_id'] ?? null,
-            'department_id' => filled($data['faculty_id'] ?? null) ? ($data['department_id'] ?? null) : null,
-            'level' => $isStudent ? ($data['level'] ?? null) : null,
-            'student_id' => $isStudent ? ($data['student_id'] ?? null) : null,
-            'employee_id' => $isStudent ? null : (filled($data['employee_id'] ?? null) ? $data['employee_id'] : null),
             'bio' => $bio !== '' ? $bio : null,
             'skills' => $skills !== [] ? $skills : null,
             'visibility' => $data['visibility'] ?? ProfileVisibility::Platform,
         ]);
+
+        if ($profile->member_type !== MemberType::Alumni) {
+            $isStudent = $profile->member_type === MemberType::Student;
+
+            $profile->fill([
+                'faculty_id' => $data['faculty_id'] ?? null,
+                'department_id' => filled($data['faculty_id'] ?? null) ? ($data['department_id'] ?? null) : null,
+                'level' => $isStudent ? ($data['level'] ?? null) : null,
+                'student_id' => $isStudent ? ($data['student_id'] ?? null) : null,
+                'employee_id' => $isStudent ? null : (filled($data['employee_id'] ?? null) ? $data['employee_id'] : null),
+            ]);
+        }
 
         $profile->save();
 
@@ -471,8 +523,9 @@ class EditProfile extends BaseEditProfile
     }
 
     /**
-     * A new e-mail address must belong to an allowed domain when registration restricts domains.
-     * The current address is always accepted.
+     * A new e-mail address must belong to one of the member's institution domains while that institution restricts
+     * registrations to them (Institution::allowsEmail()). The current address is always accepted; members without
+     * an institution have no domain rule.
      */
     protected function allowedEmailDomainRule(): Closure
     {
@@ -481,8 +534,10 @@ class EditProfile extends BaseEditProfile
                 return;
             }
 
-            if (! (RegistrationSettings::resolveSafely()?->allowsEmail($value) ?? true)) {
-                $fail(__('profile.validation.email_domain'));
+            $institution = $this->getInstitution();
+
+            if ($institution !== null && ! $institution->allowsEmail($value)) {
+                $fail(__('profile.validation.email_domain', ['institution' => (string) $institution->name]));
             }
         };
     }
@@ -501,16 +556,52 @@ class EditProfile extends BaseEditProfile
         };
     }
 
-    /**
-     * Students and teachers belong to a faculty and a department; staff members may not.
-     */
-    protected function requiresAcademicPlacement(): bool
+    protected function isAlumni(): bool
     {
-        return $this->getMemberType() !== MemberType::Staff;
+        return $this->getMemberType() === MemberType::Alumni;
     }
 
     /**
-     * Active faculties, plus the member's current one even if it was deactivated.
+     * Students and alumni (whose student record is kept as history) have a level and a student number.
+     */
+    protected function hasStudentRecord(): bool
+    {
+        return in_array($this->getMemberType(), [MemberType::Student, MemberType::Alumni], true);
+    }
+
+    /**
+     * Students and teachers belong to a faculty and a department; staff members may not, and the placement of
+     * alumni is read-only history.
+     */
+    protected function requiresAcademicPlacement(): bool
+    {
+        return in_array($this->getMemberType(), [MemberType::Student, MemberType::Teacher], true);
+    }
+
+    /**
+     * Whether the member belongs to an institution (national administrators and partners do not).
+     */
+    protected function hasInstitution(): bool
+    {
+        return $this->getMember()->institution_id !== null;
+    }
+
+    /**
+     * The member's institution id; 0 (matches no row) for members without one.
+     */
+    protected function getInstitutionId(): int
+    {
+        return (int) $this->getMember()->institution_id;
+    }
+
+    protected function getInstitution(): ?Institution
+    {
+        return $this->hasInstitution() ? $this->getMember()->loadMissing('institution')->institution : null;
+    }
+
+    /**
+     * Active faculties of the member's institution, plus the member's current one even if it was deactivated.
+     * Filtered explicitly (unscoped query) so the options never depend on the institution view.
      *
      * @return array<int, string>
      */
@@ -518,7 +609,8 @@ class EditProfile extends BaseEditProfile
     {
         $currentFacultyId = $this->getMember()->profile?->faculty_id;
 
-        return $this->facultyOptions ??= Faculty::query()
+        return $this->facultyOptions ??= Faculty::withoutInstitutionScope()
+            ->where('institution_id', $this->getInstitutionId())
             ->where(function (Builder $query) use ($currentFacultyId): void {
                 $query->where('is_active', true);
 
@@ -533,7 +625,8 @@ class EditProfile extends BaseEditProfile
     }
 
     /**
-     * Active departments of the chosen faculty, plus the member's current one even if it was deactivated.
+     * Active departments of the chosen faculty (of the member's institution), plus the member's current one even if
+     * it was deactivated.
      *
      * @return array<int, string>
      */
@@ -545,7 +638,8 @@ class EditProfile extends BaseEditProfile
 
         $currentDepartmentId = $this->getMember()->profile?->department_id;
 
-        return Department::query()
+        return Department::withoutInstitutionScope()
+            ->where('institution_id', $this->getInstitutionId())
             ->where('faculty_id', $facultyId)
             ->where(function (Builder $query) use ($currentDepartmentId): void {
                 $query->where('is_active', true);

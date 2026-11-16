@@ -1,0 +1,7 @@
+{
+    "label": "Apparence",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Selon l’appareil",
+    "switch": "Apparence actuelle : {current}. Appuyer pour passer à : {next}"
+}

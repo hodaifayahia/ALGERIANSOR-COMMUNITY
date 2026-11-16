@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * Default state: a complete student profile (level, student id, faculty and one of its departments).
+ * The profile's institution is copied from its user on save (UserProfile::booted()).
  *
  * @extends Factory<UserProfile>
  */
@@ -34,10 +35,10 @@ class UserProfileFactory extends Factory
             'level' => $level,
             'student_id' => $this->uniqueStudentId($level),
             'employee_id' => null,
-            'faculty_id' => Faculty::factory(),
-            'department_id' => fn (array $attributes) => Department::factory()->state([
-                'faculty_id' => $attributes['faculty_id'],
-            ]),
+            'faculty_id' => fn (array $attributes): ?Factory => $this->facultyForUser($attributes['user_id'] ?? null),
+            'department_id' => fn (array $attributes): ?Factory => $attributes['faculty_id'] === null
+                ? null
+                : Department::factory()->state(['faculty_id' => $attributes['faculty_id']]),
             'phone' => fake()->boolean(70) ? DemoData::mobile(fake()) : null,
             'bio' => null,
             'skills' => DemoData::randomSkills(fake()),
@@ -79,12 +80,29 @@ class UserProfileFactory extends Factory
         ]);
     }
 
+    /**
+     * A graduated student (ADR-045): level, student id, faculty and department kept as history.
+     */
+    public function alumni(?int $graduationYear = null): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'member_type' => MemberType::Alumni,
+            'level' => AcademicLevel::M2,
+            'student_id' => $this->uniqueStudentId(AcademicLevel::M2),
+            'employee_id' => null,
+            'graduation_year' => $graduationYear ?? (int) now()->subYear()->year,
+            'graduated_at' => now(),
+            'graduated_by' => null,
+        ]);
+    }
+
     public function forMemberType(MemberType $memberType): static
     {
         return match ($memberType) {
             MemberType::Student => $this->student(),
             MemberType::Teacher => $this->teacher(),
             MemberType::Staff => $this->staff(),
+            MemberType::Alumni => $this->alumni(),
         };
     }
 
@@ -93,6 +111,29 @@ class UserProfileFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'visibility' => $visibility,
         ]);
+    }
+
+    /**
+     * A faculty of the user's institution, or none for an institution-less user (national admins, partners).
+     * The user is read without the institution scope: the factory may run while another institution is viewed.
+     *
+     * @return Factory<Faculty>|null
+     */
+    protected function facultyForUser(mixed $userId): ?Factory
+    {
+        if ($userId === null) {
+            return Faculty::factory();
+        }
+
+        $user = User::query()->withoutGlobalScopes()->whereKey($userId)->first(['id', 'institution_id']);
+
+        if ($user === null) {
+            return Faculty::factory();
+        }
+
+        return $user->institution_id === null
+            ? null
+            : Faculty::factory()->state(['institution_id' => $user->institution_id]);
     }
 
     /**

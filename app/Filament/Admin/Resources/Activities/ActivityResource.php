@@ -6,12 +6,12 @@ use App\Filament\Admin\Resources\Activities\Pages\ListActivities;
 use App\Filament\Admin\Resources\Activities\Schemas\ActivityInfolist;
 use App\Filament\Admin\Resources\Activities\Tables\ActivitiesTable;
 use App\Filament\Navigation\NavigationGroup;
+use App\Models\Activity;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Spatie\Activitylog\Models\Activity;
 use UnitEnum;
 
 /**

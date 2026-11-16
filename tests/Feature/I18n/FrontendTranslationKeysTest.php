@@ -65,7 +65,7 @@ $requestedMessageKeys = static function (): array {
  * @return array<string, true>
  */
 $catalogueMessages = static function (string $locale): array {
-    $messages = TranslationCatalog::flatten(TranslationCatalog::load(TranslationCatalog::FRONTEND_DIRECTORY."/{$locale}.json"));
+    $messages = TranslationCatalog::flatten(TranslationCatalog::frontendCatalogue($locale));
 
     return array_fill_keys(array_map(strval(...), array_keys(array_filter($messages, is_string(...)))), true);
 };
@@ -101,7 +101,7 @@ test('the frontend asks vue-i18n only for messages that exist in every locale', 
 
         foreach ($requests as ['location' => $location, 'key' => $key]) {
             if (! $namesAMessage($key, $messages)) {
-                $problems[] = "{$location}  {$key}  (no message in {$locale}.json)";
+                $problems[] = "{$location}  {$key}  (no message in {$locale}/)";
             }
         }
     }
@@ -129,9 +129,9 @@ test('every member type offered at registration has a description in every local
     foreach (TranslationCatalog::LOCALES as $locale) {
         $messages = $catalogueMessages($locale);
 
-        foreach (MemberType::cases() as $type) {
+        foreach (MemberType::registrable() as $type) {
             if (! isset($messages["auth.register.member_types.{$type->value}"])) {
-                $problems[] = "{$locale}.json lacks auth.register.member_types.{$type->value} (read by pages/auth/Register.vue).";
+                $problems[] = "{$locale}/auth.json lacks register.member_types.{$type->value} (read by pages/auth/Register.vue).";
             }
         }
     }

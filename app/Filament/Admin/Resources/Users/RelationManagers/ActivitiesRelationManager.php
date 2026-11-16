@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\Users\RelationManagers;
 use App\Filament\Admin\Resources\Activities\Schemas\ActivityInfolist;
 use App\Filament\Admin\Resources\Activities\Support\ActivityPresenter;
 use App\Filament\Admin\Resources\Activities\Tables\ActivitiesTable;
+use App\Models\Activity;
 use BackedEnum;
 use Filament\Actions\ViewAction;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -13,7 +14,6 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Spatie\Activitylog\Models\Activity;
 
 /**
  * Audit entries about the member (account changes, status decisions, access changes, impersonation),

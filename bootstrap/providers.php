@@ -4,19 +4,23 @@ use App\Providers\AdministrationServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\BrandingServiceProvider;
 use App\Providers\Filament\AdminPanelProvider;
+use App\Providers\Filament\PartnerPanelProvider;
 use App\Providers\Filament\StudentPanelProvider;
 use App\Providers\Filament\TeacherPanelProvider;
 use App\Providers\FortifyServiceProvider;
+use App\Providers\InstitutionServiceProvider;
 use App\Providers\OnboardingServiceProvider;
 use App\Providers\SettingsServiceProvider;
 
 return [
     AppServiceProvider::class,
+    InstitutionServiceProvider::class,
     AdministrationServiceProvider::class,
     BrandingServiceProvider::class,
     AdminPanelProvider::class,
     StudentPanelProvider::class,
     TeacherPanelProvider::class,
+    PartnerPanelProvider::class,
     FortifyServiceProvider::class,
     OnboardingServiceProvider::class,
     SettingsServiceProvider::class,

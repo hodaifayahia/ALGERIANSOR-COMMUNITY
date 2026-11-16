@@ -10,12 +10,17 @@ import PublicLayout from '@/layouts/PublicLayout.vue';
 import { routes } from '@/lib/routes';
 
 /**
- * Summary of the privacy policy (Law 18-07), linked from the registration consent.
+ * Summary of the privacy policy (Law 18-07), linked from the registration consent and from the partner form.
+ * Phase 2 adds the "Institutions" section and the "Partner applications" section (data collected by the form,
+ * purpose, recipients, retention periods from config/asr.php, withdrawal link).
  */
 defineProps<{
     consentVersion: string;
     purgeAfterDays: number;
     contactEmail: string | null;
+    partnerRejectedRetentionDays: number;
+    partnerPendingRetentionDays: number;
+    partnerApprovedContactRetentionDays: number;
 }>();
 
 const { t } = useI18n();
@@ -65,8 +70,33 @@ const isGuest = computed(() => page.props.auth.user === null);
                     <p>{{ t('legal.privacy.visibility_text') }}</p>
                 </LegalSection>
 
+                <LegalSection id="privacy-institutions" :heading="t('legal.privacy.institutions_heading')">
+                    <p>{{ t('legal.privacy.institutions_text') }}</p>
+                </LegalSection>
+
                 <LegalSection id="privacy-retention" :heading="t('legal.privacy.retention_heading')">
                     <p>{{ t('legal.privacy.retention_text', { days: purgeAfterDays }) }}</p>
+                </LegalSection>
+
+                <LegalSection id="privacy-partners" :heading="t('legal.privacy.partners_heading')">
+                    <p>{{ t('legal.privacy.partners_data') }}</p>
+                    <p>{{ t('legal.privacy.partners_purpose') }}</p>
+                    <ul class="flex list-disc flex-col gap-1.5 ps-5">
+                        <li>
+                            {{ t('legal.privacy.partners_retention_pending', { days: partnerPendingRetentionDays }) }}
+                        </li>
+                        <li>
+                            {{ t('legal.privacy.partners_retention_rejected', { days: partnerRejectedRetentionDays }) }}
+                        </li>
+                        <li>
+                            {{
+                                t('legal.privacy.partners_retention_approved', {
+                                    days: partnerApprovedContactRetentionDays,
+                                })
+                            }}
+                        </li>
+                    </ul>
+                    <p>{{ t('legal.privacy.partners_withdraw', { days: purgeAfterDays }) }}</p>
                 </LegalSection>
 
                 <LegalSection id="privacy-rights" :heading="t('legal.privacy.rights_heading')">

@@ -2,6 +2,8 @@
 
 namespace App\Filament\Admin\Resources\Users\Pages;
 
+use App\Filament\Admin\Resources\Users\Actions\GraduateAction;
+use App\Filament\Admin\Resources\Users\Actions\RevertGraduationAction;
 use App\Filament\Admin\Resources\Users\Actions\UserActions;
 use App\Filament\Admin\Resources\Users\UserResource;
 use Filament\Actions\ActionGroup;
@@ -29,6 +31,8 @@ class ViewUser extends ViewRecord
                 UserActions::reactivate(),
                 UserActions::impersonate(),
                 UserActions::sendPasswordResetLink(),
+                GraduateAction::make(),
+                RevertGraduationAction::make(),
                 DeleteAction::make(),
                 RestoreAction::make(),
                 UserActions::forceDelete(),

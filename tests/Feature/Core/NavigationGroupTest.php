@@ -14,6 +14,7 @@ test('the navigation groups follow the order of the admin sidebar', function ():
         NavigationGroup::Community,
         NavigationGroup::Activities,
         NavigationGroup::Projects,
+        NavigationGroup::Partnerships,
         NavigationGroup::Members,
         NavigationGroup::Communication,
         NavigationGroup::Recognition,
@@ -25,7 +26,7 @@ test('the navigation groups carry the Arabic menu labels of the programme', func
     app()->setLocale('ar');
 
     expect(array_map(fn (NavigationGroup $group): string => $group->getLabel(), NavigationGroup::cases()))
-        ->toBe(['البرنامج', 'المجتمع', 'الأنشطة', 'المشاريع', 'الأعضاء', 'الاتصال', 'الاعتراف', 'الإعدادات']);
+        ->toBe(['البرنامج', 'المجتمع', 'الأنشطة', 'المشاريع', 'الشراكات', 'الأعضاء', 'الاتصال', 'الاعتراف', 'الإعدادات']);
 });
 
 test('every navigation group is labelled in every locale', function (string $locale): void {
