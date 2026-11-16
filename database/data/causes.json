@@ -1,0 +1,400 @@
+{
+  "_meta": {
+    "source": "UN official SDG titles (ar/fr/en) and colours; local causes written for Ghardaïa",
+    "sources": [
+      "https://www.un.org/sustainabledevelopment/ar/sustainable-development-goals/ - official Arabic goal titles (name_ar), checked against the official Arabic icons on this page (A_2017_Goal_1..17); all 17 match, except that the page text misspells Goal 6 as 'المياة', normalised to 'المياه' as printed on the icon",
+      "https://www.un.org/ar/121806 - UN Arabic page that uses 'المياه النظيفة والنظافة الصحية' for Goal 6 (the Goal 6 page itself, /sustainabledevelopment/ar/water-and-sanitation/, is titled 'المياه النظيفة وخدمات الصرف الصحي', a website variant)",
+      "https://www.un.org/sustainabledevelopment/fr/objectifs-de-developpement-durable/ - official French goal titles (name_fr); spacing in 'Faim « zéro »' and the straight apostrophe in Goal 7 copied exactly; NOTE: this page labels Goal 12 'Consommation et production durables'",
+      "https://www.un.org/sustainabledevelopment/fr/wp-content/uploads/sites/4/2019/09/F_SDG_inverted_WEB-12.png - official UN French Goal 12 icon (viewed), which reads 'CONSOMMATION ET PRODUCTION RESPONSABLES'; this icon wording is used for name_fr",
+      "https://www.un.org/sustainabledevelopment/fr/news/communications-material/ - UN French SDG communications materials page (official French icon set)",
+      "https://sites.ungeneva.org/170actions/climate/fr/objectif12.html - UN Geneva also uses 'Objectif 12 : Consommation et production responsables'",
+      "https://www.un.org/sustainabledevelopment/sustainable-development-goals/ - official English goal titles (name_en)",
+      "https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf - UN Department of Global Communications, Guidelines for the use of the SDG logo including the colour wheel and 17 icons (September 2023): HEX/RGB/CMYK/PMS per goal on pp. 43-59 and the colour definitions page (p. 68); every RGB triple checked against its hex",
+      "https://whc.unesco.org/en/list/188/ - M'Zab Valley, UNESCO World Heritage, inscribed 1982: five ksour and palm groves (El-Atteuf, Bounoura, Melika, Ghardaia, Beni-Isguen, founded 1012-1350); criterion (v) cites the water capture and distribution system and the palm groves",
+      "https://www.larhyss.net/ojs/index.php/larhyss/article/view/619 - Remini et al., 'The foggaras of the oasis of Ghardaia (Algeria): the sharing of flood waters', LARHYSS Journal: flood water (Maa Essiel) shared through the palm grove and recharge wells; the system 'is in degradation'",
+      "https://www.algerie360.com/ghardaia-touisa-amlagua-nfach/ - the Oumana El-Sil association manages the M'Zab's traditional water-sharing system; the 'touisa' is a collective campaign to clean the wadis and palm-grove irrigation channels",
+      "https://dspace.univ-ouargla.dz/jspui/bitstream/123456789/5717/1/B030110.pdf - Khene & Senoussi (2013), Revue des BioRessources 3(1): population pressure and urbanisation, bayoud disease and market forces threaten date-palm diversity in the M'Zab valley",
+      "https://journals.openedition.org/belgeo/24469 - Bensalah et al. (2018), Belgeo, 'Urbanisation de la vallée du M'zab et mitage de la palmeraie de Ghardaïa : un patrimoine oasien menacé' (the page returned HTTP 200 behind an anti-bot screen; the article's existence is confirmed by its DOAJ record)",
+      "https://journals.univ-ouargla.dz/index.php/AJAE/article/view/1223 - Oulad Heddar et al. (2018), Algerian Journal of Arid Environment, MEDALUS study of sand-encroachment sensitivity in the Ghardaia region (86.31% of the mapped area fragile, 9.30% critical); the site was unreachable here, so the figures were confirmed through the search index and the FAO AGRIS record https://agris.fao.org/search/zh/records/64747167bf943c8c7981cd11",
+      "NOTE: short_ar/short_fr/short_en are UI labels condensed from the official titles, not official UN text. The six local causes are proposals: every factual statement in them traces to the sources above, and no statistics appear in the descriptions. 'Foggara' is used for the M'zab as in Remini et al., meaning channels tied to flood-water sharing and recharge, which differ from the classic drainage-gallery foggaras of Touat-Gourara (Adrar). For digital inclusion, 'الشمول الرقمي' was chosen; the Maghreb term 'الإدماج الرقمي' is an equally valid alternative."
+    ]
+  },
+  "sdgs": [
+    {
+      "number": 1,
+      "slug": "no-poverty",
+      "color": "#E5243B",
+      "name": {
+        "ar": "القضاء على الفقر",
+        "fr": "Pas de pauvreté",
+        "en": "No Poverty"
+      },
+      "short_name": {
+        "ar": "القضاء على الفقر",
+        "fr": "Pas de pauvreté",
+        "en": "No Poverty"
+      }
+    },
+    {
+      "number": 2,
+      "slug": "zero-hunger",
+      "color": "#DDA63A",
+      "name": {
+        "ar": "القضاء التام على الجوع",
+        "fr": "Faim « zéro »",
+        "en": "Zero Hunger"
+      },
+      "short_name": {
+        "ar": "القضاء على الجوع",
+        "fr": "Faim zéro",
+        "en": "Zero Hunger"
+      }
+    },
+    {
+      "number": 3,
+      "slug": "good-health-and-well-being",
+      "color": "#4C9F38",
+      "name": {
+        "ar": "الصحة الجيدة والرفاه",
+        "fr": "Bonne santé et bien-être",
+        "en": "Good Health and Well-being"
+      },
+      "short_name": {
+        "ar": "الصحة والرفاه",
+        "fr": "Santé et bien-être",
+        "en": "Health & Well-being"
+      }
+    },
+    {
+      "number": 4,
+      "slug": "quality-education",
+      "color": "#C5192D",
+      "name": {
+        "ar": "التعليم الجيد",
+        "fr": "Éducation de qualité",
+        "en": "Quality Education"
+      },
+      "short_name": {
+        "ar": "التعليم الجيد",
+        "fr": "Éducation de qualité",
+        "en": "Quality Education"
+      }
+    },
+    {
+      "number": 5,
+      "slug": "gender-equality",
+      "color": "#FF3A21",
+      "name": {
+        "ar": "المساواة بين الجنسين",
+        "fr": "Égalité entre les sexes",
+        "en": "Gender Equality"
+      },
+      "short_name": {
+        "ar": "المساواة بين الجنسين",
+        "fr": "Égalité des sexes",
+        "en": "Gender Equality"
+      }
+    },
+    {
+      "number": 6,
+      "slug": "clean-water-and-sanitation",
+      "color": "#26BDE2",
+      "name": {
+        "ar": "المياه النظيفة والنظافة الصحية",
+        "fr": "Eau propre et assainissement",
+        "en": "Clean Water and Sanitation"
+      },
+      "short_name": {
+        "ar": "المياه النظيفة",
+        "fr": "Eau propre",
+        "en": "Clean Water"
+      }
+    },
+    {
+      "number": 7,
+      "slug": "affordable-and-clean-energy",
+      "color": "#FCC30B",
+      "name": {
+        "ar": "طاقة نظيفة وبأسعار معقولة",
+        "fr": "Énergie propre et d'un coût abordable",
+        "en": "Affordable and Clean Energy"
+      },
+      "short_name": {
+        "ar": "الطاقة النظيفة",
+        "fr": "Énergie propre",
+        "en": "Clean Energy"
+      }
+    },
+    {
+      "number": 8,
+      "slug": "decent-work-and-economic-growth",
+      "color": "#A21942",
+      "name": {
+        "ar": "العمل اللائق ونمو الاقتصاد",
+        "fr": "Travail décent et croissance économique",
+        "en": "Decent Work and Economic Growth"
+      },
+      "short_name": {
+        "ar": "العمل اللائق",
+        "fr": "Travail décent",
+        "en": "Decent Work"
+      }
+    },
+    {
+      "number": 9,
+      "slug": "industry-innovation-and-infrastructure",
+      "color": "#FD6925",
+      "name": {
+        "ar": "الصناعة والابتكار والهياكل الأساسية",
+        "fr": "Industrie, innovation et infrastructure",
+        "en": "Industry, Innovation and Infrastructure"
+      },
+      "short_name": {
+        "ar": "الصناعة والابتكار",
+        "fr": "Industrie et innovation",
+        "en": "Industry & Innovation"
+      }
+    },
+    {
+      "number": 10,
+      "slug": "reduced-inequalities",
+      "color": "#DD1367",
+      "name": {
+        "ar": "الحد من أوجه عدم المساواة",
+        "fr": "Inégalités réduites",
+        "en": "Reduced Inequalities"
+      },
+      "short_name": {
+        "ar": "الحد من عدم المساواة",
+        "fr": "Inégalités réduites",
+        "en": "Reduced Inequalities"
+      }
+    },
+    {
+      "number": 11,
+      "slug": "sustainable-cities-and-communities",
+      "color": "#FD9D24",
+      "name": {
+        "ar": "مدن ومجتمعات محلية مستدامة",
+        "fr": "Villes et communautés durables",
+        "en": "Sustainable Cities and Communities"
+      },
+      "short_name": {
+        "ar": "مدن مستدامة",
+        "fr": "Villes durables",
+        "en": "Sustainable Cities"
+      }
+    },
+    {
+      "number": 12,
+      "slug": "responsible-consumption-and-production",
+      "color": "#BF8B2E",
+      "name": {
+        "ar": "الاستهلاك والإنتاج المسؤولان",
+        "fr": "Consommation et production responsables",
+        "en": "Responsible Consumption and Production"
+      },
+      "short_name": {
+        "ar": "الاستهلاك المسؤول",
+        "fr": "Consommation responsable",
+        "en": "Responsible Consumption"
+      }
+    },
+    {
+      "number": 13,
+      "slug": "climate-action",
+      "color": "#3F7E44",
+      "name": {
+        "ar": "العمل المناخي",
+        "fr": "Mesures relatives à la lutte contre les changements climatiques",
+        "en": "Climate Action"
+      },
+      "short_name": {
+        "ar": "العمل المناخي",
+        "fr": "Action climatique",
+        "en": "Climate Action"
+      }
+    },
+    {
+      "number": 14,
+      "slug": "life-below-water",
+      "color": "#0A97D9",
+      "name": {
+        "ar": "الحياة تحت الماء",
+        "fr": "Vie aquatique",
+        "en": "Life Below Water"
+      },
+      "short_name": {
+        "ar": "الحياة تحت الماء",
+        "fr": "Vie aquatique",
+        "en": "Life Below Water"
+      }
+    },
+    {
+      "number": 15,
+      "slug": "life-on-land",
+      "color": "#56C02B",
+      "name": {
+        "ar": "الحياة في البر",
+        "fr": "Vie terrestre",
+        "en": "Life on Land"
+      },
+      "short_name": {
+        "ar": "الحياة في البر",
+        "fr": "Vie terrestre",
+        "en": "Life on Land"
+      }
+    },
+    {
+      "number": 16,
+      "slug": "peace-justice-and-strong-institutions",
+      "color": "#00689D",
+      "name": {
+        "ar": "السلام والعدل والمؤسسات القوية",
+        "fr": "Paix, justice et institutions efficaces",
+        "en": "Peace, Justice and Strong Institutions"
+      },
+      "short_name": {
+        "ar": "السلام والعدل",
+        "fr": "Paix et justice",
+        "en": "Peace & Justice"
+      }
+    },
+    {
+      "number": 17,
+      "slug": "partnerships-for-the-goals",
+      "color": "#19486A",
+      "name": {
+        "ar": "عقد الشراكات لتحقيق الأهداف",
+        "fr": "Partenariats pour la réalisation des objectifs",
+        "en": "Partnerships for the Goals"
+      },
+      "short_name": {
+        "ar": "الشراكات لتحقيق الأهداف",
+        "fr": "Partenariats pour les objectifs",
+        "en": "Partnerships for the Goals"
+      }
+    }
+  ],
+  "local": [
+    {
+      "slug": "oasis-palm-grove-preservation",
+      "color": "#1F6F4A",
+      "name": {
+        "ar": "حماية الواحات وبساتين النخيل",
+        "fr": "Préservation des oasis et des palmeraies",
+        "en": "Oasis and palm-grove preservation"
+      },
+      "description": {
+        "ar": "صون بساتين النخيل في وادي ميزاب، وهي جزء لا يتجزأ من مشهده المدرج في قائمة التراث العالمي لليونسكو، من الزحف العمراني ومرض البيوض وتراجع أصناف النخيل المحلية، عبر حملات التنظيف وإعادة الغرس ودعم فلاحي الواحات.",
+        "fr": "Sauvegarder les palmeraies de la vallée du M'Zab, partie intégrante de son paysage inscrit au patrimoine mondial de l'UNESCO, face à l'urbanisation, au bayoud et au recul des variétés locales de palmier dattier, grâce à des campagnes de nettoyage, des replantations et un soutien aux agriculteurs oasiens.",
+        "en": "Safeguard the palm groves of the M'zab valley, an integral part of its UNESCO World Heritage landscape, from urban sprawl, bayoud disease and the decline of local date-palm varieties through clean-up campaigns, replanting and support for oasis farmers."
+      },
+      "related_sdgs": [
+        2,
+        11,
+        13,
+        15
+      ]
+    },
+    {
+      "slug": "water-sharing-conservation",
+      "color": "#0E7C86",
+      "name": {
+        "ar": "تقسيم المياه التقليدي وترشيد استهلاكها",
+        "fr": "Partage traditionnel des eaux et préservation de l'eau",
+        "en": "Traditional water sharing and water conservation"
+      },
+      "description": {
+        "ar": "إحياء نظام تقسيم مياه السيول العريق في وادي ميزاب، الذي يشرف عليه أمناء السيل ويضم الفقارات والسواقي وآبار تغذية المياه الجوفية ويعاني اليوم من التدهور، ونشر عادات ترشيد استهلاك المياه في البيوت والمدارس وبساتين النخيل.",
+        "fr": "Faire revivre le système séculaire, aujourd'hui en voie de dégradation, de partage des eaux de crue du M'Zab (foggaras, canaux et puits de recharge gérés par les Oumana Essil) et promouvoir les économies d'eau à la maison, à l'école et dans les palmeraies.",
+        "en": "Revive the M'zab's centuries-old and now deteriorating flood-water sharing system (foggaras, channels and recharge wells overseen by the Oumana Essil) and promote water-saving habits at home, at school and in the palm groves."
+      },
+      "related_sdgs": [
+        6,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "slug": "mzab-heritage-ksour",
+      "color": "#AB710E",
+      "name": {
+        "ar": "تراث وادي ميزاب وصون قصوره",
+        "fr": "Patrimoine du M'Zab et sauvegarde des ksour",
+        "en": "M'zab heritage and ksour preservation"
+      },
+      "description": {
+        "ar": "المساهمة في صون القصور الخمسة لوادي ميزاب (العطف وبونورة ومليكة وغرداية وبني يزقن)، المدرج في قائمة التراث العالمي لليونسكو منذ عام 1982، من خلال توثيق عمارتها التقليدية ودعم ترميمها بالمواد التقليدية وتشجيع السياحة المسؤولة.",
+        "fr": "Contribuer à la sauvegarde des cinq ksour de la vallée du M'Zab (El Atteuf, Bounoura, Melika, Ghardaïa et Beni Isguen), inscrite au patrimoine mondial de l'UNESCO depuis 1982, en documentant leur architecture vernaculaire, en soutenant leur restauration avec des matériaux traditionnels et en promouvant un tourisme responsable.",
+        "en": "Help safeguard the five ksour of the M'zab valley (El Atteuf, Bounoura, Melika, Ghardaïa and Beni Isguen), a UNESCO World Heritage site since 1982, by documenting their vernacular architecture, supporting restoration with traditional materials and promoting responsible tourism."
+      },
+      "related_sdgs": [
+        4,
+        8,
+        11,
+        12
+      ]
+    },
+    {
+      "slug": "desertification-sand-encroachment",
+      "color": "#8C5A01",
+      "name": {
+        "ar": "مكافحة التصحر وزحف الرمال",
+        "fr": "Lutte contre la désertification et l'ensablement",
+        "en": "Fighting desertification and sand encroachment"
+      },
+      "description": {
+        "ar": "الحد من التصحر وزحف الرمال اللذين يهددان مساحات واسعة من منطقة غرداية، عبر غرس الأشجار وإقامة مصدّات الرياح وتثبيت الكثبان الرملية والتوعية بالإدارة المستدامة للأراضي.",
+        "fr": "Freiner la désertification et l'ensablement, auxquels une grande partie de la région de Ghardaïa est sensible, par la plantation d'arbres, l'installation de brise-vent, la fixation des dunes et la sensibilisation à une gestion durable des terres.",
+        "en": "Curb desertification and sand encroachment, to which much of the Ghardaïa region is sensitive, through tree planting, windbreaks, dune fixation and awareness of sustainable land management."
+      },
+      "related_sdgs": [
+        2,
+        13,
+        15
+      ]
+    },
+    {
+      "slug": "digital-inclusion",
+      "color": "#03666F",
+      "name": {
+        "ar": "الشمول الرقمي",
+        "fr": "Inclusion numérique",
+        "en": "Digital inclusion"
+      },
+      "description": {
+        "ar": "سدّ الفجوة الرقمية لدى التلاميذ والطلبة وسكان قصور غرداية وبلدياتها النائية، ولا سيما الفتيات والنساء، من خلال ورش عمل للمهارات الرقمية وتيسير الحصول على الأجهزة والإنترنت، ومرافقتهم في التعلم عن بُعد واستخدام الخدمات الإدارية الإلكترونية.",
+        "fr": "Réduire la fracture numérique chez les élèves, les étudiants et les habitants des ksour et des communes éloignées de Ghardaïa, en particulier les filles et les femmes, grâce à des ateliers de compétences numériques, un meilleur accès aux équipements et à Internet, et un accompagnement vers l'apprentissage en ligne et les services publics numériques.",
+        "en": "Bridge the digital divide for pupils, students and residents of Ghardaïa's ksour and outlying communes, especially girls and women, through digital-skills workshops, better access to devices and connectivity, and support for online learning and e-government services."
+      },
+      "related_sdgs": [
+        4,
+        5,
+        9,
+        10
+      ]
+    },
+    {
+      "slug": "twiza-social-solidarity",
+      "color": "#C8892B",
+      "name": {
+        "ar": "التضامن الاجتماعي والعمل التطوعي (التويزة)",
+        "fr": "Solidarité sociale et bénévolat (touiza)",
+        "en": "Social solidarity and twiza volunteering"
+      },
+      "description": {
+        "ar": "إحياء التويزة، ذلك العمل التطوعي الجماعي المتجذّر في وادي ميزاب والمرتبط تقليديًا بتنظيف الأودية وسواقي الري في بساتين النخيل، من خلال حملات تنظيف يقودها الطلبة ومساعدة الأسر المحتاجة وإنجاز مشاريع تخدم المجتمع المحلي.",
+        "fr": "Faire vivre la touiza, ce travail bénévole collectif profondément ancré au M'Zab et traditionnellement consacré au nettoyage des oueds et des canaux d'irrigation des palmeraies, à travers des actions de nettoyage menées par les étudiants, l'entraide envers les familles dans le besoin et des projets communautaires.",
+        "en": "Carry forward twiza, the collective volunteer work deeply rooted in the M'zab and traditionally used to clean the wadis and palm-grove irrigation channels, through student-led clean-ups, support for families in need and community projects."
+      },
+      "related_sdgs": [
+        1,
+        10,
+        11,
+        17
+      ]
+    }
+  ]
+}

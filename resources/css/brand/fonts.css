@@ -1,0 +1,20 @@
+/*
+ * ASR brand fonts, bundled by Vite from @fontsource and served by this site:
+ * no request ever goes to a third-party font host (Law 18-07, privacy by design).
+ *
+ * Each @fontsource weight file declares the family's subsets (Arabic and Latin, plus Latin Extended and
+ * Cyrillic Extended) with a unicode-range, so a browser downloads only the subsets a page uses.
+ *
+ * - IBM Plex Sans Arabic 300–700: Arabic interface text (and the Latin glyphs inside Arabic text).
+ * - Inter (variable, 100–900): Latin interface text.
+ * - Amiri 400/700: display accents only (verses, quotations, headline accents).
+ */
+
+@import '@fontsource/ibm-plex-sans-arabic/300.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/amiri/400.css';
+@import '@fontsource/amiri/700.css';

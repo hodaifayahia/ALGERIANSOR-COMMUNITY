@@ -2,59 +2,67 @@
 
 namespace App\Providers\Filament;
 
-use Filament\Http\Middleware\Authenticate;
-use Filament\Http\Middleware\AuthenticateSession;
-use Filament\Http\Middleware\DisableBladeIconComponents;
-use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
+use App\Filament\Admin\Pages\Dashboard;
+use App\Filament\Concerns\AppliesAsrBranding;
+use App\Filament\Concerns\ConfiguresAsrPanel;
+use App\Filament\Navigation\NavigationGroup;
+use App\Http\Middleware\EnsureTwoFactorIsConfigured;
+use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use Filament\Navigation\NavigationGroup as FilamentNavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
-use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
-use Illuminate\Cookie\Middleware\EncryptCookies;
-use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
-use Illuminate\Routing\Middleware\SubstituteBindings;
-use Illuminate\Session\Middleware\StartSession;
-use Illuminate\View\Middleware\ShareErrorsFromSession;
 
+/**
+ * `/admin` — programme management and the media cell (default panel).
+ */
 class AdminPanelProvider extends PanelProvider
 {
+    use AppliesAsrBranding;
+    use ConfiguresAsrPanel;
+
     public function panel(Panel $panel): Panel
     {
-        return $panel
-            ->default()
-            ->id('admin')
-            ->path('admin')
-            ->viteTheme('resources/css/filament/admin/theme.css')
-            ->login()
-            ->colors([
-                'primary' => Color::Amber,
-            ])
-            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
-            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
+        $panel = $this->configureAsrPanel($panel->default(), 'admin', [
+            EnsureTwoFactorIsConfigured::class,
+        ])
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-            ])
-            ->middleware([
-                EncryptCookies::class,
-                AddQueuedCookiesToResponse::class,
-                StartSession::class,
-                AuthenticateSession::class,
-                ShareErrorsFromSession::class,
-                PreventRequestForgery::class,
-                SubstituteBindings::class,
-                DisableBladeIconComponents::class,
-                DispatchServingFilamentEvent::class,
-            ])
-            ->authMiddleware([
-                Authenticate::class,
+            ->navigationGroups($this->navigationGroups())
+            ->plugins([
+                FilamentShieldPlugin::make()
+                    ->navigationGroup(NavigationGroup::Members)
+                    ->navigationSort(50)
+                    ->navigationIcon('heroicon-o-shield-check')
+                    ->activeNavigationIcon('heroicon-s-shield-check')
+                    ->navigationLabel(fn (): string => __('admin.roles.navigation_label'))
+                    ->modelLabel(fn (): string => __('models.role.singular'))
+                    ->pluralModelLabel(fn (): string => __('models.role.plural'))
+                    ->titleCaseModelLabel(false)
+                    ->localizePermissionLabels()
+                    ->gridColumns(['default' => 1, 'lg' => 2])
+                    ->sectionColumnSpan(1)
+                    ->resourceCheckboxListColumns(['default' => 1, 'sm' => 2])
+                    ->checkboxListColumns(['default' => 1, 'sm' => 2, 'lg' => 3]),
             ]);
+
+        return $this->applyAsrBranding($panel);
+    }
+
+    /**
+     * The groups of NavigationGroup, keyed by case name (how Filament matches enum groups) with labels
+     * resolved at render time, so they follow the locale of each request.
+     *
+     * @return array<string, FilamentNavigationGroup>
+     */
+    protected function navigationGroups(): array
+    {
+        $groups = [];
+
+        foreach (NavigationGroup::cases() as $group) {
+            $groups[$group->name] = FilamentNavigationGroup::make(fn (): string => $group->getLabel());
+        }
+
+        return $groups;
     }
 }

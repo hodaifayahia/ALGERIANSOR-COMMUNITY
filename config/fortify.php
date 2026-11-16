@@ -35,13 +35,8 @@ return [
     | Username / Email
     |--------------------------------------------------------------------------
     |
-    | This value defines which model attribute should be considered as your
-    | application's "username" field. Typically, this might be the email
-    | address of the users but you are free to change this value here.
-    |
-    | Out of the box, Fortify expects forgot password and reset password
-    | requests to have a field named 'email'. If the application uses
-    | another name for the field you may define it below as needed.
+    | Members sign in with their (university) e-mail address. Forgot password
+    | and reset password requests use the same `email` field.
     |
     */
 
@@ -54,9 +49,8 @@ return [
     | Lowercase Usernames
     |--------------------------------------------------------------------------
     |
-    | This value defines whether usernames should be lowercased before saving
-    | them in the database, as some database system string fields are case
-    | sensitive. You may disable this for your application if necessary.
+    | E-mail addresses are lowercased before they are saved and before a
+    | sign-in attempt, so "Amina@Univ-Ghardaia.dz" finds the same account.
     |
     */
 
@@ -67,13 +61,14 @@ return [
     | Home Path
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the path where users will get redirected during
-    | authentication or password reset when the operations are successful
-    | and the user is authenticated. You are free to change this value.
+    | `/dashboard` (route `dashboard`) sends every member to their own home:
+    | the verification notice, the pending page or the panel of their role
+    | (User::homeUrl()). The ASR responses in app/Http/Responses use
+    | homeUrl() directly; this path is the fallback of Fortify's own ones.
     |
     */
 
-    'home' => '/home',
+    'home' => '/dashboard',
 
     /*
     |--------------------------------------------------------------------------
@@ -95,9 +90,8 @@ return [
     | Fortify Routes Middleware
     |--------------------------------------------------------------------------
     |
-    | Here you may specify which middleware Fortify will assign to the routes
-    | that it registers with the application. If necessary, you may change
-    | these middleware but typically this provided default is preferred.
+    | The `web` group sets the locale (SetLocale) and shares the Inertia props
+    | (HandleInertiaRequests) of the authentication pages.
     |
     */
 
@@ -108,16 +102,18 @@ return [
     | Rate Limiting
     |--------------------------------------------------------------------------
     |
-    | By default, Fortify will throttle logins to five requests per minute for
-    | every email and IP address combination. However, if you would like to
-    | specify a custom rate limiter to call then you may specify it here.
+    | Named limiters defined in App\Providers\FortifyServiceProvider. The same
+    | provider also throttles registration (`registration`), password reset
+    | link requests (`password-reset-link`) and password confirmation
+    | (`password-confirmation`), which Fortify does not limit.
+    | `verification` throttles the verification link and its resending.
     |
     */
 
     'limiters' => [
         'login' => 'login',
         'two-factor' => 'two-factor',
-        'passkeys' => 'passkeys',
+        'verification' => '6,1',
     ],
 
     /*
@@ -125,9 +121,8 @@ return [
     | Register View Routes
     |--------------------------------------------------------------------------
     |
-    | Here you may specify if the routes returning views should be disabled as
-    | you may not need them when building your own application. This may be
-    | especially true if you're writing a custom single-page application.
+    | The views are Inertia pages (resources/js/pages/auth/*), bound in
+    | App\Providers\FortifyServiceProvider.
     |
     */
 
@@ -138,9 +133,8 @@ return [
     | Passkeys
     |--------------------------------------------------------------------------
     |
-    | These settings configure Fortify's passkey (WebAuthn) support. Passkeys
-    | allow users to sign in without needing to remember credentials since
-    | they use public-key cryptography - making them immune to breaches.
+    | Passkeys are not enabled yet (the passkeys table is kept for later).
+    | These settings take effect once Features::passkeys() is switched on.
     |
     */
 
@@ -155,24 +149,19 @@ return [
     | Features
     |--------------------------------------------------------------------------
     |
-    | Some of the Fortify features are optional. You may disable the features
-    | by removing them from this array. You're free to only remove some of
-    | these features or you can even remove all of these if you need to.
+    | Profile information and passwords are edited in the Filament profile
+    | page, so Fortify's updateProfileInformation and updatePasswords features
+    | stay off. Two-factor authentication is managed on the Filament Security
+    | page (App\Filament\Shared\Pages\Security) with Fortify's action classes.
     |
     */
 
     'features' => [
         Features::registration(),
         Features::resetPasswords(),
-        // Features::emailVerification(),
-        Features::updateProfileInformation(),
-        Features::updatePasswords(),
+        Features::emailVerification(),
         Features::twoFactorAuthentication([
             'confirm' => true,
-            'confirmPassword' => true,
-            // 'window' => 0,
-        ]),
-        Features::passkeys([
             'confirmPassword' => true,
         ]),
     ],

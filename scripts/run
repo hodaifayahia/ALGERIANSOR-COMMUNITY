@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Runs a command from the project root with the toolchain on PATH.
+#
+# Inside WSL:              bash scripts/run php artisan test --compact
+# From Windows PowerShell: wsl -d Ubuntu --cd /home/houdaifa/app -- bash scripts/run php artisan test --compact
+set -e
+cd "$(dirname "$0")/.."
+# shellcheck source=scripts/toolchain-env.sh
+source scripts/toolchain-env.sh
+exec "$@"

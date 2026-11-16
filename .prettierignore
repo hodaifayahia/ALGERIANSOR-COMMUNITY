@@ -1,0 +1,19 @@
+# Dependencies, build output and runtime files
+/vendor/
+/node_modules/
+/public/
+/bootstrap/ssr/
+/bootstrap/cache/
+/storage/
+/coverage/
+
+# Lock files and translation files managed by their own tools (Composer, npm, laravel-lang)
+composer.lock
+package-lock.json
+/lang/
+
+# PHP and Blade are formatted by Pint
+*.php
+
+# Markdown is formatted by hand (bilingual Arabic/English documents, wide tables)
+*.md

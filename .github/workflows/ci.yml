@@ -1,0 +1,168 @@
+# Continuous integration for the ASR platform.
+#
+#   quality  - full pipeline on PHP 8.5 + Node 26 + MySQL 8.4 (the production database):
+#              dependencies, front-end build (client + SSR), Pint, Larastan, ESLint, Prettier,
+#              vue-tsc, the permissions matrix check and the Pest suite against MySQL.
+#   sqlite   - fast feedback: the Pest suite on in-memory SQLite (phpunit.xml defaults), PHP only.
+#
+# Local equivalents: `composer ci` (Pint + Larastan + Pest) and `npm run lint`, `npm run format:check`,
+# `npm run types`, `npm run build` (see docs/development.md).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PHP_VERSION: '8.5'
+  NODE_VERSION: '26'
+  PHP_EXTENSIONS: intl, gd, imagick, pdo_mysql, pdo_sqlite, zip, bcmath, exif, mbstring
+
+jobs:
+  quality:
+    name: Quality + Pest (MySQL 8.4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: asr_testing
+          MYSQL_ROOT_PASSWORD: password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -ppassword"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: asr_testing
+      DB_USERNAME: root
+      DB_PASSWORD: password
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up PHP ${{ env.PHP_VERSION }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Locate the Composer cache
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer packages
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-php${{ env.PHP_VERSION }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-php${{ env.PHP_VERSION }}-
+
+      - name: Validate composer.json and composer.lock
+        run: composer validate --no-check-publish
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Set up Node ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Prepare the environment file
+        run: |
+          cp .env.example .env
+          php artisan key:generate --ansi
+
+      - name: Build the front end (client + SSR)
+        run: npm run build
+
+      - name: Pint
+        run: vendor/bin/pint --test
+
+      - name: Larastan
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress --error-format=github
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Prettier
+        run: npm run format:check
+
+      - name: vue-tsc
+        run: npm run types
+
+      - name: Permissions matrix is up to date
+        run: php artisan asr:permissions-matrix --check
+
+      - name: Pest (MySQL 8.4)
+        env:
+          # The SSR bundle exists after the build; the tests must not call the SSR service.
+          INERTIA_SSR_ENABLED: false
+        run: php artisan test --compact
+
+  sqlite:
+    name: Pest (SQLite, fast)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up PHP ${{ env.PHP_VERSION }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Locate the Composer cache
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer packages
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-php${{ env.PHP_VERSION }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-php${{ env.PHP_VERSION }}-
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Prepare the environment file
+        run: |
+          cp .env.example .env
+          php artisan key:generate --ansi
+
+      - name: Pest (in-memory SQLite)
+        env:
+          INERTIA_SSR_ENABLED: false
+        run: php artisan test --compact

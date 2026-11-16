@@ -135,8 +135,11 @@ return [
      * \Spatie\Permission\Events\PermissionDetachedEvent
      *
      * To enable, set to true, and then create listeners to watch these events.
+     *
+     * ASR: enabled so that the permissions granted to and revoked from roles in the role editor reach the
+     * audit trail (App\Providers\AdministrationServiceProvider::auditRoleChanges()).
      */
-    'events_enabled' => false,
+    'events_enabled' => true,
 
     /*
      * Teams Feature.

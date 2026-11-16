@@ -169,3 +169,31 @@ Vue components must have a single root element.
 - IMPORTANT: Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
 
 </laravel-boost-guidelines>
+
+# ASR Platform — project rules
+
+ASR ("Algerian Social Responsibility" / المسؤولية الاجتماعية الجزائرية) is the platform of Université de Ghardaïa × ALGERIANSOR COMMUNITY.
+It is built in phases. Spec of record: `docs/spec/master-prompt.md`. Phase contracts: `docs/architecture/phase-*-contract.md` (binding).
+Decisions and deviations: `docs/decisions.md`.
+
+## Toolchain (user-space, no sudo)
+- PHP 8.5, Composer and Node 26 live in `~/.local/share/asr-toolchain`; they are not on PATH by default and shell startup files must not be modified.
+- From Windows PowerShell, run every project command through the runner (no `$`, double quotes or `&&` in the command line):
+  `wsl -d Ubuntu --cd /home/houdaifa/app -- bash scripts/run php artisan test --compact tests/Feature/Auth`
+  For anything more complex, write a bash script to your scratchpad and run `wsl -d Ubuntu -- bash /mnt/c/<path-to-script>`.
+- Inside WSL: `source scripts/toolchain-env.sh` once per shell.
+- Edit files through the UNC path `\\wsl.localhost\Ubuntu\home\houdaifa\app\...`; scope Glob/Grep to a sub-path (vendor/ and node_modules/ are large).
+- Dev database: SQLite (`database/database.sqlite`); tests: in-memory SQLite. MySQL 8 + Redis are the production targets.
+- Boost MCP tools (`search-docs`, `database-schema`, …) are not available to agents: verify APIs in `vendor/` source and docs instead.
+
+## Golden rules
+1. Never invent package APIs: read the vendor source (or vendor docs) before using a class or method you have not verified in this repo.
+2. Dependencies are fixed. No `composer require` / `npm install` without the orchestrator's approval.
+3. Every user-facing string goes through translations: Arabic (default, RTL) + French + English with identical keys. No hardcoded UI text in PHP, Blade or Vue.
+4. RTL-first: logical utilities only (`ms-/me-/ps-/pe-/start-/end-/text-start/text-end/border-s/rounded-s`); never `ml-/mr-/pl-/pr-/left-/right-/text-left/text-right`. Mirror directional icons.
+5. Every model has a Policy; every HTTP write uses a Form Request (Filament forms validate with field rules; Fortify actions use dedicated rule classes); every status/type is a string-backed enum in `app/Enums` implementing Filament's `HasLabel`.
+6. Models follow the Laravel 13 attribute style of `app/Models/User.php` (`#[Fillable]`, `#[Hidden]`, `casts()`); bigint PK + `uuid` public identifier (`App\Models\Concerns\HasPublicUuid`); soft deletes on user content.
+7. Pest tests for every policy, workflow transition and endpoint. Run the narrowest tests. Never run `config:cache`, `route:cache`, `optimize` or `filament:optimize`.
+8. Run `vendor/bin/pint --dirty --format agent` on changed PHP files; keep Larastan (level 6, `phpstan.neon`) clean for the files you touch.
+9. Keep the app bootable after every write: create a class before referencing it.
+10. Privacy (Algerian Law 18-07): minimal data, explicit consent, no third-party requests for fonts/avatars/analytics, private disk for sensitive files, signed URLs for private downloads.

@@ -13,12 +13,29 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->uuid('uuid')->unique();
+            $table->string('name', 150)->comment('Full name in Latin script');
+            $table->string('name_ar', 150)->comment('Full name in Arabic script');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('status', 20)->default('pending');
+            $table->text('status_reason')->nullable();
+            $table->timestamp('status_changed_at')->nullable();
+            $table->timestamp('approved_at')->nullable();
+            $table->foreignId('approved_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('locale', 5)->default('ar');
+            $table->timestamp('last_login_at')->nullable();
+            $table->timestamp('onboarded_at')->nullable();
+            $table->timestamp('privacy_consent_at')->nullable();
+            $table->timestamp('terms_accepted_at')->nullable();
+            $table->string('consent_version', 20)->nullable();
             $table->rememberToken();
             $table->timestamps();
+            $table->softDeletes();
+
+            // Leading `status` serves status filters; `created_at` serves growth charts per status.
+            $table->index(['status', 'created_at']);
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

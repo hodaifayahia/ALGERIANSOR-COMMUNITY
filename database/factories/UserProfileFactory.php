@@ -1,0 +1,120 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Enums\AcademicLevel;
+use App\Enums\MemberType;
+use App\Enums\ProfileVisibility;
+use App\Models\Department;
+use App\Models\Faculty;
+use App\Models\User;
+use App\Models\UserProfile;
+use Database\Factories\Support\DemoData;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * Default state: a complete student profile (level, student id, faculty and one of its departments).
+ *
+ * @extends Factory<UserProfile>
+ */
+class UserProfileFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        $level = $this->randomLevel();
+
+        return [
+            'user_id' => User::factory(),
+            'member_type' => MemberType::Student,
+            'level' => $level,
+            'student_id' => $this->uniqueStudentId($level),
+            'employee_id' => null,
+            'faculty_id' => Faculty::factory(),
+            'department_id' => fn (array $attributes) => Department::factory()->state([
+                'faculty_id' => $attributes['faculty_id'],
+            ]),
+            'phone' => fake()->boolean(70) ? DemoData::mobile(fake()) : null,
+            'bio' => null,
+            'skills' => DemoData::randomSkills(fake()),
+            'visibility' => ProfileVisibility::Platform,
+        ];
+    }
+
+    public function student(?AcademicLevel $level = null): static
+    {
+        return $this->state(function (array $attributes) use ($level): array {
+            $level ??= $this->randomLevel();
+
+            return [
+                'member_type' => MemberType::Student,
+                'level' => $level,
+                'student_id' => $this->uniqueStudentId($level),
+                'employee_id' => null,
+            ];
+        });
+    }
+
+    public function teacher(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'member_type' => MemberType::Teacher,
+            'level' => null,
+            'student_id' => null,
+            'employee_id' => DemoData::employeeId(true, fake()->unique()->numberBetween(1, 99_999)),
+        ]);
+    }
+
+    public function staff(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'member_type' => MemberType::Staff,
+            'level' => null,
+            'student_id' => null,
+            'employee_id' => DemoData::employeeId(false, fake()->unique()->numberBetween(1, 99_999)),
+        ]);
+    }
+
+    public function forMemberType(MemberType $memberType): static
+    {
+        return match ($memberType) {
+            MemberType::Student => $this->student(),
+            MemberType::Teacher => $this->teacher(),
+            MemberType::Staff => $this->staff(),
+        };
+    }
+
+    public function visibility(ProfileVisibility $visibility): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'visibility' => $visibility,
+        ]);
+    }
+
+    /**
+     * Licence levels are the most common.
+     */
+    protected function randomLevel(): AcademicLevel
+    {
+        /** @var AcademicLevel $level */
+        $level = fake()->randomElement([
+            AcademicLevel::L1, AcademicLevel::L1, AcademicLevel::L1,
+            AcademicLevel::L2, AcademicLevel::L2,
+            AcademicLevel::L3, AcademicLevel::L3,
+            AcademicLevel::M1,
+            AcademicLevel::M2,
+            AcademicLevel::Phd,
+        ]);
+
+        return $level;
+    }
+
+    protected function uniqueStudentId(AcademicLevel $level): string
+    {
+        return DemoData::studentId(DemoData::enrolmentYear($level), fake()->unique()->numberBetween(1, 999_999));
+    }
+}

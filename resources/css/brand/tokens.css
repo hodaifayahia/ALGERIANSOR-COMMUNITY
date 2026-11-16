@@ -1,0 +1,138 @@
+/*
+ * ASR brand tokens (Tailwind CSS v4), shared by the public site (resources/css/app.css) and the three
+ * Filament panels (resources/css/filament/theme.css), so both look like one product.
+ *
+ * Token names and palette values are fixed by docs/architecture/phase-1-contract.md §6 and mirrored in PHP
+ * by App\Support\Brand\Palette (a test keeps them identical). Colours chosen in BrandingSettings replace the
+ * primary, secondary and accent scales at runtime: App\Support\Brand\BrandColors::cssVariables() on the
+ * public site, BrandColors::forFilament() in the panels.
+ *
+ * Anchors: primary-600 #0E7C86 (teal), secondary-700 #1F6F4A (palm green), accent-500 #C8892B (ochre),
+ * sand-50 #FAF7F2 (whitewash), ink-900 #1B2430. Text on accent-400/500 must be dark.
+ *
+ * This file declares no cascade layer, so it can be imported before Tailwind itself (as theme.css does).
+ */
+
+@import './fonts.css';
+
+@theme {
+    --color-primary-50: #effafc;
+    --color-primary-100: #d8f2f6;
+    --color-primary-200: #b3e4ea;
+    --color-primary-300: #85cfd7;
+    --color-primary-400: #55b1bc;
+    --color-primary-500: #2b959f;
+    --color-primary-600: #0e7c86;
+    --color-primary-700: #03666f;
+    --color-primary-800: #025158;
+    --color-primary-900: #013f44;
+    --color-primary-950: #00292d;
+
+    --color-secondary-50: #f0fbf4;
+    --color-secondary-100: #dbf5e5;
+    --color-secondary-200: #baeacd;
+    --color-secondary-300: #90d6af;
+    --color-secondary-400: #65bb8d;
+    --color-secondary-500: #429f71;
+    --color-secondary-600: #2d875c;
+    --color-secondary-700: #1f6f4a;
+    --color-secondary-800: #145839;
+    --color-secondary-900: #0b432a;
+    --color-secondary-950: #022b19;
+
+    --color-accent-50: #fff6ec;
+    --color-accent-100: #ffeeda;
+    --color-accent-200: #ffdbb0;
+    --color-accent-300: #f6c27f;
+    --color-accent-400: #e1a350;
+    --color-accent-500: #c8892b;
+    --color-accent-600: #ab710e;
+    --color-accent-700: #8c5a01;
+    --color-accent-800: #6d4500;
+    --color-accent-900: #513300;
+    --color-accent-950: #321e00;
+
+    --color-sand-50: #faf7f2;
+    --color-sand-100: #f3f0e9;
+    --color-sand-200: #e7e2db;
+    --color-sand-300: #d6d1c8;
+    --color-sand-400: #a8a299;
+    --color-sand-500: #767169;
+    --color-sand-600: #5c5851;
+    --color-sand-700: #47433d;
+    --color-sand-800: #33302a;
+    --color-sand-900: #24211c;
+    --color-sand-950: #13100c;
+
+    --color-ink-50: #f5f8fc;
+    --color-ink-100: #ecf0f6;
+    --color-ink-200: #dee3eb;
+    --color-ink-300: #cbd2dc;
+    --color-ink-400: #9ba4b0;
+    --color-ink-500: #697380;
+    --color-ink-600: #4f5967;
+    --color-ink-700: #3a4553;
+    --color-ink-800: #27313f;
+    --color-ink-900: #1b2430;
+    --color-ink-950: #09111c;
+
+    --color-gray-50: #faf7f2;
+    --color-gray-100: #f3f0e9;
+    --color-gray-200: #e5e2dd;
+    --color-gray-300: #d1d2cb;
+    --color-gray-400: #9ea59f;
+    --color-gray-500: #697573;
+    --color-gray-600: #4f5b5f;
+    --color-gray-700: #3d444e;
+    --color-gray-800: #27313f;
+    --color-gray-900: #1b2430;
+    --color-gray-950: #09111c;
+
+    /* Bundled with @fontsource (fonts.css): no third-party font requests. Arabic pages use --font-arabic. */
+    --font-sans:
+        'Inter Variable', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    --font-display: 'Amiri', serif;
+
+    --radius-card: 1rem;
+    --radius-control: 0.75rem;
+
+    --shadow-soft: 0 1px 2px 0 rgb(27 36 48 / 0.05), 0 2px 8px -2px rgb(27 36 48 / 0.08);
+    --shadow-card: 0 1px 3px 0 rgb(27 36 48 / 0.06), 0 8px 24px -6px rgb(27 36 48 / 0.12);
+}
+
+/*
+ * Semantic colours: one utility name, a light and a dark value (dark mode is the `.dark` class on <html>,
+ * as in Filament). For example `bg-canvas`, `bg-surface`, `text-on-surface-muted`, `border-line`,
+ * `ring-focus`. Checked: on-surface on canvas 14.6:1, on-surface-muted on canvas 6.6:1 (light);
+ * on-surface on surface 14.6:1, on-surface-muted on surface 10.3:1 (dark).
+ */
+@theme inline {
+    --color-canvas: var(--asr-canvas);
+    --color-surface: var(--asr-surface);
+    --color-surface-muted: var(--asr-surface-muted);
+    --color-on-surface: var(--asr-on-surface);
+    --color-on-surface-muted: var(--asr-on-surface-muted);
+    --color-line: var(--asr-line);
+    --color-focus: var(--asr-focus);
+}
+
+:root {
+    --asr-canvas: --theme(--color-sand-50);
+    --asr-surface: #ffffff;
+    --asr-surface-muted: --theme(--color-sand-100);
+    --asr-on-surface: --theme(--color-ink-900);
+    --asr-on-surface-muted: --theme(--color-ink-600);
+    --asr-line: --theme(--color-sand-200);
+    --asr-focus: --theme(--color-primary-600);
+}
+
+.dark {
+    --asr-canvas: --theme(--color-ink-950);
+    --asr-surface: --theme(--color-ink-900);
+    --asr-surface-muted: --theme(--color-ink-800);
+    --asr-on-surface: --theme(--color-sand-50);
+    --asr-on-surface-muted: --theme(--color-ink-300);
+    --asr-line: rgb(255 255 255 / 0.1);
+    --asr-focus: --theme(--color-primary-400);
+}

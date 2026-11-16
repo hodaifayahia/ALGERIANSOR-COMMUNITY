@@ -1,0 +1,173 @@
+#!/usr/bin/env bash
+# Smoke test of a built, seeded local install (Phase 1): starts `php artisan serve` and the Inertia SSR service in
+# the background, checks the public pages (server-rendered Arabic, language switch) and the sign-in of the demo
+# accounts with curl (cookie jars + CSRF token), then stops both servers.
+#
+# Prerequisites: `npm run build` (client + SSR bundle) and `php artisan migrate --seed` (demo accounts) on the local
+# database; ports 8000 and 13714 free. Signing in updates last_login_at and the sessions table of that database.
+#
+# Inside WSL:              bash scripts/smoke-test.sh
+# From Windows PowerShell: wsl -d Ubuntu --cd /home/houdaifa/app -- bash scripts/smoke-test.sh
+set -u
+cd "$(dirname "$0")/.." || exit 1
+# shellcheck source=scripts/toolchain-env.sh
+source scripts/toolchain-env.sh
+
+for required in public/build/manifest.json bootstrap/ssr/ssr.js; do
+    if [ ! -f "$required" ]; then
+        echo "Missing $required: run npm run build first." >&2
+        exit 2
+    fi
+done
+
+for port in 8000 13714; do
+    if curl -s -o /dev/null "http://127.0.0.1:$port/"; then
+        echo "Port $port is already in use: stop the server that listens on it first." >&2
+        exit 2
+    fi
+done
+
+BASE=http://127.0.0.1:8000
+WORK=$(mktemp -d)
+PASS=0
+FAIL=0
+
+cleanup() {
+    [ -n "${SERVE_PID:-}" ] && kill -- -"$SERVE_PID" 2>/dev/null
+    [ -n "${SSR_PID:-}" ] && kill -- -"$SSR_PID" 2>/dev/null
+    sleep 1
+    pkill -f 'php -S 127.0.0.1:8000' 2>/dev/null
+    pkill -f 'bootstrap/ssr/ssr.js' 2>/dev/null
+    rm -rf "$WORK"
+}
+trap cleanup EXIT
+
+# The Inertia root element holds server-rendered markup (it is empty when the page falls back to client rendering).
+ssr_rendered() {
+    grep -qE '<div id="app" data-page="[^"]*"><!--\[-->' "$1"
+}
+
+# The page markup without the JSON page object, so texts are only found when they are rendered.
+rendered_text() {
+    sed 's/data-page="[^"]*"//' "$1"
+}
+
+check() {
+    local label=$1 condition=$2
+    if eval "$condition"; then
+        echo "PASS  $label"
+        PASS=$((PASS + 1))
+    else
+        echo "FAIL  $label"
+        FAIL=$((FAIL + 1))
+    fi
+}
+
+login() {
+    local email=$1 jar=$2
+    curl -s -o "$WORK/login-form.html" -c "$jar" -b "$jar" "$BASE/login"
+    local token
+    token=$(grep -o '<meta name="csrf-token" content="[^"]*"' "$WORK/login-form.html" | sed 's/.*content="\([^"]*\)"/\1/')
+    curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$jar" -b "$jar" \
+        --data-urlencode "_token=$token" \
+        --data-urlencode "email=$email" \
+        --data-urlencode "password=password" \
+        "$BASE/login"
+}
+
+setsid php artisan serve --host=127.0.0.1 --port=8000 --no-reload >"$WORK/serve.log" 2>&1 &
+SERVE_PID=$!
+setsid php artisan inertia:start-ssr >"$WORK/ssr.log" 2>&1 &
+SSR_PID=$!
+
+for _ in $(seq 1 40); do
+    if curl -s -o /dev/null "$BASE/up" && curl -s -o /dev/null http://127.0.0.1:13714/health; then
+        break
+    fi
+    sleep 0.5
+done
+
+echo "--- servers"
+check "php artisan serve answers /up" '[ "$(curl -s -o /dev/null -w "%{http_code}" "$BASE/up")" = "200" ]'
+check "Inertia SSR service is healthy" '[ "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:13714/health)" = "200" ]'
+
+echo "--- public pages (guest, no Accept-Language: default Arabic)"
+HOME_CODE=$(curl -s -o "$WORK/home.html" -w '%{http_code}' "$BASE/")
+check "GET / returns 200" '[ "$HOME_CODE" = "200" ]'
+check "GET / is Arabic and right-to-left" 'grep -q "<html lang=\"ar\" dir=\"rtl\">" "$WORK/home.html"'
+check "GET / is server-rendered (SSR markup)" 'ssr_rendered "$WORK/home.html"'
+check "GET / server-rendered hero in Arabic" 'rendered_text "$WORK/home.html" | grep -q "تعلَّمها، عِشها، أثبِتها"'
+check "GET / loads the built assets" 'grep -q "/build/assets/app-" "$WORK/home.html"'
+
+for page in privacy terms forgot-password; do
+    CODE=$(curl -s -o "$WORK/$page.html" -w '%{http_code}' "$BASE/$page")
+    check "GET /$page returns 200 with SSR markup" '[ "$CODE" = "200" ] && ssr_rendered "$WORK/$page.html"'
+done
+
+for page in login register; do
+    CODE=$(curl -s -o "$WORK/$page.html" -w '%{http_code}' "$BASE/$page")
+    check "GET /$page returns 200" '[ "$CODE" = "200" ]'
+    check "GET /$page is server-rendered" 'ssr_rendered "$WORK/$page.html"'
+    check "GET /$page renders its form on the server" 'rendered_text "$WORK/$page.html" | grep -q "<form"'
+done
+check "public pages load no third-party fonts or avatars" '! grep -qE "fonts\.(bunny\.net|googleapis\.com)|ui-avatars\.com" "$WORK/home.html" "$WORK/login.html" "$WORK/register.html"'
+
+echo "--- language switch (cookie jar)"
+JAR="$WORK/locale.jar"
+curl -s -o /dev/null -c "$JAR" -b "$JAR" "$BASE/"
+SWITCH_CODE=$(curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "$BASE/locale/fr")
+check "GET /locale/fr redirects" '[ "$SWITCH_CODE" = "302" ]'
+curl -s -o "$WORK/home-fr.html" -c "$JAR" -b "$JAR" "$BASE/"
+check "GET / then renders lang=fr dir=ltr" 'grep -q "<html lang=\"fr\" dir=\"ltr\">" "$WORK/home-fr.html"'
+check "GET / French hero is server-rendered" 'rendered_text "$WORK/home-fr.html" | grep -q "Apprendre, vivre, prouver"'
+
+echo "--- panels need a session"
+ADMIN_LOCATION=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE/admin")
+check "GET /admin as a guest redirects to /login ($ADMIN_LOCATION)" '[ "$ADMIN_LOCATION" = "302 $BASE/login" ]'
+
+echo "--- sign-in as student@univ-ghardaia.dz"
+STUDENT_JAR="$WORK/student.jar"
+STUDENT_LOGIN=$(login student@univ-ghardaia.dz "$STUDENT_JAR")
+check "POST /login redirects the student to /student ($STUDENT_LOGIN)" '[ "$STUDENT_LOGIN" = "302 $BASE/student" ]'
+STUDENT_PANEL=$(curl -s -o "$WORK/student.html" -w '%{http_code}' -c "$STUDENT_JAR" -b "$STUDENT_JAR" "$BASE/student")
+check "GET /student returns 200 for the onboarded student" '[ "$STUDENT_PANEL" = "200" ]'
+check "the student hub is Arabic and right-to-left" 'grep -q "<html" "$WORK/student.html" && grep -q "dir=\"rtl\"" "$WORK/student.html"'
+check "the student hub loads the shared Filament theme" 'grep -q "/build/assets/theme-" "$WORK/student.html"'
+check "the student hub uses no third-party avatar service" '! grep -q "ui-avatars.com" "$WORK/student.html"'
+WRONG_PANEL=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$STUDENT_JAR" -b "$STUDENT_JAR" "$BASE/admin")
+check "GET /admin sends the student back to /student ($WRONG_PANEL)" '[ "$WRONG_PANEL" = "302 $BASE/student" ]'
+
+echo "--- sign-in as newstudent@univ-ghardaia.dz (not onboarded)"
+NEW_JAR="$WORK/new.jar"
+NEW_LOGIN=$(login newstudent@univ-ghardaia.dz "$NEW_JAR")
+check "POST /login redirects the new student to /student ($NEW_LOGIN)" '[ "$NEW_LOGIN" = "302 $BASE/student" ]'
+NEW_PANEL=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$NEW_JAR" -b "$NEW_JAR" "$BASE/student")
+check "GET /student sends the new student to the onboarding ($NEW_PANEL)" '[ "$NEW_PANEL" = "302 $BASE/student/onboarding" ]'
+ONBOARDING=$(curl -s -o "$WORK/onboarding.html" -w '%{http_code}' -c "$NEW_JAR" -b "$NEW_JAR" "$BASE/student/onboarding")
+check "GET /student/onboarding returns 200" '[ "$ONBOARDING" = "200" ]'
+check "the onboarding wizard welcomes the member in Arabic" 'grep -q "مرحبًا بك في المنصة" "$WORK/onboarding.html"'
+
+echo "--- sign-in as admin@univ-ghardaia.dz (no two-factor authentication yet)"
+ADMIN_JAR="$WORK/admin.jar"
+ADMIN_LOGIN=$(login admin@univ-ghardaia.dz "$ADMIN_JAR")
+check "POST /login redirects the admin to /admin ($ADMIN_LOGIN)" '[ "$ADMIN_LOGIN" = "302 $BASE/admin" ]'
+ADMIN_PANEL=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$ADMIN_JAR" -b "$ADMIN_JAR" "$BASE/admin")
+check "GET /admin forces the admin to the 2FA security page ($ADMIN_PANEL)" '[ "$ADMIN_PANEL" = "302 $BASE/admin/security" ]'
+SECURITY=$(curl -s -o "$WORK/security.html" -w '%{http_code}' -c "$ADMIN_JAR" -b "$ADMIN_JAR" "$BASE/admin/security")
+check "GET /admin/security returns 200" '[ "$SECURITY" = "200" ]'
+check "the security page explains that 2FA is mandatory for admins" 'grep -q "التحقق بخطوتين إلزامي لحسابات مديري المنصة" "$WORK/security.html"'
+
+echo "--- pending teacher"
+PENDING_JAR="$WORK/pending.jar"
+PENDING_LOGIN=$(login pending.teacher@univ-ghardaia.dz "$PENDING_JAR")
+check "POST /login sends the pending teacher to /account/pending ($PENDING_LOGIN)" '[ "$PENDING_LOGIN" = "302 $BASE/account/pending" ]'
+PENDING_PAGE=$(curl -s -o "$WORK/pending.html" -w '%{http_code}' -c "$PENDING_JAR" -b "$PENDING_JAR" "$BASE/account/pending")
+check "GET /account/pending returns 200 with SSR markup" '[ "$PENDING_PAGE" = "200" ] && ssr_rendered "$WORK/pending.html"'
+
+echo
+echo "Smoke test: $PASS passed, $FAIL failed"
+if [ "$FAIL" -gt 0 ]; then
+    echo "--- serve.log"; tail -n 20 "$WORK/serve.log"
+    echo "--- ssr.log"; tail -n 20 "$WORK/ssr.log"
+    exit 1
+fi

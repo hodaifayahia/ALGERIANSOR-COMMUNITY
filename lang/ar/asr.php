@@ -1,0 +1,59 @@
+<?php
+
+return [
+
+    'name' => 'منصة المسؤولية الاجتماعية الجزائرية',
+    'short_name' => 'ASR',
+    'tagline' => 'تعلَّمها، عِشها، أثبِتها',
+    'program' => 'برنامج المسؤولية الاجتماعية الجزائرية',
+    'university' => 'جامعة غرداية',
+    'community' => 'ALGERIANSOR COMMUNITY',
+    'partnership' => 'بشراكة بين جامعة غرداية ومجتمع ALGERIANSOR',
+
+    /*
+    | Labels of the permissions in the role editor (Filament Shield localization key).
+    | Keys are permission names in snake case: "Approve:User" → approve_user.
+    */
+    'permission_labels' => [
+        'view' => 'عرض التفاصيل',
+        'view_any' => 'عرض القائمة',
+        'create' => 'إنشاء',
+        'update' => 'تعديل',
+        'delete' => 'حذف',
+        'restore' => 'استعادة',
+        'force_delete' => 'حذف نهائي',
+        'delete_any' => 'حذف جماعي',
+        'restore_any' => 'استعادة جماعية',
+        'force_delete_any' => 'حذف نهائي جماعي',
+        'reorder' => 'إعادة الترتيب',
+        'replicate' => 'نسخ',
+        'approve_user' => 'اعتماد الحسابات قيد المراجعة',
+        'impersonate_user' => 'الدخول بهوية عضو (للدعم الفني)',
+        'access_admin_panel' => 'الدخول إلى لوحة الإدارة',
+        'view_manage_general_settings' => 'الإعدادات العامة',
+        'view_manage_branding_settings' => 'إعدادات الهوية البصرية',
+        'view_manage_homepage_settings' => 'إعدادات الصفحة الرئيسية',
+        'view_manage_registration_settings' => 'إعدادات التسجيل',
+        'view_manage_feature_settings' => 'تفعيل الوحدات',
+    ],
+
+    /*
+    | Messages shown when the panel access checks redirect a member.
+    */
+    'access' => [
+        'suspended' => 'تم تعليق حسابك، لذا لا يمكنك الدخول إلى المنصة حاليًا. للاستفسار، تواصل مع إدارة البرنامج.',
+        'rejected' => 'لم تتم الموافقة على طلب انضمامك إلى المنصة. للاستفسار، تواصل مع إدارة البرنامج.',
+        'unavailable' => 'لم يعد هذا الحساب متاحًا. إن كنت تعتقد أن في الأمر خطأً، فتواصل مع إدارة البرنامج.',
+        'wrong_panel' => 'هذه المساحة غير متاحة لحسابك، لذا أعدناك إلى مساحتك.',
+        'two_factor_required' => 'يجب على مديري المنصة تفعيل التحقق بخطوتين قبل استخدام لوحة الإدارة.',
+        'onboarding_required' => 'أكمِل إعداد حسابك أولًا لتصل إلى بقية أقسام المنصة.',
+    ],
+
+    /*
+    | Shield's role editor: the system roles (App\Enums\Role) keep their name and guard.
+    */
+    'roles' => [
+        'system_role_locked' => 'هذا الدور من أدوار النظام، لذا لا يمكن تغيير عنوانه ولا اسم حارسه.',
+    ],
+
+];

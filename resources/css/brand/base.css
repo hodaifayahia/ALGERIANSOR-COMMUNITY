@@ -1,0 +1,138 @@
+/*
+ * ASR base styles, shared by the public site and the panels. Import this file after Tailwind
+ * (resources/css/filament/theme.css does; resources/css/app.css must too), so these base-layer rules
+ * follow Tailwind's preflight and theme layers.
+ *
+ * Colours go through --theme(): in the panels the primary and gray scales are Filament's runtime
+ * variables (set from BrandingSettings), on the public site the brand tokens.
+ */
+
+@layer base {
+    /*
+     * Arabic (RTL, the default locale): IBM Plex Sans Arabic first, more generous leading, and no
+     * letter-spacing anywhere (tracking utilities included), because spacing breaks cursive joining.
+     */
+    html:lang(ar) {
+        font-family: --theme(--font-arabic);
+        --tracking-tighter: 0em;
+        --tracking-tight: 0em;
+        --tracking-normal: 0em;
+        --tracking-wide: 0em;
+        --tracking-wider: 0em;
+        --tracking-widest: 0em;
+        --text-xs--line-height: 1.6;
+        --text-sm--line-height: 1.6;
+        --text-base--line-height: 1.75;
+        --text-lg--line-height: 1.65;
+        --text-xl--line-height: 1.55;
+        --text-2xl--line-height: 1.45;
+        --text-3xl--line-height: 1.35;
+    }
+
+    /* Arabic body text: line-height 1.8 (spec §9), also for Arabic passages inside French or English pages. */
+    html:lang(ar) body,
+    :where([lang|='ar']:not(html)) {
+        line-height: 1.8;
+    }
+
+    :where([lang|='ar']:not(html)) {
+        font-family: --theme(--font-arabic);
+        letter-spacing: 0;
+    }
+
+    /* Headings: balanced lines; in Arabic, room for the dots and diacritics above and below the letters. */
+    :where(h1, h2, h3, h4, h5, h6) {
+        text-wrap: balance;
+    }
+
+    :where(h1, h2, h3, h4, h5, h6):lang(ar) {
+        line-height: 1.5;
+        letter-spacing: 0;
+    }
+
+    /* Visible keyboard focus everywhere (WCAG 2.2 AA); components may draw their own ring instead. */
+    :where(
+        a,
+        button,
+        input,
+        select,
+        textarea,
+        summary,
+        [role='button'],
+        [role='link'],
+        [tabindex]:not([tabindex='-1'])
+    ):focus-visible {
+        outline: 2px solid --theme(--color-primary-600);
+        outline-offset: 2px;
+    }
+
+    .dark
+        :where(
+            a,
+            button,
+            input,
+            select,
+            textarea,
+            summary,
+            [role='button'],
+            [role='link'],
+            [tabindex]:not([tabindex='-1'])
+        ):focus-visible {
+        outline-color: --theme(--color-primary-400);
+    }
+
+    /* Text selection in the brand teal (ink on primary-200: 13.7:1; white on primary-800: 9.1:1). */
+    ::selection {
+        background-color: --theme(--color-primary-200);
+        color: --theme(--color-ink-950);
+    }
+
+    .dark ::selection {
+        background-color: --theme(--color-primary-800);
+        color: #ffffff;
+    }
+
+    /*
+     * Zellige pattern (bg-zellige): eight-pointed stars on a square lattice, linked by straight lines,
+     * with small diamonds in between, drawn as 1 px lines at low opacity. Teal on light surfaces,
+     * white in dark mode; bg-zellige-inverse is the white variant for brand-coloured surfaces.
+     */
+    :root {
+        --asr-zellige-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%230E7C86' stroke-opacity='.16'%3E%3Cpath d='M46 32 41.9 36.1V41.9H36.1L32 46 27.9 41.9H22.1V36.1L18 32 22.1 27.9V22.1H27.9L32 18 36.1 22.1H41.9V27.9ZM32 26 38 32 32 38 26 32ZM0 32H18M46 32H64M32 0V18M32 46V64M22.1 22.1 4 4M41.9 22.1 60 4M41.9 41.9 60 60M22.1 41.9 4 60M0 8 8 0M56 0 64 8M64 56 56 64M8 64 0 56'/%3E%3C/svg%3E");
+        --asr-zellige-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23FFFFFF' stroke-opacity='.07'%3E%3Cpath d='M46 32 41.9 36.1V41.9H36.1L32 46 27.9 41.9H22.1V36.1L18 32 22.1 27.9V22.1H27.9L32 18 36.1 22.1H41.9V27.9ZM32 26 38 32 32 38 26 32ZM0 32H18M46 32H64M32 0V18M32 46V64M22.1 22.1 4 4M41.9 22.1 60 4M41.9 41.9 60 60M22.1 41.9 4 60M0 8 8 0M56 0 64 8M64 56 56 64M8 64 0 56'/%3E%3C/svg%3E");
+        --asr-zellige-inverse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23FFFFFF' stroke-opacity='.18'%3E%3Cpath d='M46 32 41.9 36.1V41.9H36.1L32 46 27.9 41.9H22.1V36.1L18 32 22.1 27.9V22.1H27.9L32 18 36.1 22.1H41.9V27.9ZM32 26 38 32 32 38 26 32ZM0 32H18M46 32H64M32 0V18M32 46V64M22.1 22.1 4 4M41.9 22.1 60 4M41.9 41.9 60 60M22.1 41.9 4 60M0 8 8 0M56 0 64 8M64 56 56 64M8 64 0 56'/%3E%3C/svg%3E");
+        --asr-zellige: var(--asr-zellige-light);
+    }
+
+    .dark {
+        --asr-zellige: var(--asr-zellige-dark);
+    }
+}
+
+@utility bg-zellige {
+    background-image: var(--asr-zellige);
+    background-size: 4rem 4rem;
+}
+
+@utility bg-zellige-inverse {
+    background-image: var(--asr-zellige-inverse);
+    background-size: 4rem 4rem;
+}
+
+/*
+ * Honour the operating system's "reduce motion" setting (WCAG 2.3.3). Durations become near-instant
+ * rather than zero, so transitionend/animationend events still fire. Base-layer !important wins over
+ * component and utility transitions.
+ */
+@layer base {
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}

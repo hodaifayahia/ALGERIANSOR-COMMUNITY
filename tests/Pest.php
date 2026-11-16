@@ -1,50 +1,130 @@
 <?php
 
+use App\Enums\Role;
+use App\Http\Middleware\HandleInertiaRequests;
+use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+
+use function Pest\Laravel\actingAs;
 
 /*
 |--------------------------------------------------------------------------
 | Test Case
 |--------------------------------------------------------------------------
 |
-| The closure you provide to your test functions is always bound to a specific PHPUnit test
-| case class. By default, that class is "PHPUnit\Framework\TestCase". Of course, you may
-| need to change it using the "pest()" function to bind different classes or traits.
+| Feature tests run on a fresh in-memory database with the roles and
+| permissions of config/asr-permissions.php seeded, and without Vite.
+| Unit tests are plain PHPUnit tests: only framework-free logic belongs there.
 |
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
+    ->use(RefreshDatabase::class)
+    ->beforeEach(function (): void {
+        $this->withoutVite();
+        $this->seed(RolesAndPermissionsSeeder::class);
+    })
     ->in('Feature');
-
-/*
-|--------------------------------------------------------------------------
-| Expectations
-|--------------------------------------------------------------------------
-|
-| When you're writing tests, you often need to check that values meet certain conditions. The
-| "expect()" function gives you access to a set of "expectations" methods that you can use
-| to assert different things. Of course, you may extend the Expectation API at any time.
-|
-*/
-
-expect()->extend('toBeOne', function () {
-    return $this->toBe(1);
-});
 
 /*
 |--------------------------------------------------------------------------
 | Functions
 |--------------------------------------------------------------------------
 |
-| While Pest is very powerful out-of-the-box, you may have some testing code specific to your
-| project that you don't want to repeat in every file. Here you can also expose helpers as
-| global functions to help you to reduce the number of lines of code in your test files.
+| Helpers shared by every feature test. Users created here always have
+| their role(s) and a profile consistent with their member type.
 |
 */
 
-function something()
+/**
+ * Create an active, verified, onboarded user with the given role and a matching profile.
+ * Role::MediaCell creates a student who is also in the media cell.
+ *
+ * @param  array<string, mixed>  $attributes  User attribute overrides
+ * @param  array<string, mixed>  $profile  Profile attribute overrides
+ */
+function createUser(Role $role, array $attributes = [], array $profile = []): User
 {
-    // ..
+    $factory = User::factory();
+
+    $factory = match ($role) {
+        Role::Admin => $factory->admin($profile),
+        Role::Teacher => $factory->teacher($profile),
+        Role::Student => $factory->student($profile),
+        Role::MediaCell => $factory->student($profile)->mediaCell(),
+    };
+
+    return $factory->create($attributes)->load(['roles', 'profile']);
+}
+
+/**
+ * Create a staff member (student role, member_type staff).
+ *
+ * @param  array<string, mixed>  $attributes
+ * @param  array<string, mixed>  $profile
+ */
+function createStaff(array $attributes = [], array $profile = []): User
+{
+    return User::factory()->staff($profile)->create($attributes)->load(['roles', 'profile']);
+}
+
+/**
+ * Headers the Inertia client sends on a visit: the Inertia flag and the current asset version.
+ * Without the version, a GET visit made after `npm run build` (public/build/manifest.json present)
+ * would be answered with a 409 asking for a full reload, whatever the route does.
+ *
+ * @return array<string, string>
+ */
+function inertiaHeaders(): array
+{
+    return [
+        'X-Inertia' => 'true',
+        'X-Inertia-Version' => (string) app(HandleInertiaRequests::class)->version(request()),
+    ];
+}
+
+/**
+ * @param  array<string, mixed>  $attributes
+ */
+function asAdmin(array $attributes = []): User
+{
+    $user = createUser(Role::Admin, $attributes);
+    actingAs($user);
+
+    return $user;
+}
+
+/**
+ * @param  array<string, mixed>  $attributes
+ */
+function asTeacher(array $attributes = []): User
+{
+    $user = createUser(Role::Teacher, $attributes);
+    actingAs($user);
+
+    return $user;
+}
+
+/**
+ * @param  array<string, mixed>  $attributes
+ */
+function asStudent(array $attributes = []): User
+{
+    $user = createUser(Role::Student, $attributes);
+    actingAs($user);
+
+    return $user;
+}
+
+/**
+ * @param  array<string, mixed>  $attributes
+ */
+function asStaff(array $attributes = []): User
+{
+    $user = createStaff($attributes);
+    actingAs($user);
+
+    return $user;
 }

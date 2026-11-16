@@ -6,7 +6,7 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "bezhansalleh/filament-shield": "^4.3",
         "filament/filament": "^5.11",
         "filament/spatie-laravel-media-library-plugin": "^5.11",
@@ -65,8 +65,21 @@
             "@php artisan dev"
         ],
         "test": [
+            "Composer\\Config::disableProcessTimeout",
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
+        ],
+        "lint": "@php vendor/bin/pint --test",
+        "format": "@php vendor/bin/pint",
+        "analyse": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/phpstan analyse --memory-limit=768M"
+        ],
+        "ci": [
+            "Composer\\Config::disableProcessTimeout",
+            "@lint",
+            "@analyse",
+            "@test"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
@@ -87,6 +100,15 @@
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
         ]
+    },
+    "scripts-descriptions": {
+        "setup": "First install: dependencies, .env, app key, migrations and the front-end build.",
+        "dev": "Runs php artisan dev: the PHP server, a queue listener, Pail log tailing and the Vite dev server.",
+        "test": "Clears the cached configuration, then runs the Pest suite (extra arguments go to Pest).",
+        "lint": "Checks the PHP code style with Pint without changing files.",
+        "format": "Fixes the PHP code style with Pint.",
+        "analyse": "Runs Larastan/PHPStan with phpstan.neon (level 6).",
+        "ci": "Runs lint, analyse and test, like the PHP part of the CI workflow."
     },
     "extra": {
         "laravel": {

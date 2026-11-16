@@ -1,0 +1,23 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+
+    paths:
+        - app
+        - bootstrap/app.php
+        - bootstrap/providers.php
+        - database
+        - routes
+        - config
+
+    excludePaths:
+        analyseAndScan:
+            - bootstrap/cache/*
+            - storage/*
+
+    treatPhpDocTypesAsCertain: false
+
+    # Master prompt §13: Octane-ready code (no container or request state kept across requests).
+    checkOctaneCompatibility: true

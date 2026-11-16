@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "purpose": "Homepage values block (Phase 2): Qur'an 5:2 and the hadith on believers as a building"
+  },
+  "verse": {
+    "reference": "Surat al-Ma'idah 5:2 (سورة المائدة، الآية 2), middle portion. Uthmani script, Hafs reading. Madinah Mushaf page 106, juz' 6.",
+    "ar": "وَتَعَاوَنُوا۟ عَلَى ٱلْبِرِّ وَٱلتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا۟ عَلَى ٱلْإِثْمِ وَٱلْعُدْوَٰنِ ۚ",
+    "fr": "Entraidez-vous dans l'accomplissement des bonnes œuvres et de la piété et ne vous entraidez pas dans le péché et la transgression. (Muhammad Hamidullah, Tanzil edition fr.hamidullah)",
+    "en": "And cooperate in righteousness and piety, but do not cooperate in sin and aggression. (Saheeh International)",
+    "sources": [
+      "https://quran.com/5/2 (text via https://api.quran.com/api/v4/verses/by_key/5:2?translations=20,31&fields=text_uthmani,text_imlaei)",
+      "https://tanzil.net Uthmani text via https://api.alquran.cloud/v1/ayah/5:2/editions/quran-uthmani,fr.hamidullah,en.sahih (identical code points to quran.com)",
+      "https://tanzil.net/trans/fr.hamidullah (file https://tanzil.net/trans/?transID=fr.hamidullah&type=txt-2, line 5|2; header: Translator Muhammad Hamidullah, last update 18 Jul 2011)",
+      "https://tanzil.net/trans/en.sahih (file https://tanzil.net/trans/?transID=en.sahih&type=txt-2, line 5|2)"
+    ]
+  },
+  "hadith": {
+    "reference": "Muttafaq 'alayh (متفق عليه), narrated by Abu Musa al-Ash'ari. Sahih Muslim 2585: Kitab al-Birr wa-l-Sila wa-l-Adab, bab Tarahum al-mu'minin wa-ta'atufihim wa-ta'aduddihim; in-book reference 45/83. Sahih al-Bukhari 2446: Kitab al-Mazalim, bab Nasr al-mazlum; in-book 46/7. Also Bukhari 481 (Kitab al-Salat, bab Tashbik al-asabi' fi al-masjid wa-ghayrih; in-book 8/128) and Bukhari 6026 (Kitab al-Adab). All numbers follow sunnah.com. Riyad as-Salihin 222 cites it as agreed upon.",
+    "ar": "الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا",
+    "fr": "« Le croyant est pour le croyant comme (sont entre eux les matériaux d') une construction ; ils se renforcent les uns les autres. » (Sahih al-Bukhari n° 2446, French translation on sounah.com)",
+    "en": "A believer to another believer is like a building whose different parts enforce each other. (Sahih al-Bukhari 2446, sunnah.com English, Muhsin Khan)",
+    "sources": [
+      "https://sunnah.com/muslim:2585",
+      "https://sunnah.com/bukhari:2446",
+      "https://sunnah.com/bukhari:481",
+      "https://sunnah.com/bukhari:6026",
+      "https://sunnah.com/riyadussalihin:222",
+      "Mirror of sunnah.com data, used because sunnah.com returned a Cloudflare challenge / HTTP 403 to automated requests: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/6585.json (arabicnumber 2585, ref 45/83); https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/2446.json; https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/481.json; https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari/2446.json",
+      "https://hadeethenc.com/ar/browse/hadith/66266 (graded صحيح، متفق عليه; references صحيح البخاري 1/103 رقم 481، صحيح مسلم 4/1999 رقم 2585)",
+      "https://sounah.com/fr/bab/1514/ (Sahih Al-Bukhari [Français], Titre 46, Chapitre 5, Hadith 2446)"
+    ]
+  }
+}

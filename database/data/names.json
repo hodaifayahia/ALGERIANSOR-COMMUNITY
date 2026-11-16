@@ -1,0 +1,812 @@
+{
+  "_meta": {
+    "source": "Common Algerian / Ghardaïa (M'zab) names with civil-record Latin spelling",
+    "notes": "1) NAMES: HOW THEY WERE CHECKED. Every Latin and Arabic spelling was checked against aggregate frequencies in the Université de Ghardaïa DSpace author index: 14,531 entries, students and staff, read through its public REST API (https://dspace.univ-ghardaia.edu.dz/server/api/discover/browses/author/entries) on 2026-11-16. Public faculty lists on fsnv/fst/fsecg.univ-ghardaia.edu.dz were used for aggregate counts only. No individual records were kept: the raw downloads were deleted and only token-frequency tables remain. Names are listed as separate tokens and should be combined randomly. Counts below are written as L = Latin and A = Arabic, summed across fields.\n\n2) FAMILY-NAME GROUPS.\n- Items 1-16: M'zab / Mozabite naming patterns (Baba-, Daddi-, Ba-, Hadj + personal name).\n- Items 17-42: other surnames frequent in Ghardaïa wilaya.\n- Items 43-80: surnames common across Algeria, all also attested in the Ghardaïa index.\n\n3) CHECKS ON THE SURNAMES YOU NAMED.\n- Bahaz: L24, the most frequent surname in the whole index. Local Arabic is بهاز (A44); بحاز does not occur, though a historian's name is transliterated Bahhaz elsewhere.\n- Hadj Said: L5, A12.\n- Baba Ammi: not in the Latin index, but A4 (بابا عمي), and the French press writes 'Baba Ammi' (algerie360.com, Ksar Tinemerine; Echorouk).\n- Bouameur vs Bouamer: Bouameur is a rare variant (L1). The usual local spelling is Bouamer (L16, A35 بوعامر), so that is the one used.\n- Kaci Moussa: low confidence. Latin is attested (KACI MOUSSA L1, KACIMOUSSA L2; also KACI OU SALAH), but the Arabic قاسي موسى is not attested and was inferred.\n- Daddi Addoun: L1, A2. Also attested externally: 'DADDI ADDOUN El Khoudir' in the Bâtisseurs des Oasis document, and BnF 'Djamila Daddi-Addoun'. Other Daddi- forms exist (Daddi Baba, Daddi Hammou, Daddi Moussa, Daddiouameur).\n- Oulad Hadj: on its own this is rare (OULED HADJ L1, أولاد الحاج A1). The common form is Oulad/Ouled Hadj Youcef (L6, A9), which is the one used. 'Ouled' and 'Oulad' both occur in civil spellings.\n- Bakelli: L2 (+BAKLI 1), A6.\n- Others: Bahmed L2+1 (باحمد A13); Bammoune L3 (بامون A11); Babaousmail L3 (بابا واسماعيل A4); Babaamer L3 (A2); Hadj Brahim L4 (A7); Hadj Aissa L1 (A5); Hadj Mahammed L4+1 (حاج امحمد A14).\n- Hadj Moussa: L5, but the Arabic appears only inside a longer string, so the form was inferred.\n- Tirichine (L3) was left out because its Arabic is not attested. Fekhar (L4, A14) was left out to avoid association with a public figure.\n- The Arabic/Latin pairing for the regional names is supported by matching frequencies, e.g. MOSBAH 21 / مصباح 30, REZZAG 19 / رزاق 36, DJEBRIT 18 / جبريط 25, OULAD HADDAR 11 / أولاد الهدار 20 (no ح variant).\n\n4) FIRST NAMES. All 120 are attested in both scripts in the index.\n- Characteristic of M'zab and Ghardaïa (male): Hammou (L10, A10), Baelhadj (L6, A5), Kacem (L6, A13), Bakir (L5, A16), Rostom (L7, A14; a name tied to Ibadi/Rustamid heritage), Bouhafs, Daoud, Slimane, Moussa, Aissa, Yahia.\n- Regional (female): Messaouda (L17, A66), Mebarka, Mebrouka, Yamina, Keltoum, Rekia, Saadia, Fatna, Hadjira, Khadra, Baya, Kheira, Zohra, Oum Elkheir (Latin also 'Oumelkheir').\n- Algerian civil-status Arabic forms kept on purpose: عبد الرحمان (74 vs 4 for عبد الرحمن), يحي (28 vs 1 for يحيى), زكرياء, Salah = صالح.\n- Latin forms: Youcef (23 vs 0 for Youssef); Khadidja (29 vs 3 for Khedidja); Aicha without diaeresis.\n- Fatma Zohra is authentic, but locally rarer than Fatima Zohra (3 vs 36), so Fatima Zohra plus Fatma were used.\n- Mohammed is commoner locally (45 vs 27 for Mohamed); both are valid, and Mohamed was kept as the canonical form. Other variants: Mustafa, Yassine, Ilyas, Ismail, Abdellah, Fatima Zahra, Nadjat.\n\n5) NAME PAIRS TO BLOCK when generating full names, to avoid real public or press-named people: Lakhdar Brahimi, Mustapha Cherif, Abderrahmane Bakelli, Brahim Bahaz, Ahmed Baba Ammi, Mohamed Baba Ammi, Djamila Daddi Addoun. Do not store ethnicity or religious rite: these are sensitive data under Art. 3 and 18 of Law 18-07.\n\n6) VERSE.\n- The clause is code-point identical (95 code points) on quran.com and in the Tanzil Uthmani text. It includes the waqf marks U+06D6 and U+06DA.\n- Simple-script fallback for fonts without Uthmani support: وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ ۚ\n- Two Hamidullah wordings exist. The Tanzil/alquran.cloud text (used here) reads 'dans l'accomplissement des bonnes œuvres et de la piété'. quran.com resource 31 reads 'Entraidez-vous dans la bonté et la piété et ne vous entraidez pas dans le péché et la transgression.'\n\n7) HADITH.\n- The matn given is exactly that of Muslim 2585 and Bukhari 2446.\n- Bukhari 481 wording: إِنَّ الْمُؤْمِنَ لِلْمُؤْمِنِ كَالْبُنْيَانِ، يَشُدُّ بَعْضُهُ بَعْضًا، followed by وَشَبَّكَ أَصَابِعَهُ. Bukhari 2446 adds وَشَبَّكَ بَيْنَ أَصَابِعِهِ.\n- sunnah.com blocked automated access, so its text was taken from the fawazahmed0/hadith-api mirror and cross-checked with HadeethEnc. The sunnah.com URLs were confirmed through search.\n- Muslim 2585 on sunnah.com in English: 'A believer is like a brick for another believer, the one supporting the other.'\n- The sounah.com page does not credit the French translator. The style matches Houdas & Marçais, but that attribution is unconfirmed. HadeethEnc has no FR/EN translation for this entry yet.\n\n8) LAW.\n- JORADP could not be reached from here. The French title and articles come from the page-faithful JO n° 34 copy.\n- The Arabic title follows the JO formula and was confirmed against ANPDP wording. The JO Arabic typography (e.g. shadda) could not be checked.\n- Law 25-11 citation: FR 'Loi n° 25-11 du 28 Moharram 1447 correspondant au 24 juillet 2025 modifiant et complétant la loi n° 18-07...'; AR 'القانون رقم 25-11 المؤرخ في 28 محرم عام 1447 الموافق 24 يوليو سنة 2025، يعدل ويتمم القانون رقم 18-07'. Taken from UpGrowth and the ANPDP communiqué; JO n° 48 was not opened.\n- The Law 25-11 details come from the ANPDP consolidated Arabic PDF (machine-extracted, partly garbled), the ANPDP/APS communiqué and UpGrowth.\n- Unverified: whether implementing regulations for the automated log (Art. 41 bis 3) have been issued; how far the 5-day breach rule and the impact assessment (Title V bis) reach beyond that title; the age threshold for 'enfant'.\n\n9) FILES (scratchpad, may be cleared):\n- Aggregate tables: C:\\Users\\h.yahiacherif\\AppData\\Local\\Temp\\claude\\eeb21e8d7d219000\\ef6a11b9-5ef7-4d6e-a22d-43886177abc1\\scratchpad\\dl_names\\dspace\\agg_lat_surnames.tsv (also agg_lat_firstnames.tsv, agg_ar_surnames.tsv, agg_ar_firstnames.tsv in the same folder).\n- Law 18-07 full French text: C:\\Users\\h.yahiacherif\\AppData\\Local\\Temp\\claude\\eeb21e8d7d219000\\ef6a11b9-5ef7-4d6e-a22d-43886177abc1\\scratchpad\\dl_joradp\\loi_18-07_fr_boumerdes.txt\n- ANPDP consolidated PDF: C:\\Users\\h.yahiacherif\\AppData\\Local\\Temp\\claude\\eeb21e8d7d219000\\ef6a11b9-5ef7-4d6e-a22d-43886177abc1\\scratchpad\\dl_joradp\\anpdp_18-07-Edited.pdf\n- Verse code-point check: C:\\Users\\h.yahiacherif\\AppData\\Local\\Temp\\claude\\eeb21e8d7d219000\\ef6a11b9-5ef7-4d6e-a22d-43886177abc1\\scratchpad\\dl_quran\\verse_compare.txt"
+  },
+  "male_first_names": [
+    {
+      "ar": "محمد",
+      "latin": "Mohamed"
+    },
+    {
+      "ar": "أحمد",
+      "latin": "Ahmed"
+    },
+    {
+      "ar": "إبراهيم",
+      "latin": "Brahim"
+    },
+    {
+      "ar": "عبد الرحمان",
+      "latin": "Abderrahmane"
+    },
+    {
+      "ar": "عبد القادر",
+      "latin": "Abdelkader"
+    },
+    {
+      "ar": "يوسف",
+      "latin": "Youcef"
+    },
+    {
+      "ar": "حمزة",
+      "latin": "Hamza"
+    },
+    {
+      "ar": "ياسين",
+      "latin": "Yacine"
+    },
+    {
+      "ar": "أسامة",
+      "latin": "Oussama"
+    },
+    {
+      "ar": "بشير",
+      "latin": "Bachir"
+    },
+    {
+      "ar": "خالد",
+      "latin": "Khaled"
+    },
+    {
+      "ar": "سليمان",
+      "latin": "Slimane"
+    },
+    {
+      "ar": "موسى",
+      "latin": "Moussa"
+    },
+    {
+      "ar": "مصطفى",
+      "latin": "Mustapha"
+    },
+    {
+      "ar": "إلياس",
+      "latin": "Ilyes"
+    },
+    {
+      "ar": "عمر",
+      "latin": "Omar"
+    },
+    {
+      "ar": "عيسى",
+      "latin": "Aissa"
+    },
+    {
+      "ar": "سعيد",
+      "latin": "Said"
+    },
+    {
+      "ar": "علي",
+      "latin": "Ali"
+    },
+    {
+      "ar": "إسماعيل",
+      "latin": "Smail"
+    },
+    {
+      "ar": "عبد العزيز",
+      "latin": "Abdelaziz"
+    },
+    {
+      "ar": "نور الدين",
+      "latin": "Noureddine"
+    },
+    {
+      "ar": "عبد النور",
+      "latin": "Abdennour"
+    },
+    {
+      "ar": "رضوان",
+      "latin": "Redouane"
+    },
+    {
+      "ar": "عبد الوهاب",
+      "latin": "Abdelouahab"
+    },
+    {
+      "ar": "عبد المجيد",
+      "latin": "Abdelmadjid"
+    },
+    {
+      "ar": "عبد الله",
+      "latin": "Abdallah"
+    },
+    {
+      "ar": "يحي",
+      "latin": "Yahia"
+    },
+    {
+      "ar": "صالح",
+      "latin": "Salah"
+    },
+    {
+      "ar": "منير",
+      "latin": "Mounir"
+    },
+    {
+      "ar": "عبد الرزاق",
+      "latin": "Abderrazak"
+    },
+    {
+      "ar": "بلقاسم",
+      "latin": "Belkacem"
+    },
+    {
+      "ar": "الطاهر",
+      "latin": "Tahar"
+    },
+    {
+      "ar": "يونس",
+      "latin": "Younes"
+    },
+    {
+      "ar": "حسين",
+      "latin": "Hocine"
+    },
+    {
+      "ar": "زكرياء",
+      "latin": "Zakaria"
+    },
+    {
+      "ar": "توفيق",
+      "latin": "Toufik"
+    },
+    {
+      "ar": "عبد الكريم",
+      "latin": "Abdelkrim"
+    },
+    {
+      "ar": "صلاح الدين",
+      "latin": "Salah Eddine"
+    },
+    {
+      "ar": "عبد الحميد",
+      "latin": "Abdelhamid"
+    },
+    {
+      "ar": "محمد الأمين",
+      "latin": "Mohammed Lamine"
+    },
+    {
+      "ar": "الطيب",
+      "latin": "Tayeb"
+    },
+    {
+      "ar": "عبد الحكيم",
+      "latin": "Abdelhakim"
+    },
+    {
+      "ar": "عبد الهادي",
+      "latin": "Abdelhadi"
+    },
+    {
+      "ar": "عبد المالك",
+      "latin": "Abdelmalek"
+    },
+    {
+      "ar": "كمال",
+      "latin": "Kamel"
+    },
+    {
+      "ar": "ناصر",
+      "latin": "Nacer"
+    },
+    {
+      "ar": "سفيان",
+      "latin": "Sofiane"
+    },
+    {
+      "ar": "عبد الجليل",
+      "latin": "Abdeldjalil"
+    },
+    {
+      "ar": "عبد الحق",
+      "latin": "Abdelhak"
+    },
+    {
+      "ar": "مسعود",
+      "latin": "Messaoud"
+    },
+    {
+      "ar": "لخضر",
+      "latin": "Lakhdar"
+    },
+    {
+      "ar": "العيد",
+      "latin": "Laid"
+    },
+    {
+      "ar": "داود",
+      "latin": "Daoud"
+    },
+    {
+      "ar": "رستم",
+      "latin": "Rostom"
+    },
+    {
+      "ar": "حمو",
+      "latin": "Hammou"
+    },
+    {
+      "ar": "بالحاج",
+      "latin": "Baelhadj"
+    },
+    {
+      "ar": "قاسم",
+      "latin": "Kacem"
+    },
+    {
+      "ar": "بكير",
+      "latin": "Bakir"
+    },
+    {
+      "ar": "بوحفص",
+      "latin": "Bouhafs"
+    }
+  ],
+  "female_first_names": [
+    {
+      "ar": "أسماء",
+      "latin": "Asma"
+    },
+    {
+      "ar": "إيمان",
+      "latin": "Imane"
+    },
+    {
+      "ar": "زينب",
+      "latin": "Zineb"
+    },
+    {
+      "ar": "هاجر",
+      "latin": "Hadjer"
+    },
+    {
+      "ar": "فاطمة الزهراء",
+      "latin": "Fatima Zohra"
+    },
+    {
+      "ar": "عائشة",
+      "latin": "Aicha"
+    },
+    {
+      "ar": "مريم",
+      "latin": "Meriem"
+    },
+    {
+      "ar": "خديجة",
+      "latin": "Khadidja"
+    },
+    {
+      "ar": "مروة",
+      "latin": "Maroua"
+    },
+    {
+      "ar": "شيماء",
+      "latin": "Chaima"
+    },
+    {
+      "ar": "سارة",
+      "latin": "Sara"
+    },
+    {
+      "ar": "أمال",
+      "latin": "Amel"
+    },
+    {
+      "ar": "سمية",
+      "latin": "Soumia"
+    },
+    {
+      "ar": "إكرام",
+      "latin": "Ikram"
+    },
+    {
+      "ar": "أمينة",
+      "latin": "Amina"
+    },
+    {
+      "ar": "سعاد",
+      "latin": "Souad"
+    },
+    {
+      "ar": "فاطمة",
+      "latin": "Fatma"
+    },
+    {
+      "ar": "سهام",
+      "latin": "Siham"
+    },
+    {
+      "ar": "بشرى",
+      "latin": "Bouchra"
+    },
+    {
+      "ar": "صفاء",
+      "latin": "Safa"
+    },
+    {
+      "ar": "حنان",
+      "latin": "Hanane"
+    },
+    {
+      "ar": "آسيا",
+      "latin": "Assia"
+    },
+    {
+      "ar": "صبرينة",
+      "latin": "Sabrina"
+    },
+    {
+      "ar": "نور الهدى",
+      "latin": "Nour El Houda"
+    },
+    {
+      "ar": "فتيحة",
+      "latin": "Fatiha"
+    },
+    {
+      "ar": "وفاء",
+      "latin": "Wafa"
+    },
+    {
+      "ar": "أحلام",
+      "latin": "Ahlam"
+    },
+    {
+      "ar": "نجاة",
+      "latin": "Nadjet"
+    },
+    {
+      "ar": "سهيلة",
+      "latin": "Souhila"
+    },
+    {
+      "ar": "كريمة",
+      "latin": "Karima"
+    },
+    {
+      "ar": "حفصة",
+      "latin": "Hafsa"
+    },
+    {
+      "ar": "حياة",
+      "latin": "Hayat"
+    },
+    {
+      "ar": "ليلى",
+      "latin": "Leila"
+    },
+    {
+      "ar": "منال",
+      "latin": "Manal"
+    },
+    {
+      "ar": "عبير",
+      "latin": "Abir"
+    },
+    {
+      "ar": "حليمة",
+      "latin": "Halima"
+    },
+    {
+      "ar": "وهيبة",
+      "latin": "Wahiba"
+    },
+    {
+      "ar": "حبيبة",
+      "latin": "Habiba"
+    },
+    {
+      "ar": "جميلة",
+      "latin": "Djamila"
+    },
+    {
+      "ar": "مليكة",
+      "latin": "Malika"
+    },
+    {
+      "ar": "حورية",
+      "latin": "Houria"
+    },
+    {
+      "ar": "كوثر",
+      "latin": "Kaoutar"
+    },
+    {
+      "ar": "نصيرة",
+      "latin": "Nacira"
+    },
+    {
+      "ar": "خولة",
+      "latin": "Khaoula"
+    },
+    {
+      "ar": "نسرين",
+      "latin": "Nesrine"
+    },
+    {
+      "ar": "دليلة",
+      "latin": "Dalila"
+    },
+    {
+      "ar": "مسعودة",
+      "latin": "Messaouda"
+    },
+    {
+      "ar": "الزهرة",
+      "latin": "Zohra"
+    },
+    {
+      "ar": "يمينة",
+      "latin": "Yamina"
+    },
+    {
+      "ar": "مباركة",
+      "latin": "Mebarka"
+    },
+    {
+      "ar": "كلثوم",
+      "latin": "Keltoum"
+    },
+    {
+      "ar": "رقية",
+      "latin": "Rekia"
+    },
+    {
+      "ar": "سعدية",
+      "latin": "Saadia"
+    },
+    {
+      "ar": "خيرة",
+      "latin": "Kheira"
+    },
+    {
+      "ar": "فاطنة",
+      "latin": "Fatna"
+    },
+    {
+      "ar": "هجيرة",
+      "latin": "Hadjira"
+    },
+    {
+      "ar": "خضرة",
+      "latin": "Khadra"
+    },
+    {
+      "ar": "باية",
+      "latin": "Baya"
+    },
+    {
+      "ar": "مبروكة",
+      "latin": "Mebrouka"
+    },
+    {
+      "ar": "أم الخير",
+      "latin": "Oum Elkheir"
+    }
+  ],
+  "family_names": [
+    {
+      "ar": "بهاز",
+      "latin": "Bahaz"
+    },
+    {
+      "ar": "حاج سعيد",
+      "latin": "Hadj Said"
+    },
+    {
+      "ar": "بابا عمي",
+      "latin": "Baba Ammi"
+    },
+    {
+      "ar": "بوعامر",
+      "latin": "Bouamer"
+    },
+    {
+      "ar": "قاسي موسى",
+      "latin": "Kaci Moussa"
+    },
+    {
+      "ar": "دادي عدون",
+      "latin": "Daddi Addoun"
+    },
+    {
+      "ar": "أولاد الحاج يوسف",
+      "latin": "Oulad Hadj Youcef"
+    },
+    {
+      "ar": "بكلي",
+      "latin": "Bakelli"
+    },
+    {
+      "ar": "باحمد",
+      "latin": "Bahmed"
+    },
+    {
+      "ar": "بامون",
+      "latin": "Bammoune"
+    },
+    {
+      "ar": "بابا واسماعيل",
+      "latin": "Babaousmail"
+    },
+    {
+      "ar": "بابا عمر",
+      "latin": "Babaamer"
+    },
+    {
+      "ar": "حاج موسى",
+      "latin": "Hadj Moussa"
+    },
+    {
+      "ar": "حاج إبراهيم",
+      "latin": "Hadj Brahim"
+    },
+    {
+      "ar": "حاج عيسى",
+      "latin": "Hadj Aissa"
+    },
+    {
+      "ar": "حاج امحمد",
+      "latin": "Hadj Mahammed"
+    },
+    {
+      "ar": "مصباح",
+      "latin": "Mosbah"
+    },
+    {
+      "ar": "عمير",
+      "latin": "Amieur"
+    },
+    {
+      "ar": "لعور",
+      "latin": "Laouar"
+    },
+    {
+      "ar": "حسيني",
+      "latin": "Hacini"
+    },
+    {
+      "ar": "رزاق",
+      "latin": "Rezzag"
+    },
+    {
+      "ar": "جبريط",
+      "latin": "Djebrit"
+    },
+    {
+      "ar": "بلعور",
+      "latin": "Bellaouar"
+    },
+    {
+      "ar": "شنيني",
+      "latin": "Chenini"
+    },
+    {
+      "ar": "حاج قويدر",
+      "latin": "Hadj Kouider"
+    },
+    {
+      "ar": "دحو",
+      "latin": "Dahou"
+    },
+    {
+      "ar": "جقاوة",
+      "latin": "Djekaoua"
+    },
+    {
+      "ar": "فنيش",
+      "latin": "Fenniche"
+    },
+    {
+      "ar": "نواصر",
+      "latin": "Nouacer"
+    },
+    {
+      "ar": "رسيوي",
+      "latin": "Recioui"
+    },
+    {
+      "ar": "بوحميدة",
+      "latin": "Bouhamida"
+    },
+    {
+      "ar": "سيراج",
+      "latin": "Siradj"
+    },
+    {
+      "ar": "أولاد العيد",
+      "latin": "Oulad Laid"
+    },
+    {
+      "ar": "أولاد النوي",
+      "latin": "Oulad Naoui"
+    },
+    {
+      "ar": "طالب أحمد",
+      "latin": "Taleb Ahmed"
+    },
+    {
+      "ar": "طرباقو",
+      "latin": "Terbagou"
+    },
+    {
+      "ar": "أولاد الهدار",
+      "latin": "Oulad Haddar"
+    },
+    {
+      "ar": "بن ساحة",
+      "latin": "Bensaha"
+    },
+    {
+      "ar": "معطالله",
+      "latin": "Matallah"
+    },
+    {
+      "ar": "سويلم",
+      "latin": "Souilem"
+    },
+    {
+      "ar": "بن قومار",
+      "latin": "Benkoumar"
+    },
+    {
+      "ar": "بن سانية",
+      "latin": "Bensania"
+    },
+    {
+      "ar": "بوزيد",
+      "latin": "Bouzid"
+    },
+    {
+      "ar": "داودي",
+      "latin": "Daoudi"
+    },
+    {
+      "ar": "بن مسعود",
+      "latin": "Ben Messaoud"
+    },
+    {
+      "ar": "بن خليفة",
+      "latin": "Ben Khelifa"
+    },
+    {
+      "ar": "عاشور",
+      "latin": "Achour"
+    },
+    {
+      "ar": "لحرش",
+      "latin": "Lahreche"
+    },
+    {
+      "ar": "بوخاري",
+      "latin": "Boukhari"
+    },
+    {
+      "ar": "شريف",
+      "latin": "Cherif"
+    },
+    {
+      "ar": "بوشارب",
+      "latin": "Bouchareb"
+    },
+    {
+      "ar": "بن عبد الرحمان",
+      "latin": "Benabderrahmane"
+    },
+    {
+      "ar": "براهيمي",
+      "latin": "Brahimi"
+    },
+    {
+      "ar": "مرسلي",
+      "latin": "Morsli"
+    },
+    {
+      "ar": "رمضاني",
+      "latin": "Ramdani"
+    },
+    {
+      "ar": "ريغي",
+      "latin": "Righi"
+    },
+    {
+      "ar": "سالمي",
+      "latin": "Salmi"
+    },
+    {
+      "ar": "عطية",
+      "latin": "Attia"
+    },
+    {
+      "ar": "عباس",
+      "latin": "Abbas"
+    },
+    {
+      "ar": "حمودة",
+      "latin": "Hammouda"
+    },
+    {
+      "ar": "مداح",
+      "latin": "Meddah"
+    },
+    {
+      "ar": "رزقي",
+      "latin": "Rezgui"
+    },
+    {
+      "ar": "قسوم",
+      "latin": "Guessoum"
+    },
+    {
+      "ar": "عزوز",
+      "latin": "Azzouz"
+    },
+    {
+      "ar": "بوراس",
+      "latin": "Bouras"
+    },
+    {
+      "ar": "حشاني",
+      "latin": "Hachani"
+    },
+    {
+      "ar": "رحماني",
+      "latin": "Rahmani"
+    },
+    {
+      "ar": "منصوري",
+      "latin": "Mansouri"
+    },
+    {
+      "ar": "قدور",
+      "latin": "Kaddour"
+    },
+    {
+      "ar": "بن علي",
+      "latin": "Benali"
+    },
+    {
+      "ar": "بن موسى",
+      "latin": "Benmoussa"
+    },
+    {
+      "ar": "بن أحمد",
+      "latin": "Ben Ahmed"
+    },
+    {
+      "ar": "مكي",
+      "latin": "Mekki"
+    },
+    {
+      "ar": "زياني",
+      "latin": "Ziani"
+    },
+    {
+      "ar": "صديقي",
+      "latin": "Seddiki"
+    },
+    {
+      "ar": "قريشي",
+      "latin": "Korichi"
+    },
+    {
+      "ar": "سليماني",
+      "latin": "Slimani"
+    },
+    {
+      "ar": "مسعودي",
+      "latin": "Messaoudi"
+    },
+    {
+      "ar": "بن يوسف",
+      "latin": "Benyoucef"
+    },
+    {
+      "ar": "بن الشيخ",
+      "latin": "Bencheikh"
+    }
+  ]
+}

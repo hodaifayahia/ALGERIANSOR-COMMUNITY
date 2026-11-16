@@ -1,13 +1,31 @@
 <?php
 
+use App\Settings\BrandingSettings;
+use App\Settings\FeatureSettings;
+use App\Settings\GeneralSettings;
+use App\Settings\HomepageSettings;
+use App\Settings\RegistrationSettings;
+use Spatie\LaravelSettings\SettingsCasts\DataCast;
+use Spatie\LaravelSettings\SettingsCasts\DateTimeInterfaceCast;
+use Spatie\LaravelSettings\SettingsCasts\DateTimeZoneCast;
+use Spatie\LaravelSettings\SettingsRepositories\DatabaseSettingsRepository;
+use Spatie\LaravelSettings\SettingsRepositories\RedisSettingsRepository;
+
 return [
 
     /*
      * Each settings class used in your application must be registered, you can
      * put them (manually) here.
+     *
+     * ASR registers its settings explicitly (deterministic, no directory scan per boot);
+     * add new classes of app/Settings here.
      */
     'settings' => [
-
+        GeneralSettings::class,
+        BrandingSettings::class,
+        HomepageSettings::class,
+        RegistrationSettings::class,
+        FeatureSettings::class,
     ],
 
     /*
@@ -35,13 +53,13 @@ return [
      */
     'repositories' => [
         'database' => [
-            'type' => Spatie\LaravelSettings\SettingsRepositories\DatabaseSettingsRepository::class,
+            'type' => DatabaseSettingsRepository::class,
             'model' => null,
             'table' => null,
             'connection' => null,
         ],
         'redis' => [
-            'type' => Spatie\LaravelSettings\SettingsRepositories\RedisSettingsRepository::class,
+            'type' => RedisSettingsRepository::class,
             'connection' => null,
             'prefix' => null,
         ],
@@ -61,7 +79,7 @@ return [
      * additional prefix.
      */
     'cache' => [
-        'enabled' => (bool)env('SETTINGS_CACHE_ENABLED', false),
+        'enabled' => (bool) env('SETTINGS_CACHE_ENABLED', false),
         'store' => null,
         'prefix' => null,
         'ttl' => null,
@@ -78,19 +96,20 @@ return [
      * your settings class isn't a default PHP type.
      */
     'global_casts' => [
-        DateTimeInterface::class => Spatie\LaravelSettings\SettingsCasts\DateTimeInterfaceCast::class,
-        DateTimeZone::class => Spatie\LaravelSettings\SettingsCasts\DateTimeZoneCast::class,
-//        Spatie\DataTransferObject\DataTransferObject::class => Spatie\LaravelSettings\SettingsCasts\DtoCast::class,
-        Spatie\LaravelData\Data::class => Spatie\LaravelSettings\SettingsCasts\DataCast::class,
+        DateTimeInterface::class => DateTimeInterfaceCast::class,
+        DateTimeZone::class => DateTimeZoneCast::class,
+        //        Spatie\DataTransferObject\DataTransferObject::class => Spatie\LaravelSettings\SettingsCasts\DtoCast::class,
+        // spatie/laravel-data is not installed: string key so static analysis does not look for the class.
+        'Spatie\LaravelData\Data' => DataCast::class,
     ],
 
     /*
      * The package will look for settings in these paths and automatically
      * register them.
+     *
+     * Disabled for ASR: the classes are listed in `settings` above.
      */
-    'auto_discover_settings' => [
-        app_path('Settings'),
-    ],
+    'auto_discover_settings' => [],
 
     /*
      * Automatically discovered settings classes can be cached, so they don't

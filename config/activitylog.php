@@ -45,8 +45,16 @@ return [
     /*
      * These attributes will be excluded from logging for all models.
      * Model-specific exclusions via logExcept() are merged with these.
+     *
+     * ASR: secrets never reach the audit trail, whatever a model's options say.
      */
-    'default_except_attributes' => [],
+    'default_except_attributes' => [
+        'password',
+        'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
+        'two_factor_confirmed_at',
+    ],
 
     /*
      * When enabled, activities are buffered in memory and inserted in a

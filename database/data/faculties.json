@@ -1,0 +1,335 @@
+{
+  "_meta": {
+    "source": "Seed research workflow 2026-11-16 (researcher + independent verifier)",
+    "confidence": "medium",
+    "notes": "Independent re-check on 2026-11-16. I fetched every live page and PDF again; the Word PDFs were text-extracted locally, and the image-only 2026-27 guide was read from its page images.\n\nRESULT: all six faculties and all 23 department entries are backed by primary university sources, so nothing was removed. One entry, FSNV dental medicine, is still flagged because its status is uncertain. Confidence stays medium for that reason, and because most French and English department names are translations.\n\nDOMAIN: univ-ghardaia.dz cannot be used. Over https the bare domain fails the TLS handshake and www has a certificate that does not cover the hostname; over http it returns 403. All checks used www.univ-ghardaia.edu.dz and its faculty subdomains.\n\nFACULTIES (verified, unchanged):\n- The AR, FR and EN main-site menus fetched today list exactly six faculties, with the FR and EN names used here. The FR menu's 'humaine' is corrected to 'humaines'.\n- The 2026 open-days page (/bac2026/) and page 5 of the 2026-27 guide both say '6 كليات و20 قسما'.\n- The codes match the subdomains and the banner files banner-FST/FSNV/FSECG/FLL/FSSH/FDSP.png. The six top-level DSpace communities carry the same EN faculty names.\n- Variants noted but not adopted: FST's own French site header says 'Faculté des sciences et technologies'. FSECG documents use 'Faculté des sciences Economiques, Commerciales et sciences de Gestion' and 'Faculty of Economic, Commerce & Management'. FSSH appears as 'كلية العلوم الإنسانية والاجتماعية' in the guide, the open-days page and the Dec 2025 minutes.\n\nDEPARTMENTS (Arabic names verified, unchanged):\n- Dec 2024 directorate minutes, page 5: 'ستة (6) كليات وعشرون (21) قسما', listing the same 21 names. FST's common core appears there as 'قسم الجذع المشترك'.\n- FST (5):\n  - Confirmed by the FST menu and the FST about page, which names the head of each of the five departments and gives 2 departments in 2012 and 5 in 2025.\n  - Wording corrected: the common-core department also holds the matter-sciences (علوم المادة) students. Dec 2024 minutes, page 7: 553 = 339 ST common core + 214 SM. It is not 'physics and chemistry programmes'.\n- FSECG (5):\n  - Confirmed by the FSECG menu and the July 2025 faculty council report (pages 4, 7 and 9). The report cites arrêtés 482 of 17 Dec 2012, 1133 of 29 Oct 2015 and 407 of 13 Apr 2025, and names the heads of all five departments.\n  - The Oct 2025 enrolment figures are confirmed: 767, 443, 230, 262 and 444, total 2146.\n  - Common-core name: the report writes '...الاقتصادية التجارية...' without 'و', and the menu just says 'قسم التعليم المشترك'. I kept the normalised name.\n- FLL (3): the Dec 2024 and Oct 2025 minutes give separate staff and student figures for each department. Each department has an exam post dated 30 Apr 2026. The DSpace subcommunities are 'Département de langue française', 'Department of Arabic Language and Literature' and 'English department'. The FLL site menu is empty.\n- FSSH (5): the Dec 2024 minutes, plus five exam-calendar posts dated 30 Dec 2025 whose titles name each department. The FSSH site menu is empty.\n- FDSP (2): the Dec 2024 minutes; the Oct 2025 minutes, which give separate figures for الحقوق and العلوم السياسية; and the 2026-27 first-semester timetables for both departments, posted 17 and 19 Sep 2026.\n  - I removed the claim that political science had 'only M2' in 2025-26. That passage of the Oct 2025 PDF uses a font with no Unicode map, so I could not read it. What I could verify is 8 master's students (20% category) in political science.\n- FSNV: Biology and Agricultural Sciences are certain (menu, Dec 2024 minutes, guide). DSpace also uses the variant 'قسم العلوم البيولوجية'.\n\nFLAG: FSNV DENTAL MEDICINE, kept with uncertain status.\n- For:\n  - FSNV posts titled 'قسم طب الأسنان': exam results (9 Feb 2025) and exam timetable (29 Apr 2025).\n  - The Oct 2025 minutes list it in the 'القسم' column of the FSNV table. That column also contains the ENS track 'أستاذ علوم طبيعية – ملمح التعليم المتوسط', so it is not strictly a list of departments.\n  - The 2026-27 guide and the open-days page count it among the '20 قسما'.\n- Against:\n  - The FSNV menu lists only two departments.\n  - The Dec 2024 minutes count its 30 students under Biology.\n  - FSNV posts of 19 Sep and 27 Nov 2024 call it a 'تخصص' that was accredited for 2024-2025.\n  - The Dec 2025, Feb 2026 and Jun 2026 minutes call it 'تخصص طب (وجراحة) الأسنان'.\n  - The Feb 2026 minutes give 'Médecine dentaire' its own row next to the faculties and the ENS annex.\n  - The Apr 2026 minutes give a separate exam calendar for 'ملحقة الطب'.\n  - I found no arrêté creating it.\n- It may be a specialty or medical annex hosted by FSNV rather than a formally created department. If only formally created departments are wanted, drop it, which leaves 22.\n\nCOUNT: 23 = the 21 departments of Dec 2024 + the FSECG common core (arrêté 407, Apr 2025) + dental medicine (flagged). The guide's figure of 20 leaves out both common cores, merges French and English into 'اللغات الأجنبية', and adds dentistry.\n\nTRANSLATIONS: official labels I could confirm:\n- 'Biologie': the FSNV doctoral offer document (canevas) for 2024/25.\n- 'Département des Sciences Agronomiques': FSNV post of 3 Nov 2026.\n- 'Médecine dentaire': an FSNV post and the Feb 2026 minutes.\n- 'Département Sciences économiques': the 2023-24 timetable.\n- 'Département des Sciences financière et comptabilité': the Dec 2025 notice (written there with singular 'financière'; plural used here).\n- 'Department of Management': the 2023-24 English timetable. I kept 'Management Sciences' to match the faculty's EN menu name.\n- The three FLL labels in DSpace.\n- 'mathematics and computer science department': the FST English site.\nAll other French and English department names are standard translations, not official labels.\n\nCHANGES TO OTHER UNITS:\n- Psychological assistance centre: the evidence is a news post of 29 Oct 2023, not Nov 2026; URL added.\n- Added the preventive medicine unit URL.\n- Dropped 'no university annexes', since the ENS annex exists and the Apr 2026 minutes mention 'ملحقة الطب'.\n- Added ENS details and the BLUE office and visibility cell.\n- All unit URLs returned HTTP 200 today.\n\nSOURCES: every URL from the original list was re-fetched (HTTP 200) and kept. I added the open-days page and the 2026 guide to every faculty. For FSNV I also added the Dec 2025, Feb 2026, Apr 2026 and Jun 2026 minutes and the Sep 2024 and Feb 2025 dentistry posts. I added the Oct 2025 minutes to FSSH.",
+    "other_units": [
+      "ملحقة المدرسة العليا للأساتذة بغرداية / Annexe de l'ENS (École normale supérieure) / Higher School of Teachers annex - https://ens.univ-ghardaia.edu.dz/ . The university has hosted it since 2025-2026 (ENS-site post 'افتتاح ملحقة للمدرسة العليا للأساتذة بغرداية 2026/2025'). It is not a faculty. The ENS site lists 7 specialties: mathematics, Arabic, history-geography, physical sciences, English, French and natural sciences. The Dec 2025 directorate minutes count 12 specialty tracks across the primary, middle and secondary (PEP/PEM/PES) teacher profiles. They also record a signed agreement with ENS Taleb Abderrahmane (Laghouat) and say its exams are coordinated with ENS Laghouat. Its students are taught inside the host faculties: FLL and FSSH publish ENS exam timetables, the Oct 2025 minutes show a PEM track in FST and FSNV, and the Dec 2025 minutes break ENS students down by faculty.",
+      "FLAG: dental medicine training (طب الأسنان / Médecine dentaire), hosted by FSNV since 2024-2025. It is listed above as an FSNV department because the official 2026-27 guide and some FSNV posts call it one. However, the directorate minutes from Dec 2025 to Jun 2026 call it a specialty ('تخصص طب (وجراحة) الأسنان'). The Feb 2026 minutes list 'Médecine dentaire' as its own row next to the faculties and the ENS annex, and the Apr 2026 minutes give a separate exam calendar for 'ملحقة الطب'. Its formal status as a department is unconfirmed.",
+      "No institutes (معاهد): the Dec 2024 directorate minutes, the 2026-27 guide and the main-site menus list only the six faculties. The former university centre's institutes became faculties when executive decree 12-248 of 4 June 2012 made the centre a university. One example, from the FSECG July 2025 report, is the economics institute (2008-2012), which grew out of the Metlili annex of the Institut national de commerce (2005-2008).",
+      "مركز التعليم المكثف للغات / Centre d'enseignement intensif des langues (CEIL) / Intensive Language Teaching Centre - https://ceil.univ-ghardaia.edu.dz/",
+      "حاضنة الأعمال / Incubateur / Startup incubator - https://incub.univ-ghardaia.edu.dz",
+      "مركز تطوير المقاولاتية (called 'مركز دعم وتطوير المقاولاتية' in the Oct 2025 minutes) / CDE (Centre de développement de l'entrepreneuriat) / Entrepreneurship Development Centre - https://cde.univ-ghardaia.edu.dz",
+      "خلية ضمان الجودة / Cellule d'assurance qualité (CAQ) / Quality Assurance Cell - https://caq.univ-ghardaia.edu.dz",
+      "المكتبة المركزية / Bibliothèque centrale / Central Library - https://bu.univ-ghardaia.edu.dz/",
+      "وحدة الطب الوقائي / Unité de médecine préventive / Preventive Medicine Unit - https://clinic.univ-ghardaia.edu.dz/ (linked from the FR/EN main-site menus)",
+      "مركز المساعدة النفسية / Psychological assistance centre. Evidence: a news post of 29 Oct 2023 on the rector's inspection of its new premises, attended by the FSSH dean - https://www.univ-ghardaia.edu.dz/%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D9%82%D8%B1-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D8%A7%D9%84/",
+      "مخابر البحث / Research laboratories portal - https://lab.univ-ghardaia.edu.dz",
+      "مكتب التواصل بين الجامعة ومحيطها الاقتصادي (BLUE, university-business liaison office) and خلية ترقية المرئية والتصنيف (visibility and ranking cell). Both are named in the Dec 2024 directorate minutes. They are administrative units, not academic ones.",
+      "Central administration, not academic units: four vice-rectorates (نيابات المديرية, labelled 'V.R' in the FR menu), VRFS12 (https://vrfs12.univ-ghardaia.edu.dz/), VRFS3 (https://vrfs3.univ-ghardaia.edu.dz/), RELEX (https://relex.univ-ghardaia.edu.dz/) and VRDPO (https://vrdpo.univ-ghardaia.edu.dz/), plus the General Secretariat (الأمانة العامة)."
+    ]
+  },
+  "faculties": [
+    {
+      "code": "FST",
+      "name": {
+        "ar": "كلية العلوم والتكنولوجيا",
+        "fr": "Faculté des sciences et de la technologie",
+        "en": "Faculty of Sciences and Technology"
+      },
+      "departments": [
+        {
+          "name": {
+            "ar": "قسم التعليم المشترك في العلوم والتكنولوجيا",
+            "fr": "Département du tronc commun en sciences et technologie",
+            "en": "Department of Common Core in Science and Technology"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم الرياضيات والإعلام الآلي",
+            "fr": "Département de mathématiques et informatique",
+            "en": "Department of Mathematics and Computer Science"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم الآلية والكهروميكانيك",
+            "fr": "Département d'automatique et d'électromécanique",
+            "en": "Department of Automation and Electromechanics"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم هندسة الطرائق",
+            "fr": "Département de génie des procédés",
+            "en": "Department of Process Engineering"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم الري والهندسة المدنية",
+            "fr": "Département d'hydraulique et de génie civil",
+            "en": "Department of Hydraulics and Civil Engineering"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.univ-ghardaia.edu.dz/",
+        "https://www.univ-ghardaia.edu.dz/fr/",
+        "https://www.univ-ghardaia.edu.dz/en/",
+        "https://www.univ-ghardaia.edu.dz/bac2026/",
+        "https://fst.univ-ghardaia.edu.dz/",
+        "https://fst.univ-ghardaia.edu.dz/about-us",
+        "https://fst.univ-ghardaia.edu.dz/%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%aa%d8%b9%d9%84%d9%8a%d9%85-%d8%a7%d9%84%d9%85%d8%b4%d8%aa%d8%b1%d9%83-%d9%81%d9%8a-%d8%a7%d9%84%d8%b9%d9%84%d9%88%d9%85-%d9%88%d8%a7%d9%84%d8%aa%d9%83%d9%86%d9%88",
+        "https://fst.univ-ghardaia.edu.dz/en/course-syllabus-mathematics-and-computer-science-department.html",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2025/01/%D9%85%D8%AD%D8%B6%D8%B1-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-03-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2024.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2026/01/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-12-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B12025.pdf",
+        "https://www.univ-ghardaia.edu.dz/bac2026/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8%202026.pdf"
+      ]
+    },
+    {
+      "code": "FSNV",
+      "name": {
+        "ar": "كلية علوم الطبيعة والحياة وعلوم الأرض",
+        "fr": "Faculté des sciences de la nature et de la vie, et des sciences de la terre",
+        "en": "Faculty of Natural Sciences, Life and Earth Sciences"
+      },
+      "departments": [
+        {
+          "name": {
+            "ar": "قسم البيولوجيا",
+            "fr": "Département de biologie",
+            "en": "Department of Biology"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم العلوم الفلاحية",
+            "fr": "Département des sciences agronomiques",
+            "en": "Department of Agricultural Sciences"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم طب الأسنان",
+            "fr": "Département de médecine dentaire",
+            "en": "Department of Dental Medicine"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.univ-ghardaia.edu.dz/",
+        "https://www.univ-ghardaia.edu.dz/fr/",
+        "https://www.univ-ghardaia.edu.dz/en/",
+        "https://www.univ-ghardaia.edu.dz/bac2026/",
+        "https://fsnv.univ-ghardaia.edu.dz/",
+        "https://fsnv.univ-ghardaia.edu.dz/%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%a8%d9%8a%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7",
+        "https://fsnv.univ-ghardaia.edu.dz/%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%b9%d9%84%d9%88%d9%85-%d8%a7%d9%84%d9%81%d9%84%d8%a7%d8%ad%d9%8a%d8%a9",
+        "https://fsnv.univ-ghardaia.edu.dz/aagp2026.html",
+        "https://fsnv.univ-ghardaia.edu.dz/%D8%AA%D9%88%D9%82%D9%8A%D8%AA-%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D9%82%D8%B3%D9%85-%D8%B7%D8%A8-%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86.html",
+        "https://fsnv.univ-ghardaia.edu.dz/%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89-%D9%82%D8%B3%D9%85-%D8%B7%D8%A8-%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7.html",
+        "https://fsnv.univ-ghardaia.edu.dz/%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D9%85%D9%8A%D8%AF%D8%A7%D9%86%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D9%85%D8%AE%D8%A7%D8%A8%D8%B1-%D9%83%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%B7%D8%A8-%D8%A8%D8%AC%D8%A7%D9%85.html",
+        "https://fsnv.univ-ghardaia.edu.dz/wp-content/uploads/sites/2/2025/05/Canevas_FINAL.pdf",
+        "https://www.univ-ghardaia.edu.dz/bac2026/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8%202026.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2025/01/%D9%85%D8%AD%D8%B6%D8%B1-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-03-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2024.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2026/01/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-12-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B12025.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2026/01/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9_03-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2025.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2026/03/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-10-%D9%81%D9%8A%D9%81%D8%B1%D9%8A-2026-1.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2026/07/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-14-%D8%A3%D9%81%D8%B1%D9%8A%D9%84-2026-1.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2026/07/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-15-%D8%AC%D9%88%D8%A7%D9%86-2026.pdf"
+      ]
+    },
+    {
+      "code": "FSECG",
+      "name": {
+        "ar": "كلية العلوم الاقتصادية والتجارية وعلوم التسيير",
+        "fr": "Faculté des sciences économiques et commerciales et des sciences de gestion",
+        "en": "Faculty of Economic and Commercial Sciences and Management Sciences"
+      },
+      "departments": [
+        {
+          "name": {
+            "ar": "قسم التعليم المشترك في العلوم الاقتصادية والتجارية وعلوم التسيير",
+            "fr": "Département du tronc commun en sciences économiques, commerciales et sciences de gestion",
+            "en": "Department of Common Core in Economic, Commercial and Management Sciences"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم العلوم الاقتصادية",
+            "fr": "Département des sciences économiques",
+            "en": "Department of Economic Sciences"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم العلوم التجارية",
+            "fr": "Département des sciences commerciales",
+            "en": "Department of Commercial Sciences"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم علوم التسيير",
+            "fr": "Département des sciences de gestion",
+            "en": "Department of Management Sciences"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم العلوم المالية والمحاسبة",
+            "fr": "Département des sciences financières et comptabilité",
+            "en": "Department of Financial and Accounting Sciences"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.univ-ghardaia.edu.dz/",
+        "https://www.univ-ghardaia.edu.dz/fr/",
+        "https://www.univ-ghardaia.edu.dz/en/",
+        "https://www.univ-ghardaia.edu.dz/bac2026/",
+        "https://fsecg.univ-ghardaia.edu.dz/",
+        "https://fsecg.univ-ghardaia.edu.dz/dec",
+        "https://fsecg.univ-ghardaia.edu.dz/wp-content/uploads/sites/3/2025/07/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D9%83%D9%84%D9%8A%D8%A9-2025.pdf",
+        "https://fsecg.univ-ghardaia.edu.dz/wp-content/uploads/sites/3/2025/12/%D8%A7%D8%B9%D9%84%D8%A7%D9%86-%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9-%D8%AA%D9%88%D8%A7%D8%AA%D9%8A.pdf",
+        "https://fsecg.univ-ghardaia.edu.dz/wp-content/uploads/sites/3/2023/12/Emploi_du_temps_Sciences_s-economiques.pdf",
+        "https://fsecg.univ-ghardaia.edu.dz/wp-content/uploads/sites/3/2023/12/Emploi_du_temps_Sciences_s-de-Gestion.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2026/01/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-12-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B12025.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2025/01/%D9%85%D8%AD%D8%B6%D8%B1-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-03-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2024.pdf",
+        "https://www.univ-ghardaia.edu.dz/bac2026/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8%202026.pdf"
+      ]
+    },
+    {
+      "code": "FLL",
+      "name": {
+        "ar": "كلية الآداب واللغات",
+        "fr": "Faculté des lettres et langues",
+        "en": "Faculty of Literature and Languages"
+      },
+      "departments": [
+        {
+          "name": {
+            "ar": "قسم اللغة والأدب العربي",
+            "fr": "Département de langue et littérature arabes",
+            "en": "Department of Arabic Language and Literature"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم اللغة الفرنسية",
+            "fr": "Département de langue française",
+            "en": "Department of French Language"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم اللغة الإنجليزية",
+            "fr": "Département de langue anglaise",
+            "en": "Department of English Language"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.univ-ghardaia.edu.dz/",
+        "https://www.univ-ghardaia.edu.dz/fr/",
+        "https://www.univ-ghardaia.edu.dz/en/",
+        "https://www.univ-ghardaia.edu.dz/bac2026/",
+        "https://fll.univ-ghardaia.edu.dz/",
+        "https://fll.univ-ghardaia.edu.dz/%d8%b1%d8%b2%d9%86%d8%a7%d9%85%d8%a9-%d8%a7%d9%85%d8%aa%d8%ad%d8%a7%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d8%af%d9%8a%d8%a9-%d9%84%d9%84%d8%b3%d8%af%d8%a7-11.html",
+        "https://fll.univ-ghardaia.edu.dz/%d8%b1%d8%b2%d9%86%d8%a7%d9%85%d8%a9-%d8%a7%d9%85%d8%aa%d8%ad%d8%a7%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d8%af%d9%8a%d8%a9-%d9%84%d9%84%d8%b3%d8%af%d8%a7-10.html",
+        "https://fll.univ-ghardaia.edu.dz/%d8%b1%d8%b2%d9%86%d8%a7%d9%85%d8%a9-%d8%a7%d9%85%d8%aa%d8%ad%d8%a7%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d8%af%d9%8a%d8%a9-%d9%84%d9%84%d8%b3%d8%af%d8%a7-9.html",
+        "https://dspace.univ-ghardaia.edu.dz/communities/7c62ee6a-56a6-40ad-a0f3-66aea07fee06",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2026/01/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-12-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B12025.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2025/01/%D9%85%D8%AD%D8%B6%D8%B1-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-03-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2024.pdf",
+        "https://www.univ-ghardaia.edu.dz/bac2026/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8%202026.pdf"
+      ]
+    },
+    {
+      "code": "FSSH",
+      "name": {
+        "ar": "كلية العلوم الاجتماعية والإنسانية",
+        "fr": "Faculté des sciences sociales et humaines",
+        "en": "Faculty of Social Sciences and Humanities"
+      },
+      "departments": [
+        {
+          "name": {
+            "ar": "قسم التاريخ",
+            "fr": "Département d'histoire",
+            "en": "Department of History"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم العلوم الإسلامية",
+            "fr": "Département des sciences islamiques",
+            "en": "Department of Islamic Sciences"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم علوم الإعلام والاتصال",
+            "fr": "Département des sciences de l'information et de la communication",
+            "en": "Department of Information and Communication Sciences"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم علم الاجتماع والديموغرافيا",
+            "fr": "Département de sociologie et de démographie",
+            "en": "Department of Sociology and Demography"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم علم النفس وعلوم التربية والأرطفونيا",
+            "fr": "Département de psychologie, des sciences de l'éducation et d'orthophonie",
+            "en": "Department of Psychology, Educational Sciences and Speech Therapy"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.univ-ghardaia.edu.dz/",
+        "https://www.univ-ghardaia.edu.dz/fr/",
+        "https://www.univ-ghardaia.edu.dz/en/",
+        "https://www.univ-ghardaia.edu.dz/bac2026/",
+        "https://fssh.univ-ghardaia.edu.dz/",
+        "https://fssh.univ-ghardaia.edu.dz/%d8%aa%d9%88%d9%82%d9%8a%d8%aa-%d8%a7%d9%84%d8%a5%d9%85%d8%aa%d8%ad%d8%a7%d9%86%d8%a7%d8%aa-%d9%84%d9%84%d8%b3%d8%af%d8%a7%d8%b3%d9%8a-%d8%a7%d9%84%d8%a3%d9%88%d9%84-%d9%82%d8%b3%d9%85/",
+        "https://fssh.univ-ghardaia.edu.dz/%d8%b1%d8%b2%d9%86%d8%a7%d9%85%d8%a9-%d8%a7%d9%85%d8%aa%d8%ad%d8%a7%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d8%b3%d8%af%d8%a7%d8%b3%d9%8a-%d8%a7%d9%84%d8%a3%d9%88%d9%84-%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%b9/",
+        "https://fssh.univ-ghardaia.edu.dz/%d8%aa%d9%88%d9%82%d9%8a%d8%aa-%d8%a7%d9%84%d8%a5%d9%85%d8%aa%d8%ad%d8%a7%d9%86%d8%a7%d8%aa-%d9%84%d9%84%d8%b3%d8%af%d8%a7%d8%b3%d9%8a-%d8%a7%d9%84%d8%a3%d9%88%d9%84-%d9%82%d8%b3%d9%85-3/",
+        "https://fssh.univ-ghardaia.edu.dz/%d8%b1%d8%b2%d9%86%d8%a7%d9%85%d8%a9-%d8%a5%d9%85%d8%aa%d8%ad%d8%a7%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d8%b3%d8%af%d8%a7%d8%b3%d9%8a-%d8%a7%d9%84%d8%a3%d9%88%d9%84-2022-2023-%d9%82%d8%b3%d9%85-%d8%b9/",
+        "https://fssh.univ-ghardaia.edu.dz/%d8%b1%d8%b2%d9%86%d8%a7%d9%85%d8%a9-%d8%a7%d9%85%d8%aa%d8%ad%d8%a7%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d8%b3%d8%af%d8%a7%d8%b3%d9%8a-%d8%a7%d9%84%d8%a3%d9%88%d9%84-2025-2026-%d9%82%d8%b3%d9%85-%d8%b9/",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2025/01/%D9%85%D8%AD%D8%B6%D8%B1-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-03-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2024.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2026/01/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-12-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B12025.pdf",
+        "https://www.univ-ghardaia.edu.dz/bac2026/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8%202026.pdf"
+      ]
+    },
+    {
+      "code": "FDSP",
+      "name": {
+        "ar": "كلية الحقوق والعلوم السياسية",
+        "fr": "Faculté de droit et des sciences politiques",
+        "en": "Faculty of Law and Political Sciences"
+      },
+      "departments": [
+        {
+          "name": {
+            "ar": "قسم الحقوق",
+            "fr": "Département de droit",
+            "en": "Department of Law"
+          }
+        },
+        {
+          "name": {
+            "ar": "قسم العلوم السياسية",
+            "fr": "Département des sciences politiques",
+            "en": "Department of Political Science"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.univ-ghardaia.edu.dz/",
+        "https://www.univ-ghardaia.edu.dz/fr/",
+        "https://www.univ-ghardaia.edu.dz/en/",
+        "https://www.univ-ghardaia.edu.dz/bac2026/",
+        "https://fdsp.univ-ghardaia.edu.dz/",
+        "https://fdsp.univ-ghardaia.edu.dz/%d8%a5%d8%b9%d9%84%d8%a7%d9%86-%d8%ac%d8%af%d9%88%d9%84-%d8%aa%d9%88%d8%b2%d9%8a%d8%b9-%d8%a7%d9%84%d8%b2%d9%85%d9%86-%d9%84%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%ad%d9%82%d9%88%d9%82-%d8%a7%d9%84%d8%b3/",
+        "https://fdsp.univ-ghardaia.edu.dz/%d8%ac%d8%af%d9%88%d9%84-%d8%aa%d9%88%d8%b2%d9%8a%d8%b9-%d8%a7%d9%84%d8%b2%d9%85%d9%86-%d9%84%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%b9%d9%84%d9%88%d9%85-%d8%a7%d9%84%d8%b3%d9%8a%d8%a7%d8%b3%d9%8a%d8%a9-3/",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2026/01/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-12-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B12025.pdf",
+        "https://www.univ-ghardaia.edu.dz/wp-content/uploads/2025/01/%D9%85%D8%AD%D8%B6%D8%B1-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-03-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2024.pdf",
+        "https://www.univ-ghardaia.edu.dz/bac2026/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8%202026.pdf"
+      ]
+    }
+  ]
+}

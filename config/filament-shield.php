@@ -1,10 +1,25 @@
 <?php
 
 declare(strict_types=1);
-use BezhanSalleh\FilamentShield\Resources\Roles\RoleResource;
+
 use Filament\Pages\Dashboard;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
+
+/*
+|--------------------------------------------------------------------------
+| ASR notes
+|--------------------------------------------------------------------------
+|
+| config/asr-permissions.php is the single source of truth for permission
+| names and the role map; RolesAndPermissionsSeeder applies it. This file
+| keeps Shield's UI and generators consistent with it:
+|  - the super admin role is the ASR `admin` role, which holds every
+|    permission explicitly (no Gate bypass, so policy business rules apply);
+|  - policies are hand-written in app/Policies (generation disabled);
+|  - the policy methods below match the Phase 1 permission list.
+|
+*/
 
 return [
 
@@ -17,17 +32,21 @@ return [
     | customize the URL, choose whether to show model paths, group it under
     | a cluster, and decide which permission tabs to display.
     |
+    | ASR publishes it as App\Filament\Admin\Resources\Roles\RoleResource
+    | (role names in the member's language), so the plugin skips its own;
+    | these settings still apply to it.
+    |
     */
 
     'shield_resource' => [
         'slug' => 'shield/roles',
-        'show_model_path' => true,
+        'show_model_path' => false,
         'cluster' => null,
         'tabs' => [
             'pages' => true,
             'widgets' => true,
             'resources' => true,
-            'custom_permissions' => false,
+            'custom_permissions' => true,
         ],
     ],
 
@@ -62,15 +81,14 @@ return [
     | Super Admin
     |--------------------------------------------------------------------------
     |
-    | Here you may define a super admin that has unrestricted access to your
-    | application. You can choose to implement this via Laravel's gate system
-    | or as a traditional role with all permissions explicitly assigned.
+    | The ASR `admin` role. It is a traditional role with every permission
+    | explicitly assigned (define_via_gate false): no Gate::before bypass.
     |
     */
 
     'super_admin' => [
         'enabled' => true,
-        'name' => 'super_admin',
+        'name' => 'admin',
         'define_via_gate' => false,
         'intercept_gate' => 'before',
     ],
@@ -80,14 +98,13 @@ return [
     | Panel User
     |--------------------------------------------------------------------------
     |
-    | When enabled, Shield will create a basic panel user role that can be
-    | assigned to users who should have access to your Filament panels but
-    | don't need any specific permissions beyond basic authentication.
+    | Disabled: panel access is decided by User::canAccessPanel() (role and
+    | account state), not by a generic panel_user role.
     |
     */
 
     'panel_user' => [
-        'enabled' => true,
+        'enabled' => false,
         'name' => 'panel_user',
     ],
 
@@ -96,23 +113,11 @@ return [
     | Permission Builder
     |--------------------------------------------------------------------------
     |
-    | You can customize how permission keys are generated to match your
-    | preferred naming convention and organizational standards. Shield uses
-    | these settings when creating permission names from your resources.
-    |
     | Supported formats: snake, kebab, pascal, camel, upper_snake, lower_snake
     |
     | Note: The separator must not conflict with the case format's own
     | delimiter. For example, `_` cannot be used with snake/lower_snake/
     | upper_snake, and `-` cannot be used with kebab.
-    |
-    | When `format_custom_permission_keys` is true (default), custom
-    | permissions defined below will have their keys formatted according to
-    | the case setting. If your custom permissions come from external sources
-    | (e.g. Terraform, Keycloak) and must remain unchanged, set this to false.
-    | When using the separator in custom permission definitions, each segment
-    | will be formatted independently (e.g. 'view:system_log' with pascal
-    | case becomes 'View:SystemLog').
     |
     */
 
@@ -128,23 +133,20 @@ return [
     | Policies
     |--------------------------------------------------------------------------
     |
-    | Shield can automatically generate Laravel policies for your resources.
-    | Generated policies mirror each model's location: models under
-    | app/Models map into the path below (keeping their nesting), models in
-    | any other "Models" directory get a sibling "Policies" directory, and
-    | vendor models fall back to the path below. When merge is enabled, the
-    | methods below will be combined with any resource-specific methods you
-    | define in the resources section.
+    | Policies are hand-written (app/Policies) and contain business rules, so
+    | generation is disabled to keep `shield:generate` from overwriting them.
+    | `merge` is false: a resource listed under resources.manage uses exactly
+    | its own method list.
     |
     */
 
     'policies' => [
         'path' => app_path('Policies'),
-        'merge' => true,
-        'generate' => true,
+        'merge' => false,
+        'generate' => false,
         'methods' => [
-            'viewAny', 'view', 'create', 'update', 'delete', 'deleteAny', 'restore',
-            'forceDelete', 'forceDeleteAny', 'restoreAny', 'replicate', 'reorder',
+            'viewAny', 'view', 'create', 'update', 'delete', 'restore',
+            'forceDelete', 'deleteAny', 'restoreAny', 'forceDeleteAny',
         ],
         'single_parameter_methods' => [
             'viewAny',
@@ -161,15 +163,14 @@ return [
     | Localization
     |--------------------------------------------------------------------------
     |
-    | Shield supports multiple languages out of the box. When enabled, you
-    | can provide translated labels for permissions to create a more
-    | localized experience for your international users.
+    | Enabled: permission labels are read from `asr.permission_labels` in
+    | lang/{ar,fr,en}/asr.php, falling back to Shield's own translations.
     |
     */
 
     'localization' => [
-        'enabled' => false,
-        'key' => 'filament-shield::filament-shield.resource_permission_prefixes_labels',
+        'enabled' => true,
+        'key' => 'asr.permission_labels',
     ],
 
     /*
@@ -177,22 +178,20 @@ return [
     | Resources
     |--------------------------------------------------------------------------
     |
-    | Here you can fine-tune permissions for specific Filament resources.
-    | Use the 'manage' array to override the default policy methods for
-    | individual resources, giving you granular control over permissions.
+    | Per-resource policy methods (exact lists, see policies.merge). Admin
+    | resources are expected at App\Filament\Admin\Resources\<Plural>\<Model>Resource;
+    | resources not listed here (users) use policies.methods.
     |
     */
 
     'resources' => [
         'subject' => 'model',
         'manage' => [
-            RoleResource::class => [
-                'viewAny',
-                'view',
-                'create',
-                'update',
-                'delete',
-            ],
+            'App\\Filament\\Admin\\Resources\\Roles\\RoleResource' => ['viewAny', 'view', 'create', 'update', 'delete'],
+            'App\\Filament\\Admin\\Resources\\Faculties\\FacultyResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\Departments\\DepartmentResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\Causes\\CauseResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\Activities\\ActivityResource' => ['viewAny', 'view'],
         ],
         'exclude' => [
             //
@@ -204,9 +203,8 @@ return [
     | Pages
     |--------------------------------------------------------------------------
     |
-    | Most Filament pages only require view permissions. Pages listed in the
-    | exclude array will be skipped during permission generation and won't
-    | appear in your role management interface.
+    | Dashboards and the shared account pages (profile, security, privacy,
+    | onboarding) are open to every member of the panel: no permission.
     |
     */
 
@@ -215,6 +213,13 @@ return [
         'prefix' => 'view',
         'exclude' => [
             Dashboard::class,
+            'App\\Filament\\Admin\\Pages\\Dashboard',
+            'App\\Filament\\Teacher\\Pages\\Dashboard',
+            'App\\Filament\\Student\\Pages\\Dashboard',
+            'App\\Filament\\Shared\\Pages\\Security',
+            'App\\Filament\\Shared\\Pages\\Privacy',
+            'App\\Filament\\Shared\\Pages\\Onboarding',
+            'App\\Filament\\Shared\\Pages\\Auth\\EditProfile',
         ],
     ],
 
@@ -223,9 +228,11 @@ return [
     | Widgets
     |--------------------------------------------------------------------------
     |
-    | Like pages, widgets typically only need view permissions. Add widgets
-    | to the exclude array if you don't want them to appear in your role
-    | management interface.
+    | The Phase 1 dashboard widgets decide their visibility through policies
+    | (UserPolicy::viewAny, Approve:User), not View:<Widget> permissions, so
+    | they are excluded: otherwise the role editor would offer permissions
+    | that config/asr-permissions.php does not define. A widget that needs its
+    | own permission is added to the config (and removed from this list).
     |
     */
 
@@ -235,6 +242,11 @@ return [
         'exclude' => [
             AccountWidget::class,
             FilamentInfoWidget::class,
+            'App\\Filament\\Admin\\Widgets\\MembersOverview',
+            'App\\Filament\\Admin\\Widgets\\PendingApprovals',
+            'App\\Filament\\Admin\\Widgets\\RegistrationsChart',
+            'App\\Filament\\Admin\\Widgets\\MembersByFacultyChart',
+            'App\\Filament\\Admin\\Widgets\\WelcomeCard',
         ],
     ],
 
@@ -243,32 +255,30 @@ return [
     | Custom Permissions
     |--------------------------------------------------------------------------
     |
-    | Sometimes you need permissions that don't map to resources, pages, or
-    | widgets. Define any custom permissions here and they'll be available
-    | when editing roles in your application.
-    |
-    | Keys are formatted per the Permission Builder settings above; set
-    | permissions.format_custom_permission_keys to false to use them as-is.
+    | Mirrors the custom permissions of config/asr-permissions.php.
+    | Labels are translated through `asr.permission_labels` (see Localization).
     |
     */
 
-    'custom_permissions' => [],
+    'custom_permissions' => [
+        'Approve:User' => 'Approve users',
+        'Impersonate:User' => 'Impersonate users',
+        'Access:AdminPanel' => 'Access the admin panel',
+    ],
 
     /*
     |--------------------------------------------------------------------------
     | Entity Discovery
     |--------------------------------------------------------------------------
     |
-    | By default, Shield only looks for entities in your default Filament
-    | panel. Enable these options if you're using multiple panels and want
-    | Shield to discover entities across all of them.
+    | ASR has three panels (admin, teacher, student): discover entities in all of them.
     |
     */
 
     'discovery' => [
-        'discover_all_resources' => false,
-        'discover_all_widgets' => false,
-        'discover_all_pages' => false,
+        'discover_all_resources' => true,
+        'discover_all_widgets' => true,
+        'discover_all_pages' => true,
     ],
 
     /*
@@ -276,9 +286,8 @@ return [
     | Role Policy
     |--------------------------------------------------------------------------
     |
-    | Shield can automatically register a policy for role management itself.
-    | This lets you control who can manage roles using Laravel's built-in
-    | authorization system. Requires a RolePolicy class in your app.
+    | Shield registers App\Policies\RolePolicy for its role model when the
+    | file exists (AppServiceProvider registers it explicitly as well).
     |
     */
 

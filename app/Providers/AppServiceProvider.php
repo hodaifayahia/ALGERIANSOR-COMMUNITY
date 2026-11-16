@@ -2,7 +2,33 @@
 
 namespace App\Providers;
 
+use App\Enums\Locale;
+use App\Enums\Role;
+use App\Models\Cause;
+use App\Models\Department;
+use App\Models\Faculty;
+use App\Models\User;
+use App\Models\UserProfile;
+use App\Policies\ActivityPolicy;
+use App\Policies\CausePolicy;
+use App\Policies\DepartmentPolicy;
+use App\Policies\FacultyPolicy;
+use App\Policies\RolePolicy;
+use App\Policies\UserPolicy;
+use App\Policies\UserProfilePolicy;
+use BezhanSalleh\FilamentShield\Facades\FilamentShield;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Events\LocaleUpdated;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
+use Spatie\Activitylog\Models\Activity;
+use Spatie\Permission\Models\Role as RoleModel;
+use Spatie\Translatable\Translatable;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +45,101 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $this->configureModels();
+        $this->configurePasswords();
+        $this->configureAuthorization();
+        $this->protectSystemRoles();
+        $this->configureLocalization();
+        $this->configureDestructiveCommands();
+    }
+
+    /**
+     * Strict Eloquent outside production: lazy loading and silently discarded attributes throw.
+     */
+    protected function configureModels(): void
+    {
+        Model::preventLazyLoading(! $this->app->isProduction());
+        Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
+    }
+
+    /**
+     * Password::defaults(): at least 10 characters with letters, mixed case and numbers;
+     * breached-password check (Have I Been Pwned range API) in production only.
+     */
+    protected function configurePasswords(): void
+    {
+        Password::defaults(function (): Password {
+            $rule = Password::min(10)->letters()->mixedCase()->numbers();
+
+            return $this->app->isProduction() ? $rule->uncompromised() : $rule;
+        });
+    }
+
+    /**
+     * Explicit policy map (vendor models included). There is no Gate::before bypass:
+     * administrators hold every permission explicitly and policy business rules apply to them too.
+     */
+    protected function configureAuthorization(): void
+    {
+        Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(UserProfile::class, UserProfilePolicy::class);
+        Gate::policy(Faculty::class, FacultyPolicy::class);
+        Gate::policy(Department::class, DepartmentPolicy::class);
+        Gate::policy(Cause::class, CausePolicy::class);
+        Gate::policy(RoleModel::class, RolePolicy::class);
+        Gate::policy(Activity::class, ActivityPolicy::class);
+    }
+
+    /**
+     * System roles are matched by name everywhere (hasRole(), panel access, registration, the seeder),
+     * so their name and guard never change, whoever saves them; Shield's role editor still edits their
+     * permissions. The error is keyed `data.name` so the editor shows it under the name field
+     * (EditRecord::save() rolls the transaction back and Livewire turns it into a form error).
+     */
+    protected function protectSystemRoles(): void
+    {
+        RoleModel::updating(function (RoleModel $role): void {
+            if (Role::tryFrom((string) $role->getOriginal('name')) !== null && $role->isDirty(['name', 'guard_name'])) {
+                throw ValidationException::withMessages([
+                    'data.name' => __('asr.roles.system_role_locked'),
+                ]);
+            }
+        });
+    }
+
+    /**
+     * Request-independent locale defaults. Translatable content (faculty names, causes…) falls back to
+     * Arabic, then to any filled translation; interface strings fall back to `app.fallback_locale` (en).
+     * Carbon starts in the default locale's Carbon locale (ar → ar_DZ, Algerian month names);
+     * the SetLocale middleware adjusts both per request. Carbon's own LocaleUpdated listener only knows
+     * the bare language code, so a second listener, registered after it, re-applies the regional Carbon
+     * locale after every App::setLocale(). Livewire component updates, notifications sent in the member's
+     * language, exports and queue workers then keep the Algerian month names.
+     */
+    protected function configureLocalization(): void
+    {
+        $this->app->make(Translatable::class)->fallback(
+            fallbackLocale: Locale::Ar->value,
+            fallbackAny: true,
+        );
+
+        Carbon::setLocale(Locale::default()->carbonLocale());
+
+        Event::listen(LocaleUpdated::class, function (LocaleUpdated $event): void {
+            $locale = Locale::tryFrom($event->locale);
+
+            if ($locale !== null) {
+                Carbon::setLocale($locale->carbonLocale());
+            }
+        });
+    }
+
+    /**
+     * Refuse `migrate:fresh`, `db:wipe`, `shield:setup`, `shield:generate`… in production.
+     */
+    protected function configureDestructiveCommands(): void
+    {
+        DB::prohibitDestructiveCommands($this->app->isProduction());
+        FilamentShield::prohibitDestructiveCommands($this->app->isProduction());
     }
 }

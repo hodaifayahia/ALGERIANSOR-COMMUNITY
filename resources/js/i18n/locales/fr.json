@@ -1,0 +1,321 @@
+{
+    "app": {
+        "skip_to_content": "Aller au contenu principal",
+        "loading": "Chargement…",
+        "optional": "facultatif",
+        "required": "obligatoire",
+        "close": "Fermer",
+        "back": "Retour",
+        "next": "Suivant",
+        "or": "ou",
+        "show_password": "Afficher le mot de passe",
+        "hide_password": "Masquer le mot de passe",
+        "remove": "Retirer {item}",
+        "no_results": "Aucun résultat.",
+        "search_placeholder": "Rechercher…",
+        "select_placeholder": "Choisir…",
+        "error_summary": "Le formulaire n’a pas pu être envoyé. Corrigez les champs signalés, puis réessayez.",
+        "coming_soon": "Bientôt",
+        "new_tab": "(s’ouvre dans un nouvel onglet)",
+        "copyright": "© {year} {name}. Tous droits réservés."
+    },
+    "nav": {
+        "label": "Navigation principale",
+        "about": "Le programme",
+        "initiatives": "Initiatives",
+        "events": "Événements",
+        "projects": "Projets",
+        "talents": "Talents",
+        "partners": "Partenaires",
+        "news": "Actualités",
+        "login": "Se connecter",
+        "join": "Rejoindre",
+        "my_space": "Mon espace",
+        "logout": "Se déconnecter",
+        "open_menu": "Ouvrir le menu",
+        "close_menu": "Fermer le menu",
+        "home": "Page d’accueil"
+    },
+    "locale": {
+        "label": "Langue",
+        "short": {
+            "ar": "ع",
+            "fr": "FR",
+            "en": "EN"
+        }
+    },
+    "theme": {
+        "label": "Apparence",
+        "light": "Clair",
+        "dark": "Sombre",
+        "system": "Selon l’appareil",
+        "switch": "Apparence actuelle : {current}. Appuyer pour passer à : {next}"
+    },
+    "brand": {
+        "logo_alt": "Logo de {name}",
+        "program": "Programme de la Responsabilité Sociale Algérienne",
+        "partnership": "Université de Ghardaïa × ALGERIANSOR COMMUNITY",
+        "auth_text": "La plateforme qui réunit étudiants, enseignants et personnels de l’Université de Ghardaïa pour faire de la responsabilité sociale une pratique quotidienne.",
+        "points": {
+            "learn": "Découvrez les initiatives et les causes qui comptent pour votre communauté",
+            "act": "Agissez sur le terrain avec vos camarades et vos encadrants",
+            "prove": "Obtenez une reconnaissance vérifiée de vos heures de bénévolat et de votre impact"
+        }
+    },
+    "footer": {
+        "about": "Un programme qui fait de la responsabilité sociale une pratique quotidienne, à l’Université de Ghardaïa et au-delà.",
+        "legal": "Informations légales",
+        "privacy": "Politique de confidentialité",
+        "terms": "Conditions d’utilisation",
+        "account": "Votre compte",
+        "partnership": "En partenariat entre l’Université de Ghardaïa et ALGERIANSOR COMMUNITY"
+    },
+    "auth": {
+        "fields": {
+            "email": "Adresse e-mail",
+            "email_placeholder": "prenom.nom{'@'}univ-ghardaia.dz",
+            "password": "Mot de passe",
+            "password_confirmation": "Confirmation du mot de passe",
+            "remember": "Rester connecté sur cet appareil",
+            "code": "Code de vérification",
+            "recovery_code": "Code de récupération"
+        },
+        "login": {
+            "title": "Connexion",
+            "heading": "Bon retour parmi nous",
+            "description": "Connectez-vous pour accéder à votre espace sur la plateforme.",
+            "forgot": "Mot de passe oublié ?",
+            "submit": "Se connecter",
+            "no_account": "Pas encore de compte ?",
+            "register": "Créez votre compte"
+        },
+        "register": {
+            "title": "Inscription",
+            "heading": "Rejoignez la plateforme",
+            "description": "Trois étapes courtes pour créer votre compte et rejoindre le programme de la Responsabilité Sociale Algérienne.",
+            "progress_label": "Étapes de l’inscription",
+            "step_status": "Étape {current} sur {total}",
+            "step_done": "terminée",
+            "step_current": "étape en cours",
+            "step_errors": "contient des erreurs",
+            "steps": {
+                "account": {
+                    "title": "Compte",
+                    "description": "Votre nom, votre adresse e-mail et votre mot de passe"
+                },
+                "academic": {
+                    "title": "Parcours universitaire",
+                    "description": "Votre statut, votre faculté et votre département"
+                },
+                "interests": {
+                    "title": "Centres d’intérêt et consentement",
+                    "description": "Vos causes, vos compétences et votre consentement"
+                }
+            },
+            "fields": {
+                "name_ar": "Nom complet en arabe",
+                "name_ar_hint": "Tel qu’il figure sur vos documents officiels, par exemple : أمينة بن عيسى",
+                "name": "Nom complet en caractères latins",
+                "name_hint": "Par exemple : Amina Benaissa",
+                "email_hint": "Utilisez votre adresse universitaire si vous en avez une : elle facilite la vérification de votre appartenance.",
+                "email_domains_hint": "L’inscription est réservée aux adresses universitaires : {domains}",
+                "password_hint": "Au moins dix caractères, avec des majuscules, des minuscules et des chiffres.",
+                "member_type": "Votre statut à l’université",
+                "faculty": "Faculté",
+                "faculty_placeholder": "Choisissez votre faculté",
+                "department": "Département",
+                "department_placeholder": "Choisissez votre département",
+                "department_disabled": "Choisissez d’abord la faculté",
+                "level": "Niveau d’études",
+                "level_placeholder": "Choisissez votre niveau",
+                "student_id": "Numéro d’inscription",
+                "student_id_hint": "Le numéro inscrit sur votre carte d’étudiant.",
+                "employee_id": "Matricule",
+                "employee_id_hint": "Il aide l’équipe du programme à vérifier votre compte.",
+                "phone": "Numéro de téléphone",
+                "phone_hint": "Par exemple : 0661234567. Il n’est pas visible par les autres membres.",
+                "causes": "Les causes qui vous tiennent à cœur",
+                "causes_hint": "Choisissez jusqu’à {max} causes : nous vous proposerons des initiatives et des événements proches de vos intérêts.",
+                "causes_count": "{count} sur {max} sélectionnées",
+                "skills": "Vos compétences",
+                "skills_hint": "Ajoutez jusqu’à {max} compétences, en appuyant sur Entrée après chacune.",
+                "skills_placeholder": "Par exemple : design graphique",
+                "skills_suggestions": "Suggestions",
+                "add_skill": "Ajouter la compétence : {skill}"
+            },
+            "member_types": {
+                "student": "Étudiant(e) en licence, master ou doctorat à l’Université de Ghardaïa.",
+                "teacher": "Enseignant(e) ou chercheur(se) dans l’une des facultés.",
+                "staff": "Personnel administratif ou technique de l’université."
+            },
+            "approval": {
+                "teacher": "L’équipe du programme vérifie les comptes enseignants avant de les activer ; vous recevrez un e-mail dès la validation.",
+                "staff": "L’équipe du programme vérifie les comptes du personnel avant de les activer ; vous recevrez un e-mail dès la validation."
+            },
+            "sdg": "ODD {number}",
+            "consent": {
+                "heading": "Votre consentement au traitement de vos données",
+                "intro": "Nous ne collectons que les données nécessaires à votre participation au programme et les traitons conformément à la loi 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel. Vous pouvez télécharger vos données ou supprimer votre compte à tout moment depuis votre espace.",
+                "privacy": "J’ai lu la {link} et j’accepte le traitement de mes données pour gérer ma participation au programme.",
+                "privacy_link": "politique de confidentialité",
+                "terms": "J’ai lu et j’accepte les {link}.",
+                "terms_link": "conditions d’utilisation de la plateforme"
+            },
+            "validation": {
+                "required": "Ce champ est obligatoire.",
+                "email": "Saisissez une adresse e-mail valide.",
+                "password_mismatch": "Les deux mots de passe ne correspondent pas."
+            },
+            "submit": "Créer mon compte",
+            "have_account": "Vous avez déjà un compte ?",
+            "login": "Connectez-vous",
+            "closed": {
+                "heading": "Les inscriptions sont fermées",
+                "description": "Il n’est pas possible de créer de nouveaux comptes pour le moment. Suivez les annonces du programme pour connaître la réouverture des inscriptions."
+            }
+        },
+        "forgot": {
+            "title": "Mot de passe oublié",
+            "heading": "Réinitialiser votre mot de passe",
+            "description": "Saisissez votre adresse e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+            "submit": "Envoyer le lien",
+            "back": "Retour à la connexion"
+        },
+        "reset": {
+            "title": "Nouveau mot de passe",
+            "heading": "Choisissez un nouveau mot de passe",
+            "description": "Choisissez un mot de passe robuste que vous n’utilisez pas ailleurs.",
+            "submit": "Enregistrer le nouveau mot de passe"
+        },
+        "verify": {
+            "title": "Confirmation de l’adresse e-mail",
+            "heading": "Confirmez votre adresse e-mail",
+            "description": "Nous avons envoyé un lien de confirmation à {email}. Ouvrez le message et cliquez sur le lien pour activer votre compte.",
+            "description_generic": "Nous avons envoyé un lien de confirmation à votre adresse e-mail. Ouvrez le message et cliquez sur le lien pour activer votre compte.",
+            "approval_note": "Une fois votre adresse confirmée, l’équipe du programme examinera votre demande et vous préviendra par e-mail de l’activation de votre compte.",
+            "tips_heading": "Vous n’avez rien reçu ?",
+            "tip_spam": "Vérifiez votre dossier de courrier indésirable.",
+            "tip_wait": "Le message peut mettre quelques minutes à arriver.",
+            "resend": "Renvoyer le lien de confirmation",
+            "sent": "Un nouveau lien de confirmation a été envoyé à votre adresse e-mail.",
+            "wrong_email": "Adresse erronée ? Ne créez pas de nouveau compte : vos informations sont déjà enregistrées dans celui-ci. Écrivez-nous à {email} et nous corrigerons l’adresse.",
+            "wrong_email_generic": "Adresse erronée ? Ne créez pas de nouveau compte : vos informations sont déjà enregistrées dans celui-ci. Contactez l’équipe du programme pour faire corriger l’adresse.",
+            "logout": "Se déconnecter"
+        },
+        "two_factor": {
+            "title": "Vérification en deux étapes",
+            "heading": "Vérification en deux étapes",
+            "description_code": "Saisissez le code à six chiffres affiché par l’application d’authentification de votre téléphone.",
+            "description_recovery": "Saisissez l’un des codes de récupération enregistrés lors de l’activation de la vérification en deux étapes.",
+            "code_hint": "Le code change toutes les trente secondes.",
+            "use_recovery": "Téléphone perdu ? Utiliser un code de récupération",
+            "use_code": "Utiliser le code de l’application",
+            "submit": "Continuer"
+        },
+        "confirm": {
+            "title": "Confirmation du mot de passe",
+            "heading": "Confirmez votre mot de passe",
+            "description": "Cette partie de votre compte est protégée. Saisissez votre mot de passe pour continuer.",
+            "submit": "Confirmer"
+        }
+    },
+    "account": {
+        "pending": {
+            "title": "Compte en cours d’examen",
+            "heading": "Votre demande est en cours d’examen",
+            "description": "Merci de nous avoir rejoints ! L’équipe du programme examine votre compte « {type} » avant de l’activer.",
+            "description_generic": "Merci de nous avoir rejoints ! L’équipe du programme examine votre compte avant de l’activer.",
+            "details": "Détails de la demande",
+            "status": "Statut du compte",
+            "submitted": "Date de la demande",
+            "email": "Adresse e-mail",
+            "timeline": "Étapes de votre demande",
+            "steps": {
+                "created": "Création du compte",
+                "verified": "Confirmation de l’adresse e-mail",
+                "review": "Examen par l’équipe du programme",
+                "access": "Accès à votre espace"
+            },
+            "step_done": "terminée",
+            "step_current": "en cours",
+            "step_upcoming": "à venir",
+            "next": "Nous vous préviendrons par e-mail dès la validation de votre compte : aucune action n’est nécessaire de votre part.",
+            "refresh": "Actualiser le statut",
+            "support": "Pour toute question, écrivez-nous à {email}.",
+            "support_generic": "Pour toute question, contactez l’équipe du programme.",
+            "logout": "Se déconnecter"
+        }
+    },
+    "home": {
+        "eyebrow": "Programme de la Responsabilité Sociale Algérienne",
+        "my_space": "Aller à mon espace",
+        "pillars": {
+            "heading": "Qu’est-ce que la Responsabilité Sociale Algérienne ?",
+            "description": "Un programme qui accompagne étudiants, enseignants et personnels de l’Université de Ghardaïa de la sensibilisation à l’action, jusqu’à un impact vérifié.",
+            "learn": {
+                "title": "Apprendre",
+                "text": "Découvrez les enjeux de votre communauté et les objectifs de développement durable, et suivez les réflexions de vos enseignants."
+            },
+            "act": {
+                "title": "Agir",
+                "text": "Participez à des initiatives de terrain, des événements et des campagnes de bénévolat à Ghardaïa et dans sa région."
+            },
+            "prove": {
+                "title": "Prouver",
+                "text": "Enregistrez vos heures de bénévolat et obtenez des certificats et des badges vérifiables."
+            }
+        },
+        "cta": {
+            "heading": "Commencez dès aujourd’hui",
+            "text": "Créez votre compte en quelques minutes, choisissez les causes qui vous tiennent à cœur et rejoignez une communauté qui fait la différence.",
+            "button": "Créer mon compte"
+        }
+    },
+    "legal": {
+        "summary": "Résumé",
+        "version": "Version {version}",
+        "back_to_register": "Retour à l’inscription",
+        "privacy": {
+            "title": "Politique de confidentialité",
+            "intro": "Ce résumé explique quelles données personnelles la Plateforme de la Responsabilité Sociale Algérienne collecte, pourquoi et comment elle les protège, conformément à la loi 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel.",
+            "controller_heading": "Responsable du traitement",
+            "controller_text": "L’Université de Ghardaïa traite les données collectées sur cette plateforme, dans le cadre du programme de la Responsabilité Sociale Algérienne mené en partenariat avec ALGERIANSOR COMMUNITY.",
+            "data_heading": "Les données que nous collectons",
+            "data_identity": "Votre identité : votre nom complet en arabe et en caractères latins, et votre adresse e-mail.",
+            "data_academic": "Votre parcours : votre statut (étudiant, enseignant ou personnel), votre faculté, votre département, votre niveau et votre numéro d’inscription ou matricule.",
+            "data_optional": "Des données facultatives : votre numéro de téléphone, vos causes, vos compétences et votre photo de profil.",
+            "data_activity": "Votre activité : vos participations aux initiatives et aux événements, vos heures de bénévolat validées et vos dates de connexion.",
+            "purposes_heading": "Pourquoi nous les collectons",
+            "purposes_text": "Pour créer votre compte et vérifier votre appartenance à l’université, gérer votre participation aux activités, reconnaître vos heures de bénévolat et produire des statistiques agrégées qui ne permettent pas d’identifier les personnes. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires.",
+            "visibility_heading": "Qui voit vos données",
+            "visibility_text": "Vous choisissez la visibilité de votre profil : public, réservé aux membres de la plateforme ou privé. Seule l’équipe du programme voit votre numéro de téléphone et vos identifiants universitaires.",
+            "retention_heading": "Durée de conservation",
+            "retention_text": "Nous conservons vos données tant que votre compte existe. Après la suppression de votre compte, vos données sont définitivement effacées au bout de {days} jours.",
+            "rights_heading": "Vos droits",
+            "rights_text": "Vous pouvez consulter, corriger et télécharger vos données et supprimer votre compte depuis la page « Confidentialité » de votre espace. Vous pouvez aussi retirer votre consentement à tout moment.",
+            "security_heading": "Protection des données",
+            "security_text": "Les fichiers sensibles sont stockés dans un espace privé, les comptes sont protégés par des mots de passe chiffrés et par la vérification en deux étapes pour les administrateurs, et la plateforme ne charge ni polices ni outils de suivi de tiers.",
+            "contact_heading": "Contact",
+            "contact_text": "Pour toute question sur vos données personnelles, écrivez-nous à {email}.",
+            "contact_generic": "Pour toute question sur vos données personnelles, contactez l’équipe du programme."
+        },
+        "terms": {
+            "title": "Conditions d’utilisation",
+            "intro": "Ces conditions encadrent l’utilisation de la Plateforme de la Responsabilité Sociale Algérienne. En créant votre compte, vous les acceptez.",
+            "purpose_heading": "Objet de la plateforme",
+            "purpose_text": "La plateforme est un espace universitaire pour découvrir les initiatives de responsabilité sociale, y participer et valoriser l’impact des étudiants, des enseignants et des personnels.",
+            "account_heading": "Votre compte",
+            "account_text": "Un seul compte par personne, avec des informations exactes reflétant votre appartenance réelle à l’université. Vous êtes responsable de la confidentialité de votre mot de passe et de toute activité réalisée avec votre compte.",
+            "conduct_heading": "Règles de conduite",
+            "conduct_text": "Respectez les autres membres, ne publiez pas de contenu offensant, trompeur ou illégal, n’usurpez pas l’identité d’autrui et ne collectez pas les données des membres à d’autres fins.",
+            "content_heading": "Contenus et heures validées",
+            "content_text": "Vous restez responsable de ce que vous publiez. Les heures de bénévolat et les certificats sont validés par les encadrants et peuvent être annulés s’ils s’avèrent inexacts.",
+            "moderation_heading": "Modération et suspension",
+            "moderation_text": "L’équipe du programme peut retirer tout contenu non conforme ou suspendre un compte qui enfreint ces conditions, en informant son titulaire du motif.",
+            "changes_heading": "Modification des conditions",
+            "changes_text": "Ces conditions peuvent évoluer : nous vous informerons de tout changement important avant son entrée en vigueur.",
+            "contact_text": "Pour toute question sur ces conditions, écrivez-nous à {email}.",
+            "contact_generic": "Pour toute question sur ces conditions, contactez l’équipe du programme."
+        }
+    }
+}
