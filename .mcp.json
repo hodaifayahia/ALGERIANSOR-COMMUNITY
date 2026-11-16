@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/home/houdaifa/.local/share/asr-toolchain/bin/php",
+                "/home/houdaifa/app/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
