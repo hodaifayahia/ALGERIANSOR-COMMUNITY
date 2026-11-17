@@ -606,4 +606,23 @@ return [
         'announcements' => 'Announcements',
     ],
 
+    'help_guide' => [
+        'student' => 'Student',
+        'teacher' => 'Teacher',
+        'admin' => 'Administrator',
+        'institution_admin' => 'Institution administrator',
+        'partner' => 'Partner',
+        'getting_started' => 'Getting started',
+        'community' => 'Community',
+        'messages_announcements' => 'Messages and announcements',
+        'notifications' => 'Notifications',
+        'events_volunteering' => 'Events and volunteering',
+        'projects_incubator' => 'Projects and incubator',
+        'talents' => 'Talents',
+        'recognition' => 'Recognition and certificates',
+        'news_newsletter' => 'News and newsletter',
+        'mobile_app' => 'Android app',
+        'privacy' => 'Privacy',
+    ],
+
 ];

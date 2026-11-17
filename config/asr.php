@@ -69,6 +69,28 @@ return [
         'notifications_max_per_page' => 50,
     ],
 
+    // Android app, a Capacitor shell (Phase 10 contract §10, ADR-125): package id and the signing certificates'
+    // SHA-256 fingerprints published in /.well-known/assetlinks.json (App Links).
+    'mobile' => [
+        'app_id' => env('ASR_APP_ID') ?: 'dz.univghardaia.asr',
+        'sha256_fingerprints' => array_values(array_filter(array_map('trim', explode(',', (string) env('ASR_ANDROID_SHA256', ''))))),
+    ],
+
+    // Push notifications through FCM HTTP v1 (ADR-127): disabled while no service-account JSON is configured.
+    'push' => [
+        'fcm' => [
+            'credentials' => env('ASR_FCM_CREDENTIALS'),
+            'project_id' => env('ASR_FCM_PROJECT_ID'),
+            'timeout' => 10,
+        ],
+    ],
+
+    // Help centre (Phase 11 contract §6.5, ADR-131): versioned Markdown in resources/help.
+    'help' => [
+        'search_max_results' => 20,
+        'query_max_length' => 100,
+    ],
+
     'privacy' => [
         /*
          * Version of the privacy policy and terms a member consents to at sign-up (stored on users.consent_version).

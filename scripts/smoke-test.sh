@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke test of a built, seeded local install (Phases 1–7): starts `php artisan serve` and the Inertia SSR service in
+# Smoke test of a built, seeded local install (Phases 1–11): starts `php artisan serve` and the Inertia SSR service in
 # the background, checks the public site (server-rendered Arabic pages with their SEO head tags, the French and English
 # URLs and the language redirects, sitemap and robots, the "Become a partner" form) and the
 # sign-in of the demo accounts (administrators, members, partner, graduate) with curl (cookie jars + CSRF token), then
@@ -349,6 +349,23 @@ API_GUEST=$(curl -s -o /dev/null -D "$WORK/api-me.headers" -w '%{http_code}' -H 
 check "GET /api/v1/me without a token answers 401 with the security headers ($API_GUEST)" '[ "$API_GUEST" = "401" ] && grep -qi "^x-content-type-options: nosniff" "$WORK/api-me.headers"'
 API_LOGIN=$(curl -s -o /dev/null -w '%{http_code}' -H 'Accept: application/json' -H 'Content-Type: application/json' -d '{"email":"nobody@example.org","password":"wrong","device_name":"smoke"}' "$BASE/api/v1/tokens")
 check "POST /api/v1/tokens with wrong credentials answers 422 ($API_LOGIN)" '[ "$API_LOGIN" = "422" ]'
+
+echo "--- Android app and help centre (Phases 10-11)"
+for path in help fr/help en/help help/student fr/help/student en/help/partner; do
+    HELP_CODE=$(curl -s -o "$WORK/help.html" -w '%{http_code}' "$BASE/$path")
+    check "GET /$path returns 200 with SSR markup" '[ "$HELP_CODE" = "200" ] && ssr_rendered "$WORK/help.html"'
+done
+HELP_SEARCH=$(curl -s -o "$WORK/help-search.html" -w '%{http_code}' -G --data-urlencode 'q=اتفاقية' "$BASE/help")
+check "GET /help?q=اتفاقية returns 200 and finds the partner guide" '[ "$HELP_SEARCH" = "200" ] && grep -q "/help/partner" "$WORK/help-search.html"'
+PRINT_CODE=$(curl -s -o "$WORK/help-print.html" -D "$WORK/help-print.headers" -w '%{http_code}' "$BASE/help/student/print")
+check "GET /help/student/print returns 200, A4, noindex, with the QR code" '[ "$PRINT_CODE" = "200" ] && grep -q "size: A4" "$WORK/help-print.html" && grep -q "<svg" "$WORK/help-print.html" && grep -qi "^x-robots-tag: noindex" "$WORK/help-print.headers"'
+check "GET /help/community/print (topic guide) answers 404" '[ "$(curl -s -o /dev/null -w "%{http_code}" "$BASE/help/community/print")" = "404" ]'
+LINKS_CODE=$(curl -s -o "$WORK/assetlinks.json" -D "$WORK/assetlinks.headers" -w '%{http_code}' -H 'Accept-Language: fr' "$BASE/.well-known/assetlinks.json")
+check "GET /.well-known/assetlinks.json answers 200 JSON under any language" '[ "$LINKS_CODE" = "200" ] && grep -qi "^content-type: application/json" "$WORK/assetlinks.headers" && grep -q "^\[" "$WORK/assetlinks.json"'
+NATIVE_GUEST=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Accept: application/json' "$BASE/native/devices")
+check "POST /native/devices as a guest is refused ($NATIVE_GUEST)" 'case "$NATIVE_GUEST" in 401|419) true ;; *) false ;; esac'
+PARTNER_PANEL=$(curl -s -o "$WORK/partner-panel.html" -w '%{http_code}' -c "$PARTNER_JAR" -b "$PARTNER_JAR" "$BASE/partner")
+check "GET /partner links the partner guide in the user menu and loads the app bridge" '[ "$PARTNER_PANEL" = "200" ] && grep -q "href=\"$BASE/help/partner\"" "$WORK/partner-panel.html" && grep -q "/js/asr-native.js" "$WORK/partner-panel.html"'
 
 echo "--- pending teacher"
 PENDING_JAR="$WORK/pending.jar"

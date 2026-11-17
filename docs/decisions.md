@@ -1884,3 +1884,116 @@ Deviations from the Phase 9 contract reported by Core and the four tracks and ac
 - `OutreachWorld` checks in and approves its "older" rows quietly (`saveQuietly`), keeping the Phase 8 fixture's
   empty ledger under ADR-124.
 - Cross-track journeys in `tests/Feature/Integration/Quality`; quality checks in `scripts/smoke-test.sh`.
+
+## ADR-125 — Android app as a Capacitor shell (P10)
+
+- **Status:** accepted · Phase 10
+- **Decision:** the Android app is a Capacitor 8 project in `mobile/` whose `server.url` is the platform
+  (`ASR_SERVER_URL`, default `https://asr.univ-ghardaia.dz` [TO CONFIRM]; app id `dz.univghardaia.asr` [TO CONFIRM]).
+  Every module works at once from one code base; native work is limited to push, App Links, file chooser and
+  downloads, back button, external links, offline screen, splash and status bar. No native screens, no iOS.
+
+## ADR-126 — Device registration on the web session (P10)
+
+- **Status:** accepted · Phase 10
+- **Decision:** the WebView registers its FCM token with `POST /native/devices` on the web session (auth, CSRF,
+  `EnsureApiAccountIsActive`, `throttle:10,1`, Android only); no bearer token ever reaches WebView storage. The device
+  uuid is kept in the session (`asr.native_device`); the `Logout` event deletes that device, and
+  `ApiTokenIssuer::revokeAll()` (password reset or change, purge) now deletes every device of the member.
+
+## ADR-127 — FCM HTTP v1 without a new package (P10)
+
+- **Status:** accepted · Phase 10
+- **Decision:** `FcmClient` signs an RS256 JWT with `openssl_sign` from the service-account JSON (`ASR_FCM_CREDENTIALS`)
+  and calls Google with the Laravel HTTP client; the access token is cached `expires_in - 300` s, a 401 refreshes it
+  once. The channel is left out of `via()` when FCM is not configured or the member has no device. HTTP 404,
+  `UNREGISTERED` and `SENDER_ID_MISMATCH` delete the device; other failures are logged without the token and never
+  thrown.
+
+## ADR-128 — Push mirrors the in-app notification (P10)
+
+- **Status:** accepted · Phase 10
+- **Decision:** every categorised notification (`SendsByPreference`) is pushed with the Filament title and body as
+  plain text (body ≤ 180 characters) and the first action URL only when it is on this site's host. No push
+  preference table: Android settings control push. Non-categorised mails are never pushed.
+
+## ADR-129 — APK distribution through App releases (P10)
+
+- **Status:** accepted · Phase 10
+- **Decision:** the signed APK is published through the Phase 3 **App releases** admin resource and `/app/download`;
+  no copy under `storage/app/public` and no new download route. The AAB goes to Google Play.
+
+## ADR-130 — Builds without Firebase (P10)
+
+- **Status:** accepted · Phase 10
+- **Decision:** without `google-services.json` the Gradle build succeeds (the template applies the Google services
+  plugin only when the file exists) and the shell appends `ASRApp/<version> (push=0)` to the user agent, so the bridge
+  never calls `PushNotifications.register()`. The current builds are `push=0` until a Firebase project exists.
+
+## ADR-131 — Help centre as versioned Markdown, print-CSS quick starts (P11)
+
+- **Status:** accepted · Phase 11
+- **Decision:** guides are Markdown files in `resources/help/{ar,fr,en}/` (no database, no front matter; titles,
+  summaries and keywords in `lang/*/help.php`), rendered by league/commonmark (GFM, `html_input: strip`, unsafe links
+  dropped) and post-processed with PHP 8.4 `Dom\HTMLDocument` (heading ids, table of contents, localized internal
+  links, external links `noopener`), cached per file modification time. Search is server-side over title, summary,
+  keywords and body with Arabic normalization. Quick-start "PDF" sheets are A4 print-CSS pages (`/help/{role}/print`,
+  noindex, QR to the guide); no PDF library.
+
+## Phases 10-11 tracks and integration notes
+
+**p10-server**
+
+- Only `android` is accepted on `POST /native/devices`; inactive accounts are tested with the factory's `suspended`
+  and `unverified` states.
+- The bridge stores `asr.push.asked` (localStorage, ask for notification permission once) and `asr.native.launch`
+  (sessionStorage, handled launch URL) — two keys the contract does not name.
+- FcmClient also logs (never throws) a refused OAuth grant or a connection error, and treats an incomplete
+  service-account JSON as disabled.
+- Known: the bridge's runtime behaviour (plugins on `window.Capacitor.Plugins` from the remote origin, the `ASRApp`
+  user-agent marker) is checked statically only; a device test is pending.
+
+**p10-shell**
+
+- build-tools 35.0.0 (Android Gradle Plugin 8.13 default, used by the Capacitor 8 template) instead of 36.x.
+- Command-line tools extracted with `python3 -I -m zipfile` when `unzip` is missing (no sudo).
+- `android:allowBackup=false` (template default `true`): no backup of cookies or WebView data (Law 18-07).
+- Template example tests and unused vector launcher drawables removed; theme colours use the brand palette.
+- `-PasrAppId` overrides the application id at Gradle level (`build.sh` passes `ASR_APP_ID`); `ASR_DEV=1` enables
+  WebView debugging for debug builds only.
+- The root `.gitignore` is unchanged: `mobile/.gitignore` and `mobile/android/.gitignore` cover node_modules, build
+  outputs, `google-services.json`, `*.jks`, `*.keystore`, `*.p12`, `keystore.properties`.
+- The offline URL is substituted in the synced (Git-ignored) assets copy.
+- The upload keystore exists only on the build machine (`~/.local/share/asr-toolchain/android/keys/`): the owner must
+  back it up offline before any Play upload. On Android 8-9 downloads go to the app's own Downloads folder (no storage
+  permission).
+- Known: not run on an emulator or device (no emulator in WSL); the `docs/mobile.md` device checklist is open.
+
+**p11-engine**
+
+- `Dom\HTMLDocument` (HTML5 parser, UTF-8 native) instead of `DOMDocument` for the post-processing pass.
+- `HelpCentre` exposes `toc()`, `related()`, `card()`, `normalize()` and `usePath()` (tests) beyond §6.5.
+- Help pages use a dedicated `HelpSeo` (like `NewsSeo`) instead of `SeoBuilder::forUtility()`, which is always
+  noindex and takes no route parameters; they are indexable unless the site is in non-indexable mode.
+- Sitemap help entries have no lastmod, changefreq monthly, priority 0.5 (index) / 0.4 (guides); print pages are
+  excluded. The sanitising fixture lives in `storage/framework/testing/help-<pid>`.
+- Known: a search reads the 16 cached renderings (fine on Redis; a database cache store would add a query per guide).
+
+**p11-content**
+
+- fr/en guides link locale-prefixed public paths; ar uses unprefixed paths; panel paths stay unprefixed. `/privacy`
+  and `/cookies` are allowed link targets.
+- The institution administrator is «مدير المؤسسة الجامعية», the existing role label, not the contract's suggestion.
+- Forbidden-word lists are in `HelpContentTest`; fr «cours» and fr/en «mentor» are allowed because the UI uses them.
+- Lengths are not asserted: the partner (614) and institution admin (686) English guides are slightly under the
+  700-word target; Arabic counts run lower by nature.
+- Known: the admin guide does not name the institution-view switcher, and the partner guide does not name the "Become
+  a partner" button — to check against the UI.
+
+**Integrator**
+
+- `SitemapRobotsTest` counts include the help index and the 16 guides in three locales.
+- `docs/CONTENT_TO_FILL.md` stays generated: `asr:content-to-fill` gains a static "Android app and help centre"
+  section (app id, host, keystore DN, SHA-256, Firebase, support contact) instead of a hand edit, so `--check` holds.
+- Cross-track journeys in `tests/Feature/Integration/{Mobile,Help}`; help, print, App Links and native-device checks
+  in `scripts/smoke-test.sh`.

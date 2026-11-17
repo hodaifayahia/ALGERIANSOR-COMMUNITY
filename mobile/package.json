@@ -1,0 +1,28 @@
+{
+    "name": "asr-mobile",
+    "version": "1.0.0",
+    "private": true,
+    "description": "ASR Android app: a Capacitor shell around the ASR platform (ADR-125).",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "cap:sync": "cap sync android",
+        "assets": "capacitor-assets generate --android --iconBackgroundColor '#0E7C86' --iconBackgroundColorDark '#0E7C86' --splashBackgroundColor '#0E7C86' --splashBackgroundColorDark '#013F44'",
+        "build:debug": "bash scripts/build.sh debug",
+        "build:release": "bash scripts/build.sh release"
+    },
+    "dependencies": {
+        "@capacitor/android": "^8.6.2",
+        "@capacitor/app": "^8.1.2",
+        "@capacitor/core": "^8.6.2",
+        "@capacitor/push-notifications": "^8.1.3",
+        "@capacitor/splash-screen": "^8.0.2",
+        "@capacitor/status-bar": "^8.0.4"
+    },
+    "devDependencies": {
+        "@capacitor/assets": "^4.0.0",
+        "@capacitor/cli": "^8.6.2",
+        "typescript": "^5.9.3"
+    }
+}

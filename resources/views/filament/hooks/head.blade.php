@@ -9,3 +9,9 @@
 <link rel="apple-touch-icon" href="{{ asset(\App\Support\Brand\BrandAssets::APPLE_TOUCH_ICON) }}" />
 <meta name="theme-color" content="{{ $lightThemeColor }}" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="{{ $darkThemeColor }}" media="(prefers-color-scheme: dark)" />
+{{-- Android app bridge (Phase 10 contract §6.2): inert in a browser; the metas exist only for signed-in members. --}}
+@auth
+    <meta name="asr-native-devices" content="{{ route('native.devices.store') }}" />
+    <meta name="asr-native-user" content="{{ auth()->user()->uuid }}" />
+@endauth
+<script src="{{ asset('js/asr-native.js') }}" defer></script>

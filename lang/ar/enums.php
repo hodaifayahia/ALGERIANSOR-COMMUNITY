@@ -606,4 +606,23 @@ return [
         'announcements' => 'الإعلانات',
     ],
 
+    'help_guide' => [
+        'student' => 'الطالب',
+        'teacher' => 'الأستاذ',
+        'admin' => 'مدير المنصة',
+        'institution_admin' => 'مدير المؤسسة الجامعية',
+        'partner' => 'الشريك',
+        'getting_started' => 'البدء',
+        'community' => 'المجتمع',
+        'messages_announcements' => 'الرسائل والإعلانات',
+        'notifications' => 'الإشعارات',
+        'events_volunteering' => 'الفعاليات والتطوع',
+        'projects_incubator' => 'المشاريع والحاضنة',
+        'talents' => 'المواهب',
+        'recognition' => 'التقدير والشهادات',
+        'news_newsletter' => 'الأخبار والنشرة',
+        'mobile_app' => 'تطبيق أندرويد',
+        'privacy' => 'الخصوصية',
+    ],
+
 ];

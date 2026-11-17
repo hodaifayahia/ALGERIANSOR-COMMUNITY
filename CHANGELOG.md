@@ -8,6 +8,33 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+Phases 10 and 11 — Android app as a Capacitor shell and the help centre, essentials only. Become `0.10.0` and
+`0.11.0` once accepted. Decisions ADR-125 to ADR-131 (`docs/architecture/phase-10-11-contract.md`).
+
+### Added (Phases 10-11)
+
+- Android app (`mobile/`, Capacitor 8): a shell over the responsive platform (every module, login and 2FA as on the
+  web) with native push, App Links for the production host, camera/gallery uploads, downloads, the back button,
+  external links in the system browser, a bundled offline screen with retry (ar/fr/en), splash and launcher icon in
+  the brand colours; debug APK, signed release APK and AAB; build and key custody in `docs/mobile.md` (ADR-125,
+  ADR-129, ADR-130).
+- Web-session device registration for the app (`POST /native/devices`, `DELETE /native/devices/current`): no API token
+  in the WebView; signing out removes the phone, a password reset or change removes every device (ADR-126).
+- Push notifications through FCM HTTP v1 mirroring every categorised in-app notification, with a link only to this
+  site; disabled until a Firebase service account is configured; dead tokens are deleted (ADR-127, ADR-128).
+- `/.well-known/assetlinks.json` from `ASR_APP_ID` and `ASR_ANDROID_SHA256`; the bridge script `/js/asr-native.js` on
+  the public site and every panel (inert in a browser).
+- Help centre `/help` in Arabic, French and English: a guide per role (student, teacher, platform administrator,
+  institution administrator, partner) and 11 topic guides with FAQs, Arabic-aware search, A4 quick-start sheets per
+  role with a QR code (browser "Save as PDF"), a "Help" item in every panel user menu, a footer link and sitemap
+  entries (ADR-131).
+
+### Changed (Phases 10-11)
+
+- `ApiTokenIssuer::revokeAll()` deletes all the member's devices, including those registered on a web session.
+- `docs/CONTENT_TO_FILL.md` lists the app id, production host, keystore DN, signing fingerprints, Firebase project and
+  support contact to confirm.
+
 Phase 9 — quality pass: search, admin insights and exports, mobile-friendliness, security and performance hardening,
 minimal API, essentials only. Becomes `0.9.0` once the phase is accepted. Decisions ADR-117 to ADR-124
 (`docs/architecture/phase-9-contract.md`).

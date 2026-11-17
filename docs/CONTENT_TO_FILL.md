@@ -130,3 +130,17 @@ photos and screenshots in Website → Site images (raster images only; the peopl
 | `install.open` | install | 1080×2340 | `/images/site/install-open.svg` |
 | `install.sign_in` | install | 1080×2340 | `/images/site/install-sign_in.svg` |
 | `og.default` | og | 1200×630 | `/images/site/og-default.png` |
+
+## Android app and help centre (6)
+
+Build and server settings of the Capacitor app (`docs/mobile.md`). Set in `.env` on the server or in the
+environment of `mobile/scripts/build.sh`.
+
+| Item | Current value | Status | Where set |
+|---|---|---|---|
+| Application id | `dz.univghardaia.asr` | confirm (cannot change after the first Play upload) | `ASR_APP_ID` (server and build) |
+| Production host | `https://asr.univ-ghardaia.dz` | confirm | `ASR_SERVER_URL` (build), `APP_URL` (server) |
+| Upload keystore DN | `CN=ASR, O=Universite de Ghardaia, C=DZ` | confirm | `mobile/scripts/create-upload-key.sh` (key kept outside the repo; back it up offline) |
+| Signing certificate SHA-256 | upload key `7A:DC:D8:0C:EF:AB:B8:EF:3B:64:30:44:4C:07:46:A5:86:19:9B:C1:09:87:49:6F:71:7A:09:90:33:7A:9C:28`; add the Play app signing key after the first upload | to_fill | `ASR_ANDROID_SHA256` (comma-separated, served in `/.well-known/assetlinks.json`) |
+| Firebase project (push) | none | to_fill | `google-services.json` in `mobile/android/app/` (build), `ASR_FCM_CREDENTIALS` and `ASR_FCM_PROJECT_ID` (server) |
+| Support contact named in the help guides and the Play listing | the public contact page (`/contact`) | to_fill (Play listing e-mail) | Website → Contact; Play Console |

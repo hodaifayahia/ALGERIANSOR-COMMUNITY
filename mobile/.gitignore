@@ -1,0 +1,8 @@
+node_modules/
+dist/
+android/app/google-services.json
+*.jks
+*.keystore
+*.p12
+keystore.properties
+asr-upload.properties

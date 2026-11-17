@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\PublicSite;
 
+use App\Enums\HelpGuide;
 use App\Enums\LegalPageKey;
 use App\Enums\Locale;
 use App\Enums\PublicPageKey;
@@ -98,6 +99,19 @@ class SitemapController extends Controller
                     'priority' => '0.5',
                 ];
             }
+        }
+
+        // Help centre (Phase 11, ADR-131): the index and every guide; content is versioned files, no lastmod.
+        $entries[] = ['route' => 'help.index', 'lastmod' => null, 'changefreq' => 'monthly', 'priority' => '0.5'];
+
+        foreach (HelpGuide::cases() as $guide) {
+            $entries[] = [
+                'route' => 'help.show',
+                'params' => ['guide' => $guide->slug()],
+                'lastmod' => null,
+                'changefreq' => 'monthly',
+                'priority' => '0.4',
+            ];
         }
 
         $lines = [

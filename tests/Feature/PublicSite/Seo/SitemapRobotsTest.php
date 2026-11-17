@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\HelpGuide;
 use App\Enums\PublicPageKey;
 use App\Models\PublicPage;
 use App\Settings\PublicSiteSettings;
@@ -75,8 +76,8 @@ it('lists every public and legal page in the three locales with hreflang alterna
 
     $locations = sitemapLocations();
 
-    // + 3 legal pages, + 1 news index (Phase 8).
-    expect($locations)->toHaveCount((count(PublicPageKey::cases()) + 3 + 1) * 3)
+    // + 3 legal pages, + 1 news index (Phase 8), + the help index and one page per guide (Phase 11).
+    expect($locations)->toHaveCount((count(PublicPageKey::cases()) + 3 + 1 + 1 + count(HelpGuide::cases())) * 3)
         ->and($locations)->toContain(url('/'), url('/fr'), url('/en/about'), url('/fr/privacy'), url('/en/cookies'))
         ->and($locations)->not->toContain(url('/media-kit/fact-sheet'))
         ->and($locations)->toBe(array_values(array_unique($locations)));
@@ -100,7 +101,7 @@ it('leaves pages switched to noindex out of the sitemap', function (): void {
     $locations = sitemapLocations();
 
     expect($locations)->not->toContain(url('/media-kit'), url('/fr/media-kit'))
-        ->and($locations)->toHaveCount((count(PublicPageKey::cases()) - 1 + 3 + 1) * 3);
+        ->and($locations)->toHaveCount((count(PublicPageKey::cases()) - 1 + 3 + 1 + 1 + count(HelpGuide::cases())) * 3);
 });
 
 it('disallows everything outside indexable mode', function (): void {

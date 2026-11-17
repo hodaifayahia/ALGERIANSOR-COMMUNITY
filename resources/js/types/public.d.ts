@@ -145,6 +145,7 @@ export type SiteUrlKey =
     | 'terms'
     | 'cookies'
     | 'fact_sheet'
+    | 'help'
     | 'register'
     | 'login';
 

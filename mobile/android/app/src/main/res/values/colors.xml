@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ASR brand: primary-600 and its darkest shade. -->
+    <color name="colorPrimary">#0E7C86</color>
+    <color name="colorPrimaryDark">#013F44</color>
+    <color name="colorAccent">#0E7C86</color>
+    <color name="asr_splash_background">#0E7C86</color>
+</resources>

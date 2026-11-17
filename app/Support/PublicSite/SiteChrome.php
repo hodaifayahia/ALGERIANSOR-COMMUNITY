@@ -42,6 +42,7 @@ class SiteChrome
         'terms' => 'terms',
         'cookies' => 'cookies',
         'fact_sheet' => 'media-kit.fact-sheet',
+        'help' => 'help.index',
     ];
 
     /**

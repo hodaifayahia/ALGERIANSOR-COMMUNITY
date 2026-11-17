@@ -65,6 +65,31 @@ Content-Type: application/json
 }
 ```
 
+## Web session devices and push (Phase 10)
+
+The Android app is a Capacitor shell that loads the website, so its WebView is signed in with the normal **web
+session**; it never holds a bearer token (ADR-126). The bridge script `public/js/asr-native.js` registers the FCM token
+on that session. These routes are web routes (session cookie + `X-XSRF-TOKEN` header from the `XSRF-TOKEN` cookie),
+not part of `/api/v1`:
+
+| Method | Path | Answer |
+|---|---|---|
+| POST | `/native/devices` | `{token, platform: "android", name?}` → `201` new / `200` existing token re-bound, `{"data": Device}` |
+| DELETE | `/native/devices/current` | `204` always (removes the device registered on this session, if it is yours) |
+| GET | `/.well-known/assetlinks.json` | Android App Links statement (public, cached 1 h; `[]` until a fingerprint is configured) |
+
+Same rules as the API: `auth`, inactive or unverified account → `403` JSON, `throttle:10,1`, only `android` accepted,
+the token is never returned. The device uuid is kept in the session (`asr.native_device`): logging out (site or panel)
+deletes that device; a password reset or change deletes **all** the member's devices, API and session ones alike.
+
+Push (ADR-127/128): every categorised in-app notification is also sent to the member's devices through FCM HTTP v1
+when `ASR_FCM_CREDENTIALS` points to a readable service-account JSON (`ASR_FCM_PROJECT_ID` optional). The push carries
+the notification's title and body (plain text, body ≤ 180 characters) in the member's language, and
+`data.url` (a same-host link, or `""`) and `data.category`; Android channel `asr_default`. Dead tokens (`404`,
+`UNREGISTERED`, `SENDER_ID_MISMATCH`) delete the device; other failures are logged without the token and never block
+the in-app or e-mail delivery. App Links use `ASR_APP_ID` and `ASR_ANDROID_SHA256` (comma-separated SHA-256 signing
+certificate fingerprints).
+
 ## Not in v1
 
-Push sending (devices are only stored), content endpoints (feed, events, messages), token listing and refresh.
+Content endpoints (feed, events, messages), token listing and refresh, iOS push.

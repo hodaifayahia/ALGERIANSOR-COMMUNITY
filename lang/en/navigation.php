@@ -34,6 +34,7 @@ return [
         'community_spaces' => 'Spaces and clubs',
         'messages' => 'Messages',
         'notifications' => 'Notifications',
+        'help' => 'Help',
         'notification_settings' => 'Notification settings',
         'announcements' => 'Announcements',
         'my_announcements' => 'My announcements',

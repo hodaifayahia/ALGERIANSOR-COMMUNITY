@@ -88,12 +88,13 @@ final class ApiTokenIssuer
     }
 
     /**
-     * Revokes every token of the member (password reset or change, account purge) and the devices they registered.
+     * Revokes every token of the member (password reset or change, account purge) and every device, including those
+     * the Android app registered on a web session (Phase 10 ADR-126).
      */
     public function revokeAll(User $user): void
     {
         DB::transaction(function () use ($user): void {
-            $user->devices()->whereNotNull('personal_access_token_id')->delete();
+            $user->devices()->delete();
             $user->tokens()->delete();
         });
     }

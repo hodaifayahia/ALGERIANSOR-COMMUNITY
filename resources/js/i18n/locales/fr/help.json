@@ -1,0 +1,28 @@
+{
+    "title": "Centre d’aide",
+    "intro": "Des guides simples pour utiliser la plateforme selon votre rôle, et les réponses aux questions fréquentes.",
+    "search": {
+        "label": "Rechercher dans l’aide",
+        "placeholder": "Ex. : certificats, inscription à un événement…",
+        "empty": "Aucun guide ne correspond à votre recherche.",
+        "results": "Résultats de la recherche"
+    },
+    "roles_heading": "Guides par rôle",
+    "topics_heading": "Thèmes d’aide",
+    "for_roles": "Pour",
+    "updated_at": "Dernière mise à jour",
+    "print": "Guide de démarrage rapide à imprimer",
+    "toc": "Sommaire",
+    "related": "Guides associés",
+    "back": "Retour au centre d’aide",
+    "contact_cta": "Vous n’avez pas trouvé ? Écrivez-nous",
+    "everyone": "Tout le monde",
+    "roles": {
+        "admin": "Administrateur",
+        "institution_admin": "Administrateur d’établissement",
+        "teacher": "Enseignants",
+        "student": "Étudiants",
+        "partner": "Partenaires",
+        "media_cell": "Cellule médias"
+    }
+}

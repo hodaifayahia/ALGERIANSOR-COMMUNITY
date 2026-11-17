@@ -7,10 +7,14 @@ use App\Http\Controllers\Certificates\CertificatePrintController;
 use App\Http\Controllers\Community\CommunityFileController;
 use App\Http\Controllers\Events\AttendanceExportController;
 use App\Http\Controllers\Events\TicketCheckInController;
+use App\Http\Controllers\Help\HelpController;
+use App\Http\Controllers\Help\HelpPrintController;
 use App\Http\Controllers\HomeRedirectController;
 use App\Http\Controllers\Incubator\IncubatorFileController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Messaging\MessageFileController;
+use App\Http\Controllers\Mobile\AssetLinksController;
+use App\Http\Controllers\Mobile\NativeDeviceController;
 use App\Http\Controllers\PartnerApplicationController;
 use App\Http\Controllers\Partners\AgreementFileController;
 use App\Http\Controllers\PendingAccountController;
@@ -36,6 +40,7 @@ use App\Http\Controllers\SwitchInstitutionController;
 use App\Http\Controllers\Talents\TalentFileController;
 use App\Http\Controllers\WithdrawPartnerApplicationController;
 use App\Http\Middleware\AddRobotsTag;
+use App\Http\Middleware\EnsureApiAccountIsActive;
 use App\Support\PublicSite\LocalizedRoutes;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -125,6 +130,21 @@ Route::middleware('institution.public')->group(function () use ($publicPages): v
             ->middleware('throttle:certificate-verify')
             ->name('certificates.verify');
 
+        // Help centre (Phase 11 contract §8.1, ADR-131): public guides; the printable quick-start sheet is noindex.
+        Route::get('/help', [HelpController::class, 'index'])
+            ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
+            ->name('help.index');
+
+        Route::get('/help/{guide}', [HelpController::class, 'show'])
+            ->where('guide', '[a-z-]+')
+            ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
+            ->name('help.show');
+
+        Route::get('/help/{guide}/print', HelpPrintController::class)
+            ->where('guide', '[a-z-]+')
+            ->middleware('throttle:30,1')
+            ->name('help.print');
+
         foreach (['privacy', 'terms', 'cookies'] as $legal) {
             Route::get('/'.$legal, [LegalPageController::class, $legal])
                 ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
@@ -206,6 +226,17 @@ Route::middleware('institution.public')->group(function () use ($publicPages): v
     });
 });
 
+// Android App Links statement (Phase 10 contract §6.3): public JSON, not localized, cacheable, no session cookie.
+Route::get('/.well-known/assetlinks.json', AssetLinksController::class)
+    ->middleware('cache.headers:public;max_age=3600')
+    ->withoutMiddleware([
+        AddQueuedCookiesToResponse::class,
+        StartSession::class,
+        ShareErrorsFromSession::class,
+        PreventRequestForgery::class,
+    ])
+    ->name('app-links');
+
 Route::get('/locale/{locale}', LocaleController::class)
     ->whereIn('locale', Locale::values())
     ->name('locale.switch');
@@ -279,4 +310,10 @@ Route::middleware('auth')->group(function (): void {
         ->middleware('throttle:30,1')
         ->whereUuid('certificate')
         ->name('certificates.print');
+
+    // Android app (Phase 10 contract §6.1, ADR-126): FCM token of the WebView registered on the web session (CSRF).
+    Route::middleware([EnsureApiAccountIsActive::class, 'throttle:10,1'])->group(function (): void {
+        Route::post('/native/devices', [NativeDeviceController::class, 'store'])->name('native.devices.store');
+        Route::delete('/native/devices/current', [NativeDeviceController::class, 'destroy'])->name('native.devices.destroy');
+    });
 });

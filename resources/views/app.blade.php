@@ -18,6 +18,12 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="color-scheme" content="light dark">
         <meta name="theme-color" content="{{ $brandPrimary }}">
+        {{-- Android app bridge (Phase 10 contract §6.2): inert in a browser; the metas exist only for signed-in members. --}}
+        @auth
+            <meta name="asr-native-devices" content="{{ route('native.devices.store') }}">
+            <meta name="asr-native-user" content="{{ auth()->user()->uuid }}">
+        @endauth
+        <script src="{{ asset('js/asr-native.js') }}" defer></script>
 
         <script>
             (function () {

@@ -14,6 +14,7 @@ use App\Http\Middleware\EnsureUserCanAccessPanel;
 use App\Http\Middleware\ResolveCurrentInstitution;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
+use App\Support\Help\HelpLinks;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -88,6 +89,11 @@ trait ConfiguresAsrPanel
                     ->icon(Heroicon::OutlinedAdjustmentsHorizontal)
                     ->url(fn (): string => NotificationSettings::getUrl())
                     ->sort(4),
+                Action::make('help')
+                    ->label(fn (): string => __('navigation.pages.help'))
+                    ->icon(Heroicon::OutlinedQuestionMarkCircle)
+                    ->url(fn (): string => HelpLinks::forUser(auth()->user()))
+                    ->sort(5),
             ])
             ->databaseNotifications()
             ->databaseNotificationsPollingInterval('30s')

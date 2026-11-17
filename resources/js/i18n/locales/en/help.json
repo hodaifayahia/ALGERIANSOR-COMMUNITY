@@ -1,0 +1,28 @@
+{
+    "title": "Help centre",
+    "intro": "Simple guides to using the platform for your role, and answers to frequently asked questions.",
+    "search": {
+        "label": "Search the help",
+        "placeholder": "E.g. certificates, registering for an event…",
+        "empty": "No guide matches your search.",
+        "results": "Search results"
+    },
+    "roles_heading": "Guides by role",
+    "topics_heading": "Help topics",
+    "for_roles": "For",
+    "updated_at": "Last updated",
+    "print": "Printable quick-start guide",
+    "toc": "Contents",
+    "related": "Related guides",
+    "back": "Back to the help centre",
+    "contact_cta": "Didn’t find it? Write to us",
+    "everyone": "Everyone",
+    "roles": {
+        "admin": "Administrator",
+        "institution_admin": "Institution administrator",
+        "teacher": "Teachers",
+        "student": "Students",
+        "partner": "Partners",
+        "media_cell": "Media cell"
+    }
+}

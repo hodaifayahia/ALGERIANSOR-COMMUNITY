@@ -135,6 +135,7 @@ const footerLinks = computed(() => [
     { key: 'impact', url: site.value.urls.impact },
     { key: 'media_kit', url: site.value.urls.media_kit },
     { key: 'contact', url: site.value.urls.contact },
+    { key: 'help', url: site.value.urls.help },
 ]);
 
 const university = computed(() => site.value.company.university);

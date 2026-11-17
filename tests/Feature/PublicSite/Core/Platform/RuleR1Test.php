@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\Cache;
  */
 
 beforeEach(function (): void {
+    // Builds stamp `generated_at`: two cold builds straddling a second boundary must still compare equal.
+    $this->freezeSecond();
     $this->seed(PublicSiteSeeder::class);
 });
 

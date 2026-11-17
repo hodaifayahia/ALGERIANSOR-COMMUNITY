@@ -34,6 +34,7 @@ return [
         'onboarding' => 'Configurer votre compte',
         'messages' => 'Messages',
         'notifications' => 'Notifications',
+        'help' => 'Aide',
         'notification_settings' => 'Paramètres des notifications',
         'announcements' => 'Annonces',
         'my_announcements' => 'Mes annonces',

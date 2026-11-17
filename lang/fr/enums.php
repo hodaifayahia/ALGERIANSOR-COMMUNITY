@@ -606,4 +606,23 @@ return [
         'announcements' => 'Annonces',
     ],
 
+    'help_guide' => [
+        'student' => 'Étudiant',
+        'teacher' => 'Enseignant',
+        'admin' => 'Administrateur',
+        'institution_admin' => 'Administrateur d’établissement',
+        'partner' => 'Partenaire',
+        'getting_started' => 'Premiers pas',
+        'community' => 'Communauté',
+        'messages_announcements' => 'Messages et annonces',
+        'notifications' => 'Notifications',
+        'events_volunteering' => 'Événements et bénévolat',
+        'projects_incubator' => 'Projets et incubateur',
+        'talents' => 'Talents',
+        'recognition' => 'Reconnaissance et certificats',
+        'news_newsletter' => 'Actualités et newsletter',
+        'mobile_app' => 'Application Android',
+        'privacy' => 'Confidentialité',
+    ],
+
 ];

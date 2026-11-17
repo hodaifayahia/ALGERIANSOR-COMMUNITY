@@ -1,0 +1,78 @@
+apply plugin: 'com.android.application'
+
+// ASR build inputs (see docs/mobile.md): version from mobile/package.json, versionCode from ASR_VERSION_CODE,
+// App Links host from -PasrHost, application id from -PasrAppId, upload key from ASR_KEYSTORE_PROPERTIES.
+def asrPackage = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json'))
+def asrVersionCode = (System.getenv('ASR_VERSION_CODE') ?: '1') as Integer
+def asrHost = project.findProperty('asrHost') ?: 'asr.univ-ghardaia.dz'
+def asrAppId = project.findProperty('asrAppId') ?: 'dz.univghardaia.asr'
+def asrKeystoreProperties = file(System.getenv('ASR_KEYSTORE_PROPERTIES') ?: "${System.getProperty('user.home')}/.local/share/asr-toolchain/android/keys/asr-upload.properties")
+
+android {
+    namespace = "dz.univghardaia.asr"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId asrAppId
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode asrVersionCode
+        versionName asrPackage.version
+        manifestPlaceholders = [asrHost: asrHost]
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    if (asrKeystoreProperties.exists()) {
+        def keystore = new Properties()
+        asrKeystoreProperties.withInputStream { keystore.load(it) }
+        signingConfigs {
+            release {
+                storeFile file(keystore.getProperty('storeFile'))
+                storePassword keystore.getProperty('storePassword')
+                keyAlias keystore.getProperty('keyAlias')
+                keyPassword keystore.getProperty('keyPassword')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (asrKeystoreProperties.exists()) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>تعذّر الاتصال بالمنصة</title>
+    <style>
+        :root { --brand: #0E7C86; --brand-dark: #013F44; --bg: #F5FAFA; --text: #12313A; --muted: #4B6770; }
+        @media (prefers-color-scheme: dark) { :root { --bg: #071E22; --text: #E6F2F3; --muted: #A7C2C6; } }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; height: 100%; }
+        body {
+            display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+            background: var(--bg); color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Sans", sans-serif;
+            text-align: center;
+        }
+        main { max-width: 360px; width: 100%; }
+        .icon {
+            width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 50%;
+            background: var(--brand); display: flex; align-items: center; justify-content: center;
+        }
+        h1 { font-size: 1.35rem; margin: 0 0 12px; }
+        p { margin: 0 0 28px; color: var(--muted); line-height: 1.6; }
+        button {
+            appearance: none; border: 0; border-radius: 12px; padding: 14px 28px; min-width: 180px;
+            background: var(--brand); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+        }
+        button:active { background: var(--brand-dark); }
+    </style>
+</head>
+<body>
+<main>
+    <div class="icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.9a10 10 0 0 1 14 0"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M12 20h.01"/>
+        </svg>
+    </div>
+    <h1 id="title">تعذّر الاتصال بالمنصة</h1>
+    <p id="text">تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.</p>
+    <button type="button" id="retry">إعادة المحاولة</button>
+</main>
+<script>
+    (function () {
+        var strings = {
+            ar: { dir: 'rtl', title: 'تعذّر الاتصال بالمنصة', text: 'تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.', retry: 'إعادة المحاولة' },
+            fr: { dir: 'ltr', title: 'Connexion impossible', text: 'Vérifiez votre connexion Internet puis réessayez.', retry: 'Réessayer' },
+            en: { dir: 'ltr', title: "Can't reach the platform", text: 'Check your internet connection and try again.', retry: 'Try again' }
+        };
+        var lang = String(navigator.language || 'ar').slice(0, 2).toLowerCase();
+        if (!strings[lang]) { lang = 'ar'; }
+        var s = strings[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = s.dir;
+        document.title = s.title;
+        document.getElementById('title').textContent = s.title;
+        document.getElementById('text').textContent = s.text;
+        var button = document.getElementById('retry');
+        button.textContent = s.retry;
+        button.addEventListener('click', function () {
+            location.href = '__ASR_SERVER_URL__';
+        });
+    })();
+</script>
+</body>
+</html>

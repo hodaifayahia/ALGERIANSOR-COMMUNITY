@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">المسؤولية الاجتماعية</string>
+    <string name="title_activity_main">المسؤولية الاجتماعية</string>
+    <string name="package_name">dz.univghardaia.asr</string>
+    <string name="custom_url_scheme">dz.univghardaia.asr</string>
+    <string name="download_started">جارٍ تنزيل الملف…</string>
+</resources>

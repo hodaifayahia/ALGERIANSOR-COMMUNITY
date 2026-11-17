@@ -34,6 +34,7 @@ return [
         'onboarding' => 'إعداد حسابك',
         'messages' => 'الرسائل',
         'notifications' => 'الإشعارات',
+        'help' => 'المساعدة',
         'notification_settings' => 'إعدادات الإشعارات',
         'announcements' => 'الإعلانات',
         'my_announcements' => 'إعلاناتي',
