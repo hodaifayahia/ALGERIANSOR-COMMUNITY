@@ -1,0 +1,13 @@
+{
+    "banner": {
+        "heading": "Mesure de fréquentation",
+        "text": "Nous comptons nous-mêmes les visites du site, sans outil tiers et sans conserver d’adresse IP. Avec votre accord, nous enregistrons dans votre navigateur un identifiant anonyme qui nous aide à comprendre le parcours de la visite à l’inscription. Vous pouvez changer d’avis à tout moment.",
+        "accept": "J’accepte",
+        "refuse": "Je refuse",
+        "learn_more": "Détails sur les cookies",
+        "close": "Fermer",
+        "current_granted": "Vous avez accepté la mesure.",
+        "current_denied": "Vous avez refusé la mesure.",
+        "browser_refuses": "Votre navigateur demande aux sites de ne pas vous suivre et nous le respectons : aucun identifiant n’est enregistré dans votre navigateur, seules les visites sont comptées, de façon anonyme."
+    }
+}

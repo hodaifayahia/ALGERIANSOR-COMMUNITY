@@ -1,0 +1,202 @@
+{
+  "_meta": {
+    "dataset": "talents",
+    "demo": true,
+    "environments": ["local", "demo"],
+    "fictional": true,
+    "notes": "DEMO talent profiles for the public talent directory and the homepage talent spotlight. Seeded only in local/demo environments, as demo student accounts with profile visibility 'public'. People are fictional: names combine first and family names from database/data/names.json, avoiding the blocked pairs listed there. No photos: use the initials avatar. Arabic is the source text.",
+    "conventions": {
+      "name": "{ar, latin}: Arabic and civil-record Latin spelling (personal names are not translated)",
+      "gender": "male | female (used for grammatical agreement and the initials avatar colour only)",
+      "level": "App\\Enums\\AcademicLevel value: l1 | l2 | l3 | m1 | m2 | phd",
+      "category": "talent category slug (master-prompt section 5.9): arts | tech | sports | writing | design | languages | entrepreneurship",
+      "skills": "3 translatable skill labels"
+    }
+  },
+  "items": [
+    {
+      "slug": "meriem-bahmed",
+      "name": { "ar": "مريم باحمد", "latin": "Meriem Bahmed" },
+      "gender": "female",
+      "faculty": "FLL",
+      "level": "m1",
+      "category": "writing",
+      "headline": {
+        "ar": "قاصّة تكتب حكايات القصر بلغة اليوم",
+        "fr": "Nouvelliste qui raconte le ksar avec les mots d'aujourd'hui",
+        "en": "Short-story writer telling ksar tales in today's language"
+      },
+      "bio": {
+        "ar": "طالبة ماستر في الأدب العربي، تجمع حكايات الجدّات في وادي ميزاب وتعيد كتابتها قصصًا قصيرة للأطفال واليافعين. تنشّط ورشة كتابة إبداعية أسبوعية لتلاميذ الثانويات ضمن مبادرة الدعم المدرسي.",
+        "fr": "Étudiante en master de littérature arabe, elle recueille les contes des grands-mères de la vallée du M'Zab et les réécrit en nouvelles pour enfants et adolescents. Elle anime chaque semaine un atelier d'écriture créative pour lycéens dans le cadre de l'initiative de soutien scolaire.",
+        "en": "A master's student in Arabic literature, she collects grandmothers' tales from the M'zab valley and rewrites them as short stories for children and teenagers. She runs a weekly creative-writing workshop for secondary pupils as part of the tutoring initiative."
+      },
+      "skills": [
+        { "ar": "الكتابة الإبداعية", "fr": "Écriture créative", "en": "Creative writing" },
+        { "ar": "التدقيق اللغوي", "fr": "Correction linguistique", "en": "Proofreading" },
+        { "ar": "تنشيط الورشات", "fr": "Animation d'ateliers", "en": "Workshop facilitation" }
+      ]
+    },
+    {
+      "slug": "bakir-oulad-laid",
+      "name": { "ar": "بكير أولاد العيد", "latin": "Bakir Oulad Laid" },
+      "gender": "male",
+      "faculty": "FST",
+      "level": "l3",
+      "category": "tech",
+      "headline": {
+        "ar": "مطوّر ويب يبني أدوات رقمية للجمعيات",
+        "fr": "Développeur web qui crée des outils numériques pour les associations",
+        "en": "Web developer building digital tools for associations"
+      },
+      "bio": {
+        "ar": "طالب سنة ثالثة إعلام آلي، شارك في بناء الخريطة الرقمية لسواقي تقسيم مياه السيول، ويتطوع لتصميم مواقع بسيطة للجمعيات المحلية. يحلم بتطبيقات تخدم الفلاحين وتعمل حتى مع اتصال ضعيف.",
+        "fr": "Étudiant en troisième année d'informatique, il a participé à la carte numérique des canaux de partage des eaux de crue et conçoit bénévolement des sites simples pour des associations locales. Il rêve d'applications utiles aux agriculteurs, même avec une connexion faible.",
+        "en": "A third-year computer-science student, he helped build the digital map of the flood-water channels and volunteers to create simple websites for local associations. He dreams of apps that serve farmers and work even on a weak connection."
+      },
+      "skills": [
+        { "ar": "تطوير الويب", "fr": "Développement web", "en": "Web development" },
+        { "ar": "نظم المعلومات الجغرافية", "fr": "Systèmes d'information géographique", "en": "Geographic information systems" },
+        { "ar": "قواعد البيانات", "fr": "Bases de données", "en": "Databases" }
+      ]
+    },
+    {
+      "slug": "hadjer-mosbah",
+      "name": { "ar": "هاجر مصباح", "latin": "Hadjer Mosbah" },
+      "gender": "female",
+      "faculty": "FSSH",
+      "level": "m2",
+      "category": "arts",
+      "headline": {
+        "ar": "مصوّرة وثائقية تلتقط تفاصيل العمارة الميزابية",
+        "fr": "Photographe documentaire attentive aux détails de l'architecture mozabite",
+        "en": "Documentary photographer capturing the details of Mozabite architecture"
+      },
+      "bio": {
+        "ar": "طالبة ماستر في علوم الإعلام والاتصال، تقود الفريق الميداني لأرشيف قصر مليكة المصوَّر. تؤمن بأن الصورة الجيدة تحترم المكان وأهله، وتدرّب زملاءها على أخلاقيات التصوير في الفضاءات السكنية.",
+        "fr": "Étudiante en master de sciences de l'information et de la communication, elle dirige l'équipe de terrain de l'archive photographique du ksar de Melika. Pour elle, une bonne photo respecte le lieu et ses habitants, et elle forme ses camarades à l'éthique de l'image dans les espaces habités.",
+        "en": "A master's student in information and communication sciences, she leads the field team of the Melika ksar photo archive. She believes a good photograph respects the place and its people, and trains her peers in the ethics of photography in lived-in spaces."
+      },
+      "skills": [
+        { "ar": "التصوير الوثائقي", "fr": "Photographie documentaire", "en": "Documentary photography" },
+        { "ar": "معالجة الصور", "fr": "Retouche photo", "en": "Photo editing" },
+        { "ar": "الأرشفة الرقمية", "fr": "Archivage numérique", "en": "Digital archiving" }
+      ]
+    },
+    {
+      "slug": "hammou-ben-khelifa",
+      "name": { "ar": "حمو بن خليفة", "latin": "Hammou Ben Khelifa" },
+      "gender": "male",
+      "faculty": "FSECG",
+      "level": "m1",
+      "category": "entrepreneurship",
+      "headline": {
+        "ar": "رائد أعمال اجتماعي يربط الحرفيات بالأسواق",
+        "fr": "Entrepreneur social qui relie les artisanes aux marchés",
+        "en": "Social entrepreneur connecting women artisans with markets"
+      },
+      "bio": {
+        "ar": "طالب ماستر في العلوم التجارية وقائد فريق السوق الإلكتروني التضامني لحرفيات القصور. يحب الأرقام بقدر ما يحب الناس، ويرى أن التجارة العادلة امتداد طبيعي لروح التويزة.",
+        "fr": "Étudiant en master de sciences commerciales, il dirige l'équipe de la place de marché solidaire des artisanes des ksour. Il aime autant les chiffres que les gens et voit le commerce équitable comme un prolongement naturel de l'esprit de la touiza.",
+        "en": "A master's student in commercial sciences, he leads the team behind the solidarity marketplace for ksour artisans. He loves numbers as much as people and sees fair trade as a natural extension of the twiza spirit."
+      },
+      "skills": [
+        { "ar": "التسويق الرقمي", "fr": "Marketing numérique", "en": "Digital marketing" },
+        { "ar": "إعداد مخطط الأعمال", "fr": "Élaboration de business plan", "en": "Business planning" },
+        { "ar": "التفاوض", "fr": "Négociation", "en": "Negotiation" }
+      ]
+    },
+    {
+      "slug": "khaoula-djebrit",
+      "name": { "ar": "خولة جبريط", "latin": "Khaoula Djebrit" },
+      "gender": "female",
+      "faculty": "FST",
+      "level": "l2",
+      "category": "design",
+      "headline": {
+        "ar": "مصمّمة غرافيك تستلهم الزخارف المحلية",
+        "fr": "Graphiste inspirée par les motifs locaux",
+        "en": "Graphic designer inspired by local motifs"
+      },
+      "bio": {
+        "ar": "طالبة سنة ثانية في الجذع المشترك للعلوم والتكنولوجيا، تصمّم ملصقات المبادرات الطلابية وهوياتها البصرية متطوعةً. تمزج في أعمالها الخط العربي بالزخارف الهندسية المستوحاة من أبواب القصور.",
+        "fr": "Étudiante en deuxième année du tronc commun sciences et technologie, elle conçoit bénévolement les affiches et les identités visuelles des initiatives étudiantes. Ses créations mêlent calligraphie arabe et motifs géométriques inspirés des portes des ksour.",
+        "en": "A second-year student in the science and technology common core, she volunteers to design posters and visual identities for student initiatives. Her work blends Arabic calligraphy with geometric patterns inspired by the doors of the ksour."
+      },
+      "skills": [
+        { "ar": "التصميم الجرافيكي", "fr": "Design graphique", "en": "Graphic design" },
+        { "ar": "الخط العربي", "fr": "Calligraphie arabe", "en": "Arabic calligraphy" },
+        { "ar": "الهوية البصرية", "fr": "Identité visuelle", "en": "Visual identity" }
+      ]
+    },
+    {
+      "slug": "ilyes-achour",
+      "name": { "ar": "إلياس عاشور", "latin": "Ilyes Achour" },
+      "gender": "male",
+      "faculty": "FSNV",
+      "level": "l3",
+      "category": "sports",
+      "headline": {
+        "ar": "عدّاء مسافات طويلة ومدرّب متطوع للناشئين",
+        "fr": "Coureur de fond et entraîneur bénévole des jeunes",
+        "en": "Long-distance runner and volunteer youth coach"
+      },
+      "bio": {
+        "ar": "طالب سنة ثالثة بيولوجيا، شارك في تنظيم سباق الواحة الخضراء التضامني ويدرّب أطفال الحي مرتين في الأسبوع. يجمع بين الرياضة والتوعية الصحية، ويحرص على تعليم الناشئين قواعد الترطيب والجري الآمن في الحر.",
+        "fr": "Étudiant en troisième année de biologie, il a participé à l'organisation de la course solidaire de l'oasis verte et entraîne les enfants du quartier deux fois par semaine. Il allie sport et prévention santé et apprend aux jeunes à bien s'hydrater et à courir en sécurité par forte chaleur.",
+        "en": "A third-year biology student, he helped organise the Green Oasis solidarity run and coaches neighbourhood children twice a week. He combines sport with health awareness and teaches young runners how to stay hydrated and run safely in the heat."
+      },
+      "skills": [
+        { "ar": "التدريب الرياضي", "fr": "Entraînement sportif", "en": "Sports coaching" },
+        { "ar": "الإسعافات الأولية", "fr": "Premiers secours", "en": "First aid" },
+        { "ar": "تنظيم الفعاليات", "fr": "Organisation d'événements", "en": "Event organisation" }
+      ]
+    },
+    {
+      "slug": "asma-chenini",
+      "name": { "ar": "أسماء شنيني", "latin": "Asma Chenini" },
+      "gender": "female",
+      "faculty": "FLL",
+      "level": "l3",
+      "category": "languages",
+      "headline": {
+        "ar": "مترجمة بين العربية والفرنسية والإنجليزية",
+        "fr": "Traductrice arabe, français et anglais",
+        "en": "Arabic, French and English translator"
+      },
+      "bio": {
+        "ar": "طالبة سنة ثالثة لغة إنجليزية، تترجم متطوعةً محتوى المبادرات إلى الفرنسية والإنجليزية، وشاركت في إعداد نصوص الدليل الصوتي لزوار القصور. تهتم بالترجمة التي تحفظ روح النص المحلي دون تكلّف.",
+        "fr": "Étudiante en troisième année d'anglais, elle traduit bénévolement les contenus des initiatives en français et en anglais et a participé aux textes de l'audioguide des ksour. Elle aime les traductions qui gardent l'âme du texte local sans lourdeur.",
+        "en": "A third-year English student, she volunteers to translate initiative content into French and English and worked on the scripts of the ksour audio guide. She cares about translations that keep the spirit of the local text without sounding forced."
+      },
+      "skills": [
+        { "ar": "الترجمة التحريرية", "fr": "Traduction écrite", "en": "Written translation" },
+        { "ar": "الترجمة الفورية", "fr": "Interprétation", "en": "Interpreting" },
+        { "ar": "الكتابة بالإنجليزية", "fr": "Rédaction en anglais", "en": "Writing in English" }
+      ]
+    },
+    {
+      "slug": "rostom-righi",
+      "name": { "ar": "رستم ريغي", "latin": "Rostom Righi" },
+      "gender": "male",
+      "faculty": "FDSP",
+      "level": "m2",
+      "category": "arts",
+      "headline": {
+        "ar": "ممثل مسرحي يحوّل القانون إلى مشاهد يفهمها الجميع",
+        "fr": "Comédien qui met le droit en scène pour tous",
+        "en": "Stage actor who turns the law into scenes everyone understands"
+      },
+      "bio": {
+        "ar": "طالب ماستر في القانون وعضو في فرقة المسرح الجامعي، يكتب ويمثّل مشاهد قصيرة تشرح الحقوق اليومية للمواطنين ضمن العيادة القانونية المتنقلة. يرى أن الضحكة أقصر طريق إلى فهم النص القانوني.",
+        "fr": "Étudiant en master de droit et membre de la troupe de théâtre universitaire, il écrit et joue de courtes scènes qui expliquent les droits du quotidien dans le cadre de la clinique juridique mobile. Pour lui, le rire est le plus court chemin vers la compréhension d'un texte de loi.",
+        "en": "A master's law student and member of the university theatre troupe, he writes and performs short scenes explaining everyday rights for the mobile legal clinic. He believes laughter is the shortest path to understanding a legal text."
+      },
+      "skills": [
+        { "ar": "التمثيل المسرحي", "fr": "Jeu théâtral", "en": "Stage acting" },
+        { "ar": "الإلقاء والخطابة", "fr": "Prise de parole en public", "en": "Public speaking" },
+        { "ar": "كتابة السيناريو", "fr": "Écriture de scénario", "en": "Scriptwriting" }
+      ]
+    }
+  ]
+}

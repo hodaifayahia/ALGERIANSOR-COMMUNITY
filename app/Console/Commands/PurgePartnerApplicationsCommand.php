@@ -157,14 +157,7 @@ class PurgePartnerApplicationsCommand extends Command
 
         $query->chunkById(100, function (Collection $applications) use (&$erased): void {
             foreach ($applications as $application) {
-                Activity::query()
-                    ->where('subject_type', $application->getMorphClass())
-                    ->where('subject_id', $application->getKey())
-                    ->delete();
-
-                $this->eraseReviewerNotifications($application);
-
-                activity()->withoutLogging(fn () => $application->forceDelete());
+                self::eraseApplication($application);
 
                 $erased++;
             }
@@ -174,11 +167,28 @@ class PurgePartnerApplicationsCommand extends Command
     }
 
     /**
+     * Erases one application completely: its audit entries, the reviewers' bell entries about it, then the row,
+     * without writing a last entry (Law 18-07). Shared by this command and the admin panel's permanent deletion.
+     */
+    public static function eraseApplication(PartnerApplication $application): void
+    {
+        Activity::query()
+            ->withoutGlobalScopes()
+            ->where('subject_type', $application->getMorphClass())
+            ->where('subject_id', $application->getKey())
+            ->delete();
+
+        self::eraseReviewerNotifications($application);
+
+        activity()->withoutLogging(fn () => $application->forceDelete());
+    }
+
+    /**
      * The reviewers' bell entries about the application (NewPartnerApplication keeps its UUID in
      * `viewData.partner_application_uuid`) name the organisation, so they go with it. The `notifications` table is
      * platform-level (no institution column), hence the query builder.
      */
-    protected function eraseReviewerNotifications(PartnerApplication $application): void
+    protected static function eraseReviewerNotifications(PartnerApplication $application): void
     {
         DB::table('notifications')
             ->where('type', NewPartnerApplication::class)

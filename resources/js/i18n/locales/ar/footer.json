@@ -1,8 +1,54 @@
 {
     "about": "برنامج يحوّل المسؤولية الاجتماعية إلى ممارسة يومية داخل جامعة غرداية وخارجها.",
+    "partnership": "بالشراكة بين جامعة غرداية وALGERIANSOR COMMUNITY",
     "legal": "معلومات قانونية",
     "privacy": "سياسة الخصوصية",
     "terms": "شروط الاستخدام",
+    "cookies": "ملفات تعريف الارتباط",
+    "data_protection": "حماية المعطيات الشخصية (القانون 18-07)",
+    "cookie_settings": "إعدادات ملفات تعريف الارتباط",
     "account": "حسابك",
-    "partnership": "بشراكة بين جامعة غرداية ومجتمع ALGERIANSOR"
+    "columns": {
+        "platform": "المنصة",
+        "programme": "البرنامج",
+        "legal": "معلومات قانونية",
+        "contact": "التواصل",
+        "app": "التطبيق"
+    },
+    "links": {
+        "about": "عن البرنامج",
+        "for_students": "للطلبة",
+        "for_teachers": "للأساتذة",
+        "for_partners": "للشركاء",
+        "impact": "الأثر",
+        "app": "تطبيق أندرويد",
+        "media_kit": "الملف الإعلامي",
+        "contact": "اتصل بنا"
+    },
+    "become_partner": "كن شريكًا",
+    "university": "الشريك الجامعي",
+    "registration": "رقم التسجيل: {number}",
+    "contact": {
+        "email": "البريد الإلكتروني",
+        "phone": "الهاتف",
+        "address": "العنوان",
+        "map": "عرض الموقع على الخريطة"
+    },
+    "social": {
+        "heading": "تابِعنا",
+        "follow_on": "تابِعنا على {network}",
+        "networks": {
+            "email": "البريد الإلكتروني",
+            "youtube": "يوتيوب",
+            "facebook": "فيسبوك",
+            "x": "إكس",
+            "instagram": "إنستغرام",
+            "tiktok": "تيك توك"
+        }
+    },
+    "app_download": "حمّل التطبيق",
+    "app_version": "الإصدار: {version}",
+    "play_store": "متجر Google Play",
+    "language": "اللغة",
+    "back_to_top": "العودة إلى الأعلى"
 }

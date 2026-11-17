@@ -2,6 +2,10 @@
     "nav": {
         "become_partner": "Devenir partenaire"
     },
+    "section": {
+        "success_title": "Demande bien reçue",
+        "success_text": "Merci de votre intérêt ! L’équipe du programme va étudier votre demande et vous contactera par e-mail."
+    },
     "apply": {
         "title": "Devenir partenaire",
         "eyebrow": "Partenariats",

@@ -1,8 +1,54 @@
 {
     "about": "A programme that turns social responsibility into an everyday practice, at the University of Ghardaïa and beyond.",
+    "partnership": "A partnership between the University of Ghardaïa and ALGERIANSOR COMMUNITY",
     "legal": "Legal",
     "privacy": "Privacy policy",
     "terms": "Terms of use",
+    "cookies": "Cookies",
+    "data_protection": "Personal data protection (Law 18-07)",
+    "cookie_settings": "Cookie settings",
     "account": "Your account",
-    "partnership": "A partnership between the University of Ghardaïa and ALGERIANSOR COMMUNITY"
+    "columns": {
+        "platform": "Platform",
+        "programme": "Programme",
+        "legal": "Legal",
+        "contact": "Contact",
+        "app": "App"
+    },
+    "links": {
+        "about": "About",
+        "for_students": "For students",
+        "for_teachers": "For teachers",
+        "for_partners": "For partners",
+        "impact": "Impact",
+        "app": "Android app",
+        "media_kit": "Media kit",
+        "contact": "Contact"
+    },
+    "become_partner": "Become a partner",
+    "university": "University partner",
+    "registration": "Registration no. {number}",
+    "contact": {
+        "email": "Email",
+        "phone": "Phone",
+        "address": "Address",
+        "map": "View on the map"
+    },
+    "social": {
+        "heading": "Follow us",
+        "follow_on": "Follow us on {network}",
+        "networks": {
+            "email": "Email",
+            "youtube": "YouTube",
+            "facebook": "Facebook",
+            "x": "X",
+            "instagram": "Instagram",
+            "tiktok": "TikTok"
+        }
+    },
+    "app_download": "Download the app",
+    "app_version": "Version {version}",
+    "play_store": "Google Play",
+    "language": "Language",
+    "back_to_top": "Back to top"
 }

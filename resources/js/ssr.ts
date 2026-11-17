@@ -3,7 +3,7 @@ import createServer from '@inertiajs/vue3/server';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createSSRApp, h, type App as VueApp, type DefineComponent } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { createAppI18n } from '@/i18n';
+import { createAppI18n, isLocaleCode, loadLocaleMessages } from '@/i18n';
 import type { SharedApp } from '@/types';
 
 /**
@@ -20,6 +20,9 @@ createServer(
         const shared = page.props.app as SharedApp | undefined;
         const appName = shared?.short_name || shared?.name || 'ASR';
         const rendered: { app?: VueApp; head: string[] } = { head: [] };
+        // Only the request's locale is loaded (P3-K), before rendering.
+        const locale = shared && isLocaleCode(shared.locale) ? shared.locale : 'ar';
+        const messages = await loadLocaleMessages(locale);
 
         await createInertiaApp({
             page,
@@ -38,7 +41,7 @@ createServer(
                         }),
                 })
                     .use(plugin)
-                    .use(createAppI18n(shared?.locale));
+                    .use(createAppI18n(locale, { [locale]: messages }));
             },
         });
 

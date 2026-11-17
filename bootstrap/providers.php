@@ -10,6 +10,7 @@ use App\Providers\Filament\TeacherPanelProvider;
 use App\Providers\FortifyServiceProvider;
 use App\Providers\InstitutionServiceProvider;
 use App\Providers\OnboardingServiceProvider;
+use App\Providers\PublicSiteServiceProvider;
 use App\Providers\SettingsServiceProvider;
 
 return [
@@ -24,4 +25,5 @@ return [
     FortifyServiceProvider::class,
     OnboardingServiceProvider::class,
     SettingsServiceProvider::class,
+    PublicSiteServiceProvider::class,
 ];

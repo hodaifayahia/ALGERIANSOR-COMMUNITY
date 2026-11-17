@@ -73,10 +73,13 @@ it('lists the settings pages and the custom permissions', function (): void {
     expect($pagePermissions)->toContain(
         'View:ManageGeneralSettings',
         'View:ManageBrandingSettings',
-        'View:ManageHomepageSettings',
         'View:ManageRegistrationSettings',
         'View:ManageFeatureSettings',
+        'View:ManageCompanyProfileSettings',
+        'View:ManagePublicSiteSettings',
+        'View:ConversionFunnel',
     )
+        ->and($pagePermissions)->not->toContain('View:ManageHomepageSettings')
         ->and(array_keys(FilamentShield::getCustomPermissions()))->toBe([
             'Approve:User',
             'Impersonate:User',
@@ -84,6 +87,9 @@ it('lists the settings pages and the custom permissions', function (): void {
             'Access:AdminPanel',
             'Access:AllInstitutions',
             'Approve:PartnerApplication',
+            'Approve:Testimonial',
+            'ViewConsent:Testimonial',
+            'Export:NewsletterSubscriber',
         ]);
 });
 

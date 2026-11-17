@@ -1,0 +1,98 @@
+{
+    "common": {
+        "learn_more": "Learn more",
+        "view_all": "View all",
+        "coming_soon": "Coming soon",
+        "module_coming": "This module is being prepared and will open soon.",
+        "demo_badge": "Demo content"
+    },
+    "hero": {
+        "mockup_alt": "Screenshot of the platform app on a phone: {screen}",
+        "background_video": "Background video of the page",
+        "trust": {
+            "in_partnership_with": "In partnership with",
+            "university_logo_alt": "University of Ghardaïa logo",
+            "company_logo_alt": "ALGERIANSOR COMMUNITY logo",
+            "counters_label": "Live figures from the platform"
+        },
+        "screens": {
+            "feed": "Feed",
+            "qr_ticket": "Event ticket with QR code",
+            "hours_logging": "Logging volunteer hours",
+            "chat": "Chat",
+            "badges": "Badges"
+        }
+    },
+    "partnership": {
+        "statuses": {
+            "proposed": "Proposed",
+            "under_negotiation": "Under negotiation",
+            "signed": "Signed",
+            "active": "Active",
+            "expired": "Expired",
+            "terminated": "Terminated"
+        },
+        "signed_on": "Signed on {date}"
+    },
+    "feature_tour": {
+        "view_web": "On the web",
+        "view_app": "In the app",
+        "screenshot_alt": "Screenshot: {feature}"
+    },
+    "how_it_works": {
+        "video": {
+            "heading": "See how the platform works in a minute",
+            "play": "Play the explainer video",
+            "thumbnail_alt": "Explainer video thumbnail",
+            "unavailable": "The explainer video will be published soon."
+        }
+    },
+    "impact": {
+        "updated_at": "Last updated: {time}",
+        "full_report": "View the full impact report",
+        "empty_state": "Figures will appear here as soon as the first activities are verified on the platform."
+    },
+    "featured_now": {
+        "events": {
+            "heading": "Upcoming events",
+            "register": "Register",
+            "online": "Online",
+            "hybrid": "Hybrid",
+            "spots_left": "Places left: {count}",
+            "view_all": "All events",
+            "empty_state": "No upcoming events right now. Subscribe to the newsletter to hear about new dates."
+        },
+        "opportunities": {
+            "heading": "Open opportunities",
+            "deadline": "Deadline: {date}",
+            "apply": "Apply",
+            "view_all": "All opportunities",
+            "empty_state": "No open opportunities right now. Volunteering, internship and competition offers will appear here as soon as they open."
+        },
+        "story": {
+            "heading": "Latest impact story",
+            "read": "Read the story",
+            "empty_state": "The first impact stories will be published here once initiatives are completed."
+        }
+    },
+    "app_showcase": {
+        "download_apk": "Download the APK",
+        "qr_caption": "Scan the code with your phone to download the app",
+        "version": "Version {version}",
+        "size": "Size: {size}",
+        "updated": "Updated: {date}",
+        "google_play_soon": "Coming to Google Play",
+        "google_play": "Get it on Google Play",
+        "install_guide": "Step-by-step install guide",
+        "screens_label": "App screens",
+        "requires_android": "Requires Android {version} or later"
+    },
+    "actions": {
+        "join": "Join the platform",
+        "contact": "Contact us"
+    },
+    "values_block": {
+        "verse_source": "Surat al-Ma’idah, verse 2",
+        "hadith_source": "Hadith narrated by al-Bukhari and Muslim"
+    }
+}

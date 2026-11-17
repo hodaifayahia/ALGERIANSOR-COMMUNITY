@@ -2,9 +2,9 @@
 
 use App\Enums\Role;
 use App\Filament\Admin\Pages\Settings\ManageBrandingSettings;
+use App\Filament\Admin\Pages\Settings\ManageCompanyProfileSettings;
 use App\Filament\Admin\Pages\Settings\ManageFeatureSettings;
 use App\Filament\Admin\Pages\Settings\ManageGeneralSettings;
-use App\Filament\Admin\Pages\Settings\ManageHomepageSettings;
 use App\Filament\Admin\Pages\Settings\ManageRegistrationSettings;
 use App\Filament\Admin\Resources\Activities\ActivityResource;
 use App\Filament\Admin\Resources\Activities\Pages\ListActivities;
@@ -60,7 +60,7 @@ describe('institution administrators', function (): void {
     })->with([
         'general settings' => [fn (): string => ManageGeneralSettings::getUrl()],
         'branding settings' => [fn (): string => ManageBrandingSettings::getUrl()],
-        'homepage settings' => [fn (): string => ManageHomepageSettings::getUrl()],
+        'company profile settings' => [fn (): string => ManageCompanyProfileSettings::getUrl()],
         'feature settings' => [fn (): string => ManageFeatureSettings::getUrl()],
         'registration settings' => [fn (): string => ManageRegistrationSettings::getUrl()],
         'roles index' => [fn (): string => RoleResource::getUrl('index')],

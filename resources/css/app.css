@@ -2,7 +2,9 @@
  * Public site and account pages (Inertia + Vue). Tailwind CSS v4 with the ASR brand tokens and base styles,
  * shared with the Filament theme (resources/css/brand, owned by B1) so both look like one product.
  * Dark mode: the `.dark` class on <html> (set before the first paint by resources/views/app.blade.php).
- * Fonts are bundled with @fontsource through the brand tokens (resources/css/brand/fonts.css).
+ * Fonts are bundled with @fontsource through the brand tokens (resources/css/brand/fonts.css, subsets only).
+ * Motion (Phase 3 contract §10.3, §10.7): every animation below runs only under
+ * `prefers-reduced-motion: no-preference`; base.css also shortens any remaining one under `reduce`.
  */
 @import 'tailwindcss';
 @import './brand/tokens.css';
@@ -18,6 +20,17 @@
         font-family: var(--font-sans);
         -webkit-tap-highlight-color: transparent;
         text-size-adjust: 100%;
+        /*
+         * The sticky header (4 rem) and, below `md`, the sticky mobile call-to-action bar never cover the element
+         * scrolled to by an anchor link or by keyboard focus (WCAG 2.2 SC 2.4.11 Focus Not Obscured).
+         */
+        scroll-padding-top: 5rem;
+    }
+
+    @media (width < 48rem) {
+        html {
+            scroll-padding-bottom: 5.5rem;
+        }
     }
 
     html:lang(ar) {
@@ -38,5 +51,82 @@
             scroll-behavior: auto !important;
             transition-duration: 0.01ms !important;
         }
+    }
+}
+
+/* Thin scrollbar for horizontal carousels (still visible, so the overflow stays discoverable). */
+@utility scrollbar-thin {
+    scrollbar-width: thin;
+}
+
+/*
+ * Reveal on scroll (resources/js/composables/useMotion.ts): the directive adds `asr-reveal` only after hydration,
+ * only to elements still below the fold, and only when motion is allowed; content is never hidden without JS.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .asr-reveal {
+        opacity: 0;
+        transform: translateY(1rem);
+        transition:
+            opacity 0.6s ease-out,
+            transform 0.6s ease-out;
+    }
+
+    .asr-reveal.asr-revealed {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/*
+ * Logo marquee (resources/js/components/site/LogoMarquee.vue): the track holds two identical copies side by side
+ * and moves by half its width, towards the start in left-to-right pages and towards the end in Arabic. It pauses
+ * on hover, on keyboard focus and with the pause button; under reduced motion it becomes a static wrapped grid.
+ */
+@keyframes asr-marquee-ltr {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes asr-marquee-rtl {
+    to {
+        transform: translateX(50%);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .asr-marquee-track {
+        animation: asr-marquee-ltr var(--asr-marquee-duration, 40s) linear infinite;
+    }
+
+    [dir='rtl'] .asr-marquee-track {
+        animation-name: asr-marquee-rtl;
+    }
+
+    .asr-marquee:hover .asr-marquee-track,
+    .asr-marquee:focus-within .asr-marquee-track,
+    .asr-marquee[data-paused='true'] .asr-marquee-track {
+        animation-play-state: paused;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .asr-marquee-track,
+    .asr-marquee-copy {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: auto;
+        padding-inline-end: 0;
+    }
+
+    .asr-marquee-viewport {
+        overflow: visible;
+        mask-image: none;
+    }
+
+    .asr-marquee-copy[aria-hidden='true'],
+    .asr-marquee-toggle {
+        display: none;
     }
 }

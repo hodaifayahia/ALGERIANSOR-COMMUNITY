@@ -57,6 +57,61 @@ return [
         'plural' => 'Demandes de partenariat',
     ],
 
+    'public_page' => [
+        'singular' => 'Page publique',
+        'plural' => 'Pages publiques',
+    ],
+
+    'page_section' => [
+        'singular' => 'Section de page',
+        'plural' => 'Sections de page',
+    ],
+
+    'site_image' => [
+        'singular' => 'Image du site',
+        'plural' => 'Images du site',
+    ],
+
+    'faq_item' => [
+        'singular' => 'Question fréquente',
+        'plural' => 'Questions fréquentes',
+    ],
+
+    'testimonial' => [
+        'singular' => 'Témoignage',
+        'plural' => 'Témoignages',
+    ],
+
+    'team_member' => [
+        'singular' => 'Membre de l’équipe',
+        'plural' => 'Équipe',
+    ],
+
+    'media_mention' => [
+        'singular' => 'Mention dans les médias',
+        'plural' => 'Mentions dans les médias',
+    ],
+
+    'app_release' => [
+        'singular' => 'Version de l’application',
+        'plural' => 'Versions de l’application',
+    ],
+
+    'contact_message' => [
+        'singular' => 'Message de contact',
+        'plural' => 'Messages de contact',
+    ],
+
+    'newsletter_subscriber' => [
+        'singular' => 'Abonné à la newsletter',
+        'plural' => 'Abonnés à la newsletter',
+    ],
+
+    'conversion_event' => [
+        'singular' => 'Événement de conversion',
+        'plural' => 'Événements de conversion',
+    ],
+
     /*
     | Shared field labels of the Phase 1 models (forms, tables, validation messages).
     */
@@ -140,6 +195,81 @@ return [
         'graduation_year' => 'Année d’obtention du diplôme',
         'graduated_at' => 'Diplômé enregistré le',
         'graduated_by' => 'Diplôme enregistré par',
+        // Phase 3 : site public.
+        'key' => 'Clé',
+        'meta_title' => 'Titre SEO',
+        'meta_description' => 'Description SEO',
+        'is_indexable' => 'Indexée par les moteurs de recherche',
+        'updated_by' => 'Dernière modification par',
+        'og_image' => 'Image de partage social',
+        'anchor' => 'Ancre',
+        'is_visible' => 'Visible',
+        'heading' => 'Titre',
+        'intro' => 'Introduction',
+        'seo_summary' => 'Résumé SEO',
+        'content' => 'Contenu',
+        'options' => 'Options',
+        'empty_behaviour' => 'En l’absence de données',
+        'alt' => 'Texte alternatif',
+        'image' => 'Image',
+        'category' => 'Catégorie',
+        'question' => 'Question',
+        'answer' => 'Réponse',
+        'is_published' => 'Publié',
+        'audience' => 'Public',
+        'author_name' => 'Auteur',
+        'author_role' => 'Fonction de l’auteur',
+        'context' => 'Contexte',
+        'quote' => 'Citation',
+        'video_url' => 'Lien de la vidéo (YouTube)',
+        'consent_given_at' => 'Consentement enregistré le',
+        'consent_photo' => 'Consentement pour la photo',
+        'consent_video' => 'Consentement pour la vidéo',
+        'consent_note' => 'Note sur le consentement',
+        'consent_recorded_by' => 'Consentement enregistré par',
+        'consent_document' => 'Document de consentement',
+        'rejection_reason' => 'Motif du refus',
+        'is_featured' => 'Mis en avant',
+        'photo' => 'Photo',
+        'group' => 'Groupe',
+        'name_latin' => 'Nom (caractères latins)',
+        'linkedin_url' => 'Profil LinkedIn',
+        'photo_consent_at' => 'Consentement photo enregistré le',
+        'kind' => 'Type de média',
+        'outlet' => 'Média',
+        'title' => 'Titre',
+        'language' => 'Langue',
+        'url' => 'Lien',
+        'published_on' => 'Date de publication',
+        'outlet_logo' => 'Logo du média',
+        'version_name' => 'Version',
+        'version_code' => 'Code de version',
+        'min_android' => 'Version Android minimale',
+        'size_bytes' => 'Taille du fichier',
+        'sha256' => 'Empreinte SHA-256',
+        'changelog' => 'Nouveautés',
+        'published_at' => 'Publiée le',
+        'download_count' => 'Téléchargements',
+        'created_by' => 'Créé par',
+        'apk' => 'Fichier APK',
+        'subject' => 'Objet',
+        'assigned_to' => 'Attribué à',
+        'handled_at' => 'Traité le',
+        'admin_note' => 'Note interne',
+        'consented_at' => 'Consentement donné le',
+        'source' => 'Source',
+        'confirmation_sent_at' => 'Confirmation envoyée le',
+        'confirmed_at' => 'Confirmé le',
+        'event' => 'Événement',
+        'page' => 'Page',
+        'variant' => 'Variante',
+        'placement' => 'Emplacement',
+        'visitor_id' => 'Identifiant du visiteur',
+        'device' => 'Appareil',
+        'referrer_host' => 'Site référent',
+        'utm_source' => 'Source de la campagne',
+        'utm_medium' => 'Support de la campagne',
+        'utm_campaign' => 'Campagne',
     ],
 
 ];

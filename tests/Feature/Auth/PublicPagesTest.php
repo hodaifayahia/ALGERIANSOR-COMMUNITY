@@ -3,35 +3,39 @@
 use App\Enums\AccountStatus;
 use App\Models\User;
 use App\Settings\GeneralSettings;
-use App\Settings\HomepageSettings;
+use Database\Seeders\PublicSiteSeeder;
 use Inertia\Testing\AssertableInertia;
 
 /*
- * Public shell pages: the minimal home page, the privacy and terms summaries, and the pending account page.
+ * Public shell pages: the section-builder home page (Phase 3), the privacy and terms summaries, and the pending
+ * account page.
  */
 
-it('renders the home page with the hero texts of the settings', function (): void {
+it('renders the home page from the section builder, hero first', function (): void {
+    $this->seed(PublicSiteSeeder::class);
+
     $this->withHeader('Accept-Language', 'ar')
         ->get(route('home'))
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
-            ->component('Home')
-            ->where('hero.title', HomepageSettings::defaults()['hero_title']['ar'])
-            ->where('hero.subtitle', HomepageSettings::defaults()['hero_subtitle']['ar'])
-            ->where('hero.primary_cta', 'انضمّ بصفتك طالبًا')
-            ->where('hero.secondary_cta', 'استكشف المبادرات'));
+            ->component('public/Page')
+            ->where('pageKey', 'home')
+            ->where('sections.0.type', 'hero')
+            ->where('seo.canonical', url('/')));
 });
 
-it('renders the hero texts in the visitor language', function (): void {
-    HomepageSettings::fake(['hero_title' => ['ar' => 'عنوان', 'fr' => 'Titre', 'en' => '']]);
+it('renders the home page in the language of its URL', function (): void {
+    $this->seed(PublicSiteSeeder::class);
+
+    $this->get(route('fr.home'))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
+            ->where('app.locale', 'fr')
+            ->where('seo.canonical', url('/fr')));
 
     $this->withSession(['locale' => 'en'])
         ->get(route('home'))
-        ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page->where('hero.title', 'عنوان'));
-
-    $this->withSession(['locale' => 'fr'])
-        ->get(route('home'))
-        ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page->where('hero.title', 'Titre'));
+        ->assertRedirect(route('en.home'));
 });
 
 it('renders the privacy summary with the consent version and retention period', function (): void {

@@ -1,0 +1,66 @@
+{
+    "testimonials": {
+        "label": "Testimonials",
+        "roles": {
+            "student": "Student",
+            "teacher": "Teacher",
+            "partner": "Partner",
+            "alumni": "Alumni"
+        },
+        "play_video": "Watch the video testimonial",
+        "consent_note": "Testimonials and photos are published with the consent of the people concerned.",
+        "empty_state": "Testimonials from students, teachers and partners will appear here with their consent."
+    },
+    "partners": {
+        "tiers": {
+            "strategic": "Strategic partners",
+            "supporting": "Supporting partners",
+            "media": "Media partners"
+        },
+        "agreements_heading": "Signed agreements",
+        "marquee_label": "Partner logos",
+        "become_partner": "Become a partner",
+        "empty_state": "Partner logos and signed agreements will appear here once approved. Representing an organisation? Be one of our first partners.",
+        "other": "Other partners",
+        "signed_on": "Signed on {date}",
+        "valid_until": "Valid until {date}",
+        "website": "{name} website"
+    },
+    "team": {
+        "groups": {
+            "community": "ALGERIANSOR COMMUNITY team",
+            "university": "University of Ghardaïa coordinators"
+        },
+        "linkedin": "{name} on LinkedIn",
+        "photo_alt": "Photo of {name}",
+        "empty_state": "The team will be introduced here soon."
+    },
+    "media": {
+        "types": {
+            "press": "Press",
+            "online": "Online",
+            "tv": "TV",
+            "radio": "Radio",
+            "podcast": "Podcast"
+        },
+        "read": "Read the article",
+        "watch": "Watch",
+        "listen": "Listen",
+        "empty_state": "Articles and broadcasts about the programme will be gathered here.",
+        "new_tab": "(opens in a new tab)",
+        "published_on": "Publication date"
+    },
+    "faq": {
+        "groups": {
+            "general": "General",
+            "students": "Students",
+            "teachers": "Teachers",
+            "partners": "Partners",
+            "app": "The app",
+            "privacy": "Privacy"
+        },
+        "more": "Did not find your answer? Write to us",
+        "empty_state": "Answers to the most frequent questions will be published here. Got a question now? Write to us.",
+        "contact": "Write to us"
+    }
+}

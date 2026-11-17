@@ -1,0 +1,857 @@
+{
+  "_meta": {
+    "file": "landing-copy.json",
+    "purpose": "Real (non-demo) UI copy for Landing v2 (Prompt #2 §3.20.B, sections 1-17), the public pages of §3.20.C, per-page SEO, and the 10 programme pillars of Prompt #1 §8.7.",
+    "phase": 3,
+    "status": "Ships to production as is. Contains no fact about ALGERIANSOR COMMUNITY: every company fact (mission, vision, values, story, team, dates, contacts, social links) lives in company-profile-placeholders.json and is read from the CMS.",
+    "format": [
+      "Every leaf object {ar, fr, en} is one UI string. Arabic is the source text; French and English are written to read naturally, not word for word.",
+      "Placeholders use vue-i18n syntax {name}. When a string moves to a Laravel PHP lang file (mails, server-rendered SEO), convert {name} to :name.",
+      "No string contains the vue-i18n special characters @ or |, nor literal braces other than placeholders.",
+      "Counter and chart labels are noun phrases displayed under the number (never grammatically bound to it), which avoids Arabic number-noun agreement errors.",
+      "Durations that come from configuration are phrased as in Phase 1 (\"بعد مهلة عدد أيامها {days}\") so any value reads correctly in Arabic.",
+      "Keys in snake_case; arrays keep display order."
+    ],
+    "icons": "Every icon is a Lucide name verified on disk in node_modules/@lucide/vue 1.73.0 (dist/esm/icons/<name>.mjs). The Vue component is the PascalCase form (hand-heart -> HandHeart). Not available in this version (do not use): fingerprint (use fingerprint-pattern), building-2 (use building), circle-help/help-circle (use circle-question-mark), and every brand logo (youtube, facebook, instagram, twitter/x, tiktok, linkedin): social icons need local SVG files (no third-party requests), with mail/globe as generic fallbacks.",
+    "seo": "Page titles exclude the site name; append it with the template \"{title} · ASR\". Titles stay under about 60 characters and descriptions under about 160 in French and English.",
+    "pillar_names": "Pillar names in Arabic are copied verbatim from the Prompt #1 §5 headings (they are the menu labels of the current site). \"إتفاقيات التعاون\" keeps the spelling of the spec; the standard orthography is \"اتفاقيات التعاون\": switch only if the owner prefers.",
+    "demo_rule": "common.demo_badge and common.demo_notice are shown only in local/demo environments next to seeded showcase content; in production, sections without live data show their empty_state text instead.",
+    "newsletter_contract": "Double opt-in: the form stores a pending subscriber (email, locale, consent text version, consent timestamp) and sends the confirmation mail; the same neutral success message is shown whether or not the address already exists (no account enumeration). The confirmation link is signed and expires after {hours}; unconfirmed requests are deleted after {days}; unsubscribing deletes the address. Sending campaigns arrives in Phase 9. Every future newsletter carries newsletter.unsubscribe_footer (Law 18-07 Art. 37).",
+    "feature_flags": "feature_flag values are the FeatureSettings keys of Phase 1 (community, messaging, announcements, events, initiatives, projects, incubator, talents, agreements, partners, news, newsletter, gamification); \"academy\" does not exist yet and must be added with the ASR Academy (Phase 11). When a flag is off or its module is not built, the tab/pillar shows common.coming_soon and links to /about#pillars.",
+    "embeds": "YouTube videos and maps load only after a click (common.embed_consent), so the page makes no third-party request by default (CLAUDE.md rule 10).",
+    "validated_with": "python3 -c \"import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))\" landing-copy.json"
+  },
+
+  "common": {
+    "learn_more": {"ar": "اعرف المزيد", "fr": "En savoir plus", "en": "Learn more"},
+    "view_all": {"ar": "عرض الكل", "fr": "Tout voir", "en": "View all"},
+    "coming_soon": {"ar": "قريبًا", "fr": "Bientôt", "en": "Coming soon"},
+    "previous": {"ar": "السابق", "fr": "Précédent", "en": "Previous"},
+    "next": {"ar": "التالي", "fr": "Suivant", "en": "Next"},
+    "slide_status": {"ar": "الشريحة {current} من {total}", "fr": "Diapositive {current} sur {total}", "en": "Slide {current} of {total}"},
+    "pause_motion": {"ar": "إيقاف الحركة", "fr": "Mettre l’animation en pause", "en": "Pause animation"},
+    "resume_motion": {"ar": "استئناف الحركة", "fr": "Reprendre l’animation", "en": "Resume animation"},
+    "module_coming": {"ar": "هذه الوحدة قيد الإعداد وستُفتح قريبًا.", "fr": "Ce module est en préparation et ouvrira bientôt.", "en": "This module is being prepared and will open soon."},
+    "demo_badge": {"ar": "محتوى تجريبي", "fr": "Contenu de démonstration", "en": "Demo content"},
+    "demo_notice": {"ar": "يعرض هذا القسم محتوى تجريبيًا للتوضيح فقط، وسيُستبدل بالبيانات الحقيقية عند فتح الوحدة.", "fr": "Cette section affiche un contenu de démonstration, à titre d’illustration : il sera remplacé par les données réelles à l’ouverture du module.", "en": "This section shows demo content for illustration only; it will be replaced by real data when the module opens."},
+    "embed_consent": {
+      "youtube_text": {"ar": "هذا الفيديو مستضاف على يوتيوب. عند تشغيله يتصل متصفحك بخوادم Google التي قد تجمع بيانات عن استعمالك.", "fr": "Cette vidéo est hébergée sur YouTube. En la lançant, votre navigateur se connecte aux serveurs de Google, qui peuvent collecter des données sur votre utilisation.", "en": "This video is hosted on YouTube. Playing it connects your browser to Google’s servers, which may collect data about your use."},
+      "play": {"ar": "تشغيل الفيديو", "fr": "Lire la vidéo", "en": "Play the video"},
+      "open_external": {"ar": "مشاهدته على يوتيوب", "fr": "Regarder sur YouTube", "en": "Watch on YouTube"},
+      "map_text": {"ar": "تُعرض الخريطة من خدمة خارجية، ولا تُحمَّل إلا بعد موافقتك.", "fr": "La carte provient d’un service externe et ne se charge qu’avec votre accord.", "en": "The map comes from an external service and only loads with your consent."},
+      "map_load": {"ar": "عرض الخريطة", "fr": "Afficher la carte", "en": "Show the map"}
+    }
+  },
+
+  "hero": {
+    "eyebrow": {"ar": "برنامج المسؤولية الاجتماعية الجزائرية", "fr": "Programme de la Responsabilité Sociale Algérienne", "en": "Algerian Social Responsibility programme"},
+    "headline": {"ar": "المسؤولية الاجتماعية: تعلَّمها، عِشها، أثبِتها", "fr": "La responsabilité sociale : l’apprendre, la vivre, la prouver", "en": "Social responsibility: learn it, live it, prove it"},
+    "headline_variant_b": {"ar": "من قاعة الدرس إلى قصور غرداية وواحاتها: أثرك يبدأ هنا", "fr": "De l’amphithéâtre aux ksour et aux palmeraies de Ghardaïa : votre impact commence ici", "en": "From the lecture hall to the ksour and palm groves of Ghardaïa: your impact starts here"},
+    "explanation": {"ar": "منصة المسؤولية الاجتماعية الجزائرية في جامعة غرداية، يطوّرها ALGERIANSOR COMMUNITY.", "fr": "La plateforme de la Responsabilité Sociale Algérienne à l’Université de Ghardaïa, par ALGERIANSOR COMMUNITY.", "en": "The platform of Algerian Social Responsibility at Université de Ghardaïa, by ALGERIANSOR COMMUNITY."},
+    "promise": {"ar": "اكتشف المبادرات، وانضمّ إلى مجتمع، واعمل في الميدان، واحصل على اعتراف موثَّق بأثرك.", "fr": "Découvrez des initiatives, rejoignez une communauté, agissez sur le terrain et obtenez une reconnaissance vérifiée de votre impact.", "en": "Discover initiatives, join a community, act on the ground and earn verified recognition for your impact."},
+    "primary_cta": {"ar": "انضمّ إلى المنصة", "fr": "Rejoindre la plateforme", "en": "Join the platform"},
+    "primary_cta_signed_in": {"ar": "انتقل إلى مساحتي", "fr": "Aller à mon espace", "en": "Go to my space"},
+    "secondary_cta": {"ar": "حمّل تطبيق أندرويد", "fr": "Télécharger l’application Android", "en": "Download the Android app"},
+    "secondary_cta_prerelease": {"ar": "تطبيق أندرويد قريبًا", "fr": "Application Android bientôt disponible", "en": "Android app coming soon"},
+    "mockup_alt": {"ar": "لقطة شاشة من تطبيق المنصة على هاتف: {screen}", "fr": "Capture d’écran de l’application sur un téléphone : {screen}", "en": "Screenshot of the platform app on a phone: {screen}"},
+    "video_label": {"ar": "مقطع قصير صامت لطلبة يشاركون في أنشطة ميدانية", "fr": "Courte vidéo muette d’étudiants en action sur le terrain", "en": "Short silent video of students taking part in field activities"},
+    "video_pause": {"ar": "إيقاف الفيديو مؤقتًا", "fr": "Mettre la vidéo en pause", "en": "Pause the video"},
+    "video_play": {"ar": "تشغيل الفيديو", "fr": "Lire la vidéo", "en": "Play the video"},
+    "trust": {
+      "in_partnership_with": {"ar": "بالشراكة مع", "fr": "En partenariat avec", "en": "In partnership with"},
+      "university_logo_alt": {"ar": "شعار جامعة غرداية", "fr": "Logo de l’Université de Ghardaïa", "en": "University of Ghardaïa logo"},
+      "company_logo_alt": {"ar": "شعار ALGERIANSOR COMMUNITY", "fr": "Logo d’ALGERIANSOR COMMUNITY", "en": "ALGERIANSOR COMMUNITY logo"},
+      "counters_label": {"ar": "أرقام حية من المنصة", "fr": "Chiffres en direct de la plateforme", "en": "Live figures from the platform"}
+    }
+  },
+
+  "who_we_are": {
+    "eyebrow": {"ar": "من نحن", "fr": "Qui sommes-nous", "en": "Who we are"},
+    "heading": {"ar": "من يقف وراء المنصة؟", "fr": "Qui est derrière la plateforme ?", "en": "Who is behind the platform?"},
+    "intro": {"ar": "ALGERIANSOR COMMUNITY شريك جامعة غرداية في برنامج المسؤولية الاجتماعية الجزائرية: يروّج للبرنامج ويبني منصته الرقمية.", "fr": "ALGERIANSOR COMMUNITY est le partenaire de l’Université de Ghardaïa dans le programme de la Responsabilité Sociale Algérienne : elle en assure la promotion et construit sa plateforme numérique.", "en": "ALGERIANSOR COMMUNITY is the University of Ghardaïa’s partner in the Algerian Social Responsibility programme: it promotes the programme and builds its digital platform."},
+    "mission_label": {"ar": "رسالتنا", "fr": "Notre mission", "en": "Our mission"},
+    "vision_label": {"ar": "رؤيتنا", "fr": "Notre vision", "en": "Our vision"},
+    "values_heading": {"ar": "قيمنا", "fr": "Nos valeurs", "en": "Our values"},
+    "story_heading": {"ar": "قصتنا باختصار", "fr": "Notre histoire en bref", "en": "Our story in brief"},
+    "about_link": {"ar": "تعرّف علينا أكثر", "fr": "Mieux nous connaître", "en": "Get to know us"}
+  },
+
+  "partnership": {
+    "eyebrow": {"ar": "الشراكة", "fr": "Le partenariat", "en": "The partnership"},
+    "heading": {"ar": "شراكة واحدة، وثلاثة أدوار", "fr": "Un partenariat, trois rôles", "en": "One partnership, three roles"},
+    "intro": {"ar": "يقوم برنامج المسؤولية الاجتماعية الجزائرية على تعاون بين جامعة غرداية وALGERIANSOR COMMUNITY، ولكل طرف فيه دور واضح.", "fr": "Le programme de la Responsabilité Sociale Algérienne repose sur une coopération entre l’Université de Ghardaïa et ALGERIANSOR COMMUNITY, où chaque partie a un rôle clair.", "en": "The Algerian Social Responsibility programme rests on cooperation between the University of Ghardaïa and ALGERIANSOR COMMUNITY, with a clear role for each party."},
+    "diagram_label": {"ar": "جامعة غرداية وALGERIANSOR COMMUNITY، ودور كل طرف", "fr": "L’Université de Ghardaïa et ALGERIANSOR COMMUNITY, et le rôle de chacun", "en": "The University of Ghardaïa and ALGERIANSOR COMMUNITY, and the role of each"},
+    "parties": {
+      "faculty": {
+        "name": {"ar": "كلية العلوم الاقتصادية والتجارية وعلوم التسيير، جامعة غرداية", "fr": "Faculté des sciences économiques et commerciales et des sciences de gestion, Université de Ghardaïa", "en": "Faculty of Economic and Commercial Sciences and Management Sciences, University of Ghardaïa"},
+        "role": {"ar": "تُعرِّف وتُدرِّس", "fr": "Définit et enseigne", "en": "Defines and teaches"},
+        "detail": {"ar": "تضع الكلية تعريف المسؤولية الاجتماعية وإطارها العلمي، وتدرّس مفاهيمها.", "fr": "La faculté définit la responsabilité sociale et son cadre scientifique, et en enseigne les notions.", "en": "The faculty defines social responsibility and its academic framework, and teaches its concepts."},
+        "icon": "graduation-cap"
+      },
+      "algeriansor": {
+        "name": {"ar": "ALGERIANSOR COMMUNITY", "fr": "ALGERIANSOR COMMUNITY", "en": "ALGERIANSOR COMMUNITY"},
+        "role": {"ar": "يروّج للبرنامج ويبني المنصة", "fr": "Promeut le programme et construit la plateforme", "en": "Promotes and builds the platform"},
+        "detail": {"ar": "يعرّف بالبرنامج على نطاق واسع، ويبني المنصة الرقمية التي تجمع أطرافه.", "fr": "Elle fait connaître le programme et construit la plateforme numérique qui en réunit les acteurs.", "en": "It spreads the word about the programme and builds the digital platform that brings its people together."},
+        "icon": "megaphone"
+      },
+      "students": {
+        "name": {"ar": "الطلبة", "fr": "Les étudiants", "en": "Students"},
+        "role": {"ar": "يعملون في الحرم الجامعي وفي المجتمع", "fr": "Agissent sur le campus et dans la communauté", "en": "Act on campus and in the community"},
+        "detail": {"ar": "ينقل الطلبة المسؤولية الاجتماعية إلى الميدان، داخل الجامعة وفي أحياء غرداية وقصورها وواحاتها.", "fr": "Les étudiants portent la responsabilité sociale sur le terrain, à l’université comme dans les quartiers, les ksour et les palmeraies de Ghardaïa.", "en": "Students take social responsibility into the field, on campus and in the neighbourhoods, ksour and palm groves of Ghardaïa."},
+        "icon": "users-round"
+      }
+    },
+    "agreement": {
+      "label": {"ar": "حالة اتفاقية التعاون", "fr": "Statut de l’accord de coopération", "en": "Cooperation agreement status"},
+      "statuses": {
+        "proposed": {"ar": "مقترحة", "fr": "Proposé", "en": "Proposed"},
+        "under_negotiation": {"ar": "قيد التفاوض", "fr": "En négociation", "en": "Under negotiation"},
+        "signed": {"ar": "موقَّعة", "fr": "Signé", "en": "Signed"},
+        "active": {"ar": "سارية", "fr": "En vigueur", "en": "Active"},
+        "expired": {"ar": "منتهية", "fr": "Expiré", "en": "Expired"},
+        "terminated": {"ar": "مفسوخة", "fr": "Résilié", "en": "Terminated"}
+      },
+      "signed_on": {"ar": "وُقِّعت في {date}", "fr": "Signé le {date}", "en": "Signed on {date}"},
+      "link": {"ar": "اطّلع على الاتفاقية", "fr": "Consulter l’accord", "en": "View the agreement"}
+    }
+  },
+
+  "feature_tour": {
+    "eyebrow": {"ar": "جولة في المنصة", "fr": "Visite de la plateforme", "en": "Platform tour"},
+    "heading": {"ar": "ماذا يمكنك أن تفعل هنا؟", "fr": "Que pouvez-vous faire ici ?", "en": "What you can do here"},
+    "intro": {"ar": "جولة سريعة في أدوات المنصة، على الويب وفي التطبيق.", "fr": "Un aperçu rapide des outils de la plateforme, sur le web et dans l’application.", "en": "A quick look at the platform’s tools, on the web and in the app."},
+    "tablist_label": {"ar": "ميزات المنصة", "fr": "Fonctionnalités de la plateforme", "en": "Platform features"},
+    "view_web": {"ar": "على الويب", "fr": "Sur le web", "en": "On the web"},
+    "view_app": {"ar": "في التطبيق", "fr": "Dans l’application", "en": "In the app"},
+    "screenshot_alt": {"ar": "لقطة شاشة: {feature}", "fr": "Capture d’écran : {feature}", "en": "Screenshot: {feature}"},
+    "tabs": [
+      {
+        "key": "community",
+        "feature_flag": "community",
+        "icon": "messages-square",
+        "href": "/for-students",
+        "label": {"ar": "مجتمعي", "fr": "Communauté", "en": "Community"},
+        "title": {"ar": "فضاءات للنقاش والتأمل وتبادل التجارب", "fr": "Des espaces pour échanger, réfléchir et partager", "en": "Spaces to discuss, reflect and share"},
+        "bullets": [
+          {"ar": "انضمّ إلى فضاءات يديرها أساتذتك حول القضايا التي تهمك.", "fr": "Rejoignez des espaces animés par vos enseignants autour des causes qui vous tiennent à cœur.", "en": "Join spaces run by your teachers around the causes you care about."},
+          {"ar": "اقرأ تأملات الأساتذة، وشارك تجربتك، واطرح أسئلتك.", "fr": "Lisez les réflexions de vos enseignants, partagez votre expérience et posez vos questions.", "en": "Read your teachers’ reflections, share your experience and ask your questions."},
+          {"ar": "صوّت في الاستطلاعات وتابِع النقاشات الأكثر تفاعلًا.", "fr": "Votez aux sondages et suivez les discussions les plus actives.", "en": "Vote in polls and follow the most active discussions."}
+        ]
+      },
+      {
+        "key": "events",
+        "feature_flag": "events",
+        "icon": "calendar-days",
+        "href": "/events",
+        "label": {"ar": "الفعاليات", "fr": "Événements", "en": "Events"},
+        "title": {"ar": "احجز مقعدك في الفعاليات بنقرة واحدة", "fr": "Réservez votre place en un clic", "en": "Book your place in one click"},
+        "bullets": [
+          {"ar": "سجّل في الورشات والحملات والملتقيات، واحصل على تذكرة برمز QR.", "fr": "Inscrivez-vous aux ateliers, campagnes et conférences, et recevez un billet avec code QR.", "en": "Sign up for workshops, campaigns and conferences, and get a ticket with a QR code."},
+          {"ar": "يصلك تذكير قبل الموعد، وتضيف الفعالية إلى تقويمك بسهولة.", "fr": "Recevez un rappel avant l’événement et ajoutez-le facilement à votre agenda.", "en": "Get a reminder before the event and add it to your calendar in a tap."},
+          {"ar": "يُحتسب حضورك المؤكَّد ساعاتٍ ونقاطًا تلقائيًا.", "fr": "Votre présence confirmée compte automatiquement en heures et en points.", "en": "Your confirmed attendance counts automatically as hours and points."}
+        ]
+      },
+      {
+        "key": "initiatives_hours",
+        "feature_flag": "initiatives",
+        "icon": "hand-heart",
+        "href": "/initiatives",
+        "label": {"ar": "المبادرات والساعات", "fr": "Initiatives et heures", "en": "Initiatives & hours"},
+        "title": {"ar": "عمل ميداني بساعات موثَّقة", "fr": "De l’action sur le terrain, des heures vérifiées", "en": "Field action, verified hours"},
+        "bullets": [
+          {"ar": "اختر مبادرة ميدانية: غرس النخيل، أو تنظيف السواقي، أو دعم التلاميذ في دراستهم.", "fr": "Choisissez une initiative de terrain : plantation de palmiers, nettoyage des canaux d’irrigation ou soutien scolaire.", "en": "Pick a field initiative: planting palms, cleaning irrigation channels or tutoring pupils."},
+          {"ar": "سجّل ساعاتك مع صورة أو وصف يثبت ما أنجزته.", "fr": "Enregistrez vos heures avec une photo ou une description de ce que vous avez fait.", "en": "Log your hours with a photo or a description of what you did."},
+          {"ar": "يتحقق مؤطرك من الساعات، فتصبح رسمية في سجلك.", "fr": "Votre encadrant les vérifie, et elles deviennent officielles dans votre dossier.", "en": "Your supervisor verifies them, and they become official on your record."}
+        ]
+      },
+      {
+        "key": "projects_srfp",
+        "feature_flag": "projects",
+        "icon": "lightbulb",
+        "href": "/projects",
+        "label": {"ar": "المشاريع المستقبلية", "fr": "Projets d’avenir (SRFP)", "en": "Future projects (SRFP)"},
+        "title": {"ar": "من الفكرة إلى مشروع اجتماعي قائم", "fr": "De l’idée au projet social concret", "en": "From an idea to a real social project"},
+        "bullets": [
+          {"ar": "اقترح مشروعًا اجتماعيًا وحدك أو ضمن فريق يصل إلى ستة أعضاء.", "fr": "Proposez un projet social seul ou en équipe de six membres au plus.", "en": "Propose a social project on your own or in a team of up to six."},
+          {"ar": "يقيّمه الأساتذة وفق معايير واضحة ويرافقونك بملاحظاتهم.", "fr": "Des enseignants l’évaluent selon des critères clairs et vous guident par leurs remarques.", "en": "Teachers assess it against clear criteria and guide you with their feedback."},
+          {"ar": "يحصل المشروع المقبول على مراحل ومرشد وصفحة عرض عامة.", "fr": "Un projet accepté reçoit des jalons, un mentor et une page de présentation publique.", "en": "An accepted project gets milestones, a mentor and a public showcase page."}
+        ]
+      },
+      {
+        "key": "mfi",
+        "feature_flag": "incubator",
+        "icon": "sprout",
+        "href": "/incubator",
+        "label": {"ar": "استثماري المستقبلي", "fr": "Mon investissement d’avenir (MFI)", "en": "My Future Investment (MFI)"},
+        "title": {"ar": "مسار احتضان يرافقك حتى التخرج", "fr": "Un parcours d’incubation jusqu’au diplôme", "en": "An incubation path all the way to graduation"},
+        "bullets": [
+          {"ar": "مسار شخصي يبدأ من السنة الأولى: استكشاف، ففكرة، فاختبار، فبناء، فعرض، فإطلاق.", "fr": "Un parcours personnel dès la première année : explorer, imaginer, valider, construire, présenter, lancer.", "en": "A personal path from first year: explore, ideate, validate, build, pitch, launch."},
+          {"ar": "صُغ فكرتك في نموذج Lean Canvas، واحصل على ملاحظات المرشدين.", "fr": "Formalisez votre idée dans un Lean Canvas et recevez l’avis de mentors.", "en": "Shape your idea in a Lean Canvas and get feedback from mentors."},
+          {"ar": "قدّم مشروعك في أيام العرض أمام لجنة تحكيم.", "fr": "Présentez votre projet devant un jury lors des journées de pitch.", "en": "Pitch your project to a jury at pitch days."}
+        ]
+      },
+      {
+        "key": "talents",
+        "feature_flag": "talents",
+        "icon": "sparkles",
+        "href": "/talents",
+        "label": {"ar": "مواهب وإمكانيات", "fr": "Talents", "en": "Talents"},
+        "title": {"ar": "اعرض مواهبك ودَع الفرص تأتي إليك", "fr": "Montrez vos talents, laissez venir les opportunités", "en": "Show your talents and let opportunities find you"},
+        "bullets": [
+          {"ar": "أنشئ ملف مواهب يعرض مهاراتك وأعمالك.", "fr": "Créez un profil de talents qui présente vos compétences et vos réalisations.", "en": "Build a talent profile that shows your skills and your work."},
+          {"ar": "تحكَّم في ظهوره: للعموم، أو لأعضاء المنصة، أو لك وحدك.", "fr": "Choisissez qui le voit : tout le monde, les membres de la plateforme ou vous seul.", "en": "Choose who sees it: everyone, platform members or only you."},
+          {"ar": "قد يدعوك الأساتذة إلى مبادرات وفعاليات تناسب مهاراتك.", "fr": "Les enseignants peuvent vous inviter à des initiatives et des événements adaptés à vos compétences.", "en": "Teachers can invite you to initiatives and events that match your skills."}
+        ]
+      },
+      {
+        "key": "academy",
+        "feature_flag": "academy",
+        "icon": "book-open-check",
+        "href": "/about",
+        "label": {"ar": "أكاديمية ASR", "fr": "Académie ASR", "en": "ASR Academy"},
+        "title": {"ar": "دروس قصيرة تفهم بها قبل أن تعمل", "fr": "Des cours courts pour comprendre avant d’agir", "en": "Short courses to understand before you act"},
+        "bullets": [
+          {"ar": "دورات قصيرة في المسؤولية الاجتماعية والعمل التطوعي وريادة الأعمال الاجتماعية.", "fr": "Des micro-cours sur la responsabilité sociale, le bénévolat et l’entrepreneuriat social.", "en": "Micro-courses on social responsibility, volunteering and social entrepreneurship."},
+          {"ar": "اختبارات قصيرة تقيس بها تقدّمك.", "fr": "Des quiz pour mesurer vos progrès.", "en": "Quizzes to track your progress."},
+          {"ar": "شهادة إتمام قابلة للتحقق في نهاية كل دورة.", "fr": "Un certificat de réussite vérifiable à la fin de chaque cours.", "en": "A verifiable completion certificate at the end of each course."}
+        ]
+      },
+      {
+        "key": "messages",
+        "feature_flag": "messaging",
+        "icon": "message-circle",
+        "href": "/for-students",
+        "label": {"ar": "الرسائل", "fr": "Messages", "en": "Messages"},
+        "title": {"ar": "تواصل مباشر وآمن", "fr": "Échanger en direct, en toute sécurité", "en": "Direct, safe conversations"},
+        "bullets": [
+          {"ar": "محادثات فورية مع أساتذتك وزملائك.", "fr": "Des conversations instantanées avec vos enseignants et vos camarades.", "en": "Instant conversations with your teachers and classmates."},
+          {"ar": "مجموعات للفرق والفضاءات.", "fr": "Des groupes pour les équipes et les espaces.", "en": "Group chats for teams and spaces."},
+          {"ar": "قواعد تواصل واضحة، وأدوات حظر وإبلاغ تحميك.", "fr": "Des règles claires, et des outils de blocage et de signalement pour vous protéger.", "en": "Clear rules, plus block and report tools to protect you."}
+        ]
+      },
+      {
+        "key": "badges_certificates",
+        "feature_flag": "gamification",
+        "icon": "award",
+        "href": "/for-students",
+        "label": {"ar": "الشارات والشهادات", "fr": "Badges et certificats", "en": "Badges & certificates"},
+        "title": {"ar": "اعتراف يمكن لأي جهة التحقق منه", "fr": "Une reconnaissance que chacun peut vérifier", "en": "Recognition anyone can verify"},
+        "bullets": [
+          {"ar": "اكسب نقاطًا وشارات عن كل عمل موثَّق، وتدرّج من البذرة إلى النخلة إلى الواحة.", "fr": "Gagnez des points et des badges pour chaque action vérifiée, de la graine au palmier puis à l’oasis.", "en": "Earn points and badges for every verified action, growing from seed to palm to oasis."},
+          {"ar": "حمّل كشف مشاركة بصيغة PDF يجمع ساعاتك وفعالياتك ومشاريعك.", "fr": "Téléchargez un relevé d’engagement en PDF qui rassemble vos heures, événements et projets.", "en": "Download a PDF engagement transcript with your hours, events and projects."},
+          {"ar": "يتحقق أي مشغّل أو جامعة من شهاداتك برمز QR.", "fr": "Un employeur ou une université vérifie vos certificats grâce à un code QR.", "en": "Any employer or university can check your certificates with a QR code."}
+        ]
+      }
+    ]
+  },
+
+  "audiences": {
+    "eyebrow": {"ar": "لمن هذه المنصة؟", "fr": "Pour qui ?", "en": "Who is it for?"},
+    "heading": {"ar": "صُمِّمت من أجلك", "fr": "Pensée pour vous", "en": "Made for you"},
+    "intro": {"ar": "لكل من يشارك في البرنامج مكانه وأدواته على المنصة.", "fr": "Chaque acteur du programme trouve sa place et ses outils sur la plateforme.", "en": "Everyone involved in the programme has a place and the right tools on the platform."},
+    "cards": [
+      {
+        "key": "students",
+        "icon": "graduation-cap",
+        "image": "education",
+        "title": {"ar": "الطلبة", "fr": "Étudiants", "en": "Students"},
+        "value": {"ar": "طوّر مهاراتك، واحصل على شهادات موثَّقة، وابنِ ملف إنجازاتك.", "fr": "Développez vos compétences, obtenez des certificats vérifiés et construisez votre portfolio.", "en": "Grow your skills, earn verified certificates and build your portfolio."},
+        "cta": {"ar": "انضمّ بصفتك طالبًا", "fr": "Rejoindre en tant qu’étudiant", "en": "Join as a student"},
+        "cta_href": "/register",
+        "more_href": "/for-students"
+      },
+      {
+        "key": "teachers",
+        "icon": "presentation",
+        "image": "workshop",
+        "title": {"ar": "الأساتذة", "fr": "Enseignants", "en": "Teachers"},
+        "value": {"ar": "أشرِك طلبتك، وتابِع التعلّم بالخدمة، ورافِق مشاريعهم.", "fr": "Impliquez vos étudiants, suivez l’apprentissage par le service et accompagnez leurs projets.", "en": "Engage your classes, track service-learning and mentor student projects."},
+        "cta": {"ar": "انضمّ بصفتك أستاذًا", "fr": "Rejoindre en tant qu’enseignant", "en": "Join as a teacher"},
+        "cta_href": "/register",
+        "more_href": "/for-teachers"
+      },
+      {
+        "key": "partners",
+        "icon": "handshake",
+        "image": "entrepreneurship",
+        "title": {"ar": "الشركاء والمؤسسات", "fr": "Partenaires et entreprises", "en": "Partners & companies"},
+        "value": {"ar": "تواصل مع طلبة متحمسين، وقِس أثر مسؤوليتك الاجتماعية، وارعَ التحديات.", "fr": "Rencontrez des étudiants motivés, mesurez l’impact de votre RSE et parrainez des défis.", "en": "Reach motivated students, measure your CSR impact and sponsor challenges."},
+        "cta": {"ar": "كن شريكًا", "fr": "Devenir partenaire", "en": "Become a partner"},
+        "cta_href": "/for-partners#apply",
+        "more_href": "/for-partners"
+      },
+      {
+        "key": "leadership",
+        "icon": "landmark",
+        "image": "conference",
+        "title": {"ar": "قيادة الجامعة", "fr": "Direction de l’université", "en": "University leadership"},
+        "value": {"ar": "تقارير أثر، ولوحة لأهداف التنمية المستدامة، وحضور وطني.", "fr": "Des rapports d’impact, un tableau de bord des ODD et une visibilité nationale.", "en": "Impact reporting, an SDG dashboard and national visibility."},
+        "cta": {"ar": "اطّلع على لوحة الأثر", "fr": "Voir le tableau d’impact", "en": "See the impact dashboard"},
+        "cta_href": "/impact",
+        "more_href": "/impact"
+      }
+    ]
+  },
+
+  "how_it_works": {
+    "eyebrow": {"ar": "كيف تعمل؟", "fr": "Comment ça marche ?", "en": "How it works"},
+    "heading": {"ar": "أربع خطوات من التسجيل إلى الاعتراف", "fr": "Quatre étapes, de l’inscription à la reconnaissance", "en": "Four steps from sign-up to recognition"},
+    "steps": [
+      {"key": "sign_up", "icon": "user-plus", "title": {"ar": "أنشئ حسابك", "fr": "Inscrivez-vous", "en": "Sign up"}, "text": {"ar": "سجّل ببريدك الإلكتروني، واختر كليتك والقضايا التي تهمك.", "fr": "Inscrivez-vous avec votre adresse e-mail et choisissez votre faculté et vos causes.", "en": "Register with your email address and pick your faculty and the causes you care about."}},
+      {"key": "join", "icon": "users", "title": {"ar": "انضمّ إلى مجتمع", "fr": "Rejoignez une communauté", "en": "Join a community"}, "text": {"ar": "التحق بفضاءات أساتذتك وزملائك حول القضايا التي تحبها.", "fr": "Rejoignez les espaces de vos enseignants et de vos camarades autour de vos causes.", "en": "Join your teachers’ and classmates’ spaces around the causes you love."}},
+      {"key": "act", "icon": "hand-heart", "title": {"ar": "اعمل في الميدان", "fr": "Passez à l’action", "en": "Take action"}, "text": {"ar": "شارك في المبادرات والفعاليات بروح التويزة التي عرفها وادي ميزاب.", "fr": "Participez aux initiatives et aux événements, dans l’esprit de la touiza du M’zab.", "en": "Take part in initiatives and events in the spirit of the M’zab’s twiza."}},
+      {"key": "recognised", "icon": "award", "title": {"ar": "احصل على الاعتراف", "fr": "Soyez reconnu", "en": "Get recognised"}, "text": {"ar": "تُوثَّق ساعاتك وتتحول إلى نقاط وشارات وشهادات يمكن التحقق منها.", "fr": "Vos heures sont vérifiées et deviennent des points, des badges et des certificats vérifiables.", "en": "Your hours are verified and turn into points, badges and verifiable certificates."}}
+    ],
+    "video": {
+      "heading": {"ar": "شاهد كيف تعمل المنصة في دقيقة", "fr": "La plateforme expliquée en une minute", "en": "See how the platform works in a minute"},
+      "play": {"ar": "تشغيل الفيديو التعريفي", "fr": "Lire la vidéo de présentation", "en": "Play the explainer video"},
+      "thumbnail_alt": {"ar": "صورة مصغَّرة للفيديو التعريفي بالمنصة", "fr": "Miniature de la vidéo de présentation", "en": "Explainer video thumbnail"},
+      "unavailable": {"ar": "سيُنشر الفيديو التعريفي قريبًا.", "fr": "La vidéo de présentation sera bientôt en ligne.", "en": "The explainer video will be published soon."}
+    }
+  },
+
+  "impact": {
+    "eyebrow": {"ar": "الأثر المباشر", "fr": "Impact en direct", "en": "Live impact"},
+    "heading": {"ar": "أثرنا بالأرقام، مباشرة من المنصة", "fr": "Notre impact en chiffres, en direct", "en": "Our impact in numbers, live from the platform"},
+    "intro": {"ar": "تُحسب هذه الأرقام آليًا من الأنشطة الموثَّقة، وتتحدّث باستمرار.", "fr": "Ces chiffres sont calculés automatiquement à partir des activités vérifiées et mis à jour en continu.", "en": "These figures are calculated automatically from verified activity and kept up to date."},
+    "counters": {
+      "members": {"ar": "الأعضاء", "fr": "Membres", "en": "Members"},
+      "students": {"ar": "الطلبة", "fr": "Étudiants", "en": "Students"},
+      "teachers": {"ar": "الأساتذة", "fr": "Enseignants", "en": "Teachers"},
+      "staff": {"ar": "الموظفون", "fr": "Personnels", "en": "Staff"},
+      "verified_hours": {"ar": "ساعات التطوع الموثَّقة", "fr": "Heures de bénévolat vérifiées", "en": "Verified volunteer hours"},
+      "initiatives_completed": {"ar": "المبادرات المنجزة", "fr": "Initiatives menées", "en": "Initiatives completed"},
+      "beneficiaries": {"ar": "المستفيدون", "fr": "Bénéficiaires", "en": "Beneficiaries"},
+      "partners": {"ar": "الشركاء", "fr": "Partenaires", "en": "Partners"},
+      "projects_incubated": {"ar": "المشاريع المحتضنة", "fr": "Projets incubés", "en": "Projects incubated"},
+      "app_downloads": {"ar": "تنزيلات التطبيق", "fr": "Téléchargements de l’application", "en": "App downloads"}
+    },
+    "charts": {
+      "hours_per_month": {"ar": "الساعات الموثَّقة شهريًا", "fr": "Heures vérifiées par mois", "en": "Verified hours per month"},
+      "members_by_faculty": {"ar": "الأعضاء حسب الكلية", "fr": "Membres par faculté", "en": "Members by faculty"},
+      "initiatives_per_sdg": {"ar": "المبادرات حسب أهداف التنمية المستدامة", "fr": "Initiatives par objectif de développement durable", "en": "Initiatives per Sustainable Development Goal"},
+      "show_table": {"ar": "عرض البيانات في جدول", "fr": "Afficher les données en tableau", "en": "Show the data as a table"},
+      "hide_table": {"ar": "إخفاء الجدول", "fr": "Masquer le tableau", "en": "Hide the table"},
+      "empty": {"ar": "لا توجد بيانات كافية لعرض هذا الرسم بعد.", "fr": "Pas encore assez de données pour ce graphique.", "en": "Not enough data for this chart yet."}
+    },
+    "updated_at": {"ar": "آخر تحديث: {time}", "fr": "Dernière mise à jour : {time}", "en": "Last updated: {time}"},
+    "full_report": {"ar": "اطّلع على تقرير الأثر الكامل", "fr": "Voir le rapport d’impact complet", "en": "View the full impact report"},
+    "empty_state": {"ar": "ستظهر الأرقام هنا مع أولى الأنشطة الموثَّقة على المنصة.", "fr": "Les chiffres apparaîtront ici dès les premières activités vérifiées sur la plateforme.", "en": "Figures will appear here as soon as the first activities are verified on the platform."}
+  },
+
+  "featured_now": {
+    "eyebrow": {"ar": "يحدث الآن", "fr": "En ce moment", "en": "Right now"},
+    "heading": {"ar": "ما الجديد على المنصة؟", "fr": "Quoi de neuf sur la plateforme ?", "en": "What is happening on the platform"},
+    "events": {
+      "heading": {"ar": "فعاليات قادمة", "fr": "Événements à venir", "en": "Upcoming events"},
+      "register": {"ar": "سجّل الآن", "fr": "S’inscrire", "en": "Register"},
+      "online": {"ar": "عن بُعد", "fr": "En ligne", "en": "Online"},
+      "hybrid": {"ar": "حضوري وعن بُعد", "fr": "Hybride", "en": "Hybrid"},
+      "spots_left": {"ar": "المقاعد المتبقية: {count}", "fr": "Places restantes : {count}", "en": "Places left: {count}"},
+      "view_all": {"ar": "كل الفعاليات", "fr": "Tous les événements", "en": "All events"},
+      "empty_state": {"ar": "لا توجد فعاليات قادمة حاليًا. اشترك في النشرة الإخبارية لتصلك المواعيد الجديدة.", "fr": "Aucun événement à venir pour le moment. Abonnez-vous à la lettre d’information pour connaître les prochaines dates.", "en": "No upcoming events right now. Subscribe to the newsletter to hear about new dates."}
+    },
+    "opportunities": {
+      "heading": {"ar": "فرص مفتوحة", "fr": "Opportunités ouvertes", "en": "Open opportunities"},
+      "deadline": {"ar": "آخر أجل: {date}", "fr": "Date limite : {date}", "en": "Deadline: {date}"},
+      "apply": {"ar": "قدّم طلبك", "fr": "Postuler", "en": "Apply"},
+      "view_all": {"ar": "كل الفرص", "fr": "Toutes les opportunités", "en": "All opportunities"},
+      "empty_state": {"ar": "لا توجد فرص مفتوحة الآن. تُنشر هنا فرص التطوع والتدريب والمسابقات فور فتحها.", "fr": "Aucune opportunité ouverte pour l’instant. Les offres de bénévolat, de stage et de concours apparaîtront ici dès leur ouverture.", "en": "No open opportunities right now. Volunteering, internship and competition offers will appear here as soon as they open."}
+    },
+    "story": {
+      "heading": {"ar": "أحدث قصة أثر", "fr": "Dernier récit d’impact", "en": "Latest impact story"},
+      "read": {"ar": "اقرأ القصة", "fr": "Lire le récit", "en": "Read the story"},
+      "empty_state": {"ar": "ستُنشر هنا أولى قصص الأثر بعد اكتمال المبادرات.", "fr": "Les premiers récits d’impact seront publiés ici à la fin des initiatives.", "en": "The first impact stories will be published here once initiatives are completed."}
+    }
+  },
+
+  "app_showcase": {
+    "eyebrow": {"ar": "تطبيق أندرويد", "fr": "Application Android", "en": "Android app"},
+    "heading": {"ar": "المنصة في جيبك", "fr": "La plateforme dans votre poche", "en": "The platform in your pocket"},
+    "intro": {"ar": "تطبيق يرافقك في الميدان، حتى حين يضعف الاتصال.", "fr": "Une application qui vous suit sur le terrain, même quand le réseau faiblit.", "en": "An app that goes with you into the field, even when the signal is weak."},
+    "screens": {
+      "feed": {"ar": "آخر المنشورات", "fr": "Fil d’actualité", "en": "Feed"},
+      "qr_ticket": {"ar": "تذكرة الفعالية برمز QR", "fr": "Billet d’événement avec code QR", "en": "Event ticket with QR code"},
+      "hours_logging": {"ar": "تسجيل ساعات التطوع", "fr": "Saisie des heures de bénévolat", "en": "Logging volunteer hours"},
+      "chat": {"ar": "المحادثات", "fr": "Messagerie", "en": "Chat"},
+      "badges": {"ar": "الشارات", "fr": "Badges", "en": "Badges"}
+    },
+    "advantages_heading": {"ar": "ما يميّز التطبيق", "fr": "Les atouts de l’application", "en": "Why use the app"},
+    "advantages": [
+      {"key": "push", "icon": "bell-ring", "title": {"ar": "إشعارات فورية", "fr": "Notifications instantanées", "en": "Push notifications"}, "text": {"ar": "تصلك الإعلانات العاجلة والرسائل والتذكيرات لحظة صدورها.", "fr": "Recevez les annonces urgentes, les messages et les rappels dès leur envoi.", "en": "Urgent announcements, messages and reminders reach you the moment they are sent."}},
+      {"key": "offline_qr", "icon": "qr-code", "title": {"ar": "تذاكر تعمل دون اتصال", "fr": "Billets hors connexion", "en": "Offline QR tickets"}, "text": {"ar": "تبقى تذكرتك متاحة على هاتفك حتى من دون إنترنت.", "fr": "Votre billet reste accessible sur votre téléphone, même sans Internet.", "en": "Your ticket stays on your phone, even without Internet."}},
+      {"key": "camera_evidence", "icon": "camera", "title": {"ar": "إثبات بالكاميرا", "fr": "Preuve par photo", "en": "Camera evidence"}, "text": {"ar": "التقط صورة من الميدان وأرفقها بساعاتك مباشرة.", "fr": "Prenez une photo sur le terrain et joignez-la directement à vos heures.", "en": "Take a photo in the field and attach it to your hours straight away."}},
+      {"key": "biometric", "icon": "fingerprint-pattern", "title": {"ar": "دخول بالبصمة", "fr": "Connexion biométrique", "en": "Biometric sign-in"}, "text": {"ar": "افتح حسابك ببصمة الإصبع أو الوجه بعد أول تسجيل دخول.", "fr": "Ouvrez votre compte par empreinte digitale ou reconnaissance faciale après la première connexion.", "en": "Unlock your account with your fingerprint or face after the first sign-in."}},
+      {"key": "offline_reading", "icon": "wifi-off", "title": {"ar": "تصفّح دون إنترنت", "fr": "Consultation hors ligne", "en": "Offline reading"}, "text": {"ar": "يحفظ التطبيق آخر المنشورات والإعلانات لتقرأها حين ينقطع الاتصال.", "fr": "L’application garde les dernières publications et annonces pour les lire sans connexion.", "en": "The app keeps the latest posts and announcements so you can read them offline."}}
+    ],
+    "download_apk": {"ar": "حمّل ملف APK", "fr": "Télécharger l’APK", "en": "Download the APK"},
+    "qr_caption": {"ar": "امسح الرمز بهاتفك لتنزيل التطبيق", "fr": "Scannez le code avec votre téléphone pour télécharger l’application", "en": "Scan the code with your phone to download the app"},
+    "version": {"ar": "الإصدار {version}", "fr": "Version {version}", "en": "Version {version}"},
+    "size": {"ar": "الحجم: {size}", "fr": "Taille : {size}", "en": "Size: {size}"},
+    "updated": {"ar": "آخر تحديث: {date}", "fr": "Mise à jour : {date}", "en": "Updated: {date}"},
+    "requirements": {"ar": "يتطلب أندرويد 8.0 أو أحدث", "fr": "Nécessite Android 8.0 ou une version ultérieure", "en": "Requires Android 8.0 or later"},
+    "google_play_soon": {"ar": "قريبًا على Google Play", "fr": "Bientôt sur Google Play", "en": "Coming to Google Play"},
+    "google_play": {"ar": "احصل عليه من Google Play", "fr": "Disponible sur Google Play", "en": "Get it on Google Play"},
+    "install_guide": {"ar": "دليل التثبيت خطوة بخطوة", "fr": "Guide d’installation pas à pas", "en": "Step-by-step install guide"},
+    "prerelease": {
+      "badge": {"ar": "قريبًا", "fr": "Bientôt", "en": "Coming soon"},
+      "heading": {"ar": "التطبيق قيد الإعداد", "fr": "L’application est en préparation", "en": "The app is on its way"},
+      "text": {"ar": "نُعِدّ تطبيق أندرويد للطلبة والأساتذة. اشترك في النشرة الإخبارية ليصلك خبر إطلاقه، وإلى ذلك الحين استعمل المنصة من متصفح هاتفك.", "fr": "Nous préparons l’application Android pour les étudiants et les enseignants. Abonnez-vous à la lettre d’information pour être averti de sa sortie ; d’ici là, utilisez la plateforme depuis le navigateur de votre téléphone.", "en": "We are preparing the Android app for students and teachers. Subscribe to the newsletter to hear when it launches; until then, use the platform in your phone’s browser."},
+      "cta": {"ar": "أعلِموني عند الإطلاق", "fr": "Me prévenir à la sortie", "en": "Tell me when it launches"}
+    }
+  },
+
+  "testimonials": {
+    "eyebrow": {"ar": "شهادات", "fr": "Témoignages", "en": "Testimonials"},
+    "heading": {"ar": "قالوا عن التجربة", "fr": "Ils racontent leur expérience", "en": "In their own words"},
+    "roles": {
+      "student": {"ar": "طالب", "fr": "Étudiant", "en": "Student"},
+      "teacher": {"ar": "أستاذ", "fr": "Enseignant", "en": "Teacher"},
+      "partner": {"ar": "شريك", "fr": "Partenaire", "en": "Partner"}
+    },
+    "play_video": {"ar": "شاهد الشهادة بالفيديو", "fr": "Voir le témoignage en vidéo", "en": "Watch the video testimonial"},
+    "consent_note": {"ar": "تُنشر الشهادات والصور بموافقة أصحابها.", "fr": "Les témoignages et les photos sont publiés avec l’accord des personnes concernées.", "en": "Testimonials and photos are published with the consent of the people concerned."},
+    "empty_state": {"ar": "ستُنشر هنا شهادات الطلبة والأساتذة والشركاء بعد موافقتهم.", "fr": "Les témoignages d’étudiants, d’enseignants et de partenaires seront publiés ici avec leur accord.", "en": "Testimonials from students, teachers and partners will appear here with their consent."}
+  },
+
+  "partners": {
+    "eyebrow": {"ar": "الشركاء والاتفاقيات", "fr": "Partenaires et accords", "en": "Partners & agreements"},
+    "heading": {"ar": "معًا نصنع الأثر", "fr": "Ensemble pour l’impact", "en": "Making an impact together"},
+    "intro": {"ar": "مؤسسات وجمعيات تفتح للطلبة أبواب العمل الميداني وتدعم مبادراتهم.", "fr": "Des organisations et des associations qui ouvrent le terrain aux étudiants et soutiennent leurs initiatives.", "en": "Organisations and associations that open doors to field work for students and back their initiatives."},
+    "tiers": {
+      "strategic": {"ar": "شركاء استراتيجيون", "fr": "Partenaires stratégiques", "en": "Strategic partners"},
+      "supporting": {"ar": "شركاء داعمون", "fr": "Partenaires de soutien", "en": "Supporting partners"},
+      "media": {"ar": "شركاء إعلاميون", "fr": "Partenaires médias", "en": "Media partners"}
+    },
+    "agreements_heading": {"ar": "اتفاقيات موقَّعة", "fr": "Accords signés", "en": "Signed agreements"},
+    "marquee_label": {"ar": "شعارات الشركاء", "fr": "Logos des partenaires", "en": "Partner logos"},
+    "become_partner": {"ar": "كن شريكًا", "fr": "Devenir partenaire", "en": "Become a partner"},
+    "view_all": {"ar": "كل الشركاء", "fr": "Tous les partenaires", "en": "All partners"},
+    "empty_state": {"ar": "ستظهر هنا شعارات الشركاء والاتفاقيات الموقَّعة فور اعتمادها. هل تمثّل مؤسسة؟ كن من أوائل شركائنا.", "fr": "Les logos des partenaires et les accords signés apparaîtront ici dès leur validation. Vous représentez une organisation ? Soyez parmi nos premiers partenaires.", "en": "Partner logos and signed agreements will appear here once approved. Representing an organisation? Be one of our first partners."}
+  },
+
+  "team": {
+    "eyebrow": {"ar": "الفريق", "fr": "L’équipe", "en": "The team"},
+    "heading": {"ar": "الوجوه التي تقف وراء البرنامج", "fr": "Les visages du programme", "en": "The people behind the programme"},
+    "intro": {"ar": "فريق ALGERIANSOR COMMUNITY ومنسقو البرنامج في جامعة غرداية.", "fr": "L’équipe d’ALGERIANSOR COMMUNITY et les coordinateurs du programme à l’Université de Ghardaïa.", "en": "The ALGERIANSOR COMMUNITY team and the programme coordinators at the University of Ghardaïa."},
+    "groups": {
+      "company": {"ar": "فريق ALGERIANSOR COMMUNITY", "fr": "Équipe d’ALGERIANSOR COMMUNITY", "en": "ALGERIANSOR COMMUNITY team"},
+      "university": {"ar": "منسقو جامعة غرداية", "fr": "Coordinateurs de l’Université de Ghardaïa", "en": "University of Ghardaïa coordinators"}
+    },
+    "linkedin": {"ar": "الملف المهني لـ{name} على LinkedIn", "fr": "Profil LinkedIn de {name}", "en": "{name} on LinkedIn"},
+    "photo_alt": {"ar": "صورة {name}", "fr": "Photo de {name}", "en": "Photo of {name}"},
+    "empty_state": {"ar": "سنعرّف بالفريق هنا قريبًا.", "fr": "L’équipe sera présentée ici prochainement.", "en": "The team will be introduced here soon."}
+  },
+
+  "media": {
+    "eyebrow": {"ar": "في وسائل الإعلام", "fr": "Dans les médias", "en": "In the media"},
+    "heading": {"ar": "تحدّثوا عن البرنامج", "fr": "Ils parlent du programme", "en": "They talked about the programme"},
+    "types": {
+      "press": {"ar": "صحافة مكتوبة", "fr": "Presse écrite", "en": "Press"},
+      "online": {"ar": "صحافة إلكترونية", "fr": "Presse en ligne", "en": "Online"},
+      "tv": {"ar": "تلفزيون", "fr": "Télévision", "en": "TV"},
+      "radio": {"ar": "إذاعة", "fr": "Radio", "en": "Radio"},
+      "podcast": {"ar": "بودكاست", "fr": "Podcast", "en": "Podcast"}
+    },
+    "read": {"ar": "اقرأ المقال", "fr": "Lire l’article", "en": "Read the article"},
+    "watch": {"ar": "شاهد الحصة", "fr": "Voir l’émission", "en": "Watch"},
+    "listen": {"ar": "استمع إلى الحصة", "fr": "Écouter l’émission", "en": "Listen"},
+    "empty_state": {"ar": "ستُجمع هنا المقالات والحصص التي تتحدث عن البرنامج.", "fr": "Les articles et émissions consacrés au programme seront rassemblés ici.", "en": "Articles and broadcasts about the programme will be gathered here."}
+  },
+
+  "news": {
+    "eyebrow": {"ar": "الأخبار", "fr": "Actualités", "en": "News"},
+    "heading": {"ar": "آخر الأخبار", "fr": "Dernières actualités", "en": "Latest news"},
+    "read_more": {"ar": "اقرأ الخبر", "fr": "Lire la suite", "en": "Read more"},
+    "view_all": {"ar": "كل الأخبار", "fr": "Toutes les actualités", "en": "All news"},
+    "published_on": {"ar": "نُشر في {date}", "fr": "Publié le {date}", "en": "Published on {date}"},
+    "reading_time": {"ar": "مدة القراءة: {minutes} د", "fr": "Lecture : {minutes} min", "en": "{minutes} min read"},
+    "empty_state": {"ar": "ستُنشر أخبار البرنامج هنا قريبًا. اشترك في النشرة كي لا يفوتك جديد.", "fr": "Les actualités du programme seront bientôt publiées ici. Abonnez-vous à la lettre pour ne rien manquer.", "en": "Programme news will be published here soon. Subscribe to the newsletter so you do not miss anything."}
+  },
+
+  "newsletter": {
+    "heading": {"ar": "النشرة الإخبارية", "fr": "Lettre d’information", "en": "Newsletter"},
+    "intro": {"ar": "رسالة شهرية على الأكثر: أبرز الأخبار والفعاليات وأرقام الأثر، ولا شيء غير ذلك.", "fr": "Un message par mois au plus : l’essentiel des actualités, des événements et des chiffres d’impact, rien d’autre.", "en": "At most one email a month: the main news, events and impact figures, nothing else."},
+    "email_label": {"ar": "بريدك الإلكتروني", "fr": "Votre adresse e-mail", "en": "Your email address"},
+    "email_placeholder": {"ar": "اكتب بريدك الإلكتروني", "fr": "Saisissez votre adresse e-mail", "en": "Enter your email address"},
+    "language_label": {"ar": "لغة النشرة", "fr": "Langue de la lettre", "en": "Newsletter language"},
+    "consent": {"ar": "أوافق على أن تستعمل جامعة غرداية، في إطار برنامج المسؤولية الاجتماعية الجزائرية، بريدي الإلكتروني لإرسال النشرة الإخبارية إليّ. يمكنني إلغاء اشتراكي في أي وقت.", "fr": "J’accepte que l’Université de Ghardaïa, dans le cadre du programme de la Responsabilité Sociale Algérienne, utilise mon adresse e-mail pour m’envoyer la lettre d’information. Je peux me désabonner à tout moment.", "en": "I agree that the University of Ghardaïa, as part of the Algerian Social Responsibility programme, may use my email address to send me the newsletter. I can unsubscribe at any time."},
+    "consent_details_toggle": {"ar": "كيف نعالج بريدك؟", "fr": "Comment traitons-nous votre adresse ?", "en": "How we handle your address"},
+    "consent_details": [
+      {"key": "controller", "text": {"ar": "المسؤول عن المعالجة: جامعة غرداية، في إطار برنامج المسؤولية الاجتماعية الجزائرية بالشراكة مع ALGERIANSOR COMMUNITY.", "fr": "Responsable du traitement : l’Université de Ghardaïa, dans le cadre du programme de la Responsabilité Sociale Algérienne, en partenariat avec ALGERIANSOR COMMUNITY.", "en": "Data controller: the University of Ghardaïa, as part of the Algerian Social Responsibility programme in partnership with ALGERIANSOR COMMUNITY."}},
+      {"key": "data", "text": {"ar": "البيانات: بريدك الإلكتروني، ولغتك المفضَّلة، وتاريخ موافقتك وتأكيدها لإثباتها.", "fr": "Données : votre adresse e-mail, votre langue préférée, ainsi que la date de votre consentement et de sa confirmation, conservées comme preuve.", "en": "Data: your email address, your preferred language, and the date of your consent and its confirmation, kept as proof."}},
+      {"key": "purpose", "text": {"ar": "الغرض: إرسال النشرة فقط، دون أي استعمال إشهاري، ودون مشاركة بريدك مع أي جهة أخرى.", "fr": "Finalité : l’envoi de la lettre uniquement, sans usage publicitaire et sans communication de votre adresse à des tiers.", "en": "Purpose: sending the newsletter only, with no advertising use and no sharing of your address with third parties."}},
+      {"key": "retention", "text": {"ar": "مدة الاحتفاظ: نحتفظ ببريدك ما دمت مشتركًا، ونحذفه فور إلغاء اشتراكك. أما الطلبات غير المؤكَّدة فتُحذف بعد مهلة عدد أيامها {days}.", "fr": "Conservation : votre adresse est gardée tant que vous êtes abonné et supprimée dès votre désabonnement. Les demandes non confirmées sont supprimées au bout de {days} jours.", "en": "Retention: we keep your address while you are subscribed and delete it as soon as you unsubscribe. Unconfirmed requests are deleted after {days} days."}},
+      {"key": "rights", "text": {"ar": "حقوقك: يمكنك إلغاء الاشتراك مجانًا من الرابط الموجود في كل رسالة، وطلب الاطلاع على بياناتك أو تصحيحها أو حذفها، وفقًا للقانون 18-07.", "fr": "Vos droits : vous pouvez vous désabonner gratuitement grâce au lien présent dans chaque message, et demander l’accès à vos données, leur rectification ou leur suppression, conformément à la loi 18-07.", "en": "Your rights: you can unsubscribe free of charge using the link in every email, and ask to access, correct or delete your data, under Law 18-07."}}
+    ],
+    "privacy_link": {"ar": "سياسة الخصوصية", "fr": "Politique de confidentialité", "en": "Privacy policy"},
+    "submit": {"ar": "اشترك", "fr": "S’abonner", "en": "Subscribe"},
+    "submitting": {"ar": "جارٍ الإرسال…", "fr": "Envoi en cours…", "en": "Sending…"},
+    "success": {"ar": "تحقّق من بريدك: أرسلنا إليك رابطًا لتأكيد اشتراكك، ولن نرسل إليك أي نشرة قبل تأكيده.", "fr": "Vérifiez votre boîte de réception : nous vous avons envoyé un lien pour confirmer votre abonnement. Vous ne recevrez aucune lettre avant cette confirmation.", "en": "Check your inbox: we have sent you a link to confirm your subscription. You will not receive any newsletter until you confirm."},
+    "errors": {
+      "email_invalid": {"ar": "اكتب بريدًا إلكترونيًا صالحًا.", "fr": "Saisissez une adresse e-mail valide.", "en": "Enter a valid email address."},
+      "consent_required": {"ar": "يلزم أن توافق على معالجة بريدك لإتمام الاشتراك.", "fr": "Votre accord est nécessaire pour finaliser l’abonnement.", "en": "Your consent is needed to complete the subscription."},
+      "rate_limited": {"ar": "محاولات كثيرة متتالية. أعِد المحاولة بعد قليل.", "fr": "Trop de tentatives. Réessayez dans quelques instants.", "en": "Too many attempts. Please try again shortly."}
+    },
+    "confirm_page": {
+      "confirmed_title": {"ar": "تأكَّد اشتراكك", "fr": "Abonnement confirmé", "en": "Subscription confirmed"},
+      "confirmed_text": {"ar": "شكرًا لك! ستصلك نشرتنا القادمة على بريدك، ويمكنك إلغاء الاشتراك في أي وقت من الرابط أسفل كل رسالة.", "fr": "Merci ! Vous recevrez notre prochaine lettre par e-mail. Vous pouvez vous désabonner à tout moment grâce au lien en bas de chaque message.", "en": "Thank you! Our next newsletter will reach your inbox. You can unsubscribe at any time with the link at the bottom of every email."},
+      "invalid_title": {"ar": "الرابط غير صالح أو انتهت صلاحيته", "fr": "Lien invalide ou expiré", "en": "Invalid or expired link"},
+      "invalid_text": {"ar": "تنتهي صلاحية روابط التأكيد بعد مدة محدودة. أعِد الاشتراك من الصفحة الرئيسية ليصلك رابط جديد.", "fr": "Les liens de confirmation expirent au bout d’un certain temps. Inscrivez-vous de nouveau depuis la page d’accueil pour recevoir un nouveau lien.", "en": "Confirmation links expire after a while. Subscribe again from the home page to get a new link."},
+      "back_home": {"ar": "العودة إلى الصفحة الرئيسية", "fr": "Retour à l’accueil", "en": "Back to the home page"}
+    },
+    "unsubscribe_page": {
+      "title": {"ar": "أُلغي اشتراكك", "fr": "Vous êtes désabonné", "en": "You have unsubscribed"},
+      "text": {"ar": "لن تصلك رسائل النشرة بعد الآن، وقد حذفنا بريدك من قائمة المشتركين.", "fr": "Vous ne recevrez plus la lettre d’information, et votre adresse a été supprimée de la liste des abonnés.", "en": "You will no longer receive the newsletter, and your address has been removed from the subscriber list."},
+      "resubscribe": {"ar": "غيّرت رأيك؟ يمكنك الاشتراك من جديد متى شئت.", "fr": "Vous avez changé d’avis ? Vous pouvez vous réabonner quand vous le souhaitez.", "en": "Changed your mind? You can subscribe again whenever you like."}
+    },
+    "confirmation_mail": {
+      "subject": {"ar": "أكِّد اشتراكك في نشرة برنامج المسؤولية الاجتماعية الجزائرية", "fr": "Confirmez votre abonnement à la lettre de la Responsabilité Sociale Algérienne", "en": "Confirm your subscription to the Algerian Social Responsibility newsletter"},
+      "preheader": {"ar": "خطوة أخيرة: أكِّد بريدك لتصلك النشرة.", "fr": "Dernière étape : confirmez votre adresse pour recevoir la lettre.", "en": "One last step: confirm your address to receive the newsletter."},
+      "greeting": {"ar": "مرحبًا،", "fr": "Bonjour,", "en": "Hello,"},
+      "intro": {"ar": "تلقّينا طلبًا لاشتراك هذا البريد في النشرة الإخبارية لبرنامج المسؤولية الاجتماعية الجزائرية بجامعة غرداية.", "fr": "Nous avons reçu une demande d’abonnement de cette adresse à la lettre d’information du programme de la Responsabilité Sociale Algérienne de l’Université de Ghardaïa.", "en": "We received a request to subscribe this address to the newsletter of the Algerian Social Responsibility programme at the University of Ghardaïa."},
+      "action_intro": {"ar": "لتأكيد اشتراكك، اضغط على الزر أدناه:", "fr": "Pour confirmer votre abonnement, cliquez sur le bouton ci-dessous :", "en": "To confirm your subscription, select the button below:"},
+      "button": {"ar": "أكِّد اشتراكي", "fr": "Confirmer mon abonnement", "en": "Confirm my subscription"},
+      "expiry": {"ar": "ينتهي هذا الرابط بعد مهلة عدد ساعاتها {hours}.", "fr": "Ce lien expire dans {hours} heures.", "en": "This link expires in {hours} hours."},
+      "fallback_link": {"ar": "إن لم يعمل الزر، فانسخ الرابط التالي والصقه في متصفحك:", "fr": "Si le bouton ne fonctionne pas, copiez le lien suivant dans votre navigateur :", "en": "If the button does not work, copy the following link into your browser:"},
+      "ignore": {"ar": "إن لم تطلب هذا الاشتراك فتجاهل هذه الرسالة: لن يُسجَّل بريدك في أي قائمة، وسيُحذف تلقائيًا.", "fr": "Si vous n’êtes pas à l’origine de cette demande, ignorez ce message : votre adresse ne sera inscrite sur aucune liste et sera supprimée automatiquement.", "en": "If you did not ask for this, ignore this email: your address will not be added to any list and will be deleted automatically."},
+      "why": {"ar": "وصلتك هذه الرسالة لأن بريدك أُدخل في نموذج الاشتراك على موقع المنصة.", "fr": "Vous recevez ce message parce que votre adresse a été saisie dans le formulaire d’abonnement du site de la plateforme.", "en": "You are receiving this email because your address was entered in the subscription form on the platform’s website."},
+      "signature": {"ar": "فريق برنامج المسؤولية الاجتماعية الجزائرية", "fr": "L’équipe du programme de la Responsabilité Sociale Algérienne", "en": "The Algerian Social Responsibility programme team"}
+    },
+    "unsubscribe_footer": {"ar": "تصلك هذه النشرة لأنك اشتركت فيها وأكّدت اشتراكك. المرسل: برنامج المسؤولية الاجتماعية الجزائرية، جامعة غرداية. لإلغاء الاشتراك مجانًا وفي أي وقت: {link}", "fr": "Vous recevez cette lettre parce que vous vous y êtes abonné et l’avez confirmé. Expéditeur : programme de la Responsabilité Sociale Algérienne, Université de Ghardaïa. Pour vous désabonner gratuitement, à tout moment : {link}", "en": "You receive this newsletter because you subscribed and confirmed it. Sender: Algerian Social Responsibility programme, University of Ghardaïa. To unsubscribe free of charge at any time: {link}"}
+  },
+
+  "social": {
+    "heading": {"ar": "تابِعنا", "fr": "Suivez-nous", "en": "Follow us"},
+    "intro": {"ar": "صور الميدان وأخبار البرنامج ومواعيده على حساباتنا.", "fr": "Images du terrain, actualités et rendez-vous du programme sur nos comptes.", "en": "Field photos, programme news and dates on our accounts."},
+    "networks": {
+      "email": {"ar": "البريد الإلكتروني", "fr": "E-mail", "en": "Email"},
+      "youtube": {"ar": "يوتيوب", "fr": "YouTube", "en": "YouTube"},
+      "facebook": {"ar": "فيسبوك", "fr": "Facebook", "en": "Facebook"},
+      "x": {"ar": "إكس", "fr": "X", "en": "X"},
+      "instagram": {"ar": "إنستغرام", "fr": "Instagram", "en": "Instagram"},
+      "tiktok": {"ar": "تيك توك", "fr": "TikTok", "en": "TikTok"}
+    },
+    "follow_on": {"ar": "تابِعنا على {network}", "fr": "Suivez-nous sur {network}", "en": "Follow us on {network}"},
+    "write_to_us": {"ar": "راسِلنا", "fr": "Écrivez-nous", "en": "Write to us"},
+    "latest_video": {"ar": "أحدث فيديو", "fr": "Dernière vidéo", "en": "Latest video"},
+    "empty_state": {"ar": "سنضيف روابط حساباتنا هنا قريبًا.", "fr": "Nos comptes seront bientôt indiqués ici.", "en": "Our accounts will be listed here soon."}
+  },
+
+  "faq": {
+    "eyebrow": {"ar": "أسئلة شائعة", "fr": "Questions fréquentes", "en": "FAQ"},
+    "heading": {"ar": "لديك سؤال؟", "fr": "Une question ?", "en": "Got a question?"},
+    "groups": {
+      "general": {"ar": "عامة", "fr": "Général", "en": "General"},
+      "students": {"ar": "الطلبة", "fr": "Étudiants", "en": "Students"},
+      "teachers": {"ar": "الأساتذة", "fr": "Enseignants", "en": "Teachers"},
+      "partners": {"ar": "الشركاء", "fr": "Partenaires", "en": "Partners"},
+      "app": {"ar": "التطبيق", "fr": "L’application", "en": "The app"},
+      "privacy": {"ar": "الخصوصية", "fr": "Confidentialité", "en": "Privacy"}
+    },
+    "more": {"ar": "لم تجد جوابك؟ راسِلنا", "fr": "Vous n’avez pas trouvé votre réponse ? Écrivez-nous", "en": "Did not find your answer? Write to us"}
+  },
+
+  "final_cta": {
+    "heading": {"ar": "مستعد لتصنع أثرًا؟", "fr": "Prêt à agir ?", "en": "Ready to make an impact?"},
+    "text": {"ar": "انضمّ إلى طلبة جامعة غرداية وأساتذتها الذين يحوّلون المسؤولية الاجتماعية إلى عمل يومي.", "fr": "Rejoignez les étudiants et les enseignants de l’Université de Ghardaïa qui font de la responsabilité sociale un geste quotidien.", "en": "Join the students and teachers of the University of Ghardaïa who turn social responsibility into everyday action."},
+    "join": {"ar": "انضمّ إلى المنصة", "fr": "Rejoindre la plateforme", "en": "Join the platform"},
+    "download": {"ar": "حمّل التطبيق", "fr": "Télécharger l’application", "en": "Download the app"},
+    "download_prerelease": {"ar": "التطبيق قريبًا", "fr": "Application bientôt disponible", "en": "App coming soon"},
+    "contact": {"ar": "تواصل معنا", "fr": "Nous contacter", "en": "Contact us"}
+  },
+
+  "mobile_bar": {
+    "label": {"ar": "اختصارات سريعة", "fr": "Raccourcis", "en": "Quick actions"},
+    "join": {"ar": "انضمّ", "fr": "Rejoindre", "en": "Join"},
+    "download": {"ar": "التطبيق", "fr": "Application", "en": "App"},
+    "dismiss": {"ar": "إخفاء", "fr": "Masquer", "en": "Hide"}
+  },
+
+  "footer": {
+    "about": {"ar": "برنامج يحوّل المسؤولية الاجتماعية إلى ممارسة يومية داخل جامعة غرداية وخارجها.", "fr": "Un programme qui fait de la responsabilité sociale une pratique quotidienne, à l’Université de Ghardaïa et au-delà.", "en": "A programme that turns social responsibility into an everyday practice, at the University of Ghardaïa and beyond."},
+    "partnership": {"ar": "بالشراكة بين جامعة غرداية وALGERIANSOR COMMUNITY", "fr": "En partenariat entre l’Université de Ghardaïa et ALGERIANSOR COMMUNITY", "en": "A partnership between the University of Ghardaïa and ALGERIANSOR COMMUNITY"},
+    "columns": {
+      "platform": {"ar": "المنصة", "fr": "La plateforme", "en": "Platform"},
+      "programme": {"ar": "البرنامج", "fr": "Le programme", "en": "Programme"},
+      "legal": {"ar": "معلومات قانونية", "fr": "Informations légales", "en": "Legal"},
+      "contact": {"ar": "التواصل", "fr": "Contact", "en": "Contact"},
+      "app": {"ar": "التطبيق", "fr": "Application", "en": "App"}
+    },
+    "links": {
+      "about": {"ar": "عن البرنامج", "fr": "Le programme", "en": "About"},
+      "for_students": {"ar": "للطلبة", "fr": "Étudiants", "en": "For students"},
+      "for_teachers": {"ar": "للأساتذة", "fr": "Enseignants", "en": "For teachers"},
+      "for_partners": {"ar": "للشركاء", "fr": "Partenaires", "en": "For partners"},
+      "impact": {"ar": "الأثر", "fr": "Impact", "en": "Impact"},
+      "app": {"ar": "تطبيق أندرويد", "fr": "Application Android", "en": "Android app"},
+      "media_kit": {"ar": "الملف الإعلامي", "fr": "Kit média", "en": "Media kit"},
+      "contact": {"ar": "اتصل بنا", "fr": "Contact", "en": "Contact"},
+      "initiatives": {"ar": "المبادرات", "fr": "Initiatives", "en": "Initiatives"},
+      "events": {"ar": "الفعاليات", "fr": "Événements", "en": "Events"},
+      "projects": {"ar": "المشاريع", "fr": "Projets", "en": "Projects"},
+      "talents": {"ar": "المواهب", "fr": "Talents", "en": "Talents"},
+      "partners": {"ar": "الشركاء", "fr": "Partenaires", "en": "Partners"},
+      "agreements": {"ar": "الاتفاقيات", "fr": "Accords", "en": "Agreements"},
+      "news": {"ar": "الأخبار", "fr": "Actualités", "en": "News"},
+      "faq": {"ar": "الأسئلة الشائعة", "fr": "FAQ", "en": "FAQ"}
+    },
+    "legal": {
+      "privacy": {"ar": "سياسة الخصوصية", "fr": "Politique de confidentialité", "en": "Privacy policy"},
+      "terms": {"ar": "شروط الاستخدام", "fr": "Conditions d’utilisation", "en": "Terms of use"},
+      "cookies": {"ar": "ملفات تعريف الارتباط", "fr": "Cookies", "en": "Cookies"},
+      "data_protection": {"ar": "حماية المعطيات الشخصية (القانون 18-07)", "fr": "Protection des données personnelles (loi 18-07)", "en": "Personal data protection (Law 18-07)"}
+    },
+    "contact": {
+      "email": {"ar": "البريد الإلكتروني", "fr": "E-mail", "en": "Email"},
+      "phone": {"ar": "الهاتف", "fr": "Téléphone", "en": "Phone"},
+      "address": {"ar": "العنوان", "fr": "Adresse", "en": "Address"},
+      "map": {"ar": "عرض الموقع على الخريطة", "fr": "Voir sur la carte", "en": "View on the map"}
+    },
+    "app_download": {"ar": "حمّل التطبيق", "fr": "Télécharger l’application", "en": "Download the app"},
+    "language": {"ar": "اللغة", "fr": "Langue", "en": "Language"},
+    "back_to_top": {"ar": "العودة إلى الأعلى", "fr": "Retour en haut", "en": "Back to top"}
+  },
+
+  "pages": {
+    "about": {
+      "heading": {"ar": "عن البرنامج", "fr": "Le programme", "en": "About the programme"},
+      "intro": {"ar": "من يقف وراء برنامج المسؤولية الاجتماعية الجزائرية، وكيف وُلد، وإلى أين يمضي.", "fr": "Qui porte le programme de la Responsabilité Sociale Algérienne, comment il est né et où il va.", "en": "Who runs the Algerian Social Responsibility programme, how it began and where it is going."},
+      "sections": {
+        "story": {"ar": "قصتنا", "fr": "Notre histoire", "en": "Our story"},
+        "timeline": {"ar": "محطات بارزة", "fr": "Les grandes étapes", "en": "Milestones"},
+        "mission_vision_values": {"ar": "الرسالة والرؤية والقيم", "fr": "Mission, vision et valeurs", "en": "Mission, vision and values"},
+        "concept": {"ar": "المسؤولية الاجتماعية الجزائرية ببساطة", "fr": "La Responsabilité Sociale Algérienne, simplement", "en": "Algerian Social Responsibility, simply put"},
+        "pillars": {"ar": "ركائز البرنامج العشر", "fr": "Les dix piliers du programme", "en": "The ten pillars of the programme"},
+        "team": {"ar": "الفريق", "fr": "L’équipe", "en": "The team"},
+        "partners": {"ar": "الشركاء", "fr": "Les partenaires", "en": "Partners"},
+        "agreement": {"ar": "الاتفاقية مع جامعة غرداية", "fr": "L’accord avec l’Université de Ghardaïa", "en": "The agreement with the University of Ghardaïa"},
+        "values_block": {"ar": "قيم نستلهمها", "fr": "Les valeurs qui nous inspirent", "en": "Values that inspire us"}
+      }
+    },
+    "app": {
+      "heading": {"ar": "تطبيق أندرويد", "fr": "L’application Android", "en": "The Android app"},
+      "intro": {"ar": "كل ما تحتاجه لتنزيل التطبيق وتثبيته واستعماله بأمان.", "fr": "Tout ce qu’il faut pour télécharger, installer et utiliser l’application en toute sécurité.", "en": "Everything you need to download, install and use the app safely."},
+      "install_heading": {"ar": "التثبيت في أربع خطوات", "fr": "L’installation en quatre étapes", "en": "Install in four steps"},
+      "install_steps": [
+        {"key": "download", "title": {"ar": "نزِّل الملف", "fr": "Téléchargez le fichier", "en": "Download the file"}, "text": {"ar": "اضغط «حمّل ملف APK» من هاتفك، أو امسح رمز QR من حاسوبك. نزِّل التطبيق من هذه الصفحة فقط.", "fr": "Appuyez sur « Télécharger l’APK » depuis votre téléphone, ou scannez le code QR depuis votre ordinateur. Téléchargez l’application uniquement depuis cette page.", "en": "Tap “Download the APK” on your phone, or scan the QR code from your computer. Only download the app from this page."}},
+        {"key": "allow", "title": {"ar": "اسمح بالتثبيت من هذا المصدر", "fr": "Autorisez cette source", "en": "Allow this source"}, "text": {"ar": "عند فتح الملف يطلب أندرويد إذنك: اختر «الإعدادات» ثم فعّل «السماح من هذا المصدر» لمتصفحك.", "fr": "À l’ouverture du fichier, Android demande votre autorisation : choisissez « Paramètres », puis activez « Autoriser cette source » pour votre navigateur.", "en": "When you open the file, Android asks for permission: choose “Settings”, then turn on “Allow from this source” for your browser."}},
+        {"key": "open", "title": {"ar": "ثبّت التطبيق وافتحه", "fr": "Installez et ouvrez l’application", "en": "Install and open the app"}, "text": {"ar": "اضغط «تثبيت»، ثم «فتح» عند انتهاء التثبيت.", "fr": "Appuyez sur « Installer », puis sur « Ouvrir » une fois l’installation terminée.", "en": "Tap “Install”, then “Open” when installation is complete."}},
+        {"key": "sign_in", "title": {"ar": "سجّل الدخول", "fr": "Connectez-vous", "en": "Sign in"}, "text": {"ar": "استعمل بريد حسابك على المنصة وكلمة مروره، ثم فعّل الدخول بالبصمة إن شئت.", "fr": "Utilisez l’adresse e-mail et le mot de passe de votre compte, puis activez la connexion biométrique si vous le souhaitez.", "en": "Use your platform account’s email address and password, then turn on biometric sign-in if you wish."}}
+      ],
+      "requirements_heading": {"ar": "متطلبات التشغيل", "fr": "Configuration requise", "en": "Requirements"},
+      "requirements": [
+        {"ar": "أندرويد 8.0 أو أحدث", "fr": "Android 8.0 ou version ultérieure", "en": "Android 8.0 or later"},
+        {"ar": "مساحة تخزين حرة: {size}", "fr": "Espace de stockage libre : {size}", "en": "Free storage: {size}"},
+        {"ar": "اتصال بالإنترنت عند أول تسجيل دخول", "fr": "Une connexion Internet lors de la première connexion", "en": "An Internet connection for the first sign-in"}
+      ],
+      "permissions_heading": {"ar": "لماذا يطلب التطبيق هذه الأذونات؟", "fr": "Pourquoi l’application demande-t-elle ces autorisations ?", "en": "Why does the app ask for these permissions?"},
+      "permissions": [
+        {"key": "camera", "icon": "camera", "title": {"ar": "الكاميرا", "fr": "Appareil photo", "en": "Camera"}, "text": {"ar": "لالتقاط صور الإثبات عند تسجيل الساعات، ولمسح تذاكر الحضور لدى الأساتذة المنظِّمين. لا تُستعمل إلا حين تفتحها أنت.", "fr": "Pour photographier vos preuves lors de la saisie des heures et, pour les enseignants organisateurs, scanner les billets. Elle n’est utilisée que lorsque vous l’ouvrez.", "en": "To take evidence photos when you log hours and, for organising teachers, to scan attendance tickets. It is only used when you open it."}},
+        {"key": "location", "icon": "map-pin", "title": {"ar": "الموقع", "fr": "Localisation", "en": "Location"}, "text": {"ar": "إرفاق موقعك بساعات التطوع اختياري تمامًا، ولا يُفعَّل إلا بموافقتك ولحظة التسجيل فقط.", "fr": "Joindre votre position à vos heures est entièrement facultatif : uniquement avec votre accord, et seulement au moment de la saisie.", "en": "Attaching your location to your hours is entirely optional: only with your consent, and only at the moment you log them."}},
+        {"key": "notifications", "icon": "bell-ring", "title": {"ar": "الإشعارات", "fr": "Notifications", "en": "Notifications"}, "text": {"ar": "لتصلك التذكيرات والإعلانات والرسائل. تضبطها حسب كل نوع من إعدادات حسابك.", "fr": "Pour recevoir rappels, annonces et messages. Vous les réglez par type dans les paramètres de votre compte.", "en": "To receive reminders, announcements and messages. You choose which types in your account settings."}}
+      ],
+      "permissions_note": {"ar": "يمكنك رفض أي إذن أو سحبه في أي وقت من إعدادات أندرويد، ويبقى التطبيق قابلًا للاستعمال.", "fr": "Vous pouvez refuser ou retirer chaque autorisation à tout moment dans les paramètres d’Android ; l’application reste utilisable.", "en": "You can refuse or withdraw any permission at any time in Android settings; the app keeps working."},
+      "checksum_heading": {"ar": "تحقّق من سلامة الملف", "fr": "Vérifiez l’intégrité du fichier", "en": "Check the file’s integrity"},
+      "checksum_text": {"ar": "قارن بصمة SHA-256 للملف الذي نزّلته بالبصمة المعروضة هنا: إن تطابقتا فالملف أصلي لم يُعدَّل.", "fr": "Comparez l’empreinte SHA-256 du fichier téléchargé avec celle affichée ici : si elles sont identiques, le fichier est authentique.", "en": "Compare the SHA-256 fingerprint of the file you downloaded with the one shown here: if they match, the file is genuine."},
+      "checksum_label": {"ar": "بصمة SHA-256", "fr": "Empreinte SHA-256", "en": "SHA-256 fingerprint"},
+      "copy": {"ar": "نسخ", "fr": "Copier", "en": "Copy"},
+      "copied": {"ar": "تم النسخ", "fr": "Copié", "en": "Copied"},
+      "changelog_heading": {"ar": "سجل الإصدارات", "fr": "Historique des versions", "en": "Version history"},
+      "troubleshooting_heading": {"ar": "حل المشكلات", "fr": "Résolution des problèmes", "en": "Troubleshooting"},
+      "troubleshooting": [
+        {"question": {"ar": "تظهر رسالة «لم يتم تثبيت التطبيق»", "fr": "Le message « Application non installée » s’affiche", "en": "“App not installed” appears"}, "answer": {"ar": "احذف أي إصدار أقدم من التطبيق، وتأكّد من توفر مساحة تخزين كافية، ثم أعِد التثبيت.", "fr": "Supprimez toute version plus ancienne de l’application, vérifiez l’espace de stockage disponible, puis réinstallez.", "en": "Remove any older version of the app, check that you have enough storage, then install again."}},
+        {"question": {"ar": "يحذّرني Play Protect من التطبيق", "fr": "Play Protect affiche un avertissement", "en": "Play Protect shows a warning"}, "answer": {"ar": "يظهر هذا التنبيه مع التطبيقات المنزَّلة من خارج Google Play. تأكّد من أنك نزّلت الملف من هذه الصفحة ومن تطابق بصمة SHA-256، ثم اختر «التثبيت على أي حال».", "fr": "Cet avertissement apparaît pour les applications installées hors de Google Play. Vérifiez que le fichier provient de cette page et que l’empreinte SHA-256 correspond, puis choisissez « Installer quand même ».", "en": "This warning appears for apps installed outside Google Play. Check that the file came from this page and that the SHA-256 fingerprint matches, then choose “Install anyway”."}},
+        {"question": {"ar": "لا أستطيع تسجيل الدخول", "fr": "Je n’arrive pas à me connecter", "en": "I cannot sign in"}, "answer": {"ar": "تأكّد من أنك أكّدت بريدك الإلكتروني، وأن حسابك مفعَّل (حسابات الأساتذة تُفعَّل بعد موافقة إدارة البرنامج). إن نسيت كلمة المرور فأعِد تعيينها من صفحة تسجيل الدخول.", "fr": "Vérifiez que votre adresse e-mail est confirmée et que votre compte est actif (les comptes enseignants sont activés après validation par l’équipe du programme). En cas d’oubli, réinitialisez votre mot de passe depuis la page de connexion.", "en": "Check that your email address is confirmed and your account is active (teacher accounts are activated once the programme team approves them). If you forgot your password, reset it from the sign-in page."}}
+      ]
+    },
+    "impact": {
+      "heading": {"ar": "لوحة الأثر", "fr": "Tableau d’impact", "en": "Impact dashboard"},
+      "intro": {"ar": "أرقام البرنامج مباشرة من الأنشطة الموثَّقة على المنصة.", "fr": "Les chiffres du programme, en direct des activités vérifiées sur la plateforme.", "en": "Programme figures, live from the activities verified on the platform."},
+      "method_heading": {"ar": "كيف نحسب الأرقام؟", "fr": "Comment calculons-nous ces chiffres ?", "en": "How we count"},
+      "method_text": {"ar": "لا تُحتسب إلا الساعات التي تحقّق منها أستاذ مؤطر أو شريك مستقبِل، والحضور المؤكَّد في الفعاليات. يُصرِّح المشرف على كل مبادرة بعدد المستفيدين، وتُعرض الأرقام مجمَّعة دون كشف هوية أحد.", "fr": "Seules comptent les heures vérifiées par un enseignant encadrant ou un partenaire d’accueil, et les présences confirmées aux événements. Le responsable de chaque initiative déclare le nombre de bénéficiaires, et les chiffres sont présentés de façon agrégée, sans identifier personne.", "en": "Only hours verified by a supervising teacher or host partner, and confirmed event attendance, are counted. Each initiative’s supervisor reports its beneficiaries, and figures are shown in aggregate without identifying anyone."},
+      "reports_heading": {"ar": "التقارير السنوية", "fr": "Rapports annuels", "en": "Annual reports"},
+      "download_report": {"ar": "تحميل التقرير (PDF)", "fr": "Télécharger le rapport (PDF)", "en": "Download the report (PDF)"},
+      "reports_empty": {"ar": "سيُنشر التقرير السنوي الأول في نهاية السنة الجامعية.", "fr": "Le premier rapport annuel sera publié à la fin de l’année universitaire.", "en": "The first annual report will be published at the end of the academic year."}
+    },
+    "media_kit": {
+      "heading": {"ar": "الملف الإعلامي", "fr": "Kit média", "en": "Media kit"},
+      "intro": {"ar": "الشعارات والألوان والنصوص الرسمية للصحفيين والشركاء.", "fr": "Logos, couleurs et textes officiels pour les journalistes et les partenaires.", "en": "Logos, colours and official texts for journalists and partners."},
+      "logos": {"ar": "الشعارات", "fr": "Logos", "en": "Logos"},
+      "logo_usage": {"ar": "احترم ألوان الشعار وأبعاده، واترك حوله مساحة فارغة كافية، ولا تضعه على خلفية تُضعف وضوحه.", "fr": "Respectez les couleurs et les proportions du logo, laissez un espace libre suffisant autour et évitez les fonds qui nuisent à sa lisibilité.", "en": "Keep the logo’s colours and proportions, leave enough clear space around it and avoid backgrounds that reduce its legibility."},
+      "colors": {"ar": "الألوان الرسمية", "fr": "Couleurs officielles", "en": "Official colours"},
+      "descriptions": {"ar": "النصوص التعريفية الرسمية", "fr": "Textes de présentation officiels", "en": "Official descriptions"},
+      "description_lengths": {
+        "short": {"ar": "نص قصير", "fr": "Version courte", "en": "Short"},
+        "medium": {"ar": "نص متوسط", "fr": "Version moyenne", "en": "Medium"},
+        "long": {"ar": "نص مطوَّل", "fr": "Version longue", "en": "Long"}
+      },
+      "copy": {"ar": "نسخ النص", "fr": "Copier le texte", "en": "Copy the text"},
+      "copied": {"ar": "تم النسخ", "fr": "Copié", "en": "Copied"},
+      "team_photos": {"ar": "صور الفريق", "fr": "Photos de l’équipe", "en": "Team photos"},
+      "fact_sheet": {"ar": "البطاقة التعريفية (PDF)", "fr": "Fiche d’information (PDF)", "en": "Fact sheet (PDF)"},
+      "fact_sheet_note": {"ar": "تُولَّد آليًا من الأرقام الحية، آخر توليد: {date}", "fr": "Générée automatiquement à partir des chiffres en direct, dernière génération : {date}", "en": "Generated automatically from live figures, last generated: {date}"},
+      "press_contact": {"ar": "التواصل الإعلامي", "fr": "Contact presse", "en": "Press contact"},
+      "download": {"ar": "تنزيل", "fr": "Télécharger", "en": "Download"}
+    },
+    "contact": {
+      "heading": {"ar": "اتصل بنا", "fr": "Contactez-nous", "en": "Contact us"},
+      "intro": {"ar": "سؤال أو اقتراح أو طلب شراكة؟ اختر موضوع رسالتك لتصل إلى الشخص المناسب.", "fr": "Une question, une suggestion, une demande de partenariat ? Choisissez le sujet pour joindre la bonne personne.", "en": "A question, an idea or a partnership request? Choose a topic so your message reaches the right person."},
+      "fields": {
+        "name": {"ar": "الاسم الكامل", "fr": "Nom complet", "en": "Full name"},
+        "email": {"ar": "البريد الإلكتروني", "fr": "Adresse e-mail", "en": "Email address"},
+        "category": {"ar": "الموضوع", "fr": "Sujet", "en": "Topic"},
+        "subject": {"ar": "عنوان الرسالة", "fr": "Objet", "en": "Subject"},
+        "message": {"ar": "رسالتك", "fr": "Votre message", "en": "Your message"}
+      },
+      "categories": {
+        "student": {"ar": "سؤال طالب", "fr": "Question d’étudiant", "en": "Student question"},
+        "teacher": {"ar": "سؤال أستاذ", "fr": "Question d’enseignant", "en": "Teacher question"},
+        "partnership": {"ar": "شراكة", "fr": "Partenariat", "en": "Partnership"},
+        "press": {"ar": "صحافة وإعلام", "fr": "Presse et médias", "en": "Press and media"},
+        "technical": {"ar": "مشكلة تقنية", "fr": "Problème technique", "en": "Technical issue"}
+      },
+      "consent": {"ar": "أوافق على معالجة البيانات الواردة في هذا النموذج للرد على رسالتي فقط.", "fr": "J’accepte que les données de ce formulaire soient traitées uniquement pour répondre à mon message.", "en": "I agree that the data in this form is processed only to answer my message."},
+      "submit": {"ar": "أرسل الرسالة", "fr": "Envoyer le message", "en": "Send the message"},
+      "success": {"ar": "وصلت رسالتك، وسنرد عليك على بريدك الإلكتروني.", "fr": "Votre message est bien arrivé ; nous vous répondrons par e-mail.", "en": "Your message has arrived; we will reply by email."},
+      "map_heading": {"ar": "أين نجدك؟", "fr": "Où nous trouver", "en": "Where to find us"},
+      "social_heading": {"ar": "تابِعنا أيضًا", "fr": "Suivez-nous aussi", "en": "Follow us too"}
+    }
+  },
+
+  "seo": {
+    "home": {
+      "title": {"ar": "منصة المسؤولية الاجتماعية الجزائرية بجامعة غرداية", "fr": "Responsabilité Sociale Algérienne, Université de Ghardaïa", "en": "Algerian Social Responsibility, University of Ghardaïa"},
+      "description": {"ar": "تعلَّم المسؤولية الاجتماعية وعِشها وأثبِتها: مبادرات وفعاليات ومشاريع طلابية بجامعة غرداية، بساعات تطوع موثَّقة وشهادات قابلة للتحقق.", "fr": "Apprendre, vivre et prouver la responsabilité sociale : initiatives, événements et projets étudiants à Ghardaïa, avec heures vérifiées et certificats.", "en": "Learn, live and prove social responsibility: student initiatives, events and projects in Ghardaïa, with verified hours and certificates."}
+    },
+    "about": {
+      "title": {"ar": "عن البرنامج والشراكة", "fr": "Le programme et le partenariat", "en": "About the programme and partnership"},
+      "description": {"ar": "تعرّف على برنامج المسؤولية الاجتماعية الجزائرية، والشراكة بين جامعة غرداية وALGERIANSOR COMMUNITY، ودور كل طرف وركائز البرنامج العشر.", "fr": "Découvrez le programme, le partenariat entre l’Université de Ghardaïa et ALGERIANSOR COMMUNITY, le rôle de chacun et les dix piliers.", "en": "Discover the programme, the partnership between the University of Ghardaïa and ALGERIANSOR COMMUNITY, each party’s role and the ten pillars."}
+    },
+    "app": {
+      "title": {"ar": "تطبيق أندرويد للمنصة", "fr": "L’application Android de la plateforme", "en": "The platform’s Android app"},
+      "description": {"ar": "نزّل تطبيق أندرويد: إشعارات فورية، وتذاكر QR دون اتصال، وتسجيل الساعات بالكاميرا. دليل التثبيت والمتطلبات وبصمة SHA-256.", "fr": "Téléchargez l’application Android : notifications, billets QR hors ligne, heures avec photo. Guide d’installation, configuration et empreinte SHA-256.", "en": "Get the Android app: push notifications, offline QR tickets, hours with camera evidence. Install guide, requirements and SHA-256 fingerprint."}
+    },
+    "for_students": {
+      "title": {"ar": "للطلبة: تطوّع واكسب شهادات موثَّقة", "fr": "Étudiants : engagez-vous, faites-le reconnaître", "en": "Students: volunteer and earn verified certificates"},
+      "description": {"ar": "شارك في مبادرات بغرداية، واقترح مشاريعك، وسجّل ساعات تطوعك، واحصل على شارات وشهادات وكشف مشاركة يمكن التحقق منه.", "fr": "Participez à des initiatives à Ghardaïa, proposez vos projets, enregistrez vos heures et obtenez badges, certificats et relevé vérifiable.", "en": "Join initiatives in Ghardaïa, propose your projects, log your hours and earn badges, certificates and a verifiable transcript."}
+    },
+    "for_teachers": {
+      "title": {"ar": "للأساتذة: أشرِك طلبتك وتابِع أثرهم", "fr": "Enseignants : impliquez vos étudiants", "en": "Teachers: engage your students, track their impact"},
+      "description": {"ar": "أنشئ فضاءات لطلبتك، وانشر إعلانات موجَّهة، وأطِّر المبادرات وتحقّق من الساعات، واربط الأنشطة بمقاييسك عبر التعلّم بالخدمة.", "fr": "Créez des espaces, publiez des annonces ciblées, encadrez des initiatives, validez les heures et reliez-les à vos cours.", "en": "Create spaces, publish targeted announcements, supervise initiatives, verify hours and link activities to your courses."}
+    },
+    "for_partners": {
+      "title": {"ar": "للشركاء: مسؤولية اجتماعية بأثر قابل للقياس", "fr": "Partenaires : une RSE à l’impact mesurable", "en": "Partners: CSR with measurable impact"},
+      "description": {"ar": "تواصل مع طلبة جامعة غرداية، وانشر فرص تطوع وتدريب، وارعَ الفعاليات والتحديات، وتابِع تقرير أثر مساهمتك.", "fr": "Rencontrez les étudiants de Ghardaïa, publiez des offres de bénévolat et de stage, parrainez des défis et suivez votre impact.", "en": "Meet University of Ghardaïa students, post volunteering and internship offers, sponsor challenges and follow your impact report."}
+    },
+    "impact": {
+      "title": {"ar": "لوحة الأثر المباشرة", "fr": "Tableau d’impact en direct", "en": "Live impact dashboard"},
+      "description": {"ar": "ساعات التطوع الموثَّقة والمبادرات والمستفيدون والأعضاء حسب الكلية وحسب أهداف التنمية المستدامة، مباشرة من المنصة، مع التقارير السنوية.", "fr": "Heures vérifiées, initiatives, bénéficiaires, membres par faculté et par ODD, en direct de la plateforme, avec les rapports annuels.", "en": "Verified hours, initiatives, beneficiaries, and members by faculty and SDG, live from the platform, with annual reports."}
+    },
+    "media_kit": {
+      "title": {"ar": "الملف الإعلامي", "fr": "Kit média", "en": "Media kit"},
+      "description": {"ar": "شعارات البرنامج وألوانه الرسمية ونصوصه التعريفية بثلاث لغات، وبطاقة تعريفية تُولَّد من الأرقام الحية، وجهة التواصل الإعلامي.", "fr": "Logos, couleurs officielles, textes de présentation en trois langues, fiche générée à partir des chiffres en direct et contact presse.", "en": "Logos, official colours, descriptions in three languages, a fact sheet generated from live figures and the press contact."}
+    },
+    "contact": {
+      "title": {"ar": "اتصل بنا", "fr": "Contact", "en": "Contact us"},
+      "description": {"ar": "راسِل فريق برنامج المسؤولية الاجتماعية الجزائرية: أسئلة الطلبة والأساتذة، والشراكات، والصحافة، والمشكلات التقنية.", "fr": "Écrivez à l’équipe du programme : questions d’étudiants et d’enseignants, partenariats, presse et problèmes techniques.", "en": "Write to the programme team: student and teacher questions, partnerships, press and technical issues."}
+    }
+  },
+
+  "pillars": {
+    "heading": {"ar": "ركائز البرنامج العشر", "fr": "Les dix piliers du programme", "en": "The ten pillars of the programme"},
+    "intro": {"ar": "عشرة أبواب تجمع كل ما يقدّمه برنامج المسؤولية الاجتماعية الجزائرية.", "fr": "Dix portes d’entrée vers tout ce que propose le programme.", "en": "Ten doors into everything the programme offers."},
+    "items": [
+      {
+        "key": "asr",
+        "code": "ASR",
+        "icon": "hand-heart",
+        "href": "/initiatives",
+        "feature_flag": "initiatives",
+        "name": {"ar": "المسؤولية الاجتماعية الجزائرية", "fr": "Responsabilité Sociale Algérienne (ASR)", "en": "Algerian Social Responsibility (ASR)"},
+        "value": {"ar": "مبادرات ميدانية وساعات تطوع موثَّقة تصنع أثرًا في غرداية ومحيطها.", "fr": "Des initiatives de terrain et des heures de bénévolat vérifiées pour agir à Ghardaïa et alentour.", "en": "Field initiatives and verified volunteer hours that make a difference in and around Ghardaïa."}
+      },
+      {
+        "key": "agreements",
+        "code": "AGR",
+        "icon": "scroll-text",
+        "href": "/agreements",
+        "feature_flag": "agreements",
+        "name": {"ar": "إتفاقيات التعاون", "fr": "Accords de coopération", "en": "Cooperation agreements"},
+        "value": {"ar": "سجل شفاف للاتفاقيات التي تؤطّر البرنامج والتزامات كل طرف فيها.", "fr": "Un registre transparent des accords qui encadrent le programme et des engagements de chaque partie.", "en": "A transparent register of the agreements behind the programme and each party’s commitments."}
+      },
+      {
+        "key": "srfp",
+        "code": "SRFP",
+        "icon": "lightbulb",
+        "href": "/projects",
+        "feature_flag": "projects",
+        "name": {"ar": "المشاريع المستقبلية", "fr": "Projets d’avenir (SRFP)", "en": "Future projects (SRFP)"},
+        "value": {"ar": "اقترح مشروعًا اجتماعيًا، واحصل على تقييم الأساتذة ومرافقتهم حتى التنفيذ.", "fr": "Proposez un projet social, faites-le évaluer par des enseignants et soyez accompagné jusqu’à sa réalisation.", "en": "Propose a social project, get it assessed by teachers and be supported all the way to delivery."}
+      },
+      {
+        "key": "mc",
+        "code": "MC",
+        "icon": "messages-square",
+        "href": "/about#pillars",
+        "feature_flag": "community",
+        "name": {"ar": "مجتمعي", "fr": "Ma communauté (MC)", "en": "My Community (MC)"},
+        "value": {"ar": "فضاءات النقاش وتأملات الأساتذة وتجارب الطلبة في مكان واحد.", "fr": "Les espaces de discussion, les réflexions des enseignants et les expériences des étudiants, au même endroit.", "en": "Discussion spaces, teachers’ reflections and students’ experiences, all in one place."}
+      },
+      {
+        "key": "mfi",
+        "code": "MFI",
+        "icon": "sprout",
+        "href": "/incubator",
+        "feature_flag": "incubator",
+        "name": {"ar": "استثماري المستقبلي", "fr": "Mon investissement d’avenir (MFI)", "en": "My Future Investment (MFI)"},
+        "value": {"ar": "مسار احتضان يرافق فكرتك من السنة الأولى حتى إطلاق مشروعك.", "fr": "Un parcours d’incubation qui accompagne votre idée de la première année jusqu’au lancement.", "en": "An incubation path that takes your idea from first year to launch."}
+      },
+      {
+        "key": "talents",
+        "code": "TAL",
+        "icon": "sparkles",
+        "href": "/talents",
+        "feature_flag": "talents",
+        "name": {"ar": "مواهب وإمكانيات", "fr": "Talents et potentiels", "en": "Talents & potential"},
+        "value": {"ar": "اعرض مهاراتك وأعمالك، وكن ضمن دليل مواهب الجامعة.", "fr": "Montrez vos compétences et vos réalisations dans l’annuaire des talents de l’université.", "en": "Show your skills and work in the university’s talent directory."}
+      },
+      {
+        "key": "members",
+        "code": "MEM",
+        "icon": "users-round",
+        "href": "/impact",
+        "feature_flag": null,
+        "name": {"ar": "الأعضاء المنتسبون", "fr": "Membres affiliés", "en": "Affiliated members"},
+        "value": {"ar": "أرقام حية عن الطلبة والأساتذة والموظفين المنخرطين في البرنامج.", "fr": "Des chiffres en direct sur les étudiants, enseignants et personnels engagés dans le programme.", "en": "Live figures on the students, teachers and staff taking part in the programme."}
+      },
+      {
+        "key": "partners",
+        "code": "PAR",
+        "icon": "handshake",
+        "href": "/partners",
+        "feature_flag": "partners",
+        "name": {"ar": "الشركاء الاستراتيجيون", "fr": "Partenaires stratégiques", "en": "Strategic partners"},
+        "value": {"ar": "مؤسسات وجمعيات تفتح للطلبة فرص العمل الميداني وتدعم مبادراتهم.", "fr": "Des organisations et des associations qui ouvrent le terrain aux étudiants et soutiennent leurs initiatives.", "en": "Organisations and associations that open up field opportunities for students and support their initiatives."}
+      },
+      {
+        "key": "announcements",
+        "code": "ANN",
+        "icon": "megaphone",
+        "href": "/announcements",
+        "feature_flag": "announcements",
+        "name": {"ar": "الإعلانات والإرشادات", "fr": "Annonces et orientation", "en": "Announcements & guidance"},
+        "value": {"ar": "إعلانات موجَّهة وأدلة عملية تبقيك على اطلاع بكل جديد.", "fr": "Des annonces ciblées et des guides pratiques pour ne rien manquer.", "en": "Targeted announcements and practical guides so you never miss what matters."}
+      },
+      {
+        "key": "media_cell",
+        "code": "MED",
+        "icon": "newspaper",
+        "href": "/news",
+        "feature_flag": "news",
+        "name": {"ar": "خلية الإعلام والاتصال", "fr": "Cellule médias et communication", "en": "Media & communication cell"},
+        "value": {"ar": "أخبار البرنامج وصوره وملفه الإعلامي ونشرته الإخبارية.", "fr": "Les actualités, les photos, le kit média et la lettre d’information du programme.", "en": "The programme’s news, photos, media kit and newsletter."}
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+    "demo_ribbon": "Version de démonstration : une partie du contenu affiché est fictive, à titre d’illustration.",
+    "language_suggestion": {
+        "label": "Suggestion de langue",
+        "text": "Cette page existe aussi dans une autre langue :",
+        "dismiss": "Masquer cette suggestion"
+    },
+    "mobile_bar": {
+        "label": "Raccourcis",
+        "join": "Rejoindre",
+        "download": "Application",
+        "dismiss": "Masquer"
+    }
+}

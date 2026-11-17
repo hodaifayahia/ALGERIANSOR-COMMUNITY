@@ -1,0 +1,13 @@
+{
+    "banner": {
+        "heading": "Visit measurement",
+        "text": "We count visits to this site ourselves, with no third-party tool and without keeping IP addresses. With your consent, we store an anonymous identifier in your browser that helps us understand the path from a visit to joining. You can change your choice at any time.",
+        "accept": "Accept",
+        "refuse": "Refuse",
+        "learn_more": "Cookie details",
+        "close": "Close",
+        "current_granted": "You accepted measurement.",
+        "current_denied": "You refused measurement.",
+        "browser_refuses": "Your browser asks sites not to track you, and we respect that: no identifier is stored in your browser; visits are only counted anonymously."
+    }
+}

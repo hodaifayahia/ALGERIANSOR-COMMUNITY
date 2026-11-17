@@ -57,6 +57,61 @@ return [
         'plural' => 'Partner applications',
     ],
 
+    'public_page' => [
+        'singular' => 'Public page',
+        'plural' => 'Public pages',
+    ],
+
+    'page_section' => [
+        'singular' => 'Page section',
+        'plural' => 'Page sections',
+    ],
+
+    'site_image' => [
+        'singular' => 'Site image',
+        'plural' => 'Site images',
+    ],
+
+    'faq_item' => [
+        'singular' => 'FAQ question',
+        'plural' => 'FAQ',
+    ],
+
+    'testimonial' => [
+        'singular' => 'Testimonial',
+        'plural' => 'Testimonials',
+    ],
+
+    'team_member' => [
+        'singular' => 'Team member',
+        'plural' => 'Team',
+    ],
+
+    'media_mention' => [
+        'singular' => 'Media mention',
+        'plural' => 'Media mentions',
+    ],
+
+    'app_release' => [
+        'singular' => 'App release',
+        'plural' => 'App releases',
+    ],
+
+    'contact_message' => [
+        'singular' => 'Contact message',
+        'plural' => 'Contact messages',
+    ],
+
+    'newsletter_subscriber' => [
+        'singular' => 'Newsletter subscriber',
+        'plural' => 'Newsletter subscribers',
+    ],
+
+    'conversion_event' => [
+        'singular' => 'Conversion event',
+        'plural' => 'Conversion events',
+    ],
+
     /*
     | Shared field labels of the Phase 1 models (forms, tables, validation messages).
     */
@@ -140,6 +195,81 @@ return [
         'graduation_year' => 'Graduation year',
         'graduated_at' => 'Graduation recorded at',
         'graduated_by' => 'Graduation recorded by',
+        // Phase 3: public site.
+        'key' => 'Key',
+        'meta_title' => 'SEO title',
+        'meta_description' => 'SEO description',
+        'is_indexable' => 'Indexed by search engines',
+        'updated_by' => 'Last edited by',
+        'og_image' => 'Social sharing image',
+        'anchor' => 'Anchor',
+        'is_visible' => 'Visible',
+        'heading' => 'Heading',
+        'intro' => 'Introduction',
+        'seo_summary' => 'SEO summary',
+        'content' => 'Content',
+        'options' => 'Options',
+        'empty_behaviour' => 'When there is no data',
+        'alt' => 'Alternative text',
+        'image' => 'Image',
+        'category' => 'Category',
+        'question' => 'Question',
+        'answer' => 'Answer',
+        'is_published' => 'Published',
+        'audience' => 'Audience',
+        'author_name' => 'Author',
+        'author_role' => 'Author’s role',
+        'context' => 'Context',
+        'quote' => 'Quote',
+        'video_url' => 'Video link (YouTube)',
+        'consent_given_at' => 'Consent recorded at',
+        'consent_photo' => 'Photo consent',
+        'consent_video' => 'Video consent',
+        'consent_note' => 'Consent note',
+        'consent_recorded_by' => 'Consent recorded by',
+        'consent_document' => 'Consent document',
+        'rejection_reason' => 'Reason for rejection',
+        'is_featured' => 'Featured',
+        'photo' => 'Photo',
+        'group' => 'Group',
+        'name_latin' => 'Name (Latin script)',
+        'linkedin_url' => 'LinkedIn profile',
+        'photo_consent_at' => 'Photo consent recorded at',
+        'kind' => 'Kind of media',
+        'outlet' => 'Media outlet',
+        'title' => 'Title',
+        'language' => 'Language',
+        'url' => 'Link',
+        'published_on' => 'Publication date',
+        'outlet_logo' => 'Outlet logo',
+        'version_name' => 'Version',
+        'version_code' => 'Version code',
+        'min_android' => 'Minimum Android version',
+        'size_bytes' => 'File size',
+        'sha256' => 'SHA-256 checksum',
+        'changelog' => 'What’s new',
+        'published_at' => 'Published at',
+        'download_count' => 'Downloads',
+        'created_by' => 'Created by',
+        'apk' => 'APK file',
+        'subject' => 'Subject',
+        'assigned_to' => 'Assigned to',
+        'handled_at' => 'Handled at',
+        'admin_note' => 'Internal note',
+        'consented_at' => 'Consent given at',
+        'source' => 'Source',
+        'confirmation_sent_at' => 'Confirmation sent at',
+        'confirmed_at' => 'Confirmed at',
+        'event' => 'Event',
+        'page' => 'Page',
+        'variant' => 'Variant',
+        'placement' => 'Placement',
+        'visitor_id' => 'Visitor identifier',
+        'device' => 'Device',
+        'referrer_host' => 'Referring site',
+        'utm_source' => 'Campaign source',
+        'utm_medium' => 'Campaign medium',
+        'utm_campaign' => 'Campaign',
     ],
 
 ];

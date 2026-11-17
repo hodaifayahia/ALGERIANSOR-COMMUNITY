@@ -1,0 +1,428 @@
+{
+  "_meta": {
+    "dataset": "events",
+    "demo": true,
+    "environments": ["local", "demo"],
+    "fictional": true,
+    "notes": "DEMO showcase events: 6 upcoming (starts_in_days 1..60) and 6 past (starts_in_days -1..-180). Seeded only in local/demo environments. Venues on campus are described generically (no real room names); field venues are real places used only as settings. Arabic is the source text.",
+    "conventions": {
+      "dates": "starts_in_days is an integer day offset from the seeding day (negative = past). Suggested seeding: start time 09:00 Africa/Algiers unless duration_hours > 10 (multi-day: spread over consecutive days, 6-8 h per day).",
+      "category": "workshop | conference | volunteering | training | competition | exhibition",
+      "venue.type": "campus | online | field",
+      "registered": "for past events this is the final number of registrations; always <= capacity",
+      "cause": "slug from database/data/causes.json or null",
+      "faculty": "faculty code (FST, FSNV, FSECG, FLL, FSSH, FDSP) or null for university-wide events",
+      "image": "placeholder key (see initiatives.json _meta)"
+    }
+  },
+  "items": [
+    {
+      "slug": "workshop-writing-fundable-social-project",
+      "title": {
+        "ar": "ورشة: كيف تكتب مشروعًا اجتماعيًا قابلًا للتمويل؟",
+        "fr": "Atelier : rédiger un projet social finançable",
+        "en": "Workshop: writing a fundable social project"
+      },
+      "summary": {
+        "ar": "من الفكرة إلى ملف مقنع: تحديد المشكلة، وصياغة الأهداف، وبناء الميزانية، ومؤشرات قياس الأثر.",
+        "fr": "De l'idée au dossier convaincant : définir le problème, formuler les objectifs, construire le budget et les indicateurs d'impact.",
+        "en": "From idea to convincing proposal: defining the problem, setting objectives, building a budget and impact indicators."
+      },
+      "description": {
+        "ar": "كثير من الأفكار الجميلة تتوقف عند أول طلب تمويل لأن ملفها لم يُكتب جيدًا. تقدّم هذه الورشة التطبيقية خطوات عملية لتحويل فكرة اجتماعية إلى مشروع واضح يقنع الشركاء والجهات المانحة.\n\nيعمل المشاركون في مجموعات صغيرة على حالات مستوحاة من واقع غرداية، ويغادرون بنموذج جاهز لملف مشروع وقائمة بمؤشرات الأثر الأكثر استعمالًا.",
+        "fr": "Beaucoup de belles idées s'arrêtent à la première demande de financement faute d'un dossier bien rédigé. Cet atelier pratique propose des étapes concrètes pour transformer une idée sociale en projet clair, capable de convaincre partenaires et bailleurs.\n\nLes participants travaillent en petits groupes sur des cas inspirés de la réalité de Ghardaïa et repartent avec un modèle de dossier et une liste des indicateurs d'impact les plus utilisés.",
+        "en": "Many good ideas stall at the first funding request because the proposal was poorly written. This hands-on workshop gives practical steps to turn a social idea into a clear project that convinces partners and funders.\n\nParticipants work in small groups on cases drawn from life in Ghardaïa and leave with a ready-to-use proposal template and a list of the most common impact indicators."
+      },
+      "category": "workshop",
+      "cause": "decent-work-and-economic-growth",
+      "faculty": "FSECG",
+      "venue": {
+        "type": "campus",
+        "name": {
+          "ar": "مدرج كلية العلوم الاقتصادية والتجارية وعلوم التسيير",
+          "fr": "Amphithéâtre de la Faculté des sciences économiques et commerciales et des sciences de gestion",
+          "en": "Lecture theatre, Faculty of Economic and Commercial Sciences and Management Sciences"
+        }
+      },
+      "starts_in_days": 5,
+      "duration_hours": 3,
+      "capacity": 80,
+      "registered": 64,
+      "image": "workshop"
+    },
+    {
+      "slug": "volunteer-day-wadi-twiza",
+      "title": {
+        "ar": "يوم تطوعي: تويزة الوادي",
+        "fr": "Journée bénévole : touiza de l'oued",
+        "en": "Volunteer day: the wadi twiza"
+      },
+      "summary": {
+        "ar": "يوم مفتوح لتنظيف ضفاف وادي ميزاب من النفايات وجمع البلاستيك قبل موسم السيول، بروح التويزة الجماعية.",
+        "fr": "Une journée ouverte pour débarrasser les berges de l'oued M'Zab de leurs déchets et ramasser le plastique avant la saison des crues, dans l'esprit collectif de la touiza.",
+        "en": "An open day to clear litter and plastic from the banks of the M'zab wadi before the flood season, in the collective spirit of twiza."
+      },
+      "description": {
+        "ar": "حين تأتي السيول تحمل معها كل ما تُرك على ضفاف الوادي إلى البساتين والسواقي. لذلك ندعو الطلبة والأساتذة والعائلات إلى يوم تويزة لتنظيف الضفاف وفرز ما يُجمع.\n\nتُوفَّر القفازات والأكياس والماء، ويُقسَّم المشاركون إلى أفواج يقودها منسّقون متطوعون. يُنصح بارتداء أحذية مريحة وقبعة، ويُحتسب الحضور ساعاتِ تطوع موثّقة.",
+        "fr": "Quand les crues arrivent, elles emportent vers les jardins et les canaux tout ce qui traîne sur les berges. Nous invitons donc étudiants, enseignants et familles à une journée de touiza pour nettoyer les berges et trier les déchets collectés.\n\nGants, sacs et eau sont fournis, et les participants sont répartis en groupes menés par des coordinateurs bénévoles. Prévoir de bonnes chaussures et un chapeau ; la présence est comptée en heures de bénévolat vérifiées.",
+        "en": "When the floods come, they carry everything left on the banks into the gardens and channels. So we invite students, lecturers and families to a twiza day to clean the banks and sort what is collected.\n\nGloves, bags and water are provided, and participants are split into groups led by volunteer coordinators. Wear comfortable shoes and a hat; attendance counts as verified volunteer hours."
+      },
+      "category": "volunteering",
+      "cause": "twiza-social-solidarity",
+      "faculty": null,
+      "venue": {
+        "type": "field",
+        "name": {
+          "ar": "ضفاف وادي ميزاب، العطف",
+          "fr": "Berges de l'oued M'Zab, El Atteuf",
+          "en": "Banks of the M'zab wadi, El Atteuf"
+        }
+      },
+      "starts_in_days": 9,
+      "duration_hours": 5,
+      "capacity": 120,
+      "registered": 96,
+      "image": "solidarity"
+    },
+    {
+      "slug": "first-aid-training-volunteers",
+      "title": {
+        "ar": "تدريب على الإسعافات الأولية لفائدة المتطوعين",
+        "fr": "Formation aux premiers secours pour les bénévoles",
+        "en": "First-aid training for volunteers"
+      },
+      "summary": {
+        "ar": "تدريب تطبيقي إلزامي للمشاركين في قافلة التوعية الصحية، ومفتوح لكل متطوع يرغب في تعلّم الحركات المنقذة للحياة.",
+        "fr": "Une formation pratique obligatoire pour les membres de la caravane santé, ouverte à tout bénévole qui veut apprendre les gestes qui sauvent.",
+        "en": "Mandatory hands-on training for health-caravan volunteers, open to any volunteer who wants to learn life-saving skills."
+      },
+      "description": {
+        "ar": "يتعلّم المشاركون تقييم الموقف وطلب النجدة والإنعاش القلبي الرئوي ووضعية الأمان والتعامل مع الاختناق والنزيف وضربات الشمس، على دمى تدريب وتحت إشراف مؤطرين مختصين.\n\nعدد المقاعد محدود لضمان التطبيق الفردي، وتُمنح شهادة حضور تُضاف إلى سجل التطوع على المنصة.",
+        "fr": "Les participants apprennent à évaluer la situation, alerter les secours, pratiquer la réanimation cardio-pulmonaire, mettre en position latérale de sécurité et réagir face à un étouffement, une hémorragie ou un coup de chaleur, sur mannequins et avec des encadrants spécialisés.\n\nLe nombre de places est limité pour garantir la pratique individuelle ; une attestation de présence est ajoutée au relevé de bénévolat sur la plateforme.",
+        "en": "Participants learn to assess the scene, call for help, perform CPR, use the recovery position and deal with choking, bleeding and heatstroke, on training manikins with specialist instructors.\n\nPlaces are limited so everyone gets individual practice, and a certificate of attendance is added to the volunteer record on the platform."
+      },
+      "category": "training",
+      "cause": "good-health-and-well-being",
+      "faculty": "FSNV",
+      "venue": {
+        "type": "campus",
+        "name": {
+          "ar": "قاعة الأشغال التطبيقية، كلية علوم الطبيعة والحياة وعلوم الأرض",
+          "fr": "Salle de travaux pratiques, Faculté des sciences de la nature et de la vie, et des sciences de la terre",
+          "en": "Practical lab, Faculty of Natural Sciences, Life and Earth Sciences"
+        }
+      },
+      "starts_in_days": 17,
+      "duration_hours": 6,
+      "capacity": 40,
+      "registered": 40,
+      "image": "health"
+    },
+    {
+      "slug": "oases-university-social-responsibility-forum",
+      "title": {
+        "ar": "ملتقى المسؤولية الاجتماعية الجامعية في الواحات",
+        "fr": "Forum de la responsabilité sociale universitaire dans les oasis",
+        "en": "Forum on university social responsibility in the oases"
+      },
+      "summary": {
+        "ar": "يوم كامل من المداخلات والورشات يجمع الطلبة والأساتذة والشركاء حول دور الجامعة في تنمية مجتمعات الواحات.",
+        "fr": "Une journée de conférences et d'ateliers réunissant étudiants, enseignants et partenaires autour du rôle de l'université dans le développement des sociétés oasiennes.",
+        "en": "A full day of talks and workshops bringing students, lecturers and partners together on the university's role in developing oasis communities."
+      },
+      "description": {
+        "ar": "كيف تتحوّل المسؤولية الاجتماعية من شعار إلى ممارسة يومية داخل الجامعة وخارجها؟ يناقش الملتقى هذا السؤال عبر ثلاثة محاور: التعلّم بخدمة المجتمع، والشراكة مع الجمعيات والمؤسسات، وقياس الأثر الاجتماعي.\n\nتتخلّل البرنامجَ عروضٌ قصيرة لمبادرات طلابية أُنجزت هذا العام، وركنٌ للشركاء للتعريف بفرص التطوع والتربص المتاحة.",
+        "fr": "Comment la responsabilité sociale passe-t-elle du slogan à la pratique quotidienne, à l'université et au-delà ? Le forum aborde cette question selon trois axes : l'apprentissage par le service à la communauté, le partenariat avec les associations et les entreprises, et la mesure de l'impact social.\n\nLe programme comprend de courtes présentations d'initiatives étudiantes menées cette année et un espace partenaires présentant les offres de bénévolat et de stage.",
+        "en": "How does social responsibility move from slogan to everyday practice, on campus and beyond? The forum tackles this question through three themes: service-learning, partnerships with associations and businesses, and measuring social impact.\n\nThe programme includes short presentations of student initiatives carried out this year and a partner area showcasing volunteering and internship opportunities."
+      },
+      "category": "conference",
+      "cause": "partnerships-for-the-goals",
+      "faculty": null,
+      "venue": {
+        "type": "campus",
+        "name": {
+          "ar": "قاعة المحاضرات الكبرى، جامعة غرداية",
+          "fr": "Grande salle de conférences, Université de Ghardaïa",
+          "en": "Main conference hall, University of Ghardaïa"
+        }
+      },
+      "starts_in_days": 24,
+      "duration_hours": 8,
+      "capacity": 250,
+      "registered": 173,
+      "image": "conference"
+    },
+    {
+      "slug": "oasis-digital-solutions-hackathon",
+      "title": {
+        "ar": "هاكاثون الحلول الرقمية للواحة",
+        "fr": "Hackathon des solutions numériques pour l'oasis",
+        "en": "Oasis digital solutions hackathon"
+      },
+      "summary": {
+        "ar": "ثلاثون ساعة من البرمجة والتصميم لابتكار تطبيقات تخدم الماء والتراث والفلاحة في وادي ميزاب.",
+        "fr": "Trente heures de code et de design pour inventer des applications au service de l'eau, du patrimoine et de l'agriculture dans la vallée du M'Zab.",
+        "en": "Thirty hours of coding and design to build apps that serve water, heritage and farming in the M'zab valley."
+      },
+      "description": {
+        "ar": "تتنافس فرق من ثلاثة إلى خمسة طلبة، من كل التخصصات، على تحديات حقيقية يطرحها شركاء محليون: متابعة استهلاك الماء في البساتين، ودليل رقمي لزوار القصور، وربط الفلاحين بالمستهلكين مباشرة.\n\nيرافق الفرقَ موجّهون من الأساتذة والشركاء، وتُعرض المشاريع في الختام أمام لجنة تحكيم. ويمكن للمشاريع الفائزة أن تُرشَّح لبرنامج مشاريع المستقبل على المنصة.",
+        "fr": "Des équipes de trois à cinq étudiants, toutes filières confondues, relèvent des défis réels proposés par des partenaires locaux : suivi de la consommation d'eau dans les jardins, guide numérique pour les visiteurs des ksour, mise en relation directe des agriculteurs et des consommateurs.\n\nDes mentors enseignants et partenaires accompagnent les équipes, et les projets sont présentés à un jury en clôture. Les lauréats peuvent être proposés au programme des projets d'avenir de la plateforme.",
+        "en": "Teams of three to five students from any discipline take on real challenges set by local partners: tracking water use in gardens, a digital guide for ksour visitors and linking farmers directly with consumers.\n\nMentors from the faculty and partner organisations support the teams, and projects are pitched to a jury at the close. Winning projects can be nominated for the platform's future-projects programme."
+      },
+      "category": "competition",
+      "cause": "industry-innovation-and-infrastructure",
+      "faculty": "FST",
+      "venue": {
+        "type": "campus",
+        "name": {
+          "ar": "قاعات الإعلام الآلي، كلية العلوم والتكنولوجيا",
+          "fr": "Salles informatiques, Faculté des sciences et de la technologie",
+          "en": "Computer rooms, Faculty of Sciences and Technology"
+        }
+      },
+      "starts_in_days": 38,
+      "duration_hours": 30,
+      "capacity": 90,
+      "registered": 58,
+      "image": "digital"
+    },
+    {
+      "slug": "webinar-personal-data-in-associations",
+      "title": {
+        "ar": "ندوة رقمية: حماية المعطيات الشخصية في العمل الجمعوي",
+        "fr": "Webinaire : protéger les données personnelles dans la vie associative",
+        "en": "Webinar: protecting personal data in associations"
+      },
+      "summary": {
+        "ar": "ما الذي يجب على النوادي والجمعيات معرفته قبل جمع أسماء المتطوعين وأرقامهم وصورهم؟",
+        "fr": "Ce que clubs et associations doivent savoir avant de collecter les noms, numéros et photos des bénévoles.",
+        "en": "What clubs and associations need to know before collecting volunteers' names, phone numbers and photos."
+      },
+      "description": {
+        "ar": "تجمع النوادي الطلابية والجمعيات يوميًا معطيات شخصية عن المتطوعين والمستفيدين، وكثيرًا ما تفعل ذلك دون وعي بالتزاماتها. تشرح هذه الندوة بلغة مبسّطة المبادئ الأساسية للقانون 18-07 المتعلق بحماية الأشخاص الطبيعيين في مجال معالجة المعطيات ذات الطابع الشخصي.\n\nتتناول الندوة الموافقة الصريحة، وتقليل البيانات إلى الحد الأدنى، وتصوير المستفيدين، وحفظ الملفات، وتُختتم بجلسة أسئلة وأجوبة مفتوحة.",
+        "fr": "Clubs étudiants et associations collectent chaque jour des données personnelles sur leurs bénévoles et bénéficiaires, souvent sans connaître leurs obligations. Ce webinaire explique simplement les principes essentiels de la loi 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel.\n\nAu programme : consentement explicite, minimisation des données, photographie des bénéficiaires et conservation des fichiers, suivis d'une séance de questions-réponses.",
+        "en": "Student clubs and associations collect personal data about volunteers and beneficiaries every day, often without knowing their obligations. This webinar explains in plain terms the core principles of Law 18-07 on the protection of individuals in the processing of personal data.\n\nTopics include explicit consent, data minimisation, photographing beneficiaries and keeping records, followed by an open Q&A."
+      },
+      "category": "workshop",
+      "cause": "peace-justice-and-strong-institutions",
+      "faculty": "FDSP",
+      "venue": {
+        "type": "online",
+        "name": {
+          "ar": "بث مباشر عبر المنصة",
+          "fr": "En direct sur la plateforme",
+          "en": "Live on the platform"
+        }
+      },
+      "starts_in_days": 52,
+      "duration_hours": 2,
+      "capacity": 300,
+      "registered": 87,
+      "image": "media"
+    },
+    {
+      "slug": "ksour-women-crafts-exhibition",
+      "title": {
+        "ar": "معرض الحرف التقليدية لنساء القصور",
+        "fr": "Exposition de l'artisanat des femmes des ksour",
+        "en": "Exhibition of crafts by women of the ksour"
+      },
+      "summary": {
+        "ar": "ثلاثة أيام للتعريف بالزربية والنسيج والفخار، بمشاركة حرفيات من تعاونية أنامل القصر وطلبة متطوعين.",
+        "fr": "Trois jours pour faire découvrir tapis, tissage et poterie, avec des artisanes de la coopérative Mains du ksar et des étudiants bénévoles.",
+        "en": "Three days showcasing rugs, weaving and pottery, with artisans from the Ksar Hands cooperative and student volunteers."
+      },
+      "description": {
+        "ar": "حوّل المعرض بهو الجامعة إلى سوق تقليدي صغير، عرضت فيه الحرفيات أعمالهن وقدّمن ورشات قصيرة للنسيج على المنسج التقليدي.\n\nتولّى الطلبة المتطوعون الاستقبال والتعريف بالقطع وشرح رموزها، وأتاح المعرض للحرفيات بيع منتجاتهن مباشرة وربط علاقات مع زبائن جدد.",
+        "fr": "L'exposition a transformé le hall de l'université en petit souk traditionnel où les artisanes ont présenté leurs créations et animé de courts ateliers de tissage sur métier traditionnel.\n\nLes étudiants bénévoles ont assuré l'accueil et la présentation des pièces et de leurs motifs, et l'exposition a permis aux artisanes de vendre en direct et de nouer des liens avec de nouveaux clients.",
+        "en": "The exhibition turned the university hall into a small traditional market where artisans displayed their work and ran short weaving sessions on a traditional loom.\n\nStudent volunteers welcomed visitors and explained the pieces and their motifs, and the exhibition let artisans sell directly and build ties with new customers."
+      },
+      "category": "exhibition",
+      "cause": "mzab-heritage-ksour",
+      "faculty": null,
+      "venue": {
+        "type": "campus",
+        "name": {
+          "ar": "البهو الرئيسي، جامعة غرداية",
+          "fr": "Hall principal, Université de Ghardaïa",
+          "en": "Main hall, University of Ghardaïa"
+        }
+      },
+      "starts_in_days": -14,
+      "duration_hours": 18,
+      "capacity": 600,
+      "registered": 455,
+      "image": "culture"
+    },
+    {
+      "slug": "heritage-documentary-photography-course",
+      "title": {
+        "ar": "دورة التصوير التوثيقي للتراث المعماري",
+        "fr": "Stage de photographie documentaire du patrimoine bâti",
+        "en": "Documentary photography course for built heritage"
+      },
+      "summary": {
+        "ar": "دورة ميدانية في قصر مليكة لتعلّم قواعد التصوير التوثيقي واحترام خصوصية السكان.",
+        "fr": "Un stage de terrain au ksar de Melika pour apprendre les règles de la photographie documentaire et le respect de la vie privée des habitants.",
+        "en": "A field course in Melika ksar on the rules of documentary photography and respecting residents' privacy."
+      },
+      "description": {
+        "ar": "تعلّم المشاركون التأطير والإضاءة الطبيعية وتصوير التفاصيل المعمارية بمقياس مرجعي، وكيفية تدوين بطاقة توثيق لكل صورة.\n\nشكّلت الدورة الانطلاقة العملية لمبادرة الأرشيف المصوَّر لقصر مليكة، وشدّدت على أخلاقيات التصوير في الفضاءات السكنية.",
+        "fr": "Les participants ont appris le cadrage, la lumière naturelle, la prise de vue des détails architecturaux avec échelle de référence et la rédaction d'une fiche documentaire pour chaque image.\n\nLe stage a lancé concrètement l'initiative d'archive photographique du ksar de Melika et a insisté sur l'éthique de la photographie dans les espaces habités.",
+        "en": "Participants learned framing, natural light, photographing architectural details with a reference scale and writing a record card for each image.\n\nThe course kicked off the Melika ksar photo-archive initiative and stressed the ethics of photography in lived-in spaces."
+      },
+      "category": "training",
+      "cause": "mzab-heritage-ksour",
+      "faculty": "FSSH",
+      "venue": {
+        "type": "field",
+        "name": {
+          "ar": "قصر مليكة، غرداية",
+          "fr": "Ksar de Melika, Ghardaïa",
+          "en": "Melika ksar, Ghardaïa"
+        }
+      },
+      "starts_in_days": -33,
+      "duration_hours": 4,
+      "capacity": 25,
+      "registered": 25,
+      "image": "heritage"
+    },
+    {
+      "slug": "green-oasis-solidarity-run",
+      "title": {
+        "ar": "سباق الواحة الخضراء التضامني",
+        "fr": "Course solidaire de l'oasis verte",
+        "en": "Green Oasis solidarity run"
+      },
+      "summary": {
+        "ar": "سباق جري مفتوح للطلبة والأساتذة، خُصّصت رسوم المشاركة الرمزية فيه لشراء فسائل نخيل.",
+        "fr": "Une course ouverte aux étudiants et aux enseignants, dont les frais d'inscription symboliques ont servi à acheter des rejets de palmier.",
+        "en": "An open run for students and staff, with symbolic entry fees used to buy date-palm offshoots."
+      },
+      "description": {
+        "ar": "انطلق العدّاؤون في الصباح الباكر على مسلك يحاذي بساتين النخيل، في أجواء رياضية وعائلية جمعت مختلف الكليات.\n\nخُصّص ريع المشاركة لشراء فسائل حملة الغرس القادمة، وتولّى نادي الصحة والإسعاف الطلابي تأمين نقاط الماء والإسعاف على طول المسار.",
+        "fr": "Les coureurs se sont élancés tôt le matin sur un parcours longeant la palmeraie, dans une ambiance sportive et familiale réunissant toutes les facultés.\n\nLes recettes servent à acheter les rejets de la prochaine campagne de plantation, et le club étudiant Santé et secourisme a tenu les points d'eau et de secours tout au long du parcours.",
+        "en": "Runners set off early in the morning on a route along the palm grove, in a sporty, family atmosphere that brought all the faculties together.\n\nThe proceeds will buy offshoots for the next planting campaign, and the student Health and First Aid Club staffed water and first-aid points along the route."
+      },
+      "category": "competition",
+      "cause": "good-health-and-well-being",
+      "faculty": null,
+      "venue": {
+        "type": "field",
+        "name": {
+          "ar": "مسلك بستان النخيل، غرداية",
+          "fr": "Parcours de la palmeraie, Ghardaïa",
+          "en": "Palm-grove trail, Ghardaïa"
+        }
+      },
+      "starts_in_days": -61,
+      "duration_hours": 3,
+      "capacity": 400,
+      "registered": 342,
+      "image": "sport"
+    },
+    {
+      "slug": "conference-water-in-oases",
+      "title": {
+        "ar": "ندوة علمية: الماء في الواحات بين الموروث والتقنية",
+        "fr": "Colloque : l'eau dans les oasis, entre héritage et technique",
+        "en": "Conference: water in the oases, between heritage and technology"
+      },
+      "summary": {
+        "ar": "باحثون وطلبة وفلاحون يتبادلون الخبرات حول تقسيم مياه السيول وترشيد الري وتغذية المياه الجوفية.",
+        "fr": "Chercheurs, étudiants et agriculteurs échangent sur le partage des eaux de crue, l'irrigation économe et la recharge des nappes.",
+        "en": "Researchers, students and farmers share experience on flood-water sharing, efficient irrigation and groundwater recharge."
+      },
+      "description": {
+        "ar": "جمعت الندوة مداخلات أكاديمية وشهادات ميدانية حول نظام تقسيم المياه التقليدي في وادي ميزاب وسبل إحيائه، إلى جانب تقنيات الري الحديثة الموفّرة للماء.\n\nخلصت النقاشات إلى توصيات أبرزها إدماج المعارف التقليدية في التكوين الجامعي وتشجيع مشاريع التخرج الميدانية في هذا المجال.",
+        "fr": "Le colloque a réuni communications scientifiques et témoignages de terrain sur le système traditionnel de partage des eaux de la vallée du M'Zab et les moyens de le faire revivre, aux côtés des techniques modernes d'irrigation économe.\n\nLes débats ont abouti à des recommandations, notamment intégrer les savoirs traditionnels dans la formation universitaire et encourager les projets de fin d'études sur le terrain.",
+        "en": "The conference brought together academic papers and field accounts on the M'zab valley's traditional water-sharing system and how to revive it, alongside modern water-saving irrigation techniques.\n\nThe discussions led to recommendations, chief among them bringing traditional knowledge into university courses and encouraging field-based final-year projects in this area."
+      },
+      "category": "conference",
+      "cause": "water-sharing-conservation",
+      "faculty": "FST",
+      "venue": {
+        "type": "campus",
+        "name": {
+          "ar": "قاعة المحاضرات الكبرى، جامعة غرداية",
+          "fr": "Grande salle de conférences, Université de Ghardaïa",
+          "en": "Main conference hall, University of Ghardaïa"
+        }
+      },
+      "starts_in_days": -95,
+      "duration_hours": 7,
+      "capacity": 200,
+      "registered": 186,
+      "image": "water"
+    },
+    {
+      "slug": "palm-offshoot-planting-campaign",
+      "title": {
+        "ar": "حملة غرس فسائل النخيل",
+        "fr": "Campagne de plantation de rejets de palmier",
+        "en": "Date-palm offshoot planting campaign"
+      },
+      "summary": {
+        "ar": "طلبة وفلاحون يغرسون فسائل من أصناف النخيل المحلية لتجديد بستان تضرّر من الإهمال.",
+        "fr": "Étudiants et agriculteurs plantent des rejets de variétés locales pour renouveler un jardin abîmé par l'abandon.",
+        "en": "Students and farmers plant offshoots of local date-palm varieties to renew a neglected garden."
+      },
+      "description": {
+        "ar": "اختار المنظّمون مع الفلاحين أصنافًا محلية ملائمة، وتعلّم المتطوعون طريقة حفر الحفر وتحضير التربة وتثبيت الفسيلة وسقيها الأول.\n\nتُتابع الفسائل المغروسة بزيارات دورية يشارك فيها طلبة قسم العلوم الفلاحية لقياس نموها وتسجيل ملاحظاتهم.",
+        "fr": "Les organisateurs ont choisi avec les agriculteurs des variétés locales adaptées, et les bénévoles ont appris à creuser les fosses, préparer le sol, fixer le rejet et effectuer le premier arrosage.\n\nLes rejets plantés sont suivis lors de visites régulières auxquelles participent les étudiants du département des sciences agronomiques pour mesurer leur croissance et consigner leurs observations.",
+        "en": "Organisers chose suitable local varieties with the farmers, and volunteers learned how to dig the pits, prepare the soil, set the offshoot and give it its first watering.\n\nThe new palms are followed up with regular visits by agricultural-sciences students, who measure their growth and record their observations."
+      },
+      "category": "volunteering",
+      "cause": "oasis-palm-grove-preservation",
+      "faculty": "FSNV",
+      "venue": {
+        "type": "field",
+        "name": {
+          "ar": "بستان نخيل، واحة غرداية",
+          "fr": "Jardin de palmiers, oasis de Ghardaïa",
+          "en": "Palm garden, Ghardaïa oasis"
+        }
+      },
+      "starts_in_days": -128,
+      "duration_hours": 5,
+      "capacity": 150,
+      "registered": 139,
+      "image": "palms"
+    },
+    {
+      "slug": "solar-energy-beginners-workshop",
+      "title": {
+        "ar": "ورشة الطاقة الشمسية للمبتدئين",
+        "fr": "Atelier d'initiation à l'énergie solaire",
+        "en": "Solar energy workshop for beginners"
+      },
+      "summary": {
+        "ar": "مبادئ الألواح الشمسية والبطاريات وحساب حاجيات منزل أو مدرسة صغيرة، مع تركيب تجريبي.",
+        "fr": "Principes des panneaux solaires et des batteries, dimensionnement pour une maison ou une petite école, avec un montage d'essai.",
+        "en": "The basics of solar panels and batteries and sizing a system for a home or small school, with a practice installation."
+      },
+      "description": {
+        "ar": "قدّم مهندسو شركة شمس الواحة للطاقات المتجددة وأساتذة قسم الآلية والكهروميكانيك شرحًا مبسّطًا لمكوّنات المنظومة الشمسية وقواعد السلامة الكهربائية.\n\nركّب المشاركون منظومة صغيرة على طاولة تجريبية، وكانت الورشة نقطة انطلاق مشروع تزويد مدرسة ابتدائية نائية بالطاقة الشمسية.",
+        "fr": "Des ingénieurs de l'entreprise Soleil de l'oasis et des enseignants du département d'automatique et d'électromécanique ont présenté simplement les composants d'un système solaire et les règles de sécurité électrique.\n\nLes participants ont monté un petit système sur banc d'essai ; l'atelier a été le point de départ du projet d'équipement solaire d'une école primaire isolée.",
+        "en": "Engineers from Oasis Sun Renewables and lecturers from the automation and electromechanics department gave a simple overview of solar-system components and electrical safety rules.\n\nParticipants assembled a small system on a test bench, and the workshop became the starting point for the project to bring solar power to a remote primary school."
+      },
+      "category": "workshop",
+      "cause": "affordable-and-clean-energy",
+      "faculty": "FST",
+      "venue": {
+        "type": "campus",
+        "name": {
+          "ar": "مخبر الكهروتقني، كلية العلوم والتكنولوجيا",
+          "fr": "Laboratoire d'électrotechnique, Faculté des sciences et de la technologie",
+          "en": "Electrical engineering lab, Faculty of Sciences and Technology"
+        }
+      },
+      "starts_in_days": -170,
+      "duration_hours": 4,
+      "capacity": 35,
+      "registered": 33,
+      "image": "energy"
+    }
+  ]
+}

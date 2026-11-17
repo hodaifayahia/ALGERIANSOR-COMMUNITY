@@ -139,3 +139,14 @@ it('tells the reviewers about the organisation, not about the contact person', f
         ->and($database['actions'][0]['url'])->toBe(PartnerApplicationResource::getUrl('index', panel: 'admin'))
         ->and($database['viewData'])->toBe(['partner_application_uuid' => $application->uuid]);
 });
+
+it('escapes an organisation name written as HTML, which the notification drawer renders as sanitised HTML', function (): void {
+    $application = PartnerApplication::factory()->create([
+        'organization_name' => '<a href="https://e.example/x" style="position:fixed;inset:0">Coop</a>',
+    ]);
+
+    $body = (string) (new NewPartnerApplication($application))->toDatabase(createUser(Role::Admin))['body'];
+
+    expect($body)->toContain('&lt;a href=&quot;https://e.example/x&quot;')->not->toContain('<a ')
+        ->and((string) str($body)->sanitizeHtml())->not->toContain('<a ');
+});

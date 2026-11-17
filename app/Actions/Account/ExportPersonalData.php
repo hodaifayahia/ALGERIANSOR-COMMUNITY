@@ -6,8 +6,11 @@ use App\Enums\PartnershipInterest;
 use App\Http\Middleware\EnsureTwoFactorIsConfigured;
 use App\Models\Activity;
 use App\Models\Cause;
+use App\Models\ContactMessage;
+use App\Models\NewsletterSubscriber;
 use App\Models\Organization;
 use App\Models\PartnerApplication;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Notifications\Admin\TeacherAccountApproved;
 use App\Notifications\Admin\TeacherAccountRejected;
@@ -67,7 +70,7 @@ class ExportPersonalData
      * Everything is read for the member whatever the institution view (unscoped look-ups, limited to the member's own
      * records): the right of access covers the whole account, including entries tagged with no institution.
      *
-     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>}
+     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>, contact_messages: list<array<string, mixed>>, newsletter_subscriptions: list<array<string, mixed>>, testimonials: list<array<string, mixed>>}
      */
     public function handle(User $user): array
     {
@@ -75,7 +78,7 @@ class ExportPersonalData
     }
 
     /**
-     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>}
+     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>, contact_messages: list<array<string, mixed>>, newsletter_subscriptions: list<array<string, mixed>>, testimonials: list<array<string, mixed>>}
      */
     private function export(User $user): array
     {
@@ -103,7 +106,100 @@ class ExportPersonalData
             ],
             'activity' => $this->activity($user),
             'notifications' => $this->notifications($user),
+            'contact_messages' => $this->contactMessages($user),
+            'newsletter_subscriptions' => $this->newsletterSubscriptions($user),
+            'testimonials' => $this->testimonials($user),
         ];
+    }
+
+    /**
+     * Messages the member sent through the public contact form while signed in, or with the account's e-mail address
+     * (Phase 3 contract §8.5). Who handled them and the internal note are administrators' data and stay out.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function contactMessages(User $user): array
+    {
+        $email = Str::lower((string) $user->email);
+
+        return ContactMessage::query()
+            ->where(fn (Builder $query): Builder => $query
+                ->where('user_id', $user->getKey())
+                ->when($email !== '', fn (Builder $byEmail): Builder => $byEmail->orWhereRaw('lower(email) = ?', [$email])))
+            ->orderBy('id')
+            ->get()
+            ->map(fn (ContactMessage $message): array => [
+                'sent_at' => $this->date($message->created_at),
+                'category' => $message->category->value,
+                'name' => $message->name,
+                'email' => $message->email,
+                'phone' => $message->phone,
+                'organization' => $message->organization,
+                'subject' => $message->subject,
+                'message' => $message->message,
+                'locale' => $message->locale->value,
+                'status' => $message->status->value,
+                'consent_version' => $message->consent_version,
+                'consented_at' => $this->date($message->consented_at),
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Every newsletter address linked to the account or equal to its current e-mail address, oldest first: one row per
+     * mailbox, so a member who subscribed under an earlier account address has several. Same predicate as the purge
+     * (PurgeDeletedAccount), so the right of access covers everything the right to erasure deletes.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function newsletterSubscriptions(User $user): array
+    {
+        $email = Str::lower((string) $user->email);
+
+        return NewsletterSubscriber::query()
+            ->where(fn (Builder $query): Builder => $query
+                ->where('user_id', $user->getKey())
+                ->when($email !== '', fn (Builder $byEmail): Builder => $byEmail->orWhere('email', $email)))
+            ->orderBy('id')
+            ->get()
+            ->map(fn (NewsletterSubscriber $subscriber): array => [
+                'email' => $subscriber->email,
+                'locale' => $subscriber->locale->value,
+                'status' => $subscriber->status->value,
+                'consent_version' => $subscriber->consent_version,
+                'consented_at' => $this->date($subscriber->consented_at),
+                'confirmed_at' => $this->date($subscriber->confirmed_at),
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * The member's testimonials: the quote as recorded in each language, the publication status and the consent
+     * record (the consent document itself is a file kept by the programme).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function testimonials(User $user): array
+    {
+        return Testimonial::withTrashed()
+            ->where('user_id', $user->getKey())
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Testimonial $testimonial): array => [
+                'quote' => $testimonial->getTranslations('quote'),
+                'author_name' => $testimonial->getTranslations('author_name'),
+                'audience' => $testimonial->audience->value,
+                'status' => $testimonial->status->value,
+                'consent_given_at' => $this->date($testimonial->consent_given_at),
+                'consent_photo' => $testimonial->consent_photo,
+                'consent_video' => $testimonial->consent_video,
+                'approved_at' => $this->date($testimonial->approved_at),
+                'created_at' => $this->date($testimonial->created_at),
+            ])
+            ->values()
+            ->all();
     }
 
     /**

@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Settings\BrandingSettings;
 use App\Settings\GeneralSettings;
 use App\Support\Brand\BrandAssets;
+use App\Support\PublicSite\SiteChrome;
 use Closure;
 use Filament\Facades\Filament;
 use Illuminate\Http\RedirectResponse;
@@ -23,7 +24,8 @@ use Symfony\Component\HttpFoundation\Response;
  * - `auth.user`: the signed-in member (or null), with their institution (`uuid`, `name`, `short_name` in the current
  *   language; null for national administrators and partners);
  * - `flash`: `success`, `error` and `status` messages from the session;
- * - `branding`: logo URLs and brand colours (BrandingSettings).
+ * - `branding`: logo URLs and brand colours (BrandingSettings);
+ * - `site`: the public site chrome (Phase 3 contract §4.4, App\Support\PublicSite\SiteChrome).
  *
  * Every shared prop is a lazy closure and reads the settings fail-safe (defaults when the store is missing).
  * Inertia visits redirected to a Filament panel (or `/dashboard`, which redirects to one) get an Inertia
@@ -80,6 +82,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => fn (): array => ['user' => $this->userProps($request)],
             'flash' => fn (): array => $this->flashProps($request),
             'branding' => fn (): array => $this->brandingProps(),
+            'site' => fn (): array => app(SiteChrome::class)->toArray($request, app()->getLocale()),
         ];
     }
 

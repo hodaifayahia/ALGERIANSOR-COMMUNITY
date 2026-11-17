@@ -1,0 +1,244 @@
+{
+  "_meta": {
+    "file": "company-profile-placeholders.json",
+    "purpose": "Every company and partnership fact the Landing v2 CMS needs (Admin > \"Landing page & company profile\", Prompt #2 §3.20.A), seeded with [TO FILL: ...] placeholders, plus a neutral description of the PROGRAMME that ships as is.",
+    "phase": 3,
+    "rule": "Prompt #2 §3.20.A and the owner's decision: never invent facts about ALGERIANSOR COMMUNITY. Nothing in this file states a company fact; only facts written in the specs (company name, logo file, university, lead faculty, the three agreement commitments, the agreement's 'proposed' status) are pre-filled, each with its source.",
+    "placeholder_token": "[TO FILL:",
+    "placeholder_conventions": [
+      "Translatable text field: value is {ar, fr, en}, each '[TO FILL: <what, in that language>]'. The token itself stays in Latin letters in every language so a single search finds it.",
+      "Non-translatable string field (email, phone, URL, number as text): value is one string '[TO FILL: <what>]'.",
+      "Typed field that cannot hold text (year, date, enum, image, file, coordinates): value is null and 'placeholder' holds the '[TO FILL: ...]' text, shown as the admin hint and listed in docs/CONTENT_TO_FILL.md.",
+      "Repeaters (values, timeline, team, signatories) are seeded with placeholder items; min/max give the allowed count.",
+      "status: 'to_fill' (owner must provide), 'known' (from the specs, source given), 'confirm' (known from the specs but must be confirmed by the owner), 'auto' (computed by the platform), 'default' (neutral wording that ships but stays editable)."
+    ],
+    "production_check": "A check (test + deploy step, e.g. an artisan command run in CI and before release) fails in production when any VISIBLE section renders text containing '[TO FILL', or when a field with required_for_production=true is still a placeholder or null while its section is visible. Hidden sections and empty optional fields do not fail: the public renderer hides optional fields whose value is null or still starts with '[TO FILL'. Required-when rules (e.g. agreement.signed_at when status is signed or active) are checked too.",
+    "content_to_fill_doc": "docs/CONTENT_TO_FILL.md is generated from this file: one row per field with status to_fill or confirm (key, label, where shown, required for production, type).",
+    "maps_to": "Where a Phase 1 setting already exists, maps_to names it (GeneralSettings: contact_email, contact_phone, address, social_links.*). New fields belong to a new settings class (suggested group 'company_profile') or, for the agreement, to the agreements registry record seeded first (Prompt #1 §5.10).",
+    "icons": "Default icons are Lucide names verified in node_modules/@lucide/vue 1.73.0; they are suggestions the admin can change.",
+    "validated_with": "python3 -c \"import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))\" company-profile-placeholders.json"
+  },
+
+  "programme": {
+    "_note": "Neutral description of the PROGRAMME built only from the specs (Prompt #1 §1, §5.10; Prompt #2 §3.20.B.3) and database/data/causes.json. Ships as is (status default, editable). Used by the who-we-are intro, the footer, /about, the media kit and the fact sheet.",
+    "name": {"status": "known", "source": "Prompt #1 title and §1; GeneralSettings defaults", "value": {"ar": "برنامج المسؤولية الاجتماعية الجزائرية", "fr": "Programme de la Responsabilité Sociale Algérienne", "en": "Algerian Social Responsibility programme"}},
+    "short_name": {"status": "known", "source": "Prompt #1 §1", "value": "ASR"},
+    "tagline": {"status": "known", "source": "Prompt #1 §1 product promise; GeneralSettings.tagline", "maps_to": "general.tagline", "value": {"ar": "تعلَّمها، عِشها، أثبِتها", "fr": "Apprendre, vivre, prouver", "en": "Learn it, live it, prove it"}},
+    "description_short": {
+      "status": "default",
+      "value": {
+        "ar": "برنامج المسؤولية الاجتماعية الجزائرية (ASR) برنامج جامعي في جامعة غرداية، يُنفَّذ بالشراكة مع ALGERIANSOR COMMUNITY، ويحوّل المسؤولية الاجتماعية من فكرة إلى ممارسة يومية لدى الطلبة والأساتذة والموظفين.",
+        "fr": "Le programme de la Responsabilité Sociale Algérienne (ASR) est un programme universitaire de l’Université de Ghardaïa, mené en partenariat avec ALGERIANSOR COMMUNITY, qui fait de la responsabilité sociale une pratique quotidienne pour les étudiants, les enseignants et les personnels.",
+        "en": "The Algerian Social Responsibility (ASR) programme is a University of Ghardaïa programme, run in partnership with ALGERIANSOR COMMUNITY, that turns social responsibility into an everyday practice for students, teachers and staff."
+      }
+    },
+    "description_medium": {
+      "status": "default",
+      "value": {
+        "ar": "برنامج المسؤولية الاجتماعية الجزائرية (ASR) برنامج جامعي في جامعة غرداية، يُنفَّذ بالشراكة مع ALGERIANSOR COMMUNITY، ويحوّل المسؤولية الاجتماعية من فكرة إلى ممارسة يومية. على منصته الرقمية يكتشف الطلبة والأساتذة والموظفون المبادرات والقضايا التي تهم مجتمعهم، وينضمّون إلى فضاءات للنقاش، ويشاركون في أعمال ميدانية داخل الحرم الجامعي وفي ولاية غرداية، ثم يحصلون على اعتراف موثَّق بساعات تطوعهم وأثرهم: نقاط وشارات وشهادات يمكن التحقق منها.",
+        "fr": "Le programme de la Responsabilité Sociale Algérienne (ASR) est un programme universitaire de l’Université de Ghardaïa, mené en partenariat avec ALGERIANSOR COMMUNITY, qui fait de la responsabilité sociale une pratique quotidienne. Sur sa plateforme numérique, étudiants, enseignants et personnels découvrent les initiatives et les causes qui comptent pour leur communauté, rejoignent des espaces d’échange et agissent sur le terrain, sur le campus comme dans la wilaya de Ghardaïa, puis obtiennent une reconnaissance vérifiée de leurs heures de bénévolat et de leur impact : points, badges et certificats vérifiables.",
+        "en": "The Algerian Social Responsibility (ASR) programme is a University of Ghardaïa programme, run in partnership with ALGERIANSOR COMMUNITY, that turns social responsibility into an everyday practice. On its digital platform, students, teachers and staff discover the initiatives and causes that matter to their community, join discussion spaces and take action on the ground, on campus and across the wilaya of Ghardaïa, then earn verified recognition for their volunteer hours and impact: points, badges and verifiable certificates."
+      }
+    },
+    "description_long": {
+      "status": "default",
+      "value": {
+        "ar": "برنامج المسؤولية الاجتماعية الجزائرية (ASR) برنامج جامعي في جامعة غرداية، يُنفَّذ بالشراكة مع ALGERIANSOR COMMUNITY، وغايته أن تتحول المسؤولية الاجتماعية من نظرية تُدرَّس إلى ممارسة يومية يعيشها الطلبة والأساتذة والموظفون. يقوم البرنامج على تقاسم واضح للأدوار: تتولى كلية العلوم الاقتصادية والتجارية وعلوم التسيير تعريف المسؤولية الاجتماعية وتدريسها، ويروّج ALGERIANSOR COMMUNITY للبرنامج ويبني منصته الرقمية، ويعمل الطلبة في الحرم الجامعي وفي المجتمع. على المنصة يكتشف الأعضاء المبادرات، وينضمّون إلى فضاءات النقاش، ويشاركون في الفعاليات والأعمال الميدانية، ويقترحون مشاريعهم، ثم يحصلون على اعتراف موثَّق بساعات تطوعهم وأثرهم. ويستلهم البرنامج روح التويزة، ذلك التضامن الجماعي المتجذّر في وادي ميزاب، ليوجّه طاقات الجامعة نحو قضايا محلية ملموسة: صون الواحات وبساتين النخيل، وترشيد المياه وإحياء نظام تقسيمها التقليدي، وحماية تراث القصور، والشمول الرقمي، إلى جانب أهداف التنمية المستدامة السبعة عشر.",
+        "fr": "Le programme de la Responsabilité Sociale Algérienne (ASR) est un programme universitaire de l’Université de Ghardaïa, mené en partenariat avec ALGERIANSOR COMMUNITY. Son ambition : que la responsabilité sociale cesse d’être une théorie enseignée pour devenir une pratique quotidienne des étudiants, des enseignants et des personnels. Le programme repose sur un partage clair des rôles : la Faculté des sciences économiques et commerciales et des sciences de gestion définit et enseigne la responsabilité sociale, ALGERIANSOR COMMUNITY promeut le programme et construit sa plateforme numérique, et les étudiants agissent sur le campus et dans la communauté. Sur la plateforme, les membres découvrent des initiatives, rejoignent des espaces d’échange, participent à des événements et à des actions de terrain, proposent leurs projets et obtiennent une reconnaissance vérifiée de leurs heures et de leur impact. Le programme s’inspire de la touiza, cette solidarité collective profondément ancrée au M’zab, pour mettre l’énergie de l’université au service de causes locales concrètes : préservation des oasis et des palmeraies, économies d’eau et renouveau du partage traditionnel des eaux, sauvegarde du patrimoine des ksour et inclusion numérique, aux côtés des dix-sept objectifs de développement durable.",
+        "en": "The Algerian Social Responsibility (ASR) programme is a University of Ghardaïa programme run in partnership with ALGERIANSOR COMMUNITY. Its aim is for social responsibility to stop being a theory taught in class and become an everyday practice for students, teachers and staff. The programme rests on a clear division of roles: the Faculty of Economic and Commercial Sciences and Management Sciences defines and teaches social responsibility, ALGERIANSOR COMMUNITY promotes the programme and builds its digital platform, and students act on campus and in the community. On the platform, members discover initiatives, join discussion spaces, take part in events and field action, propose their own projects and earn verified recognition for their hours and impact. The programme draws on twiza, the collective solidarity deeply rooted in the M’zab valley, to channel the university’s energy into concrete local causes: preserving oases and palm groves, saving water and reviving traditional water sharing, safeguarding the heritage of the ksour and digital inclusion, alongside the seventeen Sustainable Development Goals."
+      }
+    },
+    "concept_simple": {
+      "status": "default",
+      "_note": "/about section 'Algerian Social Responsibility, simply put': three short paragraphs (Learn, Act, Prove).",
+      "value": [
+        {"title": {"ar": "تعلَّمها", "fr": "L’apprendre", "en": "Learn it"}, "text": {"ar": "المسؤولية الاجتماعية أن تسأل نفسك: ماذا أقدّم لمجتمعي بما أتعلّمه؟ يبدأ البرنامج بفهم القضايا القريبة منك، من الماء والنخيل إلى التعليم والشمول الرقمي، وبربطها بأهداف التنمية المستدامة.", "fr": "La responsabilité sociale, c’est se demander : qu’est-ce que j’apporte à ma communauté avec ce que j’apprends ? Le programme commence par comprendre les enjeux proches de vous, de l’eau et des palmiers à l’éducation et à l’inclusion numérique, et par les relier aux objectifs de développement durable.", "en": "Social responsibility means asking yourself: what can I give my community with what I learn? The programme starts by understanding the issues close to you, from water and palm trees to education and digital inclusion, and linking them to the Sustainable Development Goals."}},
+        {"title": {"ar": "عِشها", "fr": "La vivre", "en": "Live it"}, "text": {"ar": "ثم تنتقل الفكرة إلى الميدان: مبادرات وفعاليات ومشاريع ينجزها الطلبة مع أساتذتهم وشركاء البرنامج، في الجامعة وفي الأحياء والقصور والواحات، بروح التويزة التي تجعل العمل الجماعي عادة.", "fr": "L’idée passe ensuite sur le terrain : initiatives, événements et projets menés par les étudiants avec leurs enseignants et les partenaires du programme, à l’université, dans les quartiers, les ksour et les palmeraies, dans l’esprit de la touiza qui fait du travail collectif une habitude.", "en": "Then the idea goes into the field: initiatives, events and projects carried out by students with their teachers and the programme’s partners, on campus and in neighbourhoods, ksour and palm groves, in the spirit of twiza that makes working together a habit."}},
+        {"title": {"ar": "أثبِتها", "fr": "La prouver", "en": "Prove it"}, "text": {"ar": "وأخيرًا يُوثَّق ما أنجزته: ساعات يتحقق منها مؤطرك، وشارات وشهادات وكشف مشاركة يمكن لأي جهة التحقق منه برمز QR، وأرقام أثر عامة يراها الجميع.", "fr": "Enfin, ce que vous avez accompli est attesté : des heures vérifiées par votre encadrant, des badges, des certificats et un relevé d’engagement que chacun peut vérifier par code QR, et des chiffres d’impact publics.", "en": "Finally, what you did is recorded: hours verified by your supervisor, badges, certificates and an engagement transcript anyone can check with a QR code, and public impact figures for all to see."}}
+      ]
+    },
+    "partnership_roles": {
+      "status": "known",
+      "source": "Prompt #2 §3.20.B.3 (UI copy in landing-copy.json > partnership.parties)",
+      "value": {
+        "faculty": {"ar": "تُعرِّف وتُدرِّس", "fr": "Définit et enseigne", "en": "Defines and teaches"},
+        "algeriansor": {"ar": "يروّج للبرنامج ويبني المنصة", "fr": "Promeut le programme et construit la plateforme", "en": "Promotes and builds the platform"},
+        "students": {"ar": "يعملون في الحرم الجامعي وفي المجتمع", "fr": "Agissent sur le campus et dans la communauté", "en": "Act on campus and in the community"}
+      }
+    },
+    "values_block": {"status": "known", "source": "database/data/values.json (Qur’an 5:2 and the hadith on believers as a building, with references); toggled by HomepageSettings.show_values_block", "value": "database/data/values.json"}
+  },
+
+  "university": {
+    "name": {"status": "known", "source": "Prompt #1 §1", "required_for_production": true, "value": {"ar": "جامعة غرداية", "fr": "Université de Ghardaïa", "en": "University of Ghardaïa"}},
+    "lead_faculty": {"status": "known", "source": "Prompt #1 §1 ('led by the Faculty of Economic Sciences'); database/data/faculties.json", "value": {"code": "FSECG", "name": {"ar": "كلية العلوم الاقتصادية والتجارية وعلوم التسيير", "fr": "Faculté des sciences économiques et commerciales et des sciences de gestion", "en": "Faculty of Economic and Commercial Sciences and Management Sciences"}}},
+    "logo": {"status": "to_fill", "type": "image", "required_for_production": false, "shown_on": ["hero trust strip", "footer", "/about", "/media-kit"], "label": {"ar": "شعار جامعة غرداية", "fr": "Logo de l’Université de Ghardaïa", "en": "University of Ghardaïa logo"}, "value": null, "placeholder": "[TO FILL: official University of Ghardaïa logo file (SVG or transparent PNG), with permission to use it]", "fallback": "Owner decision: show the university name as text until the logo is uploaded."},
+    "website": {"status": "to_fill", "type": "url", "required_for_production": false, "shown_on": ["footer", "/about"], "label": {"ar": "الموقع الرسمي للجامعة", "fr": "Site officiel de l’université", "en": "University website"}, "value": "[TO FILL: official University of Ghardaïa website URL]"}
+  },
+
+  "company": {
+    "name": {"status": "known", "source": "Prompt #1 title and §1", "type": "text", "translatable": true, "required_for_production": true, "label": {"ar": "اسم الشركة", "fr": "Nom de l’entreprise", "en": "Company name"}, "value": {"ar": "ALGERIANSOR COMMUNITY", "fr": "ALGERIANSOR COMMUNITY", "en": "ALGERIANSOR COMMUNITY"}},
+    "logo": {"status": "known", "source": "Phase 1 contract §6 (resources/images/brand/algeriansor-logo.jpg, processed to transparent PNG/WebP in public/images/brand)", "type": "image", "required_for_production": true, "label": {"ar": "شعار الشركة", "fr": "Logo de l’entreprise", "en": "Company logo"}, "value": "public/images/brand (Phase 1 branding output)"},
+    "name_ar": {"status": "to_fill", "type": "text", "translatable": false, "required_for_production": false, "shown_on": ["footer", "/about", "/media-kit"], "label": {"ar": "الاسم الرسمي بالعربية", "fr": "Nom officiel en arabe", "en": "Official Arabic name"}, "value": "[TO FILL: official Arabic name of ALGERIANSOR COMMUNITY, if it has one]"},
+    "legal_form": {"status": "to_fill", "type": "text", "translatable": true, "required_for_production": true, "shown_on": ["/about", "footer", "/media-kit"], "label": {"ar": "الشكل القانوني", "fr": "Forme juridique", "en": "Legal form"}, "value": {"ar": "[TO FILL: الشكل القانوني لـALGERIANSOR COMMUNITY (جمعية، مؤسسة، شركة…)]", "fr": "[TO FILL: forme juridique d’ALGERIANSOR COMMUNITY (association, entreprise…)]", "en": "[TO FILL: legal form of ALGERIANSOR COMMUNITY (association, company…)]"}},
+    "registration_number": {"status": "to_fill", "type": "text", "translatable": false, "required_for_production": false, "shown_on": ["footer", "/about"], "label": {"ar": "رقم الاعتماد أو السجل", "fr": "Numéro d’agrément ou d’immatriculation", "en": "Registration or approval number"}, "value": "[TO FILL: registration / approval number of ALGERIANSOR COMMUNITY]"},
+    "founding_year": {"status": "to_fill", "type": "year", "required_for_production": true, "shown_on": ["who we are", "/about", "/media-kit"], "label": {"ar": "سنة التأسيس", "fr": "Année de création", "en": "Founding year"}, "value": null, "placeholder": "[TO FILL: founding year of ALGERIANSOR COMMUNITY]"},
+    "headquarters": {"status": "to_fill", "type": "text", "translatable": true, "required_for_production": true, "shown_on": ["/about", "/media-kit"], "label": {"ar": "المقر", "fr": "Siège", "en": "Headquarters"}, "value": {"ar": "[TO FILL: مدينة مقر ALGERIANSOR COMMUNITY وولايته]", "fr": "[TO FILL: ville et wilaya du siège d’ALGERIANSOR COMMUNITY]", "en": "[TO FILL: city and wilaya of ALGERIANSOR COMMUNITY’s headquarters]"}},
+    "tagline": {"status": "to_fill", "type": "text", "translatable": true, "required_for_production": false, "shown_on": ["who we are", "/about"], "label": {"ar": "شعار الشركة النصي", "fr": "Slogan de l’entreprise", "en": "Company slogan"}, "value": {"ar": "[TO FILL: الشعار النصي لـALGERIANSOR COMMUNITY، إن وُجد]", "fr": "[TO FILL: slogan d’ALGERIANSOR COMMUNITY, s’il existe]", "en": "[TO FILL: ALGERIANSOR COMMUNITY’s slogan, if any]"}},
+    "summary": {"status": "to_fill", "type": "textarea", "translatable": true, "required_for_production": true, "shown_on": ["who we are", "/about", "/media-kit"], "label": {"ar": "تعريف موجز بالشركة", "fr": "Présentation courte de l’entreprise", "en": "Short company introduction"}, "value": {"ar": "[TO FILL: تعريف بـALGERIANSOR COMMUNITY في جملة أو جملتين: من هي وماذا تفعل]", "fr": "[TO FILL: présentation d’ALGERIANSOR COMMUNITY en une ou deux phrases : qui elle est, ce qu’elle fait]", "en": "[TO FILL: ALGERIANSOR COMMUNITY in one or two sentences: who it is and what it does]"}},
+    "mission": {"status": "to_fill", "type": "textarea", "translatable": true, "required_for_production": true, "shown_on": ["who we are", "/about"], "label": {"ar": "الرسالة", "fr": "Mission", "en": "Mission"}, "value": {"ar": "[TO FILL: رسالة ALGERIANSOR COMMUNITY]", "fr": "[TO FILL: mission d’ALGERIANSOR COMMUNITY]", "en": "[TO FILL: mission of ALGERIANSOR COMMUNITY]"}},
+    "vision": {"status": "to_fill", "type": "textarea", "translatable": true, "required_for_production": true, "shown_on": ["who we are", "/about"], "label": {"ar": "الرؤية", "fr": "Vision", "en": "Vision"}, "value": {"ar": "[TO FILL: رؤية ALGERIANSOR COMMUNITY]", "fr": "[TO FILL: vision d’ALGERIANSOR COMMUNITY]", "en": "[TO FILL: vision of ALGERIANSOR COMMUNITY]"}},
+    "values": {
+      "status": "to_fill",
+      "type": "repeater",
+      "min": 3,
+      "max": 5,
+      "required_for_production": true,
+      "shown_on": ["who we are (value cards)", "/about"],
+      "label": {"ar": "القيم", "fr": "Valeurs", "en": "Values"},
+      "item_fields": ["icon", "title", "description"],
+      "items": [
+        {"icon": "heart-handshake", "title": {"ar": "[TO FILL: القيمة الأولى]", "fr": "[TO FILL: première valeur]", "en": "[TO FILL: first value]"}, "description": {"ar": "[TO FILL: شرح القيمة الأولى في جملة]", "fr": "[TO FILL: la première valeur en une phrase]", "en": "[TO FILL: the first value in one sentence]"}},
+        {"icon": "lightbulb", "title": {"ar": "[TO FILL: القيمة الثانية]", "fr": "[TO FILL: deuxième valeur]", "en": "[TO FILL: second value]"}, "description": {"ar": "[TO FILL: شرح القيمة الثانية في جملة]", "fr": "[TO FILL: la deuxième valeur en une phrase]", "en": "[TO FILL: the second value in one sentence]"}},
+        {"icon": "shield-check", "title": {"ar": "[TO FILL: القيمة الثالثة]", "fr": "[TO FILL: troisième valeur]", "en": "[TO FILL: third value]"}, "description": {"ar": "[TO FILL: شرح القيمة الثالثة في جملة]", "fr": "[TO FILL: la troisième valeur en une phrase]", "en": "[TO FILL: the third value in one sentence]"}},
+        {"icon": "sprout", "title": {"ar": "[TO FILL: القيمة الرابعة (اختيارية)]", "fr": "[TO FILL: quatrième valeur (facultative)]", "en": "[TO FILL: fourth value (optional)]"}, "description": {"ar": "[TO FILL: شرح القيمة الرابعة في جملة]", "fr": "[TO FILL: la quatrième valeur en une phrase]", "en": "[TO FILL: the fourth value in one sentence]"}}
+      ]
+    },
+    "founding_story": {"status": "to_fill", "type": "textarea", "translatable": true, "required_for_production": true, "shown_on": ["who we are", "/about"], "label": {"ar": "قصة التأسيس في ثلاث جمل", "fr": "L’histoire de la création en trois phrases", "en": "Founding story in three sentences"}, "value": {"ar": "[TO FILL: قصة تأسيس ALGERIANSOR COMMUNITY في ثلاث جمل: متى ولماذا وكيف]", "fr": "[TO FILL: histoire de la création d’ALGERIANSOR COMMUNITY en trois phrases : quand, pourquoi, comment]", "en": "[TO FILL: ALGERIANSOR COMMUNITY’s founding story in three sentences: when, why, how]"}},
+    "full_story": {"status": "to_fill", "type": "richtext", "translatable": true, "required_for_production": false, "shown_on": ["/about"], "label": {"ar": "القصة الكاملة", "fr": "Histoire complète", "en": "Full story"}, "value": {"ar": "[TO FILL: القصة الكاملة لـALGERIANSOR COMMUNITY لصفحة «عن البرنامج» (اختيارية: تُعرض قصة التأسيس إن تُركت فارغة)]", "fr": "[TO FILL: histoire complète d’ALGERIANSOR COMMUNITY pour la page « Le programme » (facultatif : l’histoire de la création s’affiche à défaut)]", "en": "[TO FILL: ALGERIANSOR COMMUNITY’s full story for the About page (optional: the founding story is shown if left empty)]"}},
+    "timeline": {
+      "status": "to_fill",
+      "type": "repeater",
+      "min": 1,
+      "max": 20,
+      "required_for_production": true,
+      "shown_on": ["/about (story timeline)"],
+      "label": {"ar": "المحطات البارزة", "fr": "Grandes étapes", "en": "Milestones"},
+      "item_fields": ["date (year or full date)", "title", "description"],
+      "items": [
+        {"date": null, "date_placeholder": "[TO FILL: founding date of ALGERIANSOR COMMUNITY]", "title": {"ar": "[TO FILL: تأسيس ALGERIANSOR COMMUNITY]", "fr": "[TO FILL: création d’ALGERIANSOR COMMUNITY]", "en": "[TO FILL: founding of ALGERIANSOR COMMUNITY]"}, "description": {"ar": "[TO FILL: وصف موجز لهذه المحطة]", "fr": "[TO FILL: courte description de cette étape]", "en": "[TO FILL: short description of this milestone]"}},
+        {"date": null, "date_placeholder": "[TO FILL: date of an important milestone]", "title": {"ar": "[TO FILL: محطة بارزة]", "fr": "[TO FILL: étape marquante]", "en": "[TO FILL: key milestone]"}, "description": {"ar": "[TO FILL: وصف موجز لهذه المحطة]", "fr": "[TO FILL: courte description de cette étape]", "en": "[TO FILL: short description of this milestone]"}},
+        {"status": "confirm", "source": "Prompt #1 §1 ('a proposed cooperation agreement'); only the date is unknown", "date": null, "date_placeholder": "[TO FILL: date the cooperation agreement was proposed to the University of Ghardaïa]", "title": {"ar": "اقتراح اتفاقية التعاون مع جامعة غرداية", "fr": "Proposition de l’accord de coopération avec l’Université de Ghardaïa", "en": "Cooperation agreement proposed to the University of Ghardaïa"}, "description": {"ar": "[TO FILL: وصف موجز لهذه المحطة]", "fr": "[TO FILL: courte description de cette étape]", "en": "[TO FILL: short description of this milestone]"}},
+        {"date": null, "date_placeholder": "[TO FILL: public launch date of the ASR platform]", "title": {"ar": "إطلاق منصة المسؤولية الاجتماعية الجزائرية", "fr": "Lancement de la plateforme de la Responsabilité Sociale Algérienne", "en": "Launch of the Algerian Social Responsibility platform"}, "description": {"ar": "[TO FILL: وصف موجز لهذه المحطة]", "fr": "[TO FILL: courte description de cette étape]", "en": "[TO FILL: short description of this milestone]"}}
+      ]
+    },
+    "awards": {"status": "to_fill", "type": "repeater", "min": 0, "max": 20, "required_for_production": false, "shown_on": ["/about", "/media-kit"], "label": {"ar": "الجوائز والتكريمات", "fr": "Prix et distinctions", "en": "Awards and distinctions"}, "item_fields": ["year", "title", "awarded_by", "link"], "items": [], "placeholder": "[TO FILL: awards or distinctions received by ALGERIANSOR COMMUNITY, if any; leave empty otherwise, never invent]"},
+    "website": {"status": "to_fill", "type": "url", "required_for_production": false, "shown_on": ["footer", "/about", "/media-kit"], "label": {"ar": "موقع الشركة", "fr": "Site de l’entreprise", "en": "Company website"}, "value": "[TO FILL: ALGERIANSOR COMMUNITY website URL, if any]"}
+  },
+
+  "team": {
+    "_note": "Section 12 of Landing v2 and /about. Hideable (seeded hidden until the owner fills it). Photos only with the person's written consent; consent date stored. No third-party avatar service: without a photo, the local initials avatar is used.",
+    "section_visible_default": false,
+    "item_fields": {
+      "name_ar": {"type": "text", "required": true},
+      "name_latin": {"type": "text", "required": true},
+      "role": {"type": "text", "translatable": true, "required": true},
+      "bio": {"type": "textarea", "translatable": true, "required": false},
+      "photo": {"type": "image", "required": false, "requires": "photo_consent_at"},
+      "photo_consent_at": {"type": "date", "required": false},
+      "linkedin_url": {"type": "url", "required": false},
+      "sort": {"type": "integer", "required": true}
+    },
+    "company_members": {
+      "status": "to_fill",
+      "type": "repeater",
+      "min": 1,
+      "max": 24,
+      "required_for_production": true,
+      "label": {"ar": "فريق ALGERIANSOR COMMUNITY", "fr": "Équipe d’ALGERIANSOR COMMUNITY", "en": "ALGERIANSOR COMMUNITY team"},
+      "items": [
+        {"sort": 1, "name_ar": "[TO FILL: الاسم الكامل بالعربية]", "name_latin": "[TO FILL: full name in Latin letters]", "role": {"ar": "[TO FILL: المنصب]", "fr": "[TO FILL: fonction]", "en": "[TO FILL: role]"}, "bio": {"ar": "[TO FILL: نبذة قصيرة (اختيارية)]", "fr": "[TO FILL: courte biographie (facultatif)]", "en": "[TO FILL: short bio (optional)]"}, "photo": null, "photo_consent_at": null, "linkedin_url": "[TO FILL: LinkedIn profile URL (optional)]"},
+        {"sort": 2, "name_ar": "[TO FILL: الاسم الكامل بالعربية]", "name_latin": "[TO FILL: full name in Latin letters]", "role": {"ar": "[TO FILL: المنصب]", "fr": "[TO FILL: fonction]", "en": "[TO FILL: role]"}, "bio": {"ar": "[TO FILL: نبذة قصيرة (اختيارية)]", "fr": "[TO FILL: courte biographie (facultatif)]", "en": "[TO FILL: short bio (optional)]"}, "photo": null, "photo_consent_at": null, "linkedin_url": "[TO FILL: LinkedIn profile URL (optional)]"},
+        {"sort": 3, "name_ar": "[TO FILL: الاسم الكامل بالعربية]", "name_latin": "[TO FILL: full name in Latin letters]", "role": {"ar": "[TO FILL: المنصب]", "fr": "[TO FILL: fonction]", "en": "[TO FILL: role]"}, "bio": {"ar": "[TO FILL: نبذة قصيرة (اختيارية)]", "fr": "[TO FILL: courte biographie (facultatif)]", "en": "[TO FILL: short bio (optional)]"}, "photo": null, "photo_consent_at": null, "linkedin_url": "[TO FILL: LinkedIn profile URL (optional)]"}
+      ]
+    },
+    "university_coordinators": {
+      "status": "to_fill",
+      "type": "repeater",
+      "min": 1,
+      "max": 12,
+      "required_for_production": true,
+      "label": {"ar": "منسقو جامعة غرداية", "fr": "Coordinateurs de l’Université de Ghardaïa", "en": "University of Ghardaïa coordinators"},
+      "items": [
+        {"sort": 1, "name_ar": "[TO FILL: الاسم الكامل بالعربية]", "name_latin": "[TO FILL: full name in Latin letters]", "role": {"ar": "[TO FILL: الصفة في البرنامج والكلية]", "fr": "[TO FILL: fonction dans le programme et faculté]", "en": "[TO FILL: role in the programme and faculty]"}, "bio": {"ar": "[TO FILL: نبذة قصيرة (اختيارية)]", "fr": "[TO FILL: courte biographie (facultatif)]", "en": "[TO FILL: short bio (optional)]"}, "photo": null, "photo_consent_at": null, "linkedin_url": "[TO FILL: LinkedIn profile URL (optional)]"},
+        {"sort": 2, "name_ar": "[TO FILL: الاسم الكامل بالعربية]", "name_latin": "[TO FILL: full name in Latin letters]", "role": {"ar": "[TO FILL: الصفة في البرنامج والكلية]", "fr": "[TO FILL: fonction dans le programme et faculté]", "en": "[TO FILL: role in the programme and faculty]"}, "bio": {"ar": "[TO FILL: نبذة قصيرة (اختيارية)]", "fr": "[TO FILL: courte biographie (facultatif)]", "en": "[TO FILL: short bio (optional)]"}, "photo": null, "photo_consent_at": null, "linkedin_url": "[TO FILL: LinkedIn profile URL (optional)]"}
+      ]
+    }
+  },
+
+  "agreement": {
+    "_note": "The ASR cooperation agreement, seeded as the first record of the agreements registry (Prompt #1 §5.10) and shown in the partnership section (status badge), /about and /agreements. Proposed agreements stay internal on /agreements unless the admin publishes them; the partnership badge always shows the current status.",
+    "title": {"status": "default", "type": "text", "translatable": true, "required_for_production": true, "label": {"ar": "عنوان الاتفاقية", "fr": "Intitulé de l’accord", "en": "Agreement title"}, "value": {"ar": "اتفاقية التعاون حول برنامج المسؤولية الاجتماعية الجزائرية", "fr": "Accord de coopération relatif au programme de la Responsabilité Sociale Algérienne", "en": "Cooperation agreement on the Algerian Social Responsibility programme"}},
+    "status": {"status": "confirm", "source": "Prompt #1 §1 ('run under a proposed cooperation agreement')", "type": "enum", "options": ["proposed", "under_negotiation", "signed", "active", "expired", "terminated"], "required_for_production": true, "label": {"ar": "حالة الاتفاقية", "fr": "Statut de l’accord", "en": "Agreement status"}, "value": "proposed", "placeholder": "[TO FILL: confirm the current status of the agreement]"},
+    "type": {"status": "to_fill", "type": "enum", "options": ["framework", "partnership", "mou"], "required_for_production": false, "label": {"ar": "نوع الاتفاقية", "fr": "Type d’accord", "en": "Agreement type"}, "value": null, "placeholder": "[TO FILL: agreement type: framework agreement, partnership agreement or memorandum of understanding]"},
+    "parties": {"status": "known", "source": "Prompt #1 §1", "value": [
+      {"name": {"ar": "جامعة غرداية", "fr": "Université de Ghardaïa", "en": "University of Ghardaïa"}, "represented_by": {"ar": "كلية العلوم الاقتصادية والتجارية وعلوم التسيير (الكلية الرائدة)", "fr": "Faculté des sciences économiques et commerciales et des sciences de gestion (faculté pilote)", "en": "Faculty of Economic and Commercial Sciences and Management Sciences (lead faculty)"}},
+      {"name": {"ar": "ALGERIANSOR COMMUNITY", "fr": "ALGERIANSOR COMMUNITY", "en": "ALGERIANSOR COMMUNITY"}, "represented_by": null}
+    ]},
+    "commitments": {"status": "known", "source": "Prompt #1 §5.10 (the three commitments); progress checklist starts at 0%", "value": [
+      {"sort": 1, "party": "university", "text": {"ar": "تعريف المسؤولية الاجتماعية من قِبل كلية العلوم الاقتصادية والتجارية وعلوم التسيير", "fr": "Définition de la responsabilité sociale par la Faculté des sciences économiques et commerciales et des sciences de gestion", "en": "Definition of social responsibility by the Faculty of Economic and Commercial Sciences and Management Sciences"}},
+      {"sort": 2, "party": "algeriansor", "text": {"ar": "الترويج للبرنامج من قِبل ALGERIANSOR COMMUNITY", "fr": "Promotion du programme par ALGERIANSOR COMMUNITY", "en": "Promotion of the programme by ALGERIANSOR COMMUNITY"}},
+      {"sort": 3, "party": null, "party_placeholder": "[TO FILL: which party carries this commitment (the spec does not say)]", "text": {"ar": "الوصول إلى جميع الطلبة وتحديد خطوات عملية داخل الحرم الجامعي", "fr": "Toucher tous les étudiants et définir des étapes concrètes sur le campus", "en": "Reaching all students and defining practical steps on campus"}}
+    ]},
+    "objectives": {"status": "to_fill", "type": "textarea", "translatable": true, "required_for_production": true, "label": {"ar": "أهداف الاتفاقية", "fr": "Objectifs de l’accord", "en": "Agreement objectives"}, "value": {"ar": "[TO FILL: أهداف الاتفاقية كما وردت في نصها]", "fr": "[TO FILL: objectifs de l’accord tels qu’ils figurent dans son texte]", "en": "[TO FILL: the agreement’s objectives as stated in its text]"}},
+    "reference_number": {"status": "to_fill", "type": "text", "translatable": false, "required_for_production": false, "label": {"ar": "مرجع الاتفاقية", "fr": "Référence de l’accord", "en": "Agreement reference"}, "value": "[TO FILL: agreement reference number, once registered]"},
+    "signed_at": {"status": "to_fill", "type": "date", "required_for_production": "when status is signed or active", "label": {"ar": "تاريخ التوقيع", "fr": "Date de signature", "en": "Signing date"}, "value": null, "placeholder": "[TO FILL: signing date of the agreement]"},
+    "start_date": {"status": "to_fill", "type": "date", "required_for_production": "when status is signed or active", "label": {"ar": "تاريخ السريان", "fr": "Date d’effet", "en": "Start date"}, "value": null, "placeholder": "[TO FILL: date the agreement takes effect]"},
+    "end_date": {"status": "to_fill", "type": "date", "required_for_production": false, "label": {"ar": "تاريخ الانتهاء", "fr": "Date d’échéance", "en": "End date"}, "value": null, "placeholder": "[TO FILL: end date of the agreement, if any (drives the 60/30-day renewal reminders)]"},
+    "signatories": {"status": "to_fill", "type": "repeater", "min": 0, "max": 6, "required_for_production": "when status is signed or active", "label": {"ar": "الموقِّعون", "fr": "Signataires", "en": "Signatories"}, "item_fields": ["party", "name", "title"], "items": [
+      {"party": "university", "name": "[TO FILL: name of the university signatory]", "title": {"ar": "[TO FILL: صفة الموقِّع عن الجامعة]", "fr": "[TO FILL: qualité du signataire pour l’université]", "en": "[TO FILL: title of the university signatory]"}},
+      {"party": "algeriansor", "name": "[TO FILL: name of the ALGERIANSOR COMMUNITY signatory]", "title": {"ar": "[TO FILL: صفة الموقِّع عن ALGERIANSOR COMMUNITY]", "fr": "[TO FILL: qualité du signataire pour ALGERIANSOR COMMUNITY]", "en": "[TO FILL: title of the ALGERIANSOR COMMUNITY signatory]"}}
+    ]},
+    "responsible_persons": {"status": "to_fill", "type": "text", "translatable": false, "required_for_production": false, "label": {"ar": "المسؤولون عن المتابعة", "fr": "Responsables du suivi", "en": "Persons responsible for follow-up"}, "value": "[TO FILL: people in charge of following up the agreement on each side]"},
+    "document": {"status": "to_fill", "type": "file", "accept": "application/pdf", "disk": "private (signed URL; public only if the admin publishes it)", "required_for_production": false, "label": {"ar": "نص الاتفاقية (PDF)", "fr": "Texte de l’accord (PDF)", "en": "Agreement document (PDF)"}, "value": null, "placeholder": "[TO FILL: PDF of the agreement]"}
+  },
+
+  "contact": {
+    "email": {"status": "to_fill", "type": "email", "maps_to": "general.contact_email", "required_for_production": true, "shown_on": ["footer", "/contact", "social block", "privacy policy contact"], "label": {"ar": "البريد الإلكتروني للتواصل", "fr": "Adresse e-mail de contact", "en": "Contact email"}, "value": "[TO FILL: public contact email address of the programme]"},
+    "phone": {"status": "to_fill", "type": "phone", "maps_to": "general.contact_phone", "required_for_production": false, "shown_on": ["footer", "/contact"], "label": {"ar": "رقم الهاتف", "fr": "Téléphone", "en": "Phone"}, "value": "[TO FILL: public contact phone number (optional)]"},
+    "address": {"status": "to_fill", "type": "textarea", "translatable": true, "maps_to": "general.address", "required_for_production": true, "shown_on": ["footer", "/contact"], "label": {"ar": "العنوان", "fr": "Adresse", "en": "Address"}, "value": {"ar": "[TO FILL: العنوان البريدي الكامل لمكتب البرنامج]", "fr": "[TO FILL: adresse postale complète du bureau du programme]", "en": "[TO FILL: full postal address of the programme office]"}},
+    "map_coordinates": {"status": "to_fill", "type": "coordinates", "required_for_production": false, "shown_on": ["/contact (map loads only after a click)", "footer map link"], "label": {"ar": "إحداثيات الخريطة", "fr": "Coordonnées GPS", "en": "Map coordinates"}, "value": null, "placeholder": "[TO FILL: latitude and longitude of the programme office]"},
+    "office_hours": {"status": "to_fill", "type": "text", "translatable": true, "required_for_production": false, "shown_on": ["/contact"], "label": {"ar": "أوقات الاستقبال", "fr": "Horaires d’accueil", "en": "Office hours"}, "value": {"ar": "[TO FILL: أيام الاستقبال وساعاته (اختيارية)]", "fr": "[TO FILL: jours et horaires d’accueil (facultatif)]", "en": "[TO FILL: office days and hours (optional)]"}},
+    "response_time_note": {"status": "to_fill", "type": "text", "translatable": true, "required_for_production": true, "shown_on": ["/contact"], "label": {"ar": "مدة الرد المعتادة", "fr": "Délai de réponse habituel", "en": "Usual response time"}, "value": {"ar": "[TO FILL: جملة عن مدة الرد المعتادة، مثل: نرد عادةً خلال ثلاثة أيام عمل]", "fr": "[TO FILL: phrase sur le délai de réponse habituel, par exemple : nous répondons généralement sous trois jours ouvrables]", "en": "[TO FILL: sentence on the usual response time, for example: we usually reply within three working days]"}},
+    "press_email": {"status": "to_fill", "type": "email", "required_for_production": false, "shown_on": ["/media-kit"], "label": {"ar": "بريد التواصل الإعلامي", "fr": "E-mail presse", "en": "Press email"}, "value": "[TO FILL: press contact email (optional: the contact email is used if empty)]"}
+  },
+
+  "social_links": {
+    "_note": "Maps to GeneralSettings.social_links (Phase 1). Optional, each hidden while empty or still a placeholder. Brand icons are not in Lucide 1.73.0: ship local SVG files (no third-party requests).",
+    "email": {"status": "to_fill", "type": "email", "maps_to": "general.social_links.email", "required_for_production": false, "label": {"ar": "البريد الإلكتروني", "fr": "E-mail", "en": "Email"}, "value": "[TO FILL: email address shown in the social block]"},
+    "youtube": {"status": "to_fill", "type": "url", "maps_to": "general.social_links.youtube", "required_for_production": false, "label": {"ar": "يوتيوب", "fr": "YouTube", "en": "YouTube"}, "value": "[TO FILL: YouTube channel URL]"},
+    "facebook": {"status": "to_fill", "type": "url", "maps_to": "general.social_links.facebook", "required_for_production": false, "label": {"ar": "فيسبوك", "fr": "Facebook", "en": "Facebook"}, "value": "[TO FILL: Facebook page URL]"},
+    "x": {"status": "to_fill", "type": "url", "maps_to": "general.social_links.x", "required_for_production": false, "label": {"ar": "إكس", "fr": "X", "en": "X"}, "value": "[TO FILL: X (Twitter) account URL]"},
+    "instagram": {"status": "to_fill", "type": "url", "maps_to": "general.social_links.instagram", "required_for_production": false, "label": {"ar": "إنستغرام", "fr": "Instagram", "en": "Instagram"}, "value": "[TO FILL: Instagram account URL]"},
+    "tiktok": {"status": "to_fill", "type": "url", "maps_to": "general.social_links.tiktok", "required_for_production": false, "label": {"ar": "تيك توك", "fr": "TikTok", "en": "TikTok"}, "value": "[TO FILL: TikTok account URL]"},
+    "featured_youtube_video": {"status": "to_fill", "type": "url", "required_for_production": false, "label": {"ar": "الفيديو المعروض في قسم التواصل الاجتماعي", "fr": "Vidéo mise en avant dans le bloc réseaux sociaux", "en": "Video featured in the social block"}, "value": "[TO FILL: URL of the YouTube video to feature (optional)]"},
+    "explainer_video": {"status": "to_fill", "type": "url", "required_for_production": false, "label": {"ar": "الفيديو التعريفي (60 إلى 90 ثانية)", "fr": "Vidéo de présentation (60 à 90 secondes)", "en": "Explainer video (60 to 90 seconds)"}, "value": "[TO FILL: YouTube URL of the 60-90 s explainer video for the how-it-works section (optional)]"}
+  },
+
+  "press_kit": {
+    "programme_descriptions": {"status": "known", "source": "programme.description_short / _medium / _long in this file", "value": "programme.description_*"},
+    "company_boilerplate_short": {"status": "to_fill", "type": "textarea", "translatable": true, "required_for_production": true, "shown_on": ["/media-kit", "fact sheet"], "label": {"ar": "نبذة رسمية قصيرة عن الشركة", "fr": "Présentation officielle courte de l’entreprise", "en": "Short official company boilerplate"}, "value": {"ar": "[TO FILL: النبذة الرسمية القصيرة عن ALGERIANSOR COMMUNITY للصحافة (نحو 40 كلمة)]", "fr": "[TO FILL: présentation officielle courte d’ALGERIANSOR COMMUNITY pour la presse (environ 40 mots)]", "en": "[TO FILL: ALGERIANSOR COMMUNITY’s short official boilerplate for the press (about 40 words)]"}},
+    "company_boilerplate_long": {"status": "to_fill", "type": "textarea", "translatable": true, "required_for_production": false, "shown_on": ["/media-kit"], "label": {"ar": "نبذة رسمية مطوَّلة عن الشركة", "fr": "Présentation officielle longue de l’entreprise", "en": "Long official company boilerplate"}, "value": {"ar": "[TO FILL: النبذة الرسمية المطوَّلة عن ALGERIANSOR COMMUNITY للصحافة (نحو 150 كلمة)]", "fr": "[TO FILL: présentation officielle longue d’ALGERIANSOR COMMUNITY pour la presse (environ 150 mots)]", "en": "[TO FILL: ALGERIANSOR COMMUNITY’s long official boilerplate for the press (about 150 words)]"}},
+    "brand_colors": {"status": "known", "source": "Prompt #1 §9; Phase 1 contract §6 (brand anchors)", "value": [
+      {"token": "primary-600", "hex": "#0E7C86", "name": {"ar": "الفيروزي", "fr": "Turquoise", "en": "Teal"}},
+      {"token": "secondary-700", "hex": "#1F6F4A", "name": {"ar": "أخضر النخيل", "fr": "Vert palmier", "en": "Palm green"}},
+      {"token": "accent-500", "hex": "#C8892B", "name": {"ar": "المغرة", "fr": "Ocre", "en": "Ochre"}},
+      {"token": "sand-50", "hex": "#FAF7F2", "name": {"ar": "الرملي", "fr": "Sable", "en": "Sand"}},
+      {"token": "ink-900", "hex": "#1B2430", "name": {"ar": "الحبري", "fr": "Encre", "en": "Ink"}}
+    ]},
+    "logos": {"status": "known", "value": [
+      {"key": "algeriansor", "source": "Phase 1 branding output (public/images/brand), light and dark-plate variants"},
+      {"key": "university", "value": null, "placeholder": "[TO FILL: University of Ghardaïa logo with permission to publish it in the media kit]"}
+    ]},
+    "team_photos": {"status": "to_fill", "type": "images", "required_for_production": false, "shown_on": ["/media-kit"], "label": {"ar": "صور الفريق للصحافة", "fr": "Photos de l’équipe pour la presse", "en": "Team photos for the press"}, "value": null, "placeholder": "[TO FILL: team photos cleared for press use, with each person's written consent]"},
+    "fact_sheet": {"status": "auto", "value": "PDF generated from programme.description_short, live counters and contact.email; regenerated on demand and nightly."}
+  },
+
+  "media_mentions": {
+    "_note": "Section 13 of Landing v2: press, TV, radio and online mentions, entered by the admin (logo, outlet, title, date, link). Seeded empty: the section shows landing-copy.json > media.empty_state or is hidden. Never seed invented mentions.",
+    "status": "to_fill",
+    "required_for_production": false,
+    "item_fields": ["type (press, online, tv, radio, podcast)", "outlet", "title (translatable)", "published_at", "url", "logo (optional)"],
+    "items": []
+  }
+}

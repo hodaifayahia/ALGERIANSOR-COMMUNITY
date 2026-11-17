@@ -8,7 +8,94 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
-Phase 2 — v2 foundations (institutions, partners, alumni). Becomes `0.2.0` once the phase is accepted.
+Phase 3 — public site (Landing v2). Becomes `0.3.0` once the phase is accepted.
+
+### Added
+
+- Public site built from a section builder (ADR-049): the homepage with its sixteen sections (hero with A/B headline,
+  who we are, the university–company partnership, feature tour, audiences, how it works, live impact, right now, the
+  app, testimonials, partners, team, media, news and social, FAQ, final call to action, values) and the pages `/about`,
+  `/app`, `/for-students`, `/for-teachers`, `/for-partners` (with the partner form at `#apply`), `/impact`, `/media-kit`
+  with a printable fact sheet (ADR-057), `/contact`, `/privacy`, `/terms` and `/cookies`, each in Arabic (unprefixed,
+  right to left), French (`/fr/…`) and English (`/en/…`) (ADR-048), server-rendered, with lazy hydration below the fold.
+- Admin → Website: public pages (reorder by drag or Move up/down, show/hide, per-section content and SEO text, preview
+  of hidden sections, variants, three languages and three widths), the company profile, site images (every default
+  artwork swappable), FAQ, testimonials (consent, approval, rejection, archive, consent withdrawal), team members (photo
+  only with consent), media mentions, app releases (APK validation, size, SHA-256, publish/withdraw), contact messages,
+  newsletter subscribers (confirmed-only CSV export), public site settings and the conversion funnel report.
+- Company facts as editable fields seeded with `[TO FILL: …]` placeholders, never shown outside local and testing
+  (ADR-052); `php artisan asr:content-check` (fails a production deployment while a placeholder would be published) and
+  `php artisan asr:content-to-fill` with the generated `docs/CONTENT_TO_FILL.md`; a dashboard widget counting what is
+  left to fill.
+- Fictional demo showcase content for the sections whose modules come later, in local and demo environments only,
+  badged as demo (ADR-051); production shows live data or honest empty states.
+- Contact form (admin inbox and notification), newsletter with explicit consent, double opt-in and one-click
+  unsubscription that deletes the address, and the APK download at `/app/download` with a QR code, counted per
+  download.
+- Live numbers from the database (members, students, teachers, staff, partners, app downloads, members by faculty)
+  through a cached statistics service refreshed every five minutes by a queued job, platform-wide whoever triggers it
+  (ADR-059, ADR-060).
+- SEO: per-page titles and descriptions in each language, canonical URLs, `hreflang` alternates with `x-default`, Open
+  Graph and Twitter tags with generated images (ADR-056), schema.org JSON-LD (Organization, CollegeOrUniversity,
+  WebSite, WebPage, breadcrumbs, FAQPage, MobileApplication), `sitemap.xml`, a generated `robots.txt` and
+  `X-Robots-Tag: noindex` outside indexable pages and on the panels.
+- First-party conversion tracking with a consent banner (ADR-055, ADR-064): anonymous counts without consent, a visitor
+  identifier only with consent, Global Privacy Control and Do Not Track honoured.
+- Retention command `asr:purge-public-data` (daily) and the privacy notice sections for every new processing, with
+  retention values from configuration and an anchored "Law 18-07" section; a cookies page listing every client-side
+  store (ADR-065).
+- Integration and isolation tests of the public site (`tests/Feature/Integration/PublicSite`), the homepage gzip budget
+  script `scripts/budgets.mjs`, `scripts/lighthouse.sh` and a CI Lighthouse job behind nginx with gzip and SSR, CI checks
+  for `CONTENT_TO_FILL.md`, the content check and placeholder text in the bundles; ADR-048 to ADR-065.
+
+### Changed
+
+- The URL decides the language of public pages; an unprefixed URL redirects to `/fr` or `/en` only after an explicit
+  choice (the switcher, an earlier visit, a member's saved language), never from the browser's language. The language
+  switcher keeps the current page.
+- The client downloads only the current language's strings (ADR-058, amends ADR-046); fonts load only their Arabic and
+  Latin subsets, with the Arabic weights preloaded on Arabic pages.
+- The upload ceiling is 100 MB (the APK) in the media library and Livewire; each field keeps its own limit (ADR-063).
+- The partner application form is shared by `/partners/apply` and `/for-partners#apply`; the activity log labels the
+  new events and keeps Phase 3 entries national-only.
+- Account deletion archives the member's testimonials and deletes their photos; the purge also erases their contact
+  messages and newsletter address; the personal data export includes them (every linked newsletter row, under
+  `newsletter_subscriptions`).
+- The Phase 1 default postal address is replaced by a `[TO FILL]` placeholder while it is still untouched; the content
+  check ignores the agreement's signing details until it is signed or active, and the homepage shows the signing date
+  only then.
+- Review fixes (accessibility): visible Move up / Move down buttons on every admin form list and a "Change order"
+  dialog for multi-file uploads; contrast of the live impact, app showcase and empty-state surfaces; the hero video
+  exposed to assistive technologies with its pause button above the counters; focusable carousel buttons at the ends;
+  the consent sheet never hides focused content and scrolls on short screens; mirrored directional icons everywhere.
+- Review fixes (performance and caching): site images read once per request, two queries for the sections table, the
+  statistics and page caches hold no PHP objects (the test suite now serializes its cache like production), the
+  uploaded default Open Graph image gets its `og` conversion, a single `<title>` per server-rendered page, and the
+  company profile's "To fill" badges refresh after saving.
+
+### Removed
+
+- The homepage settings page and its permission (ADR-053): the hero, values block and counters are sections now.
+- The static `public/robots.txt` (replaced by the generated one).
+
+### Security
+
+- Admin input on public pages is sanitised: safe URLs only, Markdown without HTML, raster image uploads only, private
+  originals with EXIF-free public conversions, private consent documents and APKs (ADR-061).
+- Rate limits on the contact form, newsletter, tracking endpoint and OG images; signed newsletter links (tampered or
+  expired links show an explanatory page); honeypots without CAPTCHA.
+- No third-party request before a click: YouTube through `youtube-nocookie.com` after "play", maps as an external link
+  (ADR-054); Markdown images entered in the admin are shown as their alt text, never loaded.
+- User-typed names in admin bell notifications are escaped (contact messages, partner applications, teachers awaiting
+  approval), since the notification drawer renders HTML.
+- The newsletter mail carries a one-click unsubscribe link and the RFC 8058 `List-Unsubscribe` headers, the confirmed
+  page links to the unsubscribe page, and the confirmed-subscribers CSV includes each subscriber's unsubscribe link.
+- Permanently deleting a contact message or a partner application in the admin panel also erases its audit entries
+  and the administrators' notifications about it.
+
+## [0.2.0] - 2026-11-16
+
+Phase 2 — v2 foundations (institutions, partners, alumni).
 
 ### Added
 
@@ -121,5 +208,6 @@ Phase 1 — Foundation.
 - Rate limits on sign-in, two-factor challenges, registration, password reset links and password confirmation.
 - Avatar originals kept on the private disk; only re-encoded WebP conversions are public (ADR-016).
 
-[Unreleased]: docs/architecture/phase-2-contract.md
+[Unreleased]: docs/architecture/phase-3-contract.md
+[0.2.0]: docs/architecture/phase-2-contract.md
 [0.1.0]: docs/architecture/phase-1-contract.md

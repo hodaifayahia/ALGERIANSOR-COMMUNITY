@@ -6,13 +6,22 @@ use App\Http\Controllers\HomeRedirectController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PartnerApplicationController;
 use App\Http\Controllers\PendingAccountController;
+use App\Http\Controllers\PublicSite\AppDownloadController;
+use App\Http\Controllers\PublicSite\ContactMessageController;
+use App\Http\Controllers\PublicSite\FactSheetController;
+use App\Http\Controllers\PublicSite\LegalPageController;
+use App\Http\Controllers\PublicSite\NewsletterController;
+use App\Http\Controllers\PublicSite\OgImageController;
+use App\Http\Controllers\PublicSite\PreviewController;
+use App\Http\Controllers\PublicSite\PublicPageController;
+use App\Http\Controllers\PublicSite\RobotsController;
+use App\Http\Controllers\PublicSite\SitemapController;
+use App\Http\Controllers\PublicSite\TrackConversionController;
 use App\Http\Controllers\SwitchInstitutionController;
 use App\Http\Controllers\WithdrawPartnerApplicationController;
-use App\Settings\GeneralSettings;
-use App\Settings\HomepageSettings;
+use App\Http\Middleware\AddRobotsTag;
+use App\Support\PublicSite\LocalizedRoutes;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-use Inertia\Response;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,47 +29,98 @@ use Inertia\Response;
 |--------------------------------------------------------------------------
 |
 | Core routes (kept as they are): `dashboard` (Fortify's home), `locale.switch`
-| and `account.pending`. B2 adds the public shell: the home page (`home`, a
-| minimal hero until Phase 3 builds the landing page) and the privacy and
-| terms summaries linked from the registration consent (`privacy`, `terms`).
-| Authentication routes come from Fortify; the panels from Filament.
+| and `account.pending`. Authentication routes come from Fortify; the panels
+| from Filament.
 |
 | Phase 2: every public route carries `institution.public` (public pages are
 | platform-wide whatever the visitor's auth state, ADR-041); the partner form,
 | its withdrawal link, the partner invitation and the institution switcher.
 |
+| Phase 3 (contract §4.1): the public site. Section-builder pages and legal
+| pages are localized (Arabic unprefixed, `/fr/…`, `/en/…`, LocalizedRoutes);
+| form posts, the newsletter links, the APK download, tracking, sitemap,
+| robots, OG images and the admin preview are not.
+|
 */
 
-Route::middleware('institution.public')->group(function (): void {
-    Route::get('/', function (): Response {
-        $homepage = HomepageSettings::resolveSafely();
-        $text = fn (string $property): string => $homepage !== null
-            ? $homepage->translated($property)
-            : HomepageSettings::translatedOrDefault($property);
+/*
+ * Section-builder pages: route name => [path, page key]. The page key is the route default `page`.
+ */
+$publicPages = [
+    'home' => ['/', 'home'],
+    'about' => ['/about', 'about'],
+    'app' => ['/app', 'app'],
+    'for-students' => ['/for-students', 'for_students'],
+    'for-teachers' => ['/for-teachers', 'for_teachers'],
+    'for-partners' => ['/for-partners', 'for_partners'],
+    'impact' => ['/impact', 'impact'],
+    'media-kit' => ['/media-kit', 'media_kit'],
+    'contact' => ['/contact', 'contact'],
+];
 
-        return Inertia::render('Home', [
-            'hero' => [
-                'title' => $text('hero_title'),
-                'subtitle' => $text('hero_subtitle'),
-                'primary_cta' => $text('hero_primary_cta'),
-                'secondary_cta' => $text('hero_secondary_cta'),
-            ],
-        ]);
-    })->name('home');
+Route::middleware('institution.public')->group(function () use ($publicPages): void {
+    LocalizedRoutes::register(function () use ($publicPages): void {
+        foreach ($publicPages as $name => [$path, $page]) {
+            Route::get($path, PublicPageController::class)
+                ->defaults('page', $page)
+                ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
+                ->name($name);
+        }
 
-    Route::get('/privacy', fn (): Response => Inertia::render('legal/Privacy', [
-        'consentVersion' => (string) config('asr.privacy.consent_version'),
-        'purgeAfterDays' => (int) config('asr.privacy.account_purge_after_days'),
-        'contactEmail' => GeneralSettings::valueOrDefault('contact_email'),
-        'partnerRejectedRetentionDays' => (int) config('asr.partners.rejected_retention_days'),
-        'partnerPendingRetentionDays' => (int) config('asr.partners.pending_retention_days'),
-        'partnerApprovedContactRetentionDays' => (int) config('asr.partners.approved_contact_retention_days'),
-    ]))->name('privacy');
+        Route::get('/media-kit/fact-sheet', FactSheetController::class)->name('media-kit.fact-sheet');
 
-    Route::get('/terms', fn (): Response => Inertia::render('legal/Terms', [
-        'consentVersion' => (string) config('asr.privacy.consent_version'),
-        'contactEmail' => GeneralSettings::valueOrDefault('contact_email'),
-    ]))->name('terms');
+        foreach (['privacy', 'terms', 'cookies'] as $legal) {
+            Route::get('/'.$legal, [LegalPageController::class, $legal])
+                ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
+                ->name($legal);
+        }
+    });
+
+    Route::post('/contact', [ContactMessageController::class, 'store'])
+        ->middleware('throttle:contact')
+        ->name('contact.store');
+
+    Route::post('/newsletter', [NewsletterController::class, 'subscribe'])
+        ->middleware('throttle:newsletter')
+        ->name('newsletter.subscribe');
+
+    // Signed links of the double opt-in and one-click unsubscribe (RFC 8058, CSRF-exempt in bootstrap/app.php);
+    // an unknown subscriber renders the invalid-link page for confirmation links, and the "unsubscribed" page for
+    // a validly signed unsubscribe link (the address is already gone: unsubscribing is idempotent).
+    $invalidNewsletterLink = fn () => NewsletterController::status('invalid')->toResponse(request());
+    $alreadyUnsubscribed = fn () => NewsletterController::status('unsubscribed')->toResponse(request());
+
+    Route::middleware('signed')->group(function () use ($invalidNewsletterLink, $alreadyUnsubscribed): void {
+        Route::get('/newsletter/confirm/{subscriber}', [NewsletterController::class, 'confirm'])
+            ->missing($invalidNewsletterLink)
+            ->name('newsletter.confirm');
+
+        Route::get('/newsletter/unsubscribe/{subscriber}', [NewsletterController::class, 'showUnsubscribe'])
+            ->missing($alreadyUnsubscribed)
+            ->name('newsletter.unsubscribe');
+
+        Route::post('/newsletter/unsubscribe/{subscriber}', [NewsletterController::class, 'unsubscribe'])
+            ->missing($alreadyUnsubscribed)
+            ->name('newsletter.unsubscribe.store');
+    });
+
+    Route::get('/app/download', AppDownloadController::class)
+        ->middleware('throttle:downloads')
+        ->name('app.download');
+
+    // `/_t`, not `/t`: a robots `Disallow: /t` would also block `/terms` (prefix match).
+    Route::post('/_t', TrackConversionController::class)
+        ->middleware('throttle:tracking')
+        ->name('tracking.store');
+
+    Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+    Route::get('/robots.txt', RobotsController::class)->name('robots');
+
+    Route::get('/og/{locale}/{page}.png', OgImageController::class)
+        ->whereIn('locale', Locale::values())
+        ->where('page', '[a-z_]+')
+        ->middleware('throttle:og')
+        ->name('og.image');
 
     // "Become a partner" (ADR-044): success-only rate limits are counted by the controller (D16).
     Route::get('/partners/apply', [PartnerApplicationController::class, 'create'])
@@ -93,4 +153,10 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/dashboard', HomeRedirectController::class)->name('dashboard');
     Route::get('/account/pending', PendingAccountController::class)->name('account.pending');
     Route::post('/institution/switch', SwitchInstitutionController::class)->name('institution.switch');
+
+    // Admin preview of a public page (signed URL built by the public pages resource, contract §4.5, §9.2).
+    Route::get('/preview/{page}', PreviewController::class)
+        ->middleware('signed')
+        ->where('page', '[a-z_]+')
+        ->name('public.preview');
 });

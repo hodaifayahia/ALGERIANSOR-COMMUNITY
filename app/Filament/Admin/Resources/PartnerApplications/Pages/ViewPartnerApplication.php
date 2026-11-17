@@ -7,7 +7,6 @@ use App\Filament\Admin\Resources\PartnerApplications\PartnerApplicationResource;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Resources\Pages\ViewRecord;
 
@@ -25,7 +24,7 @@ class ViewPartnerApplication extends ViewRecord
             ActionGroup::make([
                 DeleteAction::make(),
                 RestoreAction::make(),
-                ForceDeleteAction::make(),
+                PartnerApplicationActions::forceDelete(),
             ]),
         ];
     }

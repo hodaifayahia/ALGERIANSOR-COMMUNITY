@@ -1,8 +1,54 @@
 {
     "about": "Un programme qui fait de la responsabilité sociale une pratique quotidienne, à l’Université de Ghardaïa et au-delà.",
+    "partnership": "En partenariat entre l’Université de Ghardaïa et ALGERIANSOR COMMUNITY",
     "legal": "Informations légales",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d’utilisation",
+    "cookies": "Cookies",
+    "data_protection": "Protection des données personnelles (loi 18-07)",
+    "cookie_settings": "Paramètres des cookies",
     "account": "Votre compte",
-    "partnership": "En partenariat entre l’Université de Ghardaïa et ALGERIANSOR COMMUNITY"
+    "columns": {
+        "platform": "La plateforme",
+        "programme": "Le programme",
+        "legal": "Informations légales",
+        "contact": "Contact",
+        "app": "Application"
+    },
+    "links": {
+        "about": "Le programme",
+        "for_students": "Étudiants",
+        "for_teachers": "Enseignants",
+        "for_partners": "Partenaires",
+        "impact": "Impact",
+        "app": "Application Android",
+        "media_kit": "Kit média",
+        "contact": "Contact"
+    },
+    "become_partner": "Devenir partenaire",
+    "university": "Partenaire universitaire",
+    "registration": "N° d’enregistrement : {number}",
+    "contact": {
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "address": "Adresse",
+        "map": "Voir sur la carte"
+    },
+    "social": {
+        "heading": "Suivez-nous",
+        "follow_on": "Suivez-nous sur {network}",
+        "networks": {
+            "email": "E-mail",
+            "youtube": "YouTube",
+            "facebook": "Facebook",
+            "x": "X",
+            "instagram": "Instagram",
+            "tiktok": "TikTok"
+        }
+    },
+    "app_download": "Télécharger l’application",
+    "app_version": "Version : {version}",
+    "play_store": "Google Play",
+    "language": "Langue",
+    "back_to_top": "Retour en haut"
 }

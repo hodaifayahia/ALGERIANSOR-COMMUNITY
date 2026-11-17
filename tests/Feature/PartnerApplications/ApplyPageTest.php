@@ -68,7 +68,8 @@ it('shows the thank-you state once, right after a submission', function (): void
 });
 
 it('renders the honeypot off-screen, hidden from assistive technologies and out of the tab order', function (): void {
-    $source = (string) file_get_contents(resource_path('js/pages/partners/Apply.vue'));
+    // The form body is shared with the /for-partners section since Phase 3 (contract §8.3).
+    $source = (string) file_get_contents(resource_path('js/components/partners/PartnerApplicationForm.vue'));
 
     expect(StorePartnerApplicationRequest::HONEYPOT_FIELD)->toBe('homepage')
         ->and(preg_match('/<div class="sr-only" aria-hidden="true">(.*?)<\/div>/s', $source, $wrapper))->toBe(1);
@@ -84,17 +85,25 @@ it('renders the honeypot off-screen, hidden from assistive technologies and out 
         ->not->toMatch('/\shidden\b/');
 });
 
-it('announces the interests group as required to screen readers', function (): void {
-    $source = (string) file_get_contents(resource_path('js/pages/partners/Apply.vue'));
+it('renders the shared form on the Phase 2 page', function (): void {
+    $page = (string) file_get_contents(resource_path('js/pages/partners/Apply.vue'));
 
-    expect(preg_match('/<p id="interests-label"[^>]*>(.*?)<\/p>/s', $source, $label))->toBe(1)
+    expect($page)->toContain("import PartnerApplicationForm from '@/components/partners/PartnerApplicationForm.vue';")
+        ->toContain('<PartnerApplicationForm')
+        ->not->toContain('useForm');
+});
+
+it('announces the interests group as required to screen readers', function (): void {
+    $source = (string) file_get_contents(resource_path('js/components/partners/PartnerApplicationForm.vue'));
+
+    expect(preg_match('/<p id="partner-interests-label"[^>]*>(.*?)<\/p>/s', $source, $label))->toBe(1)
         ->and($label[1])->toContain('<span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span>')
         ->toContain("<span class=\"sr-only\">({{ t('app.required') }})</span>");
 });
 
-it('links the form from the navigation and the footer of the public layout', function (): void {
+it('links the form embedded in /for-partners from the public layout', function (): void {
+    // Phase 3 (contract §8.3): the public site links the form on the localized partners page, at its #apply anchor.
     $layout = (string) file_get_contents(resource_path('js/layouts/PublicLayout.vue'));
 
-    expect(substr_count($layout, ':href="routes.partnerApply"'))->toBe(3)
-        ->and(substr_count($layout, "t('partners.nav.become_partner')"))->toBe(3);
+    expect($layout)->toContain('site.urls.for_partners}#apply');
 });

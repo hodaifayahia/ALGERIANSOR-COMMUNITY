@@ -35,9 +35,14 @@ return [
         'approve_partner_application' => 'Approuver ou refuser les demandes de partenariat',
         'view_manage_general_settings' => 'Paramètres généraux',
         'view_manage_branding_settings' => 'Identité visuelle',
-        'view_manage_homepage_settings' => 'Page d’accueil',
         'view_manage_registration_settings' => 'Inscriptions',
         'view_manage_feature_settings' => 'Activation des modules',
+        'view_manage_company_profile_settings' => 'Profil de l’entreprise',
+        'view_manage_public_site_settings' => 'Réglages du site public',
+        'view_conversion_funnel' => 'Rapport du parcours de conversion',
+        'approve_testimonial' => 'Approuver ou refuser les témoignages',
+        'view_consent_testimonial' => 'Voir et télécharger les documents de consentement des témoignages',
+        'export_newsletter_subscriber' => 'Exporter la liste des abonnés à la newsletter',
     ],
 
     /*

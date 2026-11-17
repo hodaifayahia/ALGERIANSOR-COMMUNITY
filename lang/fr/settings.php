@@ -10,6 +10,8 @@ return [
         'branding' => 'Identité visuelle',
         'homepage' => 'Page d’accueil',
         'registration' => 'Inscriptions',
+        'company_profile' => 'Profil de l’entreprise',
+        'public_site' => 'Site public',
         'features' => 'Modules',
     ],
 
@@ -26,11 +28,6 @@ return [
             'navigation' => 'Identité visuelle',
             'title' => 'Identité visuelle',
             'subheading' => 'Les couleurs de la plateforme, sur le site public comme dans les trois espaces de gestion.',
-        ],
-        'homepage' => [
-            'navigation' => 'Page d’accueil',
-            'title' => 'Page d’accueil',
-            'subheading' => 'Textes de la bannière d’accueil et sections facultatives de la page d’accueil du site.',
         ],
         'registration' => [
             'navigation' => 'Inscriptions',
@@ -172,16 +169,6 @@ return [
     ],
 
     'homepage' => [
-        'sections' => [
-            'hero' => [
-                'heading' => 'Bannière d’accueil',
-                'description' => 'Ce que le visiteur voit en premier : un titre qui présente la plateforme en une phrase, une accroche et les libellés des deux boutons d’appel à l’action. Le texte arabe est obligatoire ; il s’affiche à la place de toute traduction laissée vide.',
-            ],
-            'blocks' => [
-                'heading' => 'Sections facultatives',
-                'description' => 'Affichez ou masquez les sections facultatives de la page d’accueil.',
-            ],
-        ],
         'fields' => [
             'hero_title' => 'Titre principal',
             'hero_subtitle' => 'Accroche',
@@ -189,10 +176,6 @@ return [
             'hero_secondary_cta' => 'Libellé du bouton secondaire',
             'show_values_block' => 'Section des valeurs (verset et hadith)',
             'show_live_counters' => 'Compteurs en direct',
-        ],
-        'helpers' => [
-            'show_values_block' => 'Affiche vers la fin de la page, en calligraphie arabe, le verset de la sourate Al-Ma’ida sur l’entraide dans le bien et la piété, ainsi que le hadith comparant les croyants à un édifice.',
-            'show_live_counters' => 'Affiche dans la bannière d’accueil le nombre de membres, d’heures de bénévolat vérifiées et d’initiatives, mis à jour automatiquement.',
         ],
     ],
 

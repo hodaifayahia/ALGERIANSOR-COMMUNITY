@@ -1,0 +1,346 @@
+<?php
+
+/*
+ * Public pages admin (section builder, preview), company profile page, app releases, the content-to-fill widget and
+ * the content check / content-to-fill command output (Phase 3 contract §11.1, owner: T4).
+ */
+
+return [
+
+    'resource' => [
+        'navigation' => 'Public pages',
+        'model' => 'public page',
+        'plural' => 'public pages',
+        'subheading' => 'Each page of the public site is a list of sections: reorder them, show or hide them and edit their content and search engine text.',
+        'actions' => [
+            'preview' => 'Preview',
+            'open' => 'Open the page',
+        ],
+        'sections' => [
+            'seo' => [
+                'heading' => 'Search engines and sharing',
+                'description' => 'The page’s title and description in each language, the image shown when the page is shared, and whether search engines may index it.',
+            ],
+        ],
+        'fields' => [
+            'meta_title' => 'Page title',
+            'meta_description' => 'Page description',
+            'og_image' => 'Sharing image',
+            'is_indexable' => 'Search engines may index this page',
+        ],
+        'hints' => [
+            'is_indexable' => 'Applies only where indexing is enabled for the whole site (production).',
+            'og_image' => 'JPEG, PNG or WebP, ideally 1200 × 630 px. Without it, an image is generated from the page title.',
+        ],
+        'columns' => [
+            'page' => 'Page',
+            'sections' => 'Sections',
+            'sections_count' => ':visible visible out of :total',
+            'indexable' => 'Indexed',
+            'updated_at' => 'Updated',
+        ],
+    ],
+
+    'sections' => [
+        'title' => 'Sections',
+        'model' => 'section',
+        'plural' => 'sections',
+        'columns' => [
+            'type' => 'Section',
+            'heading' => 'Heading',
+            'no_heading' => 'No heading',
+            'anchor' => 'Anchor',
+            'visible' => 'Visible',
+        ],
+        'actions' => [
+            'preview' => 'Preview this section',
+            'add' => 'Add a section',
+            'add_submit' => 'Add',
+            'move_up' => 'Move up',
+            'move_down' => 'Move down',
+        ],
+        'form' => [
+            'general' => 'Heading and display',
+            'content' => 'Content: :type',
+        ],
+        'fields' => [
+            'eyebrow' => 'Eyebrow (short line above the heading)',
+            'type' => 'Section type',
+        ],
+        'hints' => [
+            'type' => 'Only the types allowed on this page and not on it yet are offered (free text can be added several times). The section is added visible at the end of the page.',
+        ],
+        'notifications' => [
+            'added' => 'Section “:type” added at the end of the page. Edit it to fill in its content.',
+        ],
+    ],
+
+    'preview' => [
+        'title' => 'Preview: :page',
+        'back_to_edit' => 'Back to the page',
+        'open' => 'Open in a new tab',
+        'expires' => 'Hidden sections are shown with a dashed outline. This preview link is valid for :minutes minutes.',
+        'locale' => 'Language',
+        'width' => 'Width',
+        'variant' => 'Hero variant',
+        'frame_title' => 'Preview of the page “:page”',
+        'widths' => [
+            '360' => 'Phone (360 px)',
+            '768' => 'Tablet (768 px)',
+            '1280' => 'Desktop (1280 px)',
+        ],
+        'variants' => [
+            'a' => 'Variant A',
+            'b' => 'Variant B',
+        ],
+    ],
+
+    'section_forms' => [
+        'notes' => [
+            'company_profile' => 'The texts shown in this section come from the company profile page (Website → Company profile).',
+            'concept' => 'The paragraphs of this section are the programme concept of the company profile page.',
+            'agreement' => 'The agreement summary is edited on the company profile page (Agreement). An optional link can be added below it.',
+            'app_releases' => 'Releases are managed in Website → App releases: this section shows the published ones.',
+            'brand_assets' => 'The logos are uploaded in Settings → General settings. The university’s logo is shown for display only, once uploaded on its institution record.',
+            'brand_colors' => 'The colours are edited on the company profile page (Press) and follow the brand colours of the branding settings.',
+            'descriptions' => 'The descriptions and official texts are edited on the company profile page (Programme and Press).',
+            'fact_sheet' => 'The fact sheet is generated from the company profile and the live figures. The introduction may contain {date}, replaced by the date of those figures.',
+        ],
+        'fields' => [
+            'story_heading' => 'Story heading',
+            'timeline_heading' => 'Milestones heading',
+            'mission_label' => 'Mission label',
+            'vision_label' => 'Vision label',
+            'values_heading' => 'Values heading',
+            'link_label' => 'Link text',
+            'link_href' => 'Link address',
+            'steps' => 'Steps',
+            'step_key' => 'Step key',
+            'title' => 'Title',
+            'text' => 'Text',
+            'requirements' => 'Requirements',
+            'permissions' => 'Permissions',
+            'key' => 'Key',
+            'note' => 'Note',
+            'limit' => 'Number of releases shown',
+            'issues' => 'Problems and solutions',
+            'question' => 'Problem',
+            'answer' => 'Solution',
+            'new_report' => 'New report details',
+            'report_title_in' => 'Report title (:locale)',
+            'report_year' => 'Report year',
+            'photo_credit' => 'Photo credit (for the photos uploaded now)',
+            'usage_note' => 'Logo usage note',
+        ],
+        'hints' => [
+            'step_key' => 'Latin letters, digits, - and _ only. The keys download, allow, open and sign_in show the matching screenshot from the site images.',
+            'requirements' => 'Write {size} for the size of the current app file (the line is hidden until a release is published) and {min_android} for its minimum Android version.',
+            'reports' => 'PDF files. Fill in the title and year above first: they are saved with the reports uploaded now. Export the file without personal metadata.',
+            'press_photos' => 'JPEG, PNG or WebP. Upload only photos the people shown agreed to publish. Public files are re-encoded without location data.',
+        ],
+    ],
+
+    'company_profile' => [
+        'navigation' => 'Company profile',
+        'title' => 'Company profile',
+        'subheading' => 'Every fact shown about ALGERIANSOR COMMUNITY, the programme and the partnership. Fields marked “To fill” are not shown publicly until they are completed.',
+        'to_fill' => 'To fill',
+        'sections' => [
+            'programme' => [
+                'heading' => 'Programme',
+                'description' => 'The name and descriptions of the Algerian Social Responsibility programme, and its concept explained simply.',
+            ],
+            'university' => [
+                'heading' => 'University',
+                'description' => 'The faculty leading the programme at the University of Ghardaïa.',
+            ],
+            'company' => [
+                'heading' => 'Company',
+                'description' => 'The official facts about ALGERIANSOR COMMUNITY. Never enter a fact that has not been confirmed.',
+            ],
+            'story' => [
+                'heading' => 'Values and story',
+                'description' => 'The values, the founding story, the full story and the milestones shown on the About page.',
+            ],
+            'agreement' => [
+                'heading' => 'Agreement',
+                'description' => 'The summary of the cooperation agreement with the University of Ghardaïa. Signing details are shown once its status is signed or in force.',
+            ],
+            'contact' => [
+                'heading' => 'Contact and videos',
+                'description' => 'Additional contact details, the office map and the YouTube videos (loaded only after a visitor clicks).',
+            ],
+            'press' => [
+                'heading' => 'Press',
+                'description' => 'The official texts and colours of the media kit.',
+            ],
+            'privacy' => [
+                'heading' => 'Data protection',
+                'description' => 'The reference of the declaration to the national authority for the protection of personal data (Law 18-07), shown on the privacy page once filled in.',
+            ],
+        ],
+        'fields' => [
+            'programme_name' => 'Programme name',
+            'programme_short_name' => 'Programme short name',
+            'programme_description_short' => 'Short description',
+            'programme_description_medium' => 'Medium description',
+            'programme_description_long' => 'Long description',
+            'programme_concept' => 'The concept, simply put',
+            'item_title' => 'Title',
+            'item_text' => 'Text',
+            'item_description' => 'Description',
+            'university_lead_faculty_id' => 'Lead faculty',
+            'company_name' => 'Company name',
+            'company_name_ar' => 'Official Arabic name',
+            'company_legal_form' => 'Legal form',
+            'company_registration_number' => 'Registration or approval number',
+            'company_founding_year' => 'Founding year',
+            'company_headquarters' => 'Headquarters',
+            'company_tagline' => 'Slogan',
+            'company_summary' => 'Short introduction',
+            'company_mission' => 'Mission',
+            'company_vision' => 'Vision',
+            'company_website' => 'Company website',
+            'company_values' => 'Values (3 to 5)',
+            'company_founding_story' => 'Founding story in three sentences',
+            'company_full_story' => 'Full story',
+            'company_timeline' => 'Milestones',
+            'timeline_date' => 'Date',
+            'company_awards' => 'Awards and distinctions',
+            'award_year' => 'Year',
+            'award_issuer' => 'Awarded by',
+            'award_url' => 'Link',
+            'agreement_title' => 'Agreement title',
+            'agreement_status' => 'Agreement status',
+            'agreement_type' => 'Agreement type',
+            'agreement_parties' => 'Parties',
+            'party_name' => 'Party',
+            'party_represented_by' => 'Represented by',
+            'agreement_commitments' => 'Commitments',
+            'party' => 'Party in charge',
+            'commitment_text' => 'Commitment',
+            'commitment_progress' => 'Progress',
+            'agreement_objectives' => 'Objectives',
+            'agreement_reference' => 'Reference number',
+            'agreement_signed_at' => 'Signing date',
+            'agreement_start_date' => 'Start date',
+            'agreement_end_date' => 'End date',
+            'agreement_signatories' => 'Signatories',
+            'signatory_name' => 'Name',
+            'signatory_title' => 'Title',
+            'agreement_responsible_persons' => 'Persons responsible for follow-up',
+            'contact_map_latitude' => 'Office latitude',
+            'contact_map_longitude' => 'Office longitude',
+            'contact_office_hours' => 'Office hours',
+            'contact_response_time_note' => 'Usual response time',
+            'contact_press_email' => 'Press e-mail address',
+            'featured_video_url' => 'Video featured in the social block (YouTube)',
+            'explainer_video_url' => 'Explainer video (YouTube)',
+            'press_boilerplate_short' => 'Short official boilerplate',
+            'press_boilerplate_long' => 'Long official boilerplate',
+            'brand_colors' => 'Official colours',
+            'color_token' => 'Token',
+            'color_hex' => 'Hexadecimal code',
+            'color_name' => 'Colour name',
+            'privacy_anpdp_reference' => 'Declaration reference (Law 18-07)',
+        ],
+        'helpers' => [
+            'university_lead_faculty_id' => 'Faculties of the University of Ghardaïa.',
+            'markdown' => 'Limited Markdown: paragraphs, **bold**, *italics*, lists and links. HTML is removed.',
+            'timeline_date' => 'A year (2026), a month (2026-11) or a full date (2026-11-18).',
+            'agreement_responsible_persons' => 'For administrators only: never shown publicly.',
+        ],
+        'university' => [
+            'heading' => 'University of Ghardaïa',
+            'text' => 'The university’s name, website and logo are edited on its institution record, the only source used by the public site. Current name: :name.',
+            'edit' => 'Edit the university’s name, website and logo',
+        ],
+        'general_link' => [
+            'heading' => 'Contact details and social links',
+            'text' => 'The contact e-mail, phone number, postal address and social links are edited in the general settings.',
+            'action' => 'Open the general settings',
+        ],
+        'parties' => [
+            'university' => 'University of Ghardaïa',
+            'algeriansor' => 'ALGERIANSOR COMMUNITY',
+        ],
+    ],
+
+    'app_releases' => [
+        'navigation' => 'App releases',
+        'model' => 'app release',
+        'plural' => 'app releases',
+        'subheading' => 'The Android installation files (APK). The latest published release is offered on the app page and by the download link.',
+        'record_title' => 'Version :version (code :code)',
+        'sections' => [
+            'release' => 'Release',
+            'file' => 'Installation file',
+            'changelog' => 'What’s new',
+        ],
+        'fields' => [
+            'version_name' => 'Version',
+            'version_code' => 'Version code',
+            'code_short' => 'Code: :code',
+            'min_android' => 'Minimum Android version',
+            'apk' => 'APK file',
+            'size_bytes' => 'Size',
+            'sha256' => 'SHA-256 fingerprint',
+            'changelog' => 'Changes in this release',
+            'status' => 'Status',
+            'published_at' => 'Published on',
+            'download_count' => 'Downloads',
+        ],
+        'hints' => [
+            'version_name' => 'For example 1.2.0, as shown in the app.',
+            'version_code' => 'The versionCode of the Android build: a whole number, higher for every new release.',
+            'apk' => 'Android package (.apk), maximum size in megabytes: :size. The file stays private and is checked before it is accepted; its size and SHA-256 fingerprint are computed on save.',
+            'changelog' => 'Limited Markdown: paragraphs, lists, bold and links. HTML is removed.',
+        ],
+        'actions' => [
+            'publish' => 'Publish',
+            'withdraw' => 'Withdraw',
+        ],
+        'confirm' => [
+            'publish' => 'The release becomes downloadable from the app page if it is the latest published version.',
+            'withdraw' => 'The release will no longer be offered for download. Its history is kept.',
+        ],
+        'notifications' => [
+            'published' => 'Release published.',
+            'withdrawn' => 'Release withdrawn.',
+        ],
+        'errors' => [
+            'not_an_apk' => 'This file is not a valid Android package (APK).',
+        ],
+    ],
+
+    'widget' => [
+        'heading' => 'Content to fill',
+        'placeholders' => 'Placeholders published',
+        'missing' => 'Required facts missing',
+        'open' => 'Complete the company profile',
+        'done' => 'Nothing to complete',
+    ],
+
+    'content_check' => [
+        'clean' => 'No placeholder or missing required content would be published.',
+        'summary' => 'Issues that would be published: :blocking (findings in total: :total).',
+        'columns' => [
+            'location' => 'Where',
+            'field' => 'Field',
+            'status' => 'Status',
+        ],
+        'statuses' => [
+            'placeholder' => 'Placeholder published',
+            'missing_required' => 'Required value missing',
+            'hidden' => 'Not published (information)',
+            'optional' => 'Optional, not filled in',
+        ],
+    ],
+
+    'content_to_fill' => [
+        'written' => 'File written: :path',
+        'up_to_date' => 'The file :path is up to date.',
+        'stale' => 'The file :path is missing or out of date: run php artisan asr:content-to-fill.',
+    ],
+
+];

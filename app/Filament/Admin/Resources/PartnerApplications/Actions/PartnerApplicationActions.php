@@ -6,12 +6,14 @@ use App\Actions\Partners\ApprovePartnerApplication;
 use App\Actions\Partners\PartnerApplicationDecisionRefused;
 use App\Actions\Partners\RejectPartnerApplication;
 use App\Actions\Partners\ResendPartnerInvitation;
+use App\Console\Commands\PurgePartnerApplicationsCommand;
 use App\Enums\Locale;
 use App\Enums\OrganizationType;
 use App\Enums\PartnerTier;
 use App\Models\PartnerApplication;
 use App\Models\User;
 use Filament\Actions\Action;
+use Filament\Actions\ForceDeleteAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -25,7 +27,8 @@ use LogicException;
 /**
  * Review actions on partner applications, shared by the table, the view page and the dashboard widget:
  * approve (creates the organisation and the partner account, e-mails the invitation), reject (with a reason,
- * e-mailed to the applicant) and resend the invitation of an approved partner who never signed in.
+ * e-mailed to the applicant) and resend the invitation of an approved partner who never signed in; plus the
+ * permanent deletion that erases an application completely (forceDelete()).
  *
  * Each action is authorized through PartnerApplicationPolicy (approve, reject) or Approve:PartnerApplication
  * (resend), and authorized again by the action classes. A refused decision (no longer pending, e-mail already used)
@@ -148,6 +151,21 @@ final class PartnerApplicationActions
                 }
             })
             ->successNotificationTitle(__('partners.applications.actions.resend.success'));
+    }
+
+    /**
+     * Permanent deletion (PartnerApplicationPolicy::forceDelete). It erases the application the same way as the
+     * retention command (PurgePartnerApplicationsCommand::eraseApplication): its audit entries, the reviewers' bell
+     * entries naming the organisation, then the row, without writing a last entry, as Law 18-07 expects.
+     */
+    public static function forceDelete(): ForceDeleteAction
+    {
+        return ForceDeleteAction::make()
+            ->using(function (PartnerApplication $record): bool {
+                PurgePartnerApplicationsCommand::eraseApplication($record);
+
+                return true;
+            });
     }
 
     protected static function refuse(Action $action, PartnerApplicationDecisionRefused $exception): void

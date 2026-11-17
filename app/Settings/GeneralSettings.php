@@ -2,6 +2,9 @@
 
 namespace App\Settings;
 
+use App\Support\PublicSite\CompanyProfileManifest;
+use App\Support\PublicSite\LocalizedValue;
+
 /**
  * Site identity and contact details (group `general`).
  */
@@ -76,11 +79,7 @@ class GeneralSettings extends AsrSettings
             ],
             'contact_email' => null,
             'contact_phone' => null,
-            'address' => [
-                'ar' => 'جامعة غرداية، غرداية 47000، الجزائر',
-                'fr' => 'Université de Ghardaïa, Ghardaïa 47000, Algérie',
-                'en' => 'University of Ghardaïa, Ghardaïa 47000, Algeria',
-            ],
+            'address' => self::manifestAddress(),
             'social_links' => [
                 'email' => null,
                 'youtube' => null,
@@ -93,5 +92,23 @@ class GeneralSettings extends AsrSettings
             'logo_dark_path' => null,
             'favicon_path' => null,
         ];
+    }
+
+    /**
+     * The programme office address of the company-profile manifest (`contact.address`): its `[TO FILL: …]`
+     * translations until the owner gives the address (settings migration 2026_11_18_300200).
+     *
+     * @return array<string, string>
+     */
+    private static function manifestAddress(): array
+    {
+        $address = CompanyProfileManifest::field('contact.address')?->value;
+
+        if (! LocalizedValue::isTranslations($address)) {
+            return [];
+        }
+
+        /** @var array<string, string> $address */
+        return $address;
     }
 }

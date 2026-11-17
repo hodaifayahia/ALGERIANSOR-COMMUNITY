@@ -1,0 +1,191 @@
+{
+  "_meta": {
+    "dataset": "impact-stories",
+    "demo": true,
+    "environments": ["local", "demo"],
+    "fictional": true,
+    "notes": "DEMO impact stories for the homepage 'Featured right now' block (latest impact story) and /impact. Seeded only in local/demo environments, as published stories with consent recorded for the testimony (the real content type requires a consent checkbox, master-prompt-2 section 3.8). Each story is tied to a completed demo initiative and its metrics match that initiative's volunteers_joined, verified_hours and beneficiaries; other metrics are fictional. Testimonies are anonymous (role only). Arabic is the source text.",
+    "conventions": {
+      "initiative": "initiatives.json slug (a completed initiative)",
+      "before / after": "short translatable paragraphs describing the situation before and after; the before/after image pair uses the image key",
+      "metrics": "list of {label (translatable, unit included in the label), value (integer)}; labels are written to sit under the number as a stat-tile caption (Arabic uses plural definite forms, so no number agreement is needed); format numbers per locale when rendering",
+      "testimony": "{quote, author_role}: anonymous beneficiary or partner testimony, both translatable",
+      "image": "placeholder key (see initiatives.json _meta)"
+    }
+  },
+  "items": [
+    {
+      "slug": "channels-flowing-again-beni-isguen",
+      "title": {
+        "ar": "حين عاد الماء يجري في سواقي بني يزقن",
+        "fr": "Quand l'eau a retrouvé les canaux de Beni Isguen",
+        "en": "When water flowed again through the Beni Isguen channels"
+      },
+      "summary": {
+        "ar": "يومان من التويزة الطلابية أعادا فتح السواقي أمام مياه السيول، وفتحا حوارًا بين الجامعة وفلاحي الواحة.",
+        "fr": "Deux jours de touiza étudiante ont rouvert les canaux aux eaux de crue et ouvert un dialogue entre l'université et les agriculteurs de l'oasis.",
+        "en": "Two days of student twiza reopened the channels to flood water and opened a dialogue between the university and oasis farmers."
+      },
+      "before": {
+        "ar": "سواقٍ مسدودة بالرمال والجريد اليابس، وفلاحون متقدّمون في السن يعجزون وحدهم عن تنظيفها قبل موسم السيول، وخطر حرائق يتربّص بالبساتين في فصل الحر.",
+        "fr": "Des canaux obstrués par le sable et les palmes sèches, des agriculteurs âgés incapables de les curer seuls avant la saison des crues, et un risque d'incendie qui guette les jardins en été.",
+        "en": "Channels choked with sand and dry fronds, ageing farmers unable to clear them alone before the flood season, and a fire risk hanging over the gardens in summer."
+      },
+      "after": {
+        "ar": "سواقٍ نظيفة جاهزة لاستقبال الماء، وجريد مرفوع بعيدًا عن البساتين، وطلبة تعلّموا من الفلاحين قواعد تقسيم الماء، واتفاق على العودة كل موسم.",
+        "fr": "Des canaux propres prêts à recevoir l'eau, des palmes sèches évacuées, des étudiants initiés par les agriculteurs aux règles du partage de l'eau, et l'engagement de revenir à chaque saison.",
+        "en": "Clean channels ready to receive water, dry fronds cleared away, students who learned the rules of water sharing from the farmers, and an agreement to return every season."
+      },
+      "metrics": [
+        { "label": { "ar": "المتطوعون والمتطوعات", "fr": "bénévoles", "en": "volunteers" }, "value": 58 },
+        { "label": { "ar": "ساعات التطوع الموثّقة", "fr": "heures de bénévolat vérifiées", "en": "verified volunteer hours" }, "value": 290 },
+        { "label": { "ar": "الأسر الفلاحية المستفيدة", "fr": "familles d'agriculteurs bénéficiaires", "en": "farming families helped" }, "value": 35 },
+        { "label": { "ar": "أمتار السواقي المنظّفة", "fr": "mètres de canaux curés", "en": "metres of channel cleared" }, "value": 1800 }
+      ],
+      "initiative": "palm-grove-twiza-beni-isguen",
+      "testimony": {
+        "quote": {
+          "ar": "لم أعد أقوى على تنظيف الساقية وحدي. رأيت الشباب يعملون كأنهم أبنائي، وسمعتهم يسألون عن كل شيء. هكذا كانت التويزة في زماننا.",
+          "fr": "Je n'avais plus la force de curer le canal seul. J'ai vu ces jeunes travailler comme mes propres enfants et poser des questions sur tout. C'est ainsi qu'était la touiza de notre temps.",
+          "en": "I no longer had the strength to clear the channel alone. I watched these young people work like my own children and ask about everything. That is how twiza was in our day."
+        },
+        "author_role": {
+          "ar": "فلاح في بساتين بني يزقن",
+          "fr": "Agriculteur de la palmeraie de Beni Isguen",
+          "en": "Farmer in the Beni Isguen palm grove"
+        }
+      },
+      "image": "palms"
+    },
+    {
+      "slug": "dignity-first-solidarity-bank",
+      "title": {
+        "ar": "بنك تضامني يضع الكرامة أولًا",
+        "fr": "Une banque solidaire qui place la dignité en premier",
+        "en": "A solidarity bank that puts dignity first"
+      },
+      "summary": {
+        "ar": "ملابس وأدوات مدرسية وصلت إلى 210 أسر اختارت بنفسها ما تحتاجه، بعيدًا عن الطوابير والعدسات.",
+        "fr": "Vêtements et fournitures scolaires pour 210 familles qui ont choisi elles-mêmes ce dont elles avaient besoin, loin des files d'attente et des objectifs photo.",
+        "en": "Clothes and school supplies reached 210 families who chose what they needed themselves, away from queues and cameras."
+      },
+      "before": {
+        "ar": "ملابس وأدوات مكدّسة دون استعمال في بيوت الطلبة والأساتذة، وأسر محتاجة تتردّد في طلب المساعدة خشية الإحراج.",
+        "fr": "Des vêtements et des fournitures inutilisés entassés chez étudiants et enseignants, et des familles dans le besoin qui hésitaient à demander de l'aide par crainte d'être gênées.",
+        "en": "Unused clothes and supplies piling up in students' and lecturers' homes, and families in need who hesitated to ask for help for fear of embarrassment."
+      },
+      "after": {
+        "ar": "متجر تضامني صغير منظّم حسب المقاسات، وقسائم تتيح لكل أسرة الاختيار بحرية، وعادة جديدة للتبرّع بين الطلبة تتكرّر كل فصل.",
+        "fr": "Une petite boutique solidaire rangée par tailles, des bons permettant à chaque famille de choisir librement, et une nouvelle habitude de don parmi les étudiants, renouvelée chaque semestre.",
+        "en": "A small solidarity shop sorted by size, vouchers that let each family choose freely, and a new habit of giving among students, repeated every semester."
+      },
+      "metrics": [
+        { "label": { "ar": "الأسر المستفيدة", "fr": "familles bénéficiaires", "en": "families helped" }, "value": 210 },
+        { "label": { "ar": "المتطوعون والمتطوعات", "fr": "bénévoles", "en": "volunteers" }, "value": 40 },
+        { "label": { "ar": "ساعات التطوع الموثّقة", "fr": "heures de bénévolat vérifiées", "en": "verified volunteer hours" }, "value": 520 },
+        { "label": { "ar": "القطع الموزّعة", "fr": "articles distribués", "en": "items distributed" }, "value": 2600 }
+      ],
+      "initiative": "solidarity-clothing-bank",
+      "testimony": {
+        "quote": {
+          "ar": "دخلت مع أولادي كأننا في متجر، واختار كل واحد منهم ما يعجبه. لم يسألنا أحد عن شيء، وخرجنا مرفوعي الرأس.",
+          "fr": "Je suis entrée avec mes enfants comme dans un magasin, et chacun a choisi ce qui lui plaisait. Personne ne nous a rien demandé, et nous sommes repartis la tête haute.",
+          "en": "I walked in with my children as if we were in a shop, and each of them chose what they liked. Nobody asked us anything, and we left with our heads held high."
+        },
+        "author_role": {
+          "ar": "أمّ من إحدى الأسر المستفيدة",
+          "fr": "Mère d'une famille bénéficiaire",
+          "en": "Mother from a beneficiary family"
+        }
+      },
+      "image": "solidarity"
+    },
+    {
+      "slug": "residences-sorting-their-waste",
+      "title": {
+        "ar": "إقامات جامعية تتعلّم فرز نفاياتها",
+        "fr": "Des résidences universitaires qui apprennent à trier",
+        "en": "Halls of residence learn to sort their waste"
+      },
+      "summary": {
+        "ar": "ثلاثة أشهر من التوعية والمنافسة بين الأجنحة غيّرت عادات آلاف الطلبة المقيمين.",
+        "fr": "Trois mois de sensibilisation et de compétition entre ailes ont changé les habitudes de milliers d'étudiants résidents.",
+        "en": "Three months of awareness and friendly competition between wings changed the habits of thousands of resident students."
+      },
+      "before": {
+        "ar": "نفايات مختلطة في كل الأجنحة، وأكياس بلاستيكية تحملها الرياح إلى البساتين المجاورة، وغياب تام لحاويات الفرز.",
+        "fr": "Des déchets mélangés dans toutes les ailes, des sacs plastiques emportés par le vent vers les jardins voisins et aucun bac de tri.",
+        "en": "Mixed waste in every wing, plastic bags blown into nearby gardens and no sorting bins at all."
+      },
+      "after": {
+        "ar": "حاويات فرز في كل جناح، وسفراء بيئيون يواصلون التوعية، وبلاستيك مفروز يُسلَّم بانتظام إلى ورشة محلية لإعادة التدوير.",
+        "fr": "Des bacs de tri dans chaque aile, des ambassadeurs environnement qui poursuivent la sensibilisation et du plastique trié remis régulièrement à un atelier local de recyclage.",
+        "en": "Sorting bins in every wing, environment ambassadors who keep raising awareness and sorted plastic handed regularly to a local recycling workshop."
+      },
+      "metrics": [
+        { "label": { "ar": "الطلبة المقيمون المعنيّون", "fr": "étudiants résidents concernés", "en": "resident students reached" }, "value": 3000 },
+        { "label": { "ar": "ساعات التطوع الموثّقة", "fr": "heures de bénévolat vérifiées", "en": "verified volunteer hours" }, "value": 740 },
+        { "label": { "ar": "المتطوعون والمتطوعات", "fr": "bénévoles", "en": "volunteers" }, "value": 50 },
+        { "label": { "ar": "حاويات الفرز المركّبة", "fr": "bacs de tri installés", "en": "sorting bins installed" }, "value": 48 },
+        { "label": { "ar": "كيلوغرامات البلاستيك المفروز", "fr": "kilogrammes de plastique trié", "en": "kilograms of plastic sorted" }, "value": 1350 }
+      ],
+      "initiative": "plastic-free-campus",
+      "testimony": {
+        "quote": {
+          "ar": "في البداية كان الأمر مزعجًا، ثم صار تحدّيًا بين الأجنحة، واليوم أفرز نفاياتي حتى في بيت العائلة خلال العطلة.",
+          "fr": "Au début, c'était contraignant, puis c'est devenu un défi entre ailes ; aujourd'hui, je trie même chez mes parents pendant les vacances.",
+          "en": "At first it was a hassle, then it became a challenge between wings; now I sort my waste even at my family's home during the holidays."
+        },
+        "author_role": {
+          "ar": "طالبة مقيمة في الإقامة الجامعية",
+          "fr": "Étudiante résidente",
+          "en": "Resident student"
+        }
+      },
+      "image": "environment"
+    },
+    {
+      "slug": "afternoon-lessons-back-on",
+      "title": {
+        "ar": "عادت الحصص المسائية بفضل الشمس",
+        "fr": "Le soleil a rendu les cours de l'après-midi",
+        "en": "The sun brought afternoon lessons back"
+      },
+      "summary": {
+        "ar": "منظومة شمسية صمّمها الطلبة أنهت معاناة مدرسة ريفية مع الانقطاعات الكهربائية.",
+        "fr": "Un système solaire conçu par des étudiants a mis fin aux coupures qui pénalisaient une école rurale.",
+        "en": "A solar system designed by students ended a rural school's struggle with power cuts."
+      },
+      "before": {
+        "ar": "انقطاعات كهربائية متكرّرة تُطفئ المراوح في عزّ الحر، وحصص مسائية تُلغى أو تُختصر، وتلاميذ يفقدون تركيزهم في أقسام خانقة.",
+        "fr": "Des coupures fréquentes qui arrêtaient les ventilateurs en pleine chaleur, des cours d'après-midi annulés ou écourtés, et des élèves qui perdaient leur concentration dans des classes étouffantes.",
+        "en": "Frequent power cuts that stopped the fans in the heat, afternoon lessons cancelled or cut short, and pupils losing focus in stifling classrooms."
+      },
+      "after": {
+        "ar": "إنارة وتهوية مستقرّتان في كل الأقسام، وحصص تُستكمل في وقتها، وعمّال مدرّبون على صيانة الألواح، وتلاميذ يعرفون اليوم من أين تأتي طاقتهم.",
+        "fr": "Un éclairage et une ventilation stables dans toutes les classes, des cours assurés à l'heure, un personnel formé à l'entretien des panneaux, et des élèves qui savent désormais d'où vient leur énergie.",
+        "en": "Steady lighting and fans in every classroom, lessons held on time, staff trained to maintain the panels, and pupils who now know where their energy comes from."
+      },
+      "metrics": [
+        { "label": { "ar": "التلاميذ المستفيدون", "fr": "élèves bénéficiaires", "en": "pupils benefiting" }, "value": 120 },
+        { "label": { "ar": "الطلبة المتطوعون", "fr": "étudiants bénévoles", "en": "student volunteers" }, "value": 15 },
+        { "label": { "ar": "ساعات التطوع الموثّقة", "fr": "heures de bénévolat vérifiées", "en": "verified volunteer hours" }, "value": 150 },
+        { "label": { "ar": "الأقسام المزوّدة بالطاقة", "fr": "classes alimentées", "en": "classrooms powered" }, "value": 6 }
+      ],
+      "initiative": "solar-panels-remote-school",
+      "testimony": {
+        "quote": {
+          "ar": "كنا نُنهي الحصص قبل وقتها كلما انقطعت الكهرباء. اليوم يدرس التلاميذ في راحة، وصاروا يسألونني عن الألواح فوق السطح.",
+          "fr": "Nous terminions les cours en avance à chaque coupure. Aujourd'hui, les élèves travaillent dans de bonnes conditions et me posent des questions sur les panneaux du toit.",
+          "en": "We used to end lessons early every time the power went out. Now the pupils study in comfort and keep asking me about the panels on the roof."
+        },
+        "author_role": {
+          "ar": "معلّمة في المدرسة",
+          "fr": "Institutrice de l'école",
+          "en": "Teacher at the school"
+        }
+      },
+      "image": "energy"
+    }
+  ]
+}

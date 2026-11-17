@@ -43,11 +43,17 @@ Edit files from Windows through `\\wsl.localhost\Ubuntu\home\houdaifa\app\...`. 
 | `npm run types` | Type-checks the front end with vue-tsc. |
 | `npm run build` | Production build of the client and the SSR bundle (`bootstrap/ssr`); `build:client` and `build:ssr` build one side. |
 | `php artisan inertia:start-ssr` | Starts the SSR service after a build; without it pages fall back to client rendering. |
-| `bash scripts/smoke-test.sh` | After `npm run build` and `migrate --seed`: starts `php artisan serve` and the SSR service, checks the server-rendered public pages, the language switch and the sign-in of the demo accounts with curl, then stops both servers. |
+| `bash scripts/smoke-test.sh` | After `npm run build` and `migrate --seed`: starts `php artisan serve` and the SSR service, checks the server-rendered public pages (section builder home, every Phase 3 page, the SEO head tags: canonical, hreflang, Open Graph, JSON-LD), the `/fr` and `/en` URLs and the language redirects, sitemap, robots and `X-Robots-Tag`, and the sign-in of the demo accounts with curl, then stops both servers. `SMOKE_PORT=8010` uses another port when 8000 is taken. |
 | `php artisan migrate --seed` | Creates the schema, reference data (roles, the primary institution, faculties, causes) and, only when `APP_ENV` is `local`, `testing` or `demo` (`DemoUserSeeder::ENVIRONMENTS`), the demo content: members of the primary institution (alumni included), the second demo institution, the showcase partner organisations (never public), a partner account and fictional partner applications. Staging or preview servers never receive the shared-password accounts. |
 | `php artisan asr:permissions-matrix` | Regenerates `docs/permissions.md` from `config/asr-permissions.php` (`--check` fails when it is stale; CI runs it). |
 | `php artisan asr:purge-deleted-accounts` | Erases accounts deleted more than `ASR_ACCOUNT_PURGE_AFTER_DAYS` days ago (scheduled). |
 | `php artisan asr:purge-partner-applications` | Retention of partner applications (ADR-044, daily at 03:30): erases withdrawn and rejected applications after their periods, expires unreviewed ones, anonymises the contact details of approved ones. |
+| `php artisan asr:content-check` | Lists every company or university fact still holding `[TO FILL: …]` or missing while the section that shows it is visible (`--json` for machines). It exits 1 with `--fail` or in production: run `--fail` before every deployment. |
+| `php artisan asr:content-to-fill` | Regenerates `docs/CONTENT_TO_FILL.md` from the company-profile manifest (`--check` fails when it is stale; CI runs it). |
+| `php artisan asr:og-images` | Pre-renders the Open Graph images of every page and locale (Imagick + Pango); `--default` regenerates `public/images/site/og-default.png`. Without a Pango delegate the static fallback is used (ADR-056). |
+| `php artisan asr:purge-public-data` | Retention of the public site data (daily at 03:30): handled contact messages after `ASR_CONTACT_RETENTION_DAYS`, open ones after twice that, the trash, unconfirmed newsletter addresses and raw funnel events. |
+| `node scripts/budgets.mjs` | After `npm run build`: gzip budgets of the homepage measured from the Vite manifest (initial JS ≤ 160 KiB, CSS ≤ 45 KiB) and the check that only one locale's messages load (CI runs it). |
+| `bash scripts/lighthouse.sh [base-url]` | Lighthouse 13.5 (mobile and desktop) on every public page with the Phase 3 thresholds, reports in `storage/lighthouse/` (section 8). |
 
 Never run `config:cache`, `route:cache`, `optimize` or `filament:optimize` in development, and never `migrate:fresh` on
 someone else's database. If the browser says "Unable to locate file in Vite manifest", run `npm run build` or
@@ -85,7 +91,9 @@ someone else's database. If the browser says "Unable to locate file in Vite mani
 
 - Pest feature tests live in `tests/Feature/<Area>/` (one folder per owner), unit tests in `tests/Unit/<Area>/` for
   framework-free logic. Feature tests run on in-memory SQLite with `RefreshDatabase`, the roles and permissions seeded
-  and Vite disabled (`tests/Pest.php`); `phpunit.xml` turns Inertia SSR off. Use the factories and their states
+  and Vite disabled (`tests/Pest.php`); `phpunit.xml` turns Inertia SSR off and makes the array cache serialize
+  (`CACHE_ARRAY_SERIALIZE`), so a value cached with an object in it fails the tests as it would fail with the database
+  or Redis store (`cache.serializable_classes` is false): cache scalars and arrays only. Use the factories and their states
   (`User::factory()->teacher()`, `->pending()`, `->withTwoFactor()`, `->forInstitution($institution)`, `->partner()`,
   `->alumni()`…) and the helpers `createUser()`, `createInstitution()`, `primaryInstitution()`, `asAdmin()` (an
   institution-less national administrator), `asInstitutionAdmin()`, `asPartner()`, `asTeacher()`, `asStudent()`,
@@ -211,3 +219,52 @@ fail the test.
     `npm run types` for front-end changes.
 13. **Docs**: log deviations in `docs/decisions.md`; update `docs/stack-compatibility.md` when an approved package is
     added; keep `.env.example` in sync with new `env()` calls.
+
+## 8. Public site: performance, uploads and deployment (Phase 3)
+
+**Section builder and content.** Every public page is a list of sections edited in Admin → Website (ADR-049); company
+and university facts live in the company profile settings and the primary institution, seeded with `[TO FILL: …]`
+placeholders that are shown only in `local` and `testing` (ADR-052). `docs/CONTENT_TO_FILL.md` lists what the owner
+must provide. Demo showcase content (`database/data/showcase`) appears only in `local` and `demo` (ADR-051). Public
+builds and statistics run unrestricted and are cached by content version (ADR-060).
+
+**Budgets.** `node scripts/budgets.mjs` (after `npm run build`) measures the homepage from `public/build/manifest.json`:
+the entry and the page component with their static imports must stay under 160 KiB of gzip JavaScript and 45 KiB of
+CSS, and no other locale's messages may be a static import (ADR-058). It also prints, unbudgeted, the total with the
+Arabic message chunk and the hero chunk fetched right after start-up.
+
+**Lighthouse.** The binding numbers come from the CI `lighthouse` job: production mode, SSR on, `ASR_SEO_INDEXABLE=true`,
+nginx in front of the app with gzip, `npx --yes lighthouse@13.5.0` (mobile and desktop) on `/`, `/about`, `/app`,
+`/for-students`, `/for-teachers`, `/for-partners`, `/impact`, `/media-kit`, `/contact`, `/privacy`, `/terms`, `/cookies`,
+`/fr` and `/en/about`; thresholds: homepage mobile performance ≥ 95, every category ≥ 90 everywhere. Locally,
+`bash scripts/lighthouse.sh` starts the PHP built-in server (no compression) and drives the Windows Edge browser from
+WSL (`CHROME_PATH`); those numbers are indicative only and lower than CI's. When Edge cannot be launched from WSL (the
+WSL network cannot reach its debugging port), rely on the CI job. `LIGHTHOUSE_STRICT=0` reports without failing.
+
+**Upload limits (ADR-063).** One ceiling, 100 MB (the APK), set in `config/media-library.php`
+(`MEDIA_MAX_FILE_SIZE`, bytes) and Livewire's temporary uploads (`config/livewire.php`, `max:102400`, 15 minutes); each
+upload field keeps its own smaller limit (`config/asr.php` → `uploads`). PHP and the web server must accept the ceiling
+plus the form overhead:
+
+- PHP: `upload_max_filesize = 110M`, `post_max_size = 110M` (WSL ships 20M / 25M). For a manual APK test locally:
+  `bash scripts/run php -d upload_max_filesize=110M -d post_max_size=110M artisan serve`.
+- nginx: `client_max_body_size 110m;` in the server block.
+- Automated tests use `UploadedFile::fake()` and do not depend on `php.ini`.
+
+**Deployment checklist (public site).**
+
+1. `php artisan asr:content-check --fail` exits 0 (no placeholder published, every required fact filled); fill the
+   company profile in Admin → Website → Company profile and the university's logo and website on the primary institution.
+2. `ASR_SEO_INDEXABLE` unset (indexable in production only) or `true`; staging and demo hosts stay non-indexable.
+3. PHP and nginx upload limits above; `storage/framework/fontconfig` writable.
+4. ImageMagick with the Pango delegate for Open Graph images:
+   `php -r '$i = new Imagick; $i->readImage("pango:x");'` must not throw; then `php artisan asr:og-images`. Without Pango
+   the default image is used (ADR-056). AVIF: `php -r 'var_dump(function_exists("imageavif"));'`, else `ASR_IMAGES_AVIF=false`.
+5. The scheduler runs (`RefreshPublicStats` every five minutes on the queue, `asr:purge-public-data` daily) and a queue
+   worker processes the default queue (newsletter confirmations, contact notifications, image conversions).
+6. nginx serves `public/` with gzip (or pre-compressed files) for CSS, JavaScript, JSON, SVG and XML; the SSR service
+   (`php artisan inertia:start-ssr`) runs under Supervisor.
+7. After the first deployment, upload the site images, the hero media and, when it exists, the APK release.
+8. Mail: SPF and DKIM for the sending domain, with DKIM signing the `List-Unsubscribe` and `List-Unsubscribe-Post`
+   headers of the newsletter mail (RFC 8058 one-click unsubscription, required by Gmail and Yahoo for bulk senders). A
+   newsletter sent from the confirmed-subscribers export must put each row's `unsubscribe_url` in its e-mail.

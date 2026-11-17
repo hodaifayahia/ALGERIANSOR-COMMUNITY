@@ -269,6 +269,10 @@ return [
             'graduated' => 'تسجيل التخرّج',
             'graduation_reverted' => 'إلغاء التخرّج',
             'institution_changed' => 'تغيير المؤسسة',
+            'archived' => 'الأرشفة',
+            'consent_withdrawn' => 'سحب الموافقة',
+            'reordered' => 'إعادة الترتيب',
+            'exported' => 'التصدير',
         ],
         'fields' => [
             'date' => 'التاريخ',

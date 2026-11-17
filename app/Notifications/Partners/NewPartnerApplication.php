@@ -63,13 +63,16 @@ class NewPartnerApplication extends Notification implements ShouldQueue
     /**
      * Filament's database notification format, shown in the admin panel's notification drawer.
      *
+     * The drawer renders the body as sanitised HTML, which keeps links, images and inline styles, and the translator
+     * does not escape replacements: the organisation name typed in the public form is escaped so it shows as text.
+     *
      * @return array<string, mixed>
      */
     public function toDatabase(object $notifiable): array
     {
         return FilamentNotification::make()
             ->title(__('become-partner.notifications.new.title'))
-            ->body(__('become-partner.notifications.new.body', ['organization' => $this->application->organization_name]))
+            ->body(__('become-partner.notifications.new.body', ['organization' => e($this->application->organization_name)]))
             ->icon(Heroicon::OutlinedInboxArrowDown)
             ->info()
             ->actions([

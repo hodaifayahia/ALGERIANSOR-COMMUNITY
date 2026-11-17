@@ -36,7 +36,9 @@ return [
 
         'array' => [
             'driver' => 'array',
-            'serialize' => false,
+            // The test suite serializes (phpunit.xml) so cached values go through unserialize() with
+            // `serializable_classes` = false, exactly as with the database and Redis stores.
+            'serialize' => (bool) env('CACHE_ARRAY_SERIALIZE', false),
         ],
 
         'database' => [

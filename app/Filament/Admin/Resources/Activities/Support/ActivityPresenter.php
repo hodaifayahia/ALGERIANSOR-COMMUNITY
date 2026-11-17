@@ -12,22 +12,37 @@ use App\Enums\PartnershipInterest;
 use App\Enums\PartnerTier;
 use App\Enums\ProfileVisibility;
 use App\Enums\Role;
+use App\Filament\Admin\Resources\AppReleases\AppReleaseResource;
 use App\Filament\Admin\Resources\Causes\CauseResource;
+use App\Filament\Admin\Resources\ContactMessages\ContactMessageResource;
 use App\Filament\Admin\Resources\Departments\DepartmentResource;
 use App\Filament\Admin\Resources\Faculties\FacultyResource;
+use App\Filament\Admin\Resources\FaqItems\FaqItemResource;
 use App\Filament\Admin\Resources\Institutions\InstitutionResource;
+use App\Filament\Admin\Resources\MediaMentions\MediaMentionResource;
 use App\Filament\Admin\Resources\Organizations\OrganizationResource;
 use App\Filament\Admin\Resources\PartnerApplications\PartnerApplicationResource;
+use App\Filament\Admin\Resources\PublicPages\PublicPageResource;
 use App\Filament\Admin\Resources\Roles\RoleResource;
 use App\Filament\Admin\Resources\Support\InstitutionFields;
+use App\Filament\Admin\Resources\TeamMembers\TeamMemberResource;
+use App\Filament\Admin\Resources\Testimonials\TestimonialResource;
 use App\Filament\Admin\Resources\Users\UserResource;
 use App\Models\Activity;
+use App\Models\AppRelease;
 use App\Models\Cause;
+use App\Models\ContactMessage;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\FaqItem;
 use App\Models\Institution;
+use App\Models\MediaMention;
 use App\Models\Organization;
+use App\Models\PageSection;
 use App\Models\PartnerApplication;
+use App\Models\PublicPage;
+use App\Models\TeamMember;
+use App\Models\Testimonial;
 use App\Models\User;
 use Filament\Resources\Resource as FilamentResource;
 use Illuminate\Database\Eloquent\Model;
@@ -48,9 +63,10 @@ use Spatie\Permission\Models\Role as RoleModel;
 final class ActivityPresenter
 {
     /**
-     * Audited models known to the admin panel: translation key of the label and the resource.
+     * Audited models known to the admin panel: translation key of the label and the resource (null when the model
+     * has no resource of its own: page sections are edited through their page).
      *
-     * @var array<class-string<Model>, array{label: string, resource: class-string<FilamentResource>}>
+     * @var array<class-string<Model>, array{label: string, resource: class-string<FilamentResource>|null}>
      */
     public const array SUBJECT_TYPES = [
         User::class => ['label' => 'models.user.singular', 'resource' => UserResource::class],
@@ -61,6 +77,15 @@ final class ActivityPresenter
         Organization::class => ['label' => 'models.organization.singular', 'resource' => OrganizationResource::class],
         PartnerApplication::class => ['label' => 'models.partner_application.singular', 'resource' => PartnerApplicationResource::class],
         RoleModel::class => ['label' => 'models.role.singular', 'resource' => RoleResource::class],
+        // Public site (Phase 3): platform-level entries, national administrators only.
+        PublicPage::class => ['label' => 'models.public_page.singular', 'resource' => PublicPageResource::class],
+        PageSection::class => ['label' => 'models.page_section.singular', 'resource' => null],
+        Testimonial::class => ['label' => 'models.testimonial.singular', 'resource' => TestimonialResource::class],
+        TeamMember::class => ['label' => 'models.team_member.singular', 'resource' => TeamMemberResource::class],
+        FaqItem::class => ['label' => 'models.faq_item.singular', 'resource' => FaqItemResource::class],
+        MediaMention::class => ['label' => 'models.media_mention.singular', 'resource' => MediaMentionResource::class],
+        AppRelease::class => ['label' => 'models.app_release.singular', 'resource' => AppReleaseResource::class],
+        ContactMessage::class => ['label' => 'models.contact_message.singular', 'resource' => ContactMessageResource::class],
     ];
 
     /**
@@ -91,6 +116,11 @@ final class ActivityPresenter
         'graduated',
         'graduation_reverted',
         'institution_changed',
+        // Public site (Phase 3): testimonial and team workflows, section reorder, subscriber export.
+        'archived',
+        'consent_withdrawn',
+        'reordered',
+        'exported',
     ];
 
     /**
@@ -141,9 +171,9 @@ final class ActivityPresenter
     {
         return match ($event) {
             'created', 'approved', 'reactivated', 'restored', 'permissions_granted', 'invitation_accepted', 'graduated' => 'success',
-            'updated', 'access_updated', 'invitation_sent', 'institution_changed', 'graduation_reverted' => 'info',
-            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn' => 'danger',
-            'impersonation_started', 'impersonation_ended', 'contact_anonymised', 'expired' => 'warning',
+            'updated', 'access_updated', 'invitation_sent', 'institution_changed', 'graduation_reverted', 'reordered' => 'info',
+            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn', 'consent_withdrawn' => 'danger',
+            'impersonation_started', 'impersonation_ended', 'contact_anonymised', 'expired', 'archived', 'exported' => 'warning',
             default => 'gray',
         };
     }
@@ -238,6 +268,10 @@ final class ActivityPresenter
             $subject instanceof Institution, $subject instanceof Organization => $subject->name,
             $subject instanceof PartnerApplication => $subject->organization_name,
             $subject instanceof RoleModel => Role::tryFrom($subject->name)?->getLabel() ?? $subject->name,
+            $subject instanceof PublicPage => $subject->key->getLabel(),
+            $subject instanceof PageSection => $subject->type->getLabel(),
+            $subject instanceof AppRelease => $subject->version_name,
+            // Other subjects (contact messages, testimonials, team members…) by number: no personal data in the log.
             $subject instanceof Model => '#'.$subject->getKey(),
             default => __('admin.activities.deleted_subject'),
         };

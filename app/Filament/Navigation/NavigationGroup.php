@@ -14,6 +14,7 @@ use Filament\Support\Contracts\HasLabel;
 enum NavigationGroup: string implements HasLabel
 {
     case Program = 'program';
+    case Website = 'website';
     case Community = 'community';
     case Activities = 'activities';
     case Projects = 'projects';

@@ -57,6 +57,61 @@ return [
         'plural' => 'طلبات الشراكة',
     ],
 
+    'public_page' => [
+        'singular' => 'صفحة عامة',
+        'plural' => 'الصفحات العامة',
+    ],
+
+    'page_section' => [
+        'singular' => 'قسم صفحة',
+        'plural' => 'أقسام الصفحة',
+    ],
+
+    'site_image' => [
+        'singular' => 'صورة الموقع',
+        'plural' => 'صور الموقع',
+    ],
+
+    'faq_item' => [
+        'singular' => 'سؤال شائع',
+        'plural' => 'الأسئلة الشائعة',
+    ],
+
+    'testimonial' => [
+        'singular' => 'شهادة',
+        'plural' => 'الشهادات',
+    ],
+
+    'team_member' => [
+        'singular' => 'عضو الفريق',
+        'plural' => 'الفريق',
+    ],
+
+    'media_mention' => [
+        'singular' => 'ظهور إعلامي',
+        'plural' => 'الظهور الإعلامي',
+    ],
+
+    'app_release' => [
+        'singular' => 'إصدار التطبيق',
+        'plural' => 'إصدارات التطبيق',
+    ],
+
+    'contact_message' => [
+        'singular' => 'رسالة اتصال',
+        'plural' => 'رسائل الاتصال',
+    ],
+
+    'newsletter_subscriber' => [
+        'singular' => 'مشترك في النشرة الإخبارية',
+        'plural' => 'المشتركون في النشرة الإخبارية',
+    ],
+
+    'conversion_event' => [
+        'singular' => 'حدث تحويل',
+        'plural' => 'أحداث التحويل',
+    ],
+
     /*
     | Shared field labels of the Phase 1 models (forms, tables, validation messages).
     */
@@ -140,6 +195,81 @@ return [
         'graduation_year' => 'سنة التخرّج',
         'graduated_at' => 'تاريخ تسجيل التخرّج',
         'graduated_by' => 'سجّل التخرّج',
+        // المرحلة 3: الموقع العام.
+        'key' => 'المفتاح',
+        'meta_title' => 'عنوان محركات البحث',
+        'meta_description' => 'وصف محركات البحث',
+        'is_indexable' => 'تفهرسها محركات البحث',
+        'updated_by' => 'آخر تعديل بواسطة',
+        'og_image' => 'صورة المشاركة على مواقع التواصل',
+        'anchor' => 'المرساة',
+        'is_visible' => 'ظاهر',
+        'heading' => 'العنوان',
+        'intro' => 'المقدمة',
+        'seo_summary' => 'ملخص محركات البحث',
+        'content' => 'المحتوى',
+        'options' => 'الخيارات',
+        'empty_behaviour' => 'عند غياب البيانات',
+        'alt' => 'النص البديل',
+        'image' => 'الصورة',
+        'category' => 'الفئة',
+        'question' => 'السؤال',
+        'answer' => 'الإجابة',
+        'is_published' => 'منشور',
+        'audience' => 'الفئة المستهدفة',
+        'author_name' => 'صاحب الشهادة',
+        'author_role' => 'صفة صاحب الشهادة',
+        'context' => 'السياق',
+        'quote' => 'نص الشهادة',
+        'video_url' => 'رابط الفيديو (يوتيوب)',
+        'consent_given_at' => 'تاريخ تسجيل الموافقة',
+        'consent_photo' => 'الموافقة على نشر الصورة',
+        'consent_video' => 'الموافقة على نشر الفيديو',
+        'consent_note' => 'ملاحظة حول الموافقة',
+        'consent_recorded_by' => 'مسجِّل الموافقة',
+        'consent_document' => 'وثيقة الموافقة',
+        'rejection_reason' => 'سبب الرفض',
+        'is_featured' => 'مميَّز',
+        'photo' => 'الصورة الشخصية',
+        'group' => 'المجموعة',
+        'name_latin' => 'الاسم بالحروف اللاتينية',
+        'linkedin_url' => 'حساب لينكدإن',
+        'photo_consent_at' => 'تاريخ الموافقة على نشر الصورة',
+        'kind' => 'نوع الوسيلة الإعلامية',
+        'outlet' => 'الوسيلة الإعلامية',
+        'title' => 'العنوان',
+        'language' => 'اللغة',
+        'url' => 'الرابط',
+        'published_on' => 'تاريخ النشر',
+        'outlet_logo' => 'شعار الوسيلة الإعلامية',
+        'version_name' => 'الإصدار',
+        'version_code' => 'رمز الإصدار',
+        'min_android' => 'أدنى إصدار من أندرويد',
+        'size_bytes' => 'حجم الملف',
+        'sha256' => 'بصمة SHA-256',
+        'changelog' => 'الجديد في هذا الإصدار',
+        'published_at' => 'تاريخ النشر',
+        'download_count' => 'عدد التنزيلات',
+        'created_by' => 'أنشأه',
+        'apk' => 'ملف التطبيق (APK)',
+        'subject' => 'الموضوع',
+        'assigned_to' => 'مُسنَد إلى',
+        'handled_at' => 'تاريخ المعالجة',
+        'admin_note' => 'ملاحظة داخلية',
+        'consented_at' => 'تاريخ الموافقة',
+        'source' => 'المصدر',
+        'confirmation_sent_at' => 'تاريخ إرسال التأكيد',
+        'confirmed_at' => 'تاريخ التأكيد',
+        'event' => 'الحدث',
+        'page' => 'الصفحة',
+        'variant' => 'النسخة',
+        'placement' => 'الموضع',
+        'visitor_id' => 'معرّف الزائر',
+        'device' => 'الجهاز',
+        'referrer_host' => 'الموقع المُحيل',
+        'utm_source' => 'مصدر الحملة',
+        'utm_medium' => 'وسيط الحملة',
+        'utm_campaign' => 'الحملة',
     ],
 
 ];

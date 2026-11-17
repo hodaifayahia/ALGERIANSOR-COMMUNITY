@@ -1,0 +1,271 @@
+{
+  "_meta": {
+    "dataset": "news",
+    "demo": true,
+    "environments": ["local", "demo"],
+    "fictional": true,
+    "notes": "DEMO news articles for the homepage 'Latest news' cards and /news. Seeded only in local/demo environments, as published articles. Every story is fictional and echoes the demo initiatives and events (same slugs and day offsets, so dates line up). No article states facts about ALGERIANSOR COMMUNITY or quotes real officials. Arabic is the source text.",
+    "conventions": {
+      "category": "initiatives | events | partnerships | students | research | campus",
+      "published_days_ago": "integer days before the seeding day",
+      "author": "translatable byline (a team or club, not a real person)",
+      "body": "3 paragraphs separated by a blank line (\\n\\n); render as paragraphs, no HTML",
+      "cause": "slug from database/data/causes.json or null",
+      "related": "optional slug of the related demo initiative (initiative) or event (event) for cross-linking"
+    }
+  },
+  "items": [
+    {
+      "slug": "forum-oases-social-responsibility-registration-open",
+      "title": {
+        "ar": "فتح التسجيل في ملتقى المسؤولية الاجتماعية الجامعية في الواحات",
+        "fr": "Ouverture des inscriptions au Forum de la responsabilité sociale universitaire dans les oasis",
+        "en": "Registration opens for the Forum on university social responsibility in the oases"
+      },
+      "excerpt": {
+        "ar": "يوم كامل من المداخلات والورشات وعروض المبادرات الطلابية، والمقاعد محدودة.",
+        "fr": "Une journée de conférences, d'ateliers et de présentations d'initiatives étudiantes ; les places sont limitées.",
+        "en": "A full day of talks, workshops and student-initiative showcases, with limited places."
+      },
+      "body": {
+        "ar": "أُعلن عن فتح باب التسجيل في ملتقى المسؤولية الاجتماعية الجامعية في الواحات، الذي يجمع الطلبة والأساتذة والشركاء حول سؤال واحد: كيف تتحوّل المسؤولية الاجتماعية إلى ممارسة يومية داخل الجامعة وخارجها؟\n\nيتوزّع البرنامج على ثلاثة محاور هي التعلّم بخدمة المجتمع، والشراكة مع الجمعيات والمؤسسات، وقياس الأثر الاجتماعي. وتُخصّص فترة بعد الظهر لعروض قصيرة تقدّمها فرق طلابية عن مبادرات أنجزتها هذا العام، إلى جانب فضاء للشركاء يعرّف بفرص التطوع والتربص.\n\nالتسجيل مجاني ويتم عبر صفحة الفعالية على المنصة، ويحصل الحاضرون على شهادة مشاركة تُضاف تلقائيًا إلى سجلّهم.",
+        "fr": "Les inscriptions sont ouvertes pour le Forum de la responsabilité sociale universitaire dans les oasis, qui réunit étudiants, enseignants et partenaires autour d'une question : comment la responsabilité sociale devient-elle une pratique quotidienne, à l'université et au-delà ?\n\nLe programme s'articule autour de trois axes : l'apprentissage par le service à la communauté, le partenariat avec les associations et les entreprises, et la mesure de l'impact social. L'après-midi est consacré à de courtes présentations d'équipes étudiantes sur leurs initiatives de l'année, avec un espace partenaires dédié aux offres de bénévolat et de stage.\n\nL'inscription est gratuite depuis la page de l'événement sur la plateforme, et les participants reçoivent une attestation ajoutée automatiquement à leur relevé.",
+        "en": "Registration is now open for the Forum on university social responsibility in the oases, which brings students, lecturers and partners together around one question: how does social responsibility become an everyday practice, on campus and beyond?\n\nThe programme covers three themes: service-learning, partnerships with associations and businesses, and measuring social impact. The afternoon is given over to short presentations by student teams on this year's initiatives, alongside a partner area showcasing volunteering and internship opportunities.\n\nRegistration is free through the event page on the platform, and attendees receive a certificate of participation added automatically to their record."
+      },
+      "category": "events",
+      "published_days_ago": 3,
+      "author": {
+        "ar": "خلية الإعلام والاتصال",
+        "fr": "Cellule médias et communication",
+        "en": "Media and communication cell"
+      },
+      "image": "conference",
+      "cause": "partnerships-for-the-goals",
+      "related": { "event": "oases-university-social-responsibility-forum" }
+    },
+    {
+      "slug": "students-map-flood-water-channels",
+      "title": {
+        "ar": "طلبة الري يرسمون خريطة رقمية لسواقي تقسيم مياه السيول",
+        "fr": "Des étudiants en hydraulique cartographient les canaux de partage des eaux de crue",
+        "en": "Hydraulics students map the flood-water sharing channels"
+      },
+      "excerpt": {
+        "ar": "خرجات أسبوعية تجمع أجهزة تحديد المواقع وذاكرة شيوخ الخبرة لحفظ إرث مائي فريد.",
+        "fr": "Des sorties hebdomadaires qui associent GPS et mémoire des anciens pour préserver un patrimoine hydraulique unique.",
+        "en": "Weekly field trips that combine GPS with elders' memories to preserve a unique water heritage."
+      },
+      "body": {
+        "ar": "منذ ثلاثة أسابيع، يخرج طلبة قسم الري والهندسة المدنية كل أسبوع إلى وادي ميزاب حاملين أجهزة تحديد المواقع ودفاتر الملاحظات، لرفع مسارات السواقي وآبار التغذية التي يقوم عليها نظام تقسيم مياه السيول.\n\nلا يعمل الطلبة وحدهم، إذ يرافقهم شيوخ من أهل الخبرة يروون تاريخ كل ساقية وقواعد اقتسام مائها. تقول إحدى المشاركات إن أصعب ما في العمل ليس القياس بل الإصغاء، لأن كل حجر في الساقية يحمل حكاية.\n\nستُتاح الخريطة عند اكتمالها للباحثين والفلاحين والجمعيات المهتمة بالتراث المائي، وما زال باب الانضمام مفتوحًا أمام عدد محدود من المتطوعين.",
+        "fr": "Depuis trois semaines, les étudiants du département d'hydraulique et de génie civil partent chaque semaine dans la vallée du M'Zab, GPS et carnets en main, pour relever les canaux et les puits de recharge du système de partage des eaux de crue.\n\nIls ne travaillent pas seuls : des anciens connaisseurs les accompagnent et racontent l'histoire de chaque canal et les règles de partage de son eau. Pour une participante, le plus difficile n'est pas de mesurer mais d'écouter, car chaque pierre du canal a son histoire.\n\nUne fois achevée, la carte sera ouverte aux chercheurs, aux agriculteurs et aux associations du patrimoine hydraulique. Quelques places de bénévoles restent disponibles.",
+        "en": "For the past three weeks, students from the hydraulics and civil engineering department have headed into the M'zab valley every week with GPS units and notebooks to survey the channels and recharge wells of the flood-water sharing system.\n\nThey do not work alone: experienced elders walk with them, telling the story of each channel and the rules for sharing its water. One participant says the hardest part is not measuring but listening, because every stone in the channel has a story.\n\nOnce complete, the map will be open to researchers, farmers and water-heritage associations. A few volunteer places are still available."
+      },
+      "category": "initiatives",
+      "published_days_ago": 9,
+      "author": {
+        "ar": "نادي الصحافة الطلابي",
+        "fr": "Club de presse étudiant",
+        "en": "Student press club"
+      },
+      "image": "water",
+      "cause": "water-sharing-conservation",
+      "related": { "initiative": "flood-water-channels-digital-map" }
+    },
+    {
+      "slug": "crafts-exhibition-draws-hundreds",
+      "title": {
+        "ar": "معرض الحرف التقليدية لنساء القصور يستقطب مئات الزوار",
+        "fr": "L'exposition de l'artisanat des femmes des ksour attire des centaines de visiteurs",
+        "en": "Crafts exhibition by women of the ksour draws hundreds of visitors"
+      },
+      "excerpt": {
+        "ar": "ثلاثة أيام حوّلت بهو الجامعة إلى سوق تقليدي صغير، وفتحت للحرفيات أبوابًا جديدة للبيع.",
+        "fr": "Trois jours qui ont transformé le hall de l'université en petit souk et ouvert de nouveaux débouchés aux artisanes.",
+        "en": "Three days that turned the university hall into a small traditional market and opened new sales channels for artisans."
+      },
+      "body": {
+        "ar": "اختُتم معرض الحرف التقليدية لنساء القصور بعد ثلاثة أيام من الإقبال اللافت، عرضت خلالها حرفيات تعاونية أنامل القصر زرابي ومنسوجات وأواني فخارية تحمل رموز المنطقة وألوانها.\n\nلم يكتفِ الزوار بالتفرّج، فقد جرّب كثيرون منهم النسيج على المنسج التقليدي في ورشات قصيرة، فيما تولّى طلبة متطوعون الاستقبال وشرح دلالات الزخارف بالعربية والفرنسية.\n\nوأكّدت الحرفيات أن المعرض أتاح لهن البيع المباشر وربط علاقات مع زبائن جدد، وهو ما سيتواصل عبر مبادرة التسويق الرقمي التي يرافقهن فيها طلبة العلوم التجارية.",
+        "fr": "L'exposition de l'artisanat des femmes des ksour s'est achevée après trois jours d'une affluence remarquable, durant lesquels les artisanes de la coopérative Mains du ksar ont présenté tapis, tissages et poteries aux motifs et couleurs de la région.\n\nLes visiteurs ne se sont pas contentés de regarder : beaucoup se sont essayés au tissage sur métier traditionnel lors de courts ateliers, tandis que des étudiants bénévoles assuraient l'accueil et expliquaient le sens des motifs en arabe et en français.\n\nLes artisanes soulignent que l'exposition leur a permis de vendre en direct et de nouer des liens avec de nouveaux clients, une dynamique qui se poursuit avec l'initiative de vente en ligne menée avec les étudiants en sciences commerciales.",
+        "en": "The exhibition of crafts by women of the ksour closed after three busy days, during which artisans from the Ksar Hands cooperative displayed rugs, weavings and pottery in the motifs and colours of the region.\n\nVisitors did more than look: many tried weaving on a traditional loom in short sessions, while student volunteers welcomed guests and explained the meaning of the motifs in Arabic and French.\n\nThe artisans say the exhibition let them sell directly and connect with new customers, momentum that continues through the online-sales initiative they run with commercial-sciences students."
+      },
+      "category": "events",
+      "published_days_ago": 12,
+      "author": {
+        "ar": "خلية الإعلام والاتصال",
+        "fr": "Cellule médias et communication",
+        "en": "Media and communication cell"
+      },
+      "image": "culture",
+      "cause": "mzab-heritage-ksour",
+      "related": { "event": "ksour-women-crafts-exhibition" }
+    },
+    {
+      "slug": "talks-renew-solidarity-agreement",
+      "title": {
+        "ar": "مباحثات لتجديد اتفاقية التضامن والعمل التطوعي مع مؤسسة نخلة",
+        "fr": "Discussions pour renouveler la convention de solidarité et de bénévolat avec la Fondation Nakhla",
+        "en": "Talks under way to renew the solidarity and volunteering agreement with the Nakhla Foundation"
+      },
+      "excerpt": {
+        "ar": "حصيلة إيجابية لعامين من الشراكة، ومقترحات لتوسيع مجالات التعاون في الاتفاقية الجديدة.",
+        "fr": "Un bilan positif après deux ans de partenariat et des pistes pour élargir la coopération dans la nouvelle convention.",
+        "en": "A positive review of two years of partnership and proposals to widen cooperation in the new agreement."
+      },
+      "body": {
+        "ar": "مع اقتراب نهاية مدة اتفاقية التضامن والعمل التطوعي مع مؤسسة نخلة للتضامن الاجتماعي، عقد الطرفان جلسة لتقييم الحصيلة والتحضير لتجديدها.\n\nتوقّف المجتمعون عند المبادرات المشتركة، وفي مقدمتها بنك الملابس والأدوات التضامني، وأشادوا بالتزام الطلبة المتطوعين باحترام كرامة الأسر المستفيدة وخصوصيتها، وبنظام توثيق الساعات الذي أتاح متابعة دقيقة للمشاركة.\n\nومن المقترحات المطروحة للاتفاقية الجديدة إدراج مرافقة دراسية منتظمة لأبناء الأسر المستفيدة، وتكوين مشترك للمتطوعين في حماية المعطيات الشخصية.",
+        "fr": "À l'approche de l'échéance de la convention de solidarité et de bénévolat avec la Fondation Nakhla, les deux parties se sont réunies pour en dresser le bilan et préparer son renouvellement.\n\nLes participants ont passé en revue les initiatives communes, à commencer par la banque solidaire de vêtements et de fournitures, et salué l'engagement des étudiants bénévoles à respecter la dignité et la vie privée des familles, ainsi que le suivi précis permis par l'enregistrement des heures.\n\nParmi les pistes pour la nouvelle convention : un soutien scolaire régulier pour les enfants des familles bénéficiaires et une formation commune des bénévoles à la protection des données personnelles.",
+        "en": "As the solidarity and volunteering agreement with the Nakhla Solidarity Foundation nears its end date, both parties met to review results and prepare its renewal.\n\nThey looked back at their joint initiatives, led by the solidarity clothing and supplies bank, and praised student volunteers for respecting families' dignity and privacy, as well as the hour-logging system that made it possible to follow participation precisely.\n\nProposals for the new agreement include regular tutoring for children from beneficiary families and joint volunteer training in personal-data protection."
+      },
+      "category": "partnerships",
+      "published_days_ago": 27,
+      "author": {
+        "ar": "خلية الإعلام والاتصال",
+        "fr": "Cellule médias et communication",
+        "en": "Media and communication cell"
+      },
+      "image": "solidarity",
+      "cause": "twiza-social-solidarity",
+      "related": { "initiative": "solidarity-clothing-bank" }
+    },
+    {
+      "slug": "palm-grove-twiza-58-volunteers",
+      "title": {
+        "ar": "تويزة بساتين النخيل في بني يزقن: 58 متطوعًا في يومين",
+        "fr": "Touiza de la palmeraie de Beni Isguen : 58 bénévoles en deux jours",
+        "en": "Beni Isguen palm-grove twiza: 58 volunteers in two days"
+      },
+      "excerpt": {
+        "ar": "سواقٍ نظيفة وجريد مرفوع وحوار بين الأجيال، في مبادرة أحيت روح التويزة.",
+        "fr": "Des canaux dégagés, des palmes sèches retirées et un dialogue entre générations, dans une initiative fidèle à l'esprit de la touiza.",
+        "en": "Cleared channels, dry fronds removed and a conversation between generations, in an initiative true to the spirit of twiza."
+      },
+      "body": {
+        "ar": "على مدى يومين، شارك 58 طالبًا وطالبة من كلية علوم الطبيعة والحياة وعلوم الأرض في تنظيف سواقي بساتين النخيل في بني يزقن، استعدادًا لاستقبال مياه السيول.\n\nتوزّع المتطوعون على أفواج رافق كلًّا منها فلاح من أهل البستان، وأُزيل الجريد اليابس الذي يشكّل خطرًا في فصل الحر، فيما أشرف الأساتذة على حصص ميدانية للتعرّف على أصناف النخيل المحلية ورصد علامات مرض البيوض.\n\nبلغ مجموع الساعات الموثّقة 290 ساعة تطوع، واستفادت منها 35 أسرة فلاحية، واتفق المشاركون على العودة في الموسم القادم.",
+        "fr": "Pendant deux jours, 58 étudiantes et étudiants de la Faculté des sciences de la nature et de la vie, et des sciences de la terre ont curé les canaux de la palmeraie de Beni Isguen pour préparer l'arrivée des eaux de crue.\n\nRépartis en groupes accompagnés chacun d'un agriculteur, les bénévoles ont retiré les palmes sèches, dangereuses en période de chaleur, tandis que les enseignants animaient des séances de terrain sur les variétés locales de palmier et les signes du bayoud.\n\nAu total, 290 heures de bénévolat ont été vérifiées au profit de 35 familles d'agriculteurs, et les participants ont convenu de revenir la saison prochaine.",
+        "en": "Over two days, 58 students from the Faculty of Natural Sciences, Life and Earth Sciences cleared the channels of the Beni Isguen palm grove to get ready for flood water.\n\nVolunteers worked in groups, each with a local farmer, and removed dry fronds that pose a fire risk in the hot season, while lecturers led field sessions on local date-palm varieties and the signs of bayoud disease.\n\nIn total, 290 volunteer hours were verified, benefiting 35 farming families, and participants agreed to return next season."
+      },
+      "category": "initiatives",
+      "published_days_ago": 44,
+      "author": {
+        "ar": "نادي الصحافة الطلابي",
+        "fr": "Club de presse étudiant",
+        "en": "Student press club"
+      },
+      "image": "palms",
+      "cause": "oasis-palm-grove-preservation",
+      "related": { "initiative": "palm-grove-twiza-beni-isguen" }
+    },
+    {
+      "slug": "green-oasis-run-brings-campus-together",
+      "title": {
+        "ar": "سباق الواحة الخضراء يجمع الكليات في صباح رياضي تضامني",
+        "fr": "La course de l'oasis verte réunit les facultés pour une matinée sportive et solidaire",
+        "en": "Green Oasis run brings the faculties together for a morning of sport and solidarity"
+      },
+      "excerpt": {
+        "ar": "342 مشاركًا على مسلك بستان النخيل، وريع المشاركة لشراء فسائل الموسم القادم.",
+        "fr": "342 participants sur le parcours de la palmeraie, et des recettes destinées aux rejets de palmier de la prochaine saison.",
+        "en": "342 runners on the palm-grove trail, with proceeds going to date-palm offshoots for next season."
+      },
+      "body": {
+        "ar": "انطلق 342 عدّاءً وعدّاءة من الطلبة والأساتذة في الصباح الباكر على مسلك يحاذي بستان النخيل، في أجواء رياضية جمعت مختلف الكليات وعددًا من العائلات.\n\nتولّى نادي الصحة والإسعاف الطلابي تأمين نقاط الماء والإسعاف على طول المسار، وقدّم المنظّمون نصائح حول الترطيب والجري الآمن. وتوّج السباق بتكريم رمزي لأول المشاركين وأكبرهم سنًّا وأصغرهم.\n\nخُصّص ريع رسوم المشاركة الرمزية لشراء فسائل نخيل من أصناف محلية، ستُغرس في حملة الموسم القادم بمشاركة المتطوعين.",
+        "fr": "Tôt le matin, 342 coureuses et coureurs, étudiants et enseignants, se sont élancés sur un parcours longeant la palmeraie, dans une ambiance sportive réunissant toutes les facultés et de nombreuses familles.\n\nLe club étudiant Santé et secourisme a tenu les points d'eau et de secours, et les organisateurs ont rappelé les conseils d'hydratation et de course en sécurité. La course s'est achevée par une remise de prix symbolique aux premiers arrivés, au doyen et au benjamin des participants.\n\nLes frais d'inscription symboliques serviront à acheter des rejets de variétés locales, plantés lors de la campagne de la prochaine saison avec les bénévoles.",
+        "en": "Early in the morning, 342 runners, students and staff alike, set off on a route along the palm grove in a sporty atmosphere that brought together every faculty and many families.\n\nThe student Health and First Aid Club staffed water and first-aid points along the route, and organisers shared tips on hydration and running safely. The race ended with symbolic prizes for the first finishers and for the oldest and youngest participants.\n\nThe symbolic entry fees will buy offshoots of local date-palm varieties, to be planted with volunteers in next season's campaign."
+      },
+      "category": "students",
+      "published_days_ago": 60,
+      "author": {
+        "ar": "نادي الصحافة الطلابي",
+        "fr": "Club de presse étudiant",
+        "en": "Student press club"
+      },
+      "image": "sport",
+      "cause": "good-health-and-well-being",
+      "related": { "event": "green-oasis-solidarity-run" }
+    },
+    {
+      "slug": "solar-panels-light-up-remote-school",
+      "title": {
+        "ar": "ألواح شمسية تعيد الحياة إلى أقسام مدرسة ابتدائية نائية",
+        "fr": "Des panneaux solaires redonnent vie aux classes d'une école primaire isolée",
+        "en": "Solar panels bring a remote primary school's classrooms back to life"
+      },
+      "excerpt": {
+        "ar": "إنارة وتهوية لـ120 تلميذًا بفضل طلبة الكهروميكانيك وشريك متخصص في الطاقة المتجددة.",
+        "fr": "Éclairage et ventilation pour 120 élèves grâce à des étudiants en électromécanique et à un partenaire spécialisé dans les énergies renouvelables.",
+        "en": "Lighting and fans for 120 pupils thanks to electromechanics students and a renewable-energy partner."
+      },
+      "body": {
+        "ar": "أنهى خمسة عشر طالبًا من قسم الآلية والكهروميكانيك تركيب منظومة شمسية في مدرسة ابتدائية ريفية ببلدية بريان، كانت الانقطاعات الكهربائية تعطّل حصصها المسائية وتُطفئ مراوحها في أشد أيام الحر.\n\nصمّم الطلبة المنظومة تحت إشراف أساتذتهم، ووفّرت شركة شمس الواحة للطاقات المتجددة الألواح ورافقت التركيب. واستغرقت الأشغال أربعة أيام، تخلّلتها حصة مبسّطة للتلاميذ عن الطاقة الشمسية.\n\nتدرّب عمّال المدرسة على الصيانة الدورية للألواح، ويعتزم الشريكان تكرار التجربة في مدرسة أخرى خلال السنة.",
+        "fr": "Quinze étudiants du département d'automatique et d'électromécanique ont achevé l'installation d'un système solaire dans une école primaire rurale de la commune de Berriane, où les coupures d'électricité perturbaient les cours de l'après-midi et arrêtaient les ventilateurs aux jours les plus chauds.\n\nLes étudiants ont conçu le système sous la supervision de leurs enseignants, et l'entreprise Soleil de l'oasis a fourni les panneaux et accompagné l'installation. Les travaux ont duré quatre jours, ponctués d'une leçon simple sur l'énergie solaire pour les élèves.\n\nLe personnel de l'école a été formé à l'entretien régulier des panneaux, et les deux partenaires comptent renouveler l'expérience dans une autre école cette année.",
+        "en": "Fifteen students from the automation and electromechanics department have finished installing a solar system at a rural primary school in Berriane commune, where power cuts disrupted afternoon lessons and stopped the fans on the hottest days.\n\nThe students designed the system under their lecturers' supervision, and Oasis Sun Renewables supplied the panels and supported the installation. The work took four days and included a simple lesson on solar energy for the pupils.\n\nSchool staff were trained to maintain the panels, and the two partners plan to repeat the project at another school this year."
+      },
+      "category": "initiatives",
+      "published_days_ago": 64,
+      "author": {
+        "ar": "خلية الإعلام والاتصال",
+        "fr": "Cellule médias et communication",
+        "en": "Media and communication cell"
+      },
+      "image": "energy",
+      "cause": "affordable-and-clean-energy",
+      "related": { "initiative": "solar-panels-remote-school" }
+    },
+    {
+      "slug": "water-conference-recommends-traditional-knowledge",
+      "title": {
+        "ar": "ندوة الماء في الواحات توصي بإدماج المعارف التقليدية في التكوين الجامعي",
+        "fr": "Le colloque sur l'eau dans les oasis recommande d'intégrer les savoirs traditionnels à la formation universitaire",
+        "en": "Water-in-the-oases conference recommends bringing traditional knowledge into university courses"
+      },
+      "excerpt": {
+        "ar": "باحثون وطلبة وفلاحون يتبادلون الخبرات حول تقسيم مياه السيول وترشيد الري.",
+        "fr": "Chercheurs, étudiants et agriculteurs échangent sur le partage des eaux de crue et l'irrigation économe.",
+        "en": "Researchers, students and farmers share experience on flood-water sharing and efficient irrigation."
+      },
+      "body": {
+        "ar": "احتضنت قاعة المحاضرات الكبرى بالجامعة ندوة علمية بعنوان الماء في الواحات بين الموروث والتقنية، حضرها 186 مشاركًا بين باحثين وطلبة وفلاحين وممثلين عن جمعيات محلية.\n\nتناولت المداخلات نظام تقسيم المياه التقليدي في وادي ميزاب وسبل إحيائه، وتقنيات الري الحديثة الموفّرة للماء، وتغذية المياه الجوفية. وأضفت الشهادات الميدانية للفلاحين على النقاش طابعًا عمليًا لافتًا.\n\nخلصت الندوة إلى جملة من التوصيات، أبرزها إدماج المعارف التقليدية المتعلقة بالماء في البرامج الجامعية، وتشجيع مذكرات التخرج الميدانية، وإنشاء قاعدة بيانات مفتوحة حول السواقي والآبار.",
+        "fr": "La grande salle de conférences de l'université a accueilli le colloque « L'eau dans les oasis, entre héritage et technique », qui a réuni 186 participants : chercheurs, étudiants, agriculteurs et représentants d'associations locales.\n\nLes communications ont porté sur le système traditionnel de partage des eaux de la vallée du M'Zab et les moyens de le faire revivre, sur les techniques modernes d'irrigation économe et sur la recharge des nappes. Les témoignages des agriculteurs ont donné aux débats une dimension très concrète.\n\nLe colloque a formulé plusieurs recommandations, notamment intégrer les savoirs traditionnels de l'eau aux programmes universitaires, encourager les mémoires de terrain et créer une base de données ouverte sur les canaux et les puits.",
+        "en": "The university's main conference hall hosted the conference 'Water in the oases, between heritage and technology', attended by 186 researchers, students, farmers and representatives of local associations.\n\nPapers covered the M'zab valley's traditional water-sharing system and how to revive it, modern water-saving irrigation and groundwater recharge. Farmers' first-hand accounts gave the debate a very practical edge.\n\nThe conference made several recommendations, chief among them bringing traditional water knowledge into university programmes, encouraging field-based dissertations and creating an open database of channels and wells."
+      },
+      "category": "research",
+      "published_days_ago": 93,
+      "author": {
+        "ar": "خلية الإعلام والاتصال",
+        "fr": "Cellule médias et communication",
+        "en": "Media and communication cell"
+      },
+      "image": "water",
+      "cause": "water-sharing-conservation",
+      "related": { "event": "conference-water-in-oases" }
+    },
+    {
+      "slug": "green-club-launches-plastic-free-campus",
+      "title": {
+        "ar": "النادي البيئي الأخضر يطلق حملة جامعة بلا بلاستيك",
+        "fr": "Le Club vert lance la campagne « Campus sans plastique »",
+        "en": "Green Club launches the plastic-free campus campaign"
+      },
+      "excerpt": {
+        "ar": "حاويات فرز في كل جناح، وسفراء بيئيون، ومسابقة بين الإقامات على مدى ثلاثة أشهر.",
+        "fr": "Des bacs de tri dans chaque aile, des ambassadeurs environnement et un concours entre résidences pendant trois mois.",
+        "en": "Sorting bins in every wing, environment ambassadors and a contest between residences over three months."
+      },
+      "body": {
+        "ar": "أطلق النادي البيئي الأخضر حملة جامعة بلا بلاستيك في الإقامات الجامعية، بهدف تقليص النفايات البلاستيكية التي ينتهي معظمها في المكبّ أو تحملها الرياح إلى البساتين المجاورة.\n\nتقوم الحملة على حاويات فرز في كل جناح، وفريق من السفراء البيئيين يتطوعون لتوعية زملائهم، ومسابقة بين الأجنحة على أقل كمية نفايات غير مفروزة. كما ستُوزَّع قوارير ماء قابلة لإعادة الاستعمال على الطلبة المقيمين.\n\nيدعو النادي كل الطلبة الراغبين إلى الانضمام إلى فريق السفراء عبر صفحة المبادرة على المنصة، حيث تُحتسب الساعات تطوعًا موثّقًا.",
+        "fr": "Le Club vert a lancé la campagne « Campus sans plastique » dans les résidences universitaires, afin de réduire des déchets plastiques qui finissent pour la plupart en décharge ou sont emportés par le vent vers les jardins voisins.\n\nLa campagne s'appuie sur des bacs de tri dans chaque aile, une équipe d'ambassadeurs environnement qui sensibilisent leurs camarades et un concours entre ailes pour le moins de déchets non triés. Des gourdes réutilisables seront aussi distribuées aux résidents.\n\nLe club invite tous les étudiants intéressés à rejoindre l'équipe d'ambassadeurs depuis la page de l'initiative sur la plateforme, où les heures sont comptées comme bénévolat vérifié.",
+        "en": "The Green Club has launched the plastic-free campus campaign in the halls of residence to cut plastic waste, most of which ends up in landfill or is blown into nearby gardens.\n\nThe campaign relies on sorting bins in every wing, a team of environment ambassadors who raise awareness among their peers, and a contest between wings for the least unsorted waste. Reusable water bottles will also be handed out to residents.\n\nThe club invites any interested student to join the ambassador team through the initiative page on the platform, where the hours count as verified volunteering."
+      },
+      "category": "campus",
+      "published_days_ago": 148,
+      "author": {
+        "ar": "النادي البيئي الأخضر",
+        "fr": "Club vert",
+        "en": "Green Club"
+      },
+      "image": "environment",
+      "cause": "responsible-consumption-and-production",
+      "related": { "initiative": "plastic-free-campus" }
+    }
+  ]
+}

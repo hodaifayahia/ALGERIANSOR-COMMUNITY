@@ -77,6 +77,9 @@ class NewTeacherAwaitingApproval extends Notification implements ShouldQueue
      * member, so it keeps the member's public UUID (`viewData.member_uuid`): the account purge
      * (PurgeDeletedAccount) finds and erases it with the account, whatever the review link points to.
      *
+     * The bell renders the body as sanitised HTML, which keeps links, images and inline styles, and the translator does
+     * not escape replacements: the name typed at sign-up and the institution name are escaped so they show as text.
+     *
      * @return array<string, mixed>
      */
     public function toDatabase(object $notifiable): array
@@ -84,9 +87,9 @@ class NewTeacherAwaitingApproval extends Notification implements ShouldQueue
         return FilamentNotification::make()
             ->title(__('account.notifications.new_member.title'))
             ->body(__('account.notifications.new_member.body', [
-                'name' => $this->member->display_name,
-                'member_type' => $this->memberTypeLabel(),
-                'institution' => $this->institutionName() ?? '',
+                'name' => e($this->member->display_name),
+                'member_type' => e($this->memberTypeLabel()),
+                'institution' => e($this->institutionName() ?? ''),
             ]))
             ->icon(Heroicon::OutlinedUserPlus)
             ->warning()

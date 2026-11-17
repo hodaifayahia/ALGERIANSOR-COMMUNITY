@@ -9,9 +9,9 @@ use Spatie\Permission\Models\Role as RoleModel;
 use Spatie\Permission\PermissionRegistrar;
 
 /**
- * Applies config/asr-permissions.php: creates every permission and role, then syncs each role to its
- * permission list. The admin role is synced with every permission of the guard. Idempotent; clears
- * the permission cache before and after.
+ * Applies config/asr-permissions.php: creates every permission and role, deletes the permissions the config no
+ * longer lists, then syncs each role to its permission list. The admin role is synced with every permission of the
+ * guard. Idempotent; clears the permission cache before and after.
  */
 class RolesAndPermissionsSeeder extends Seeder
 {
@@ -29,6 +29,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $roles = config('asr-permissions.roles', []);
 
         $this->createMissingPermissions($permissions, $guard);
+        $this->deleteRemovedPermissions($permissions, $guard);
         $registrar->forgetCachedPermissions();
 
         foreach ($roles as $roleName => $rolePermissions) {
@@ -43,6 +44,27 @@ class RolesAndPermissionsSeeder extends Seeder
         }
 
         $registrar->forgetCachedPermissions();
+    }
+
+    /**
+     * Permissions of the guard that config/asr-permissions.php no longer lists (e.g. View:ManageHomepageSettings,
+     * removed in Phase 3) are detached from every role and member, then deleted, so they never linger in deployed
+     * databases.
+     *
+     * @param  list<string>  $permissions
+     */
+    protected function deleteRemovedPermissions(array $permissions, string $guard): void
+    {
+        $removed = Permission::query()
+            ->where('guard_name', $guard)
+            ->whereNotIn('name', array_values(array_unique($permissions)))
+            ->get();
+
+        foreach ($removed as $permission) {
+            $permission->roles()->detach();
+            $permission->users()->detach();
+            $permission->delete();
+        }
     }
 
     /**

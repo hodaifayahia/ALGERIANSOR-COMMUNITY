@@ -10,6 +10,8 @@ return [
         'branding' => 'Visual identity',
         'homepage' => 'Homepage',
         'registration' => 'Registration',
+        'company_profile' => 'Company profile',
+        'public_site' => 'Public site',
         'features' => 'Modules',
     ],
 
@@ -26,11 +28,6 @@ return [
             'navigation' => 'Visual identity',
             'title' => 'Visual identity',
             'subheading' => 'The platform’s colours, on the public website and in the three dashboards.',
-        ],
-        'homepage' => [
-            'navigation' => 'Homepage',
-            'title' => 'Homepage',
-            'subheading' => 'The hero texts and the optional sections of the website’s homepage.',
         ],
         'registration' => [
             'navigation' => 'Registration',
@@ -172,16 +169,6 @@ return [
     ],
 
     'homepage' => [
-        'sections' => [
-            'hero' => [
-                'heading' => 'Hero',
-                'description' => 'What visitors see first: a title that explains the platform in one sentence, a subtitle and the labels of the two call-to-action buttons. The Arabic text is required; it is shown in place of any translation left empty.',
-            ],
-            'blocks' => [
-                'heading' => 'Optional sections',
-                'description' => 'Show or hide the optional sections of the homepage.',
-            ],
-        ],
         'fields' => [
             'hero_title' => 'Main title',
             'hero_subtitle' => 'Subtitle',
@@ -189,10 +176,6 @@ return [
             'hero_secondary_cta' => 'Secondary button label',
             'show_values_block' => 'Values section (verse and hadith)',
             'show_live_counters' => 'Live counters',
-        ],
-        'helpers' => [
-            'show_values_block' => 'Shows near the end of the page, in Arabic calligraphy, the verse of Surah Al-Ma’idah on cooperating in righteousness and piety, and the hadith likening believers to a building.',
-            'show_live_counters' => 'Shows in the hero the number of members, verified volunteer hours and initiatives, updated automatically.',
         ],
     ],
 

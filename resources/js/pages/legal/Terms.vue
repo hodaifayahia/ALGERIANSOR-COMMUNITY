@@ -4,17 +4,22 @@ import { ArrowLeft } from '@lucide/vue';
 import { computed } from 'vue';
 import { I18nT, useI18n } from 'vue-i18n';
 import LegalSection from '@/components/LegalSection.vue';
+import SeoHead from '@/components/seo/SeoHead.vue';
 import Card from '@/components/ui/Card.vue';
 import { mirrorClass } from '@/composables/useDirection';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import { routes } from '@/lib/routes';
+import type { LegalPrivacyProps, SeoData } from '@/types';
 
 /**
- * Summary of the terms of use, linked from the registration consent.
+ * Summary of the terms of use, linked from the registration consent. Phase 3: localized URLs and head metadata
+ * (SeoHead, contract §5.2).
  */
 defineProps<{
     consentVersion: string;
     contactEmail: string | null;
+    seo: SeoData;
+    privacy: LegalPrivacyProps;
 }>();
 
 const { t } = useI18n();
@@ -26,6 +31,7 @@ const sections = ['purpose', 'account', 'conduct', 'content', 'moderation', 'cha
 
 <template>
     <PublicLayout :title="t('legal.terms.title')">
+        <SeoHead :seo="seo" />
         <div class="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12 sm:px-6 sm:py-16">
             <header class="flex flex-col gap-3">
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">

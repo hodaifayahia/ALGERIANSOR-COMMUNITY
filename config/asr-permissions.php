@@ -112,13 +112,86 @@ $groups = [
         'View:Activity',
     ],
 
+    // Public site content (Phase 3), platform-level: pages and sections (seeded, never created or deleted), site
+    // images, FAQ, testimonials (soft-deleted; Approve and the private consent document are separate permissions),
+    // team, media mentions and APK releases.
+    'website' => [
+        'ViewAny:PublicPage',
+        'View:PublicPage',
+        'Update:PublicPage',
+        'ViewAny:SiteImage',
+        'View:SiteImage',
+        'Update:SiteImage',
+        'ViewAny:FaqItem',
+        'View:FaqItem',
+        'Create:FaqItem',
+        'Update:FaqItem',
+        'Delete:FaqItem',
+        'DeleteAny:FaqItem',
+        'ViewAny:Testimonial',
+        'View:Testimonial',
+        'Create:Testimonial',
+        'Update:Testimonial',
+        'Delete:Testimonial',
+        'Restore:Testimonial',
+        'ForceDelete:Testimonial',
+        'DeleteAny:Testimonial',
+        'RestoreAny:Testimonial',
+        'ForceDeleteAny:Testimonial',
+        'Approve:Testimonial',
+        'ViewConsent:Testimonial',
+        'ViewAny:TeamMember',
+        'View:TeamMember',
+        'Create:TeamMember',
+        'Update:TeamMember',
+        'Delete:TeamMember',
+        'DeleteAny:TeamMember',
+        'ViewAny:MediaMention',
+        'View:MediaMention',
+        'Create:MediaMention',
+        'Update:MediaMention',
+        'Delete:MediaMention',
+        'DeleteAny:MediaMention',
+        'ViewAny:AppRelease',
+        'View:AppRelease',
+        'Create:AppRelease',
+        'Update:AppRelease',
+        'Delete:AppRelease',
+    ],
+
+    // Public contact messages (soft-deleted) and newsletter addresses (Phase 3): platform-level personal data.
+    'engagement' => [
+        'ViewAny:ContactMessage',
+        'View:ContactMessage',
+        'Update:ContactMessage',
+        'Delete:ContactMessage',
+        'Restore:ContactMessage',
+        'ForceDelete:ContactMessage',
+        'DeleteAny:ContactMessage',
+        'RestoreAny:ContactMessage',
+        'ForceDeleteAny:ContactMessage',
+        'ViewAny:NewsletterSubscriber',
+        'View:NewsletterSubscriber',
+        'Delete:NewsletterSubscriber',
+        'DeleteAny:NewsletterSubscriber',
+        'Export:NewsletterSubscriber',
+    ],
+
     // Settings pages (App\Filament\Admin\Pages\Settings\*), Shield page permission format.
+    // View:ManageHomepageSettings was removed in Phase 3 (the hero moved to the section builder, ADR P3-F);
+    // RolesAndPermissionsSeeder deletes permissions that are no longer listed here.
     'settings' => [
         'View:ManageGeneralSettings',
         'View:ManageBrandingSettings',
-        'View:ManageHomepageSettings',
         'View:ManageRegistrationSettings',
         'View:ManageFeatureSettings',
+        'View:ManageCompanyProfileSettings',
+        'View:ManagePublicSiteSettings',
+    ],
+
+    // Reports (Phase 3): the anonymous conversion funnel (counts only).
+    'reports' => [
+        'View:ConversionFunnel',
     ],
 
     // Panel access.
@@ -157,7 +230,9 @@ return [
         'admin' => $permissions,
 
         // Administrators of one institution (ADR-042): members, academic structure and audit trail of their
-        // institution only (policies + scope). No settings, roles or partner-application permission.
+        // institution only (policies + scope). No settings, roles or partner-application permission, and none of
+        // the Phase 3 `website`, `engagement` and `reports` groups nor the company profile / public site settings
+        // pages: public content, contact messages and subscribers are platform-level (ADR P3-L).
         'institution_admin' => [
             'ViewAny:User',
             'View:User',
@@ -209,9 +284,24 @@ return [
             'Update:Organization',
         ],
 
-        // Auxiliary role: may enter the admin panel; content permissions (news, albums…) arrive in Phase 8.
+        // Auxiliary role (students of any institution): may enter the admin panel and edit the public site content
+        // (Phase 3), except APK releases, permanent deletion of testimonials and the private consent documents; the
+        // company profile and the funnel report (counts only). No contact message or newsletter permission at all
+        // (Law 18-07, minimal access: a student must not read or export the national mailing list).
         'media_cell' => [
             'Access:AdminPanel',
+            ...array_values(array_diff($groups['website'], [
+                'ViewAny:AppRelease',
+                'View:AppRelease',
+                'Create:AppRelease',
+                'Update:AppRelease',
+                'Delete:AppRelease',
+                'ForceDelete:Testimonial',
+                'ForceDeleteAny:Testimonial',
+                'ViewConsent:Testimonial',
+            ])),
+            'View:ManageCompanyProfileSettings',
+            'View:ConversionFunnel',
         ],
 
     ],

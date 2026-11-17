@@ -97,4 +97,201 @@ return [
         'private' => 'Your profile is hidden from everyone except the programme team.',
     ],
 
+    /*
+    | Public site (Phase 3).
+    */
+    'public_page_key' => [
+        'home' => 'Home',
+        'about' => 'About',
+        'app' => 'App',
+        'for_students' => 'For students',
+        'for_teachers' => 'For teachers',
+        'for_partners' => 'For partners',
+        'impact' => 'Impact',
+        'media_kit' => 'Media kit',
+        'contact' => 'Contact',
+    ],
+
+    'legal_page_key' => [
+        'privacy' => 'Privacy policy',
+        'terms' => 'Terms of use',
+        'cookies' => 'Cookie policy',
+    ],
+
+    'section_type' => [
+        'hero' => 'Hero',
+        'who_we_are' => 'Who we are',
+        'partnership' => 'Partnership',
+        'feature_tour' => 'Feature tour',
+        'audiences' => 'Audiences',
+        'how_it_works' => 'How it works',
+        'live_impact' => 'Live impact',
+        'featured_now' => 'Featured now',
+        'app_showcase' => 'App showcase',
+        'final_cta' => 'Final call to action',
+        'values_block' => 'Values',
+        'pillars' => 'Pillars',
+        'page_hero' => 'Page header',
+        'use_cases' => 'Use cases',
+        'benefits' => 'Benefits',
+        'rich_text' => 'Free text',
+        'testimonials' => 'Testimonials',
+        'partners' => 'Partners',
+        'team' => 'Team',
+        'media_mentions' => 'In the media',
+        'faq' => 'Frequently asked questions',
+        'story_timeline' => 'Story and timeline',
+        'mission_vision_values' => 'Mission, vision and values',
+        'asr_concept' => 'The programme concept',
+        'agreement' => 'Partnership agreement',
+        'app_download' => 'App download',
+        'install_guide' => 'Installation guide',
+        'app_requirements' => 'Requirements',
+        'app_permissions' => 'App permissions',
+        'app_releases' => 'Release history',
+        'app_troubleshooting' => 'Troubleshooting',
+        'impact_reports' => 'Impact reports',
+        'brand_assets' => 'Logos and brand assets',
+        'brand_colors' => 'Brand colours',
+        'official_descriptions' => 'Official descriptions',
+        'press_photos' => 'Press photos',
+        'fact_sheet' => 'Fact sheet',
+        'contact_form' => 'Contact form',
+        'contact_details' => 'Contact details',
+        'news_social' => 'News and social media',
+        'newsletter_signup' => 'Newsletter sign-up',
+        'partner_application_form' => 'Partner application form',
+    ],
+
+    'section_empty_behaviour' => [
+        'hide' => 'Hide the section',
+        'empty_state' => 'Show an explanatory message',
+    ],
+
+    'section_source' => [
+        'live' => 'Live data',
+        'showcase' => 'Demo content',
+        'static' => 'Fixed content',
+        'empty' => 'No data',
+    ],
+
+    'faq_category' => [
+        'general' => 'General',
+        'students' => 'Students',
+        'teachers' => 'Teachers',
+        'partners' => 'Partners',
+        'app' => 'The app',
+        'privacy' => 'Privacy',
+    ],
+
+    'testimonial_audience' => [
+        'student' => 'Student',
+        'teacher' => 'Teacher',
+        'partner' => 'Partner',
+        'alumni' => 'Alumni',
+    ],
+
+    'testimonial_status' => [
+        'pending' => 'Pending',
+        'approved' => 'Approved',
+        'rejected' => 'Rejected',
+        'archived' => 'Archived',
+    ],
+
+    'team_group' => [
+        'community' => 'ALGERIANSOR COMMUNITY team',
+        'university' => 'University of Ghardaïa coordinators',
+    ],
+
+    'media_mention_kind' => [
+        'press' => 'Press',
+        'online' => 'Online',
+        'tv' => 'TV',
+        'radio' => 'Radio',
+        'podcast' => 'Podcast',
+    ],
+
+    'agreement_status' => [
+        'proposed' => 'Proposed',
+        'under_negotiation' => 'Under negotiation',
+        'signed' => 'Signed',
+        'active' => 'In force',
+        'expired' => 'Expired',
+        'terminated' => 'Terminated',
+    ],
+
+    'agreement_type' => [
+        'framework' => 'Framework agreement',
+        'partnership' => 'Partnership agreement',
+        'mou' => 'Memorandum of understanding',
+    ],
+
+    'app_release_status' => [
+        'draft' => 'Draft',
+        'published' => 'Published',
+        'withdrawn' => 'Withdrawn',
+    ],
+
+    'contact_category' => [
+        'student' => 'Student question',
+        'teacher' => 'Teacher question',
+        'partnership' => 'Partnership',
+        'press' => 'Press and media',
+        'technical' => 'Technical issue',
+    ],
+
+    'contact_message_status' => [
+        'new' => 'New',
+        'in_progress' => 'In progress',
+        'answered' => 'Answered',
+        'closed' => 'Closed',
+        'spam' => 'Spam',
+    ],
+
+    'newsletter_subscription_status' => [
+        'pending' => 'Awaiting confirmation',
+        'confirmed' => 'Confirmed',
+    ],
+
+    'public_metric' => [
+        'members' => 'Members',
+        'students' => 'Students',
+        'teachers' => 'Teachers',
+        'staff' => 'Staff',
+        'verified_hours' => 'Verified volunteer hours',
+        'initiatives_completed' => 'Initiatives completed',
+        'beneficiaries' => 'Beneficiaries',
+        'partners' => 'Partners',
+        'projects_incubated' => 'Projects incubated',
+        'app_downloads' => 'App downloads',
+    ],
+
+    'public_chart' => [
+        'hours_per_month' => 'Verified hours per month',
+        'members_by_faculty' => 'Members by faculty',
+        'initiatives_per_sdg' => 'Initiatives per Sustainable Development Goal',
+    ],
+
+    'conversion_event_type' => [
+        'page_view' => 'Page view',
+        'hero_impression' => 'Hero impression',
+        'cta_join' => '“Join” click',
+        'cta_download_app' => '“Download the app” click',
+        'cta_become_partner' => '“Become a partner” click',
+        'cta_contact' => '“Contact us” click',
+        'cta_newsletter' => '“Newsletter” click',
+        'apk_download' => 'APK download',
+        'sign_up' => 'Sign-up',
+        'newsletter_subscribed' => 'Newsletter subscription',
+        'newsletter_confirmed' => 'Newsletter confirmation',
+        'contact_submitted' => 'Contact message sent',
+        'partner_application_submitted' => 'Partner application sent',
+        'app_login' => 'Sign-in from the app',
+    ],
+
+    'hero_experiment_mode' => [
+        'single' => 'Single version',
+        'split' => 'A/B split between two versions',
+    ],
+
 ];

@@ -1,0 +1,181 @@
+{
+  "_meta": {
+    "dataset": "testimonials",
+    "demo": true,
+    "environments": ["local", "demo"],
+    "fictional": true,
+    "notes": "DEMO testimonials (3 students, 3 teachers, 3 partners) for the homepage testimonials section and the /for-students, /for-teachers and /for-partners pages. Seeded only in local/demo environments, as approved records with consent recorded (the real module requires admin approval and photo consent; demo items have no photo, use the initials avatar). People and quotes are fictional; partner organisations are the fictional ones in partners.json. Quotes never state facts about ALGERIANSOR COMMUNITY. Arabic is the source text.",
+    "conventions": {
+      "author": "{ar, latin}: personal name in Arabic and civil-record Latin spelling",
+      "gender": "male | female",
+      "role": "student | teacher | partner",
+      "faculty": "faculty code for students and teachers; null for partners",
+      "organization": "partners.json slug for partners; null for students and teachers",
+      "context": "translatable line shown under the name (what the person took part in)"
+    }
+  },
+  "items": [
+    {
+      "slug": "zineb-bouamer-student",
+      "quote": {
+        "ar": "كنت أظن أن التطوع وقت ضائع من الدراسة، فاكتشفت أنه أفضل مدرسة. تعلّمت في بنك الملابس التضامني التنظيم والعمل في فريق واحترام كرامة الناس أكثر مما تعلّمته في أي مقياس.",
+        "fr": "Je pensais que le bénévolat faisait perdre du temps d'études ; j'ai découvert que c'était la meilleure des écoles. À la banque solidaire de vêtements, j'ai appris l'organisation, le travail d'équipe et le respect de la dignité des gens plus que dans n'importe quel module.",
+        "en": "I thought volunteering would take time away from my studies; it turned out to be the best school of all. At the solidarity clothing bank I learned organisation, teamwork and respect for people's dignity more than in any course."
+      },
+      "author": { "ar": "زينب بوعامر", "latin": "Zineb Bouamer" },
+      "gender": "female",
+      "role": "student",
+      "faculty": "FSECG",
+      "organization": null,
+      "context": {
+        "ar": "طالبة سنة ثانية ماستر، متطوعة في بنك الملابس والأدوات التضامني",
+        "fr": "Étudiante en master 2, bénévole à la banque solidaire de vêtements et de fournitures",
+        "en": "Second-year master's student, volunteer at the solidarity clothing and supplies bank"
+      }
+    },
+    {
+      "slug": "youcef-hadj-aissa-student",
+      "quote": {
+        "ar": "حين ركّبنا الألواح الشمسية ورأينا المراوح تدور في أقسام المدرسة، فهمت لماذا أدرس الكهروميكانيك. صار لساعات التطوع معنى، ولسيرتي الذاتية سطر أفتخر به.",
+        "fr": "Quand nous avons installé les panneaux solaires et vu les ventilateurs tourner dans les classes, j'ai compris pourquoi j'étudie l'électromécanique. Mes heures de bénévolat ont pris tout leur sens, et mon CV a gagné une ligne dont je suis fier.",
+        "en": "When we installed the solar panels and saw the fans turning in the classrooms, I understood why I study electromechanics. My volunteer hours took on real meaning, and my CV gained a line I am proud of."
+      },
+      "author": { "ar": "يوسف حاج عيسى", "latin": "Youcef Hadj Aissa" },
+      "gender": "male",
+      "role": "student",
+      "faculty": "FST",
+      "organization": null,
+      "context": {
+        "ar": "طالب سنة ثالثة آلية، شارك في تزويد مدرسة نائية بالطاقة الشمسية",
+        "fr": "Étudiant en troisième année d'automatique, a participé à l'équipement solaire d'une école isolée",
+        "en": "Third-year automation student, helped bring solar power to a remote school"
+      }
+    },
+    {
+      "slug": "nour-el-houda-laouar-student",
+      "quote": {
+        "ar": "في تويزة بساتين النخيل علّمني فلاح في السبعين كيف يُقسَم الماء بين البساتين بالعدل. لم أجد ذلك في أي كتاب، وصرت اليوم أبحث في هذا الموضوع لمذكرة تخرجي.",
+        "fr": "Lors de la touiza de la palmeraie, un agriculteur de soixante-dix ans m'a appris comment l'eau se partage équitablement entre les jardins. Je ne l'avais lu dans aucun livre, et j'en ai fait aujourd'hui le sujet de mon mémoire.",
+        "en": "During the palm-grove twiza, a seventy-year-old farmer showed me how water is shared fairly between gardens. I had never read that in any book, and now it is the topic of my final-year dissertation."
+      },
+      "author": { "ar": "نور الهدى لعور", "latin": "Nour El Houda Laouar" },
+      "gender": "female",
+      "role": "student",
+      "faculty": "FSNV",
+      "organization": null,
+      "context": {
+        "ar": "طالبة سنة ثالثة علوم فلاحية، شاركت في تويزة بساتين النخيل ببني يزقن",
+        "fr": "Étudiante en troisième année de sciences agronomiques, a participé à la touiza de la palmeraie de Beni Isguen",
+        "en": "Third-year agricultural-sciences student, took part in the Beni Isguen palm-grove twiza"
+      }
+    },
+    {
+      "slug": "slimane-daoudi-teacher",
+      "quote": {
+        "ar": "كنا ندرّس المسؤولية الاجتماعية نظريًا، واليوم أرى طلبتي يطبّقونها في الميدان ويوثّقون أثرها بالأرقام. المنصة وفّرت علينا عناء التنسيق وأتاحت لنا متابعة الساعات والمشاركين بوضوح.",
+        "fr": "Nous enseignions la responsabilité sociale en théorie ; aujourd'hui, je vois mes étudiants la pratiquer sur le terrain et en mesurer l'impact en chiffres. La plateforme nous épargne la coordination et nous permet de suivre clairement heures et participants.",
+        "en": "We used to teach social responsibility in theory; now I see my students practise it in the field and measure its impact in numbers. The platform spares us the coordination work and lets us follow hours and participants clearly."
+      },
+      "author": { "ar": "سليمان داودي", "latin": "Slimane Daoudi" },
+      "gender": "male",
+      "role": "teacher",
+      "faculty": "FSECG",
+      "organization": null,
+      "context": {
+        "ar": "أستاذ محاضر، يؤطّر مبادرات التعلّم بخدمة المجتمع",
+        "fr": "Maître de conférences, encadre des initiatives d'apprentissage par le service à la communauté",
+        "en": "Senior lecturer, supervises service-learning initiatives"
+      }
+    },
+    {
+      "slug": "karima-bensaha-teacher",
+      "quote": {
+        "ar": "ما أسعدني في مشروع أرشيف قصر مليكة أن الطلبة اكتسبوا منهجية البحث الميداني وحسّ احترام المكان وأهله معًا. هذا هو التعلّم الذي يبقى بعد الامتحان.",
+        "fr": "Ce qui m'a réjouie dans le projet d'archive du ksar de Melika, c'est que les étudiants ont acquis à la fois la méthode du travail de terrain et le respect du lieu et de ses habitants. C'est l'apprentissage qui reste après l'examen.",
+        "en": "What delighted me in the Melika ksar archive project is that students gained both fieldwork method and a sense of respect for the place and its people. That is the learning that stays after the exam."
+      },
+      "author": { "ar": "كريمة بن ساحة", "latin": "Karima Bensaha" },
+      "gender": "female",
+      "role": "teacher",
+      "faculty": "FSSH",
+      "organization": null,
+      "context": {
+        "ar": "أستاذة في قسم التاريخ، مؤطرة مشروع الأرشيف المصوَّر لقصر مليكة",
+        "fr": "Enseignante au département d'histoire, encadre l'archive photographique du ksar de Melika",
+        "en": "History department lecturer, supervisor of the Melika ksar photo archive"
+      }
+    },
+    {
+      "slug": "kacem-hacini-teacher",
+      "quote": {
+        "ar": "أجمل ما في الخريطة الرقمية للسواقي أنها جمعت شيوخ الخبرة وطلبة الهندسة على طاولة واحدة. تعلّم الطرفان من بعضهما، وخرجنا بوثيقة علمية تخدم المنطقة.",
+        "fr": "Le plus beau dans la carte numérique des canaux, c'est d'avoir réuni anciens connaisseurs et étudiants ingénieurs autour d'une même table. Chacun a appris de l'autre, et nous en sortons avec un document scientifique utile à la région.",
+        "en": "The best thing about the digital channel map is that it brought experienced elders and engineering students to the same table. Each learned from the other, and we came away with a scientific record that serves the region."
+      },
+      "author": { "ar": "قاسم حسيني", "latin": "Kacem Hacini" },
+      "gender": "male",
+      "role": "teacher",
+      "faculty": "FST",
+      "organization": null,
+      "context": {
+        "ar": "أستاذ في قسم الري والهندسة المدنية",
+        "fr": "Enseignant au département d'hydraulique et de génie civil",
+        "en": "Lecturer in the hydraulics and civil engineering department"
+      }
+    },
+    {
+      "slug": "fatiha-mekki-partner",
+      "quote": {
+        "ar": "جاءنا الطلبة بأفكار وأدوات لم نكن نعرفها، فصارت منتجاتنا تصل إلى زبائن خارج الولاية. والأهم أنهم عاملونا شريكات لا مستفيدات.",
+        "fr": "Les étudiants nous ont apporté des idées et des outils que nous ne connaissions pas, et nos créations atteignent désormais des clients hors de la wilaya. Surtout, ils nous ont traitées en partenaires, pas en bénéficiaires.",
+        "en": "The students brought us ideas and tools we did not know, and our products now reach customers outside the wilaya. Most importantly, they treated us as partners, not beneficiaries."
+      },
+      "author": { "ar": "فتيحة مكي", "latin": "Fatiha Mekki" },
+      "gender": "female",
+      "role": "partner",
+      "faculty": null,
+      "organization": "ksar-hands-cooperative",
+      "context": {
+        "ar": "رئيسة تعاونية أنامل القصر للحرف التقليدية",
+        "fr": "Présidente de la coopérative Mains du ksar",
+        "en": "Chair of the Ksar Hands Crafts Cooperative"
+      }
+    },
+    {
+      "slug": "abdelhakim-ziani-partner",
+      "quote": {
+        "ar": "وجدنا في الطلبة كفاءات جادة ومتحمّسة، وصار مشروع المدرسة النائية نموذجًا نعرضه على شركائنا. الشراكة مع الجامعة استثمار حقيقي في المنطقة.",
+        "fr": "Nous avons trouvé chez les étudiants des compétences sérieuses et motivées, et le projet de l'école isolée est devenu un exemple que nous présentons à nos partenaires. Le partenariat avec l'université est un véritable investissement dans la région.",
+        "en": "We found serious, motivated talent among the students, and the remote-school project has become an example we show our own partners. Partnering with the university is a real investment in the region."
+      },
+      "author": { "ar": "عبد الحكيم زياني", "latin": "Abdelhakim Ziani" },
+      "gender": "male",
+      "role": "partner",
+      "faculty": null,
+      "organization": "oasis-sun-renewables",
+      "context": {
+        "ar": "مدير المشاريع في شركة شمس الواحة للطاقات المتجددة",
+        "fr": "Directeur de projets chez Soleil de l'oasis – énergies renouvelables",
+        "en": "Projects manager at Oasis Sun Renewables"
+      }
+    },
+    {
+      "slug": "daoud-babaamer-partner",
+      "quote": {
+        "ar": "كنا نخشى أن يضيع علم تقسيم الماء مع رحيل الكبار. اليوم يحمله شباب الجامعة بأدوات عصرهم، وهذا ما يطمئننا على مستقبل الواحة.",
+        "fr": "Nous craignions que le savoir du partage de l'eau disparaisse avec les anciens. Aujourd'hui, les jeunes de l'université le portent avec les outils de leur temps, et cela nous rassure sur l'avenir de l'oasis.",
+        "en": "We feared the knowledge of water sharing would vanish with the elders. Today young people from the university carry it forward with the tools of their time, and that reassures us about the future of the oasis."
+      },
+      "author": { "ar": "داود بابا عمر", "latin": "Daoud Babaamer" },
+      "gender": "male",
+      "role": "partner",
+      "faculty": null,
+      "organization": "friends-of-the-foggara",
+      "context": {
+        "ar": "عضو مكتب جمعية أصدقاء الفقارة للتراث المائي",
+        "fr": "Membre du bureau de l'Association des amis de la foggara",
+        "en": "Board member of the Friends of the Foggara Association"
+      }
+    }
+  ]
+}

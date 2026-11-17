@@ -66,3 +66,13 @@ it('stores a Filament database notification with a review action', function (): 
         ->and($payload['actions'][0]['label'])->toBe('Examiner')
         ->and($payload['actions'][0]['url'])->toStartWith(url('/admin'));
 });
+
+it('escapes a name written as HTML, which the bell renders as sanitised HTML', function (): void {
+    app()->setLocale('fr');
+    $teacher = User::factory()->pending()->teacher()->create(['name' => '<img src="https://e.example/t.gif">Youcef']);
+
+    $body = (string) (new NewTeacherAwaitingApproval($teacher))->toDatabase(createUser(Role::Admin))['body'];
+
+    expect($body)->toStartWith('&lt;img src=&quot;https://e.example/t.gif&quot;&gt;Youcef (« Enseignant »')
+        ->and((string) str($body)->sanitizeHtml())->not->toContain('<img');
+});

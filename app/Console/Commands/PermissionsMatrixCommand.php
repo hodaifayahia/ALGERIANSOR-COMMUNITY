@@ -30,7 +30,10 @@ class PermissionsMatrixCommand extends Command
         'partner_applications' => 'Partner applications',
         'roles' => 'Roles (Shield)',
         'activity' => 'Activity log',
+        'website' => 'Public website content',
+        'engagement' => 'Contact messages and newsletter',
         'settings' => 'Settings pages',
+        'reports' => 'Reports',
         'panels' => 'Panels',
     ];
 
@@ -54,6 +57,8 @@ class PermissionsMatrixCommand extends Command
         'Impersonate' => 'Impersonate {subject} (support)',
         'Graduate' => 'Graduate {subject} (alumni status)',
         'Access' => 'Enter {subject}',
+        'ViewConsent' => 'See and download the private consent documents of {subject}',
+        'Export' => 'Export {subject}',
     ];
 
     /**
@@ -66,6 +71,9 @@ class PermissionsMatrixCommand extends Command
         'AllInstitutions' => ['every institution (national scope)', 'every institution (national scope)'],
         'Activity' => ['activity log entries', 'activity log entry'],
         'Organization' => ['partner organisations', 'partner organisation'],
+        'FaqItem' => ['FAQ questions', 'FAQ question'],
+        'NewsletterSubscriber' => ['newsletter subscribers (the mailing list)', 'newsletter subscriber'],
+        'ConversionFunnel' => ['the conversion funnel report', 'the conversion funnel report'],
     ];
 
     /**
@@ -92,6 +100,12 @@ class PermissionsMatrixCommand extends Command
         '**Roles** — the system roles `admin`, `institution_admin`, `teacher`, `student`, `partner` and `media_cell` cannot be deleted or renamed (`RolePolicy::delete`, `AppServiceProvider::protectSystemRoles()`), and roles are never deleted in bulk (`RolePolicy::deleteAny`); the `admin` role cannot be edited, it always holds every permission (`RolePolicy::update`).',
         '**Activity log** — read-only: nobody can create, edit or delete entries (`ActivityPolicy`); institution administrators see only the entries of their institution, and entries without an institution (platform-level) are national-only.',
         '**Bulk actions** on institution-scoped resources authorise each record (`authorizeIndividualRecords()`), except exports, which are scoped by query.',
+        '**Public website** — public pages, sections, site images, FAQ, testimonials, team, media mentions, APK releases, contact messages and newsletter subscribers are platform-level (no institution): access is purely by permission, institution administrators and partners hold none of the `website`, `engagement` and `reports` permissions nor the company profile and public site settings pages, and their activity entries are national-only (`PlatformLevel`).',
+        '**Public website** — the media cell edits the public content but holds no APK release permission, cannot permanently delete testimonials, cannot see testimonial consent documents (`ViewConsent:Testimonial`) and holds no contact message or newsletter subscriber permission (Law 18-07, minimal access).',
+        '**Public pages** — pages are seeded per page key and never created or deleted; the hero section is never moved, hidden or deleted, and a type that is not repeatable appears at most once per page (`PublicPagePolicy`, `PageSectionPolicy`).',
+        '**Testimonials** — only pending or rejected testimonials with recorded consent that are not deleted can be approved (`TestimonialPolicy::approve`).',
+        '**APK releases** — only drafts can be deleted; publishing needs an uploaded APK (`AppReleasePolicy`).',
+        '**Contact messages and newsletter** — both come from the public forms only (`create` is never allowed) and subscribers are never edited; exporting the mailing list needs `Export:NewsletterSubscriber` (`ContactMessagePolicy`, `NewsletterSubscriberPolicy`).',
     ];
 
     /**

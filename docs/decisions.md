@@ -597,6 +597,8 @@ rewritten in place and is not repeated here.
   Parallel work adds or owns whole files. The parity, keys and Arabic gates read the directories and fail (never skip)
   when a locale directory is missing or the namespace sets differ; the Arabic share is checked per namespace file, with
   the language codes of the switcher (`FR`, `EN`) allowed like the brand names.
+- **Amended in Phase 3 by ADR-058:** the files stay where they are; only the loader changes, so the client downloads
+  the current locale's messages only.
 
 ## ADR-047 — QR libraries (correction of ADR-012)
 
@@ -702,3 +704,412 @@ contract are marked; the contract lines concerned are annotated.
 - **Copy no longer over-promises.** The partner form, acknowledgement e-mail and privacy notice no longer promise withdrawal "at any time" (the link is valid `withdraw_link_days`, then the privacy contact applies) nor a reply to every application. The withdrawal link keeps the contract's 30-day validity; extending it to the pending retention period is left to the owner. Arabic copy of the public partner form uses the plural polite form throughout (a test guards it).
 - **Accessibility.** Required radio and checkbox groups announce "required" to screen readers (registration member type, partner interests); the withdrawal page moves focus to its result heading; the registration faculty select explains why it is disabled until a university is chosen.
 - **Audit trail eager loading.** Member subjects of activity entries are loaded with their roles (`morphWith`), trashed members included.
+
+## ADR-048 — Locale URLs of the public site (P3-A)
+
+- **Status:** accepted · Phase 3 (contract §0.4 P3-A, §4.1–4.2)
+- **Context:** Phase 1 chose the language from the session, so every public page had one URL for three languages:
+  search engines saw one language and `hreflang` was impossible.
+- **Decision:** Arabic is unprefixed (`/about`), French is `/fr/about`, English `/en/about`; the URL decides the locale of
+  a public page (`public.locale`), routes are registered once per locale by `LocalizedRoutes` (names `fr.<name>`,
+  `en.<name>`), and every page carries `hreflang` alternates with `x-default` = Arabic. An unprefixed URL redirects
+  (302) to the prefixed one only after an **explicit** choice: the language switcher, an earlier visit to a `/fr` or `/en`
+  page, or a member's saved language — never from `Accept-Language` (crawlers keep no session and are never
+  redirected; a first-time visitor whose browser prefers French or English sees a dismissible suggestion). Auth pages,
+  panels and POST endpoints stay unprefixed and session-based. The switcher keeps the same page in the other language
+  (`LocalizedUrl::swap`) and falls back to that language's home, not `/`.
+- **Consequences:** links to public pages use `LocalizedUrl::page()`/`route()` with the current locale; tests that set
+  a French session and request `/` now follow a redirect to `/fr`.
+
+## ADR-049 — Sections by convention (P3-B)
+
+- **Status:** accepted · Phase 3 (contract §3)
+- **Decision:** every public page is an ordered list of `page_sections` rows. A `SectionType` case maps by name to a
+  presenter (`App\Support\PublicSite\Sections\Presenters\<Studly>Presenter`), a Filament form
+  (`…\PublicPages\Sections\<Studly>SectionForm`) and a Vue component (`components/sections/<Studly>Section.vue`); a
+  missing class falls back to `FallbackPresenter`, `GenericSectionForm` or `FallbackSection.vue`, so tracks add files and
+  never edit a shared registry. A presenter returns a `SectionPayload` (`live`, `showcase`, `static` or `empty` source)
+  or null to hide the section. Reordering goes through Filament's `reorderTable` plus visible Move up/down buttons that
+  call it (WCAG 2.5.7); `afterReordering` renormalises (hero 0, others 1…n), bumps the content version and writes one
+  `reordered` entry. Repeatable types get the next free anchor (`-2`, `-3`).
+
+## ADR-050 — Footer is layout; the hero is pinned (P3-C)
+
+- **Status:** accepted · Phase 3
+- **Decision:** the footer is part of `PublicLayout` (contact, social, legal and company lines from settings), not a
+  section. The hero is pinned first (sort order 0), cannot be hidden, moved or deleted, and carries the page's only `h1`
+  (`page_hero` does on inner pages).
+
+## ADR-051 — Showcase content read from JSON at runtime (P3-D)
+
+- **Status:** accepted · Phase 3 (owner decision 3)
+- **Decision:** sections whose module comes later read the fictional datasets of `database/data/showcase/*.json`
+  (dates relative to today) through `ShowcaseRepository`, only where `PublicSiteMode::showcaseEnabled()` is true
+  (`asr.public_site.showcase_environments`, default `local` and `demo`). Nothing is inserted into module tables, every
+  showcase payload is badged ("demo") by `SectionShell`, showcase links go nowhere, and showcase content is never marked
+  up as JSON-LD. Production shows live data, an honest empty state with guidance, or nothing (§3.4).
+
+## ADR-052 — `[TO FILL]` placeholders and runtime stripping (P3-E)
+
+- **Status:** accepted · Phase 3 (owner decision 7: never invent company or university facts)
+- **Decision:** every company fact is a CMS field (`CompanyProfileSettings`, the primary institution, page meta, section
+  content) seeded from the owner-approved manifest: free-text fields carry the `[TO FILL: …]` text, typed fields (e-mail,
+  URL, phone, year, date, enum, coordinates, files) are seeded null with the placeholder as admin hint. Placeholder text
+  is shown only where `PublicSiteMode::showsPlaceholders()` (`local`, `testing`); everywhere else every leaf containing
+  `[TO FILL` is stripped **before** locale fallback, so a filled Arabic value replaces an unfilled French one; the admin
+  preview shows the translated badge `website.preview.to_fill` instead. `asr:content-check` lists published
+  placeholders and missing required facts (exit 1 with `--fail` or in production); `asr:content-to-fill` generates
+  `docs/CONTENT_TO_FILL.md` (CI `--check`); CI greps the built bundles for `[TO FILL`.
+
+## ADR-053 — HomepageSettings retired (P3-F)
+
+- **Status:** accepted · Phase 3
+- **Decision:** the hero, values block and counters live in the section builder. The `ManageHomepageSettings` page, its
+  test and the `View:ManageHomepageSettings` permission are removed (two sources of truth for the hero);
+  `RolesAndPermissionsSeeder` now deletes permissions absent from `config/asr-permissions.php`. The `HomepageSettings`
+  class, its stored rows and the `settings.homepage.fields` / `settings.groups.homepage` labels stay (no destructive
+  migration; older audit entries keep their labels). `settings.groups` gains `company_profile` and `public_site`.
+
+## ADR-054 — No third-party request without a click (P3-G)
+
+- **Status:** accepted · Phase 3 (Law 18-07, ADR-013)
+- **Decision:** YouTube embeds use `youtube-nocookie.com` and load only after the visitor presses play (`VideoFacade`);
+  maps open as an external link from a static admin-uploaded image (`MapFacade`); video thumbnails are site images (no
+  `i.ytimg.com`). The latest video is a manual field (`featured_video_url`), not a YouTube API call. A test allowlists
+  every external host by file; the only iframes are the video facade and the same-origin admin preview.
+
+## ADR-055 — First-party, privacy-minimal analytics (P3-H)
+
+- **Status:** accepted · Phase 3
+- **Decision:** the browser posts allowlisted events to `POST /_t` (keepalive, CSRF header); without consent they are
+  stored as anonymous counts. A visitor identifier (`asr_vid`, UUID, 180 days, HttpOnly) and the sticky hero variant
+  (`asr_hv`, 30 days) exist only after explicit consent in the banner (`asr_consent`, versioned, unencrypted so the
+  browser can write it); GPC and DNT count as refusal; without consent `/_t` expires both cookies. No IP address, user
+  agent (only a derived device class) or user id is stored; the referrer is reduced to its host; bots and prefetches
+  are dropped; excess requests get a silent 204; raw events are purged after 395 days. Server-recorded placements are
+  sanitised to `[a-z0-9_:]`.
+
+## ADR-056 — Open Graph images with Imagick + Pango (P3-I)
+
+- **Status:** accepted · Phase 3
+- **Decision:** `OgImageRenderer` renders the page title over the brand background with Imagick's Pango coder (proper
+  Arabic shaping) in the committed IBM Plex Sans Arabic WOFF files through a private `resources/fonts/og/fonts.conf`
+  (OFL licence committed; cache in `storage/framework/fontconfig`, ignored by git). A probe renders «بيت» and compares
+  it with the tofu reference (cached per font hash); when Pango is missing or the probe fails, the chain falls back to
+  the cached file, then the `og.default` site image, then `public/images/site/og-default.png`. All text is escaped
+  before it reaches Pango markup. Admins can upload an OG image per page.
+- **Gate note:** the WSL ImageMagick lists PANGO but was built without the pangocairo delegate, so locally every page
+  uses the static default image; production must check the delegate (deployment checklist, `docs/development.md` §8).
+
+## ADR-057 — Printable fact sheet instead of a server PDF (P3-J)
+
+- **Status:** accepted · Phase 3
+- **Decision:** `/media-kit/fact-sheet` is an A4 print-optimised HTML page ("Print / save as PDF"); no PDF engine is
+  installed. Phase 10 chooses an engine with Arabic shaping for certificates and transcripts and can reuse the fact
+  sheet's presenter data.
+
+## ADR-058 — One locale per page load (P3-K, amends ADR-046)
+
+- **Status:** accepted · Phase 3
+- **Decision:** the namespace files of ADR-046 stay; `i18n/messages/<locale>.ts` merges one locale's files with an eager
+  `import.meta.glob`, and `i18n/index.ts` loads a locale with a dynamic import, so each locale is its own chunk.
+  `ssr.ts` loads the request's locale before rendering; `app.ts` awaits it before mounting and loads another locale on
+  `navigate` before switching (the switcher itself does a full page load). The PHP-side gates read the same directories
+  and skip namespaces that hold no message yet. `scripts/budgets.mjs` asserts that no other locale is a static import of
+  the homepage.
+
+## ADR-059 — Public content is platform-level (P3-L)
+
+- **Status:** accepted · Phase 3 (Phase 2 D10, ADR-041)
+- **Decision:** Phase 3 tables have no `institution_id`; their models implement `App\Models\Contracts\PlatformLevel`.
+  Their activity entries, and every entry of the logs `settings`, `website`, `newsletter` and `engagement`
+  (`asr.activity.platform_logs`), carry `institution_id = null` (national-only): `LogsPlatformActivity` clears it in
+  `beforeActivityLogged` and `App\Models\Activity::booted()` skips platform-level subjects. Public statistics are
+  platform-wide; members by faculty are for the primary institution. Institution administrators and partners hold no
+  Phase 3 permission (role map, isolation test).
+
+## ADR-060 — Public builds run unrestricted (P3-M, rule R1)
+
+- **Status:** accepted · Phase 3
+- **Decision:** every computation whose result is cached or shown to other visitors (page builds, site chrome, SEO,
+  statistics and the `RefreshPublicStats` job, the funnel report, the fact sheet) runs inside
+  `CurrentInstitution::runUnrestricted()`. Phase 2 restricts Eloquent queries for any signed-in institution member, so a
+  cold cache filled by one would otherwise publish one institution's data to everyone.
+  `tests/Feature/Integration/PublicSite/IsolationTest.php` proves that members of institution B (student, teacher,
+  institution administrator) filling a cold cache produce the guest's pages and statistics.
+- **Known limit:** page builds are cached per content version and locale, not per host, so absolute URLs reflect the
+  first host that built them. Production accepts a single host (ADR-018); on a local machine with several ports, a
+  stale port can appear in canonical links until the next content change.
+
+## ADR-061 — Untrusted admin input on public pages (P3-N)
+
+- **Status:** accepted · Phase 3
+- **Decision:** every admin-entered URL passes `SafeUrl` (absolute http(s) or site-relative, never `javascript:`,
+  `data:` or protocol-relative; `mailto:` only for the e-mail social network), every Markdown field passes
+  `SafeMarkdown` (CommonMark, HTML stripped, safe links) and is the only `v-html` in the site; image uploads are raster
+  only (JPEG, PNG, WebP, AVIF; no SVG), originals of public images stay on the private disk and only re-encoded
+  conversions (EXIF removed) are public. QR codes are `data:image/svg+xml` images, not inline SVG.
+
+## ADR-062 — The ASR agreement behind `AgreementSource` (P3-O)
+
+- **Status:** accepted · Phase 3
+- **Decision:** presenters, JSON-LD and the content check read the university–company agreement only through
+  `App\Support\PublicSite\Agreements\AgreementSource`, bound to `SettingsAgreementSource` (the `agreement_*`
+  company-profile settings). Phase 9 rebinds it to the first record of the agreements registry and moves the values with
+  a settings migration (recorded in `docs/ROADMAP.md`).
+
+## ADR-063 — One documented upload ceiling (P3-P)
+
+- **Status:** accepted · Phase 3
+- **Decision:** 100 MB (the APK) in `config/media-library.php` (`MEDIA_MAX_FILE_SIZE`) and in the published
+  `config/livewire.php` (full copy; only `temporary_file_upload.rules` = `max:102400` and `max_upload_time` = 15 changed,
+  because Laravel merges package config shallowly); every field keeps its own smaller `maxSize()` from `asr.uploads`.
+  PHP (`upload_max_filesize`, `post_max_size` ≥ 110M) and nginx (`client_max_body_size 110m`) are documented in
+  `docs/development.md` §8.
+
+## ADR-064 — Privacy-minimal funnel (P3-Q)
+
+- **Status:** accepted · Phase 3
+- **Decision:** conversion events never store a user id. Sign-ups (Fortify `Registered`) and partner applications are
+  recorded as anonymous server events; a sign-up is attributed to a hero variant only through the consented visitor id
+  (the variant cookie, else that visitor's last hero impression). The funnel report (`reports/conversion-funnel`) shows
+  counts only, computed unrestricted, with zero-division guards; app logins appear with Phase 18.
+
+## ADR-065 — Privacy notices and consent versions in Phase 3
+
+- **Status:** accepted · Phase 3 (contract §10.8, Law 18-07)
+- **Context:** Phase 3 adds contact messages, newsletter addresses, consented analytics identifiers, testimonials
+  (photos, consent documents) and team photos.
+- **Decision:** the members' privacy consent version (`asr.privacy.consent_version`, `2026-11.2`) is **not** bumped:
+  members' own processing does not change, and every new processing collects its own explicit consent with its own
+  version (`contact_consent_version`, `newsletter_consent_version`, `analytics_consent_version`, the consent dates and
+  documents of testimonials and team members). The notice change is dated with `asr.privacy.policy_updated_at` and
+  shown as "last updated" on `/privacy` and `/cookies`. `/privacy` gains one section per new processing with retention
+  values read from config and an anchored `#law-18-07` section (controller, rights, contact; the ANPDP declaration line
+  is hidden while it is unfilled); `/cookies` lists every client-side store. Erasure follows through: account deletion
+  archives the member's testimonials and deletes their photos; the purge deletes testimonials, contact messages and
+  newsletter rows linked by user id or e-mail; the personal data export includes them.
+
+## Phase 2 name check (Phase 3 contract §1)
+
+Core verified the Phase 2 names the Phase 3 contract builds on. The merged code differs from contract §1 on these points;
+Phase 3 code was adapted to the merged code (never the reverse):
+
+- `PartnerTier` is `Strategic`, `Supporting`, `Media` with `order()` and `fromShowcase()` (ADR-044), not
+  Strategic/Gold/Silver/Bronze/Community with `rank()`. The partners section groups by `order()`; showcase tiers map
+  strategic → Strategic, organisation type media → Media, everything else → Supporting; untiered organisations form a
+  last group.
+- `OrganizationType` also has `Cooperative` and `Training`.
+- The activity log's institution rule lives in `App\Models\Activity::booted()`, not in `InstitutionServiceProvider`;
+  the Phase 3 platform-level rule was added there (ADR-059).
+- A successful partner application redirects to `partners.apply.create`, not back: the embedded form on
+  `/for-partners#apply` posts an optional `redirect_to`, honoured only when it is exactly the for-partners URL in ar, fr
+  or en (`StorePartnerApplicationRequest::redirectTarget()`).
+- `DemoUserSeeder` already ran in `local`, `testing` and `demo`.
+
+All other §1 names matched (`Institution::primary()`/`primaryId()`/`logoUrl()`, `CurrentInstitution`, `Organization`
+scopes, `partners.apply.*` routes and props, the `homepage` honeypot, roles and `User` helpers).
+
+## Phase 3 tracks and integration notes
+
+Deviations from the Phase 3 contract reported by Core and the six tracks and decided by the Integrator (2026-11-17). One
+line each; the rationale is in the code docblocks and the tests named after each behaviour.
+
+**Core (domain and platform)**
+
+- Every foreign key column has an explicit index (SQLite creates none and the contract requires them).
+- `PublicSiteSeeder` is idempotent and never overwrites edits; on a fresh install it sets the lead faculty (FSECG of the
+  manifest) once, while it is null, because the settings migration runs before faculties exist.
+- Extra policy methods: `TestimonialPolicy::reject` (pending only), `AppReleasePolicy::withdraw` (published only),
+  `reorder` on the FAQ, team and testimonial policies.
+- `CompanyProfileSettings` declares its nested list properties with `@phpstan-var` (spatie's docblock reflector throws on
+  nested array value types in `@var`).
+- A missing `public_pages` row renders an empty page with SEO (200) instead of 404, so an unseeded database never takes
+  the home page down; unknown page keys still 404.
+- `AddRobotsTag` is the outermost middleware of the web group and the panels, so redirects issued by `auth`, `signed`
+  and Filament's `Authenticate` are noindex too.
+- `FeaturedContent` is a singleton (providers registered at boot survive Octane); statistics providers registered with
+  `extend()` live in the `MetricProviderRegistry` singleton for the same reason.
+- `ContentVersion`, `Modules`, `SiteImages`, `CompanyProfile`, `LocalizedUrl` and `CompanyProfileManifest` are stateless
+  static helpers; `ContentVersion` adds the key, then increments it (the database store's `increment` fails on a
+  missing key).
+- `CompanyProfile::social()` turns the `email` network into a `mailto:` link when the address is valid.
+- `SectionForm::image()` keeps an explicit raster list instead of `FileUpload::image()` (which would allow SVG).
+- Empty namespace stubs are skipped by the vue-i18n "no empty message" gates; the namespace-set check is unchanged.
+- The activity rule edit and the permissions-matrix generator edit touched two unowned Phase 1–2 files
+  (`App\Models\Activity`, `PermissionsMatrixCommand`), additively.
+
+**Layout and design system (T1)**
+
+- `fonts.css` declares its own `@font-face` rules with `unicode-range` (copied from @fontsource 5.3) on the Arabic and
+  Latin subset files: the subset CSS files carry no `unicode-range`, so two of them with the same family and weight
+  shadow each other. Weights kept: Plex 400–700, Amiri Arabic 400/700 and Latin 400.
+- Font preloads (Arabic 400/700) are emitted on Arabic pages of a production build only.
+- Carousels swipe with native scroll-snap; the language suggestion is written in the current page's language with the
+  target language's native name as link; the mobile CTA bar's dismissal lasts for the visit and stores nothing.
+- Footer social links are text pills with generic icons (@lucide/vue has no brand icons).
+
+**Narrative sections (T2)**
+
+- Hero media uploads are named after their media collections; the QR code and the hero counters' demo badge follow
+  ADR-061 and ADR-051; `featured_now` never mixes live and demo items; who_we_are and partnership read the company
+  profile through `SectionContext` so the `<key>_lang` fallback and the preview badge work.
+- A feature-tour tab whose module is not open links to `/about#pillars`; the tour keeps every tab server-rendered.
+- `landing.json` copies the content files word for word plus five strings they lack (Android requirement, carousel
+  label, the verse and hadith citations from `values.json`, the demo badge).
+
+**Content library (T3)**
+
+- Model forms use the Phase 2 `Translations::form` tabs; only site image alt text is side by side.
+- The testimonial workflow writes one named entry per transition (approved, rejected, archived, consent_withdrawn);
+  editing the quote, author or photo of an approved testimonial sets it back to pending. Consent documents live on the
+  private disk (5 MB) and are visible only with `ViewConsent:Testimonial`.
+- No live agreements before the Phase 9 registry: agreements appear only with the showcase dataset.
+- The 47 default artworks are generated SVG geometry with Lucide pictograms (ISC), no text, people or external reference.
+
+**Pages, company profile, app (T4)**
+
+- The relation manager adds the eyebrow field only when the type form lacks it; saving merges `content`/`options` at the
+  top level so keys the form does not edit are kept; translatable values are saved for all three locales.
+- Report titles and press photo credits are entered per upload batch (Filament applies custom properties per batch).
+- `asr:content-check` adds an `optional` status (never blocks) and its audit is reused by the dashboard widget; team
+  groups with no published member count as missing while a visible team section needs them.
+- An APK is optional on a draft; publishing requires one. Downloads count only for GET without `Range` or with
+  `bytes=0-`; the file is served as `asr-<version>.apk` with `nosniff`.
+
+**Engagement (T5)**
+
+- Honeypots (`hp_field`, `homepage`) drop silently with the normal success answer instead of a validation error.
+- Unsubscribing keeps working while the newsletter module is off (withdrawing consent must stay possible); sign-up and
+  confirmation answer 404.
+- The contact notification is a queued database notification class (sender's name and topic only, never the message).
+- Erasure edits in `app/Actions/Account/*` follow ADR-065.
+
+**SEO, statistics, measurement, legal (T6)**
+
+- The statistics cache `asr.public_stats.v1` stores one snapshot per locale (chart labels are translated); the numbers
+  are computed once per refresh.
+- A metric registered through a provider wins; a live 0 gives way to the showcase count only in showcase environments.
+- JSON-LD reads sections from the database, never from payloads; FAQPage is emitted only on each category's canonical
+  page; the sitemap is cached per content version and `app.url`.
+- `/_t` expires `asr_vid` and `asr_hv` without consent (HttpOnly cookies cannot be deleted by the browser).
+
+**Integration (2026-11-17)**
+
+- A tampered or expired newsletter link renders the `public/NewsletterStatus` invalid page with status 403
+  (`bootstrap/app.php`, `InvalidSignatureException` on GET `newsletter/*`); a validly signed unsubscribe link to an
+  address already deleted shows the "unsubscribed" page (idempotent) instead of "invalid".
+- The hero passes `preload` to `BackgroundVideo`, so the poster's typed preload is emitted with a video too.
+- Activity labels and colours for the Phase 3 events `archived`, `consent_withdrawn`, `reordered` and `exported`.
+- Phase 1–2 tests updated for the new home and locale URLs (`HandleInertiaRequestsTest`, `LocaleSwitchTest`,
+  `ExampleTest` with `RefreshDatabase`), the retired homepage page (`SettingsAccessTest`, `InstitutionScopingTest`,
+  `RoleResourceTest`, `SettingsTranslationsTest`), the new font declarations (`BrandStylesheetsTest`), the wider
+  `schedule:list` columns (`PurgeDeletedAccountsCommandTest`) and the admin preview iframe (`NoThirdPartyRequestsTest`).
+- `public/robots.txt` is deleted: a static file would shadow the generated rules behind any web server.
+- The homepage budget follows the contract's definition (entry and page component with their static imports: 142.7 KiB
+  gzip JS, 18.2 KiB CSS at the gate); with the Arabic message chunk and the hero chunk fetched right after start-up the
+  total is 167.0 KiB, which `scripts/budgets.mjs` reports without budgeting. The Inertia/axios/vue-i18n runtime is 113 KiB
+  of it.
+- `scripts/smoke-test.sh` takes `SMOKE_PORT` (its cleanup no longer kills another server listening on 8000).
+
+**Open risks at the Phase 3 gate**
+
+- Lighthouse was not measured: running `npx lighthouse` and driving the Windows browser from WSL was not permitted in the
+  integration session. The CI `lighthouse` job (nginx with gzip, SSR, production mode) is ready and binding; it needs a
+  git remote to run.
+- The Pango render path of the OG images is unverified (no pangocairo delegate in WSL).
+- MySQL 8.4 has not run the Phase 2 and Phase 3 migrations locally (no server, no git remote for the CI MySQL job).
+- Several agents sharing `storage/framework/testing/disks` can make media tests fail intermittently when they run at the
+  same time; they pass alone.
+- The FAQ, testimonial and team tables reorder with Filament's `reorderable('sort_order')`, whose Move up / Move down
+  buttons are screen-reader only: pointer users have no visible single-pointer alternative to dragging there
+  (WCAG 2.5.7; the sections table and every form list have one). Planned: visible move actions on these three tables.
+- Not checked in a real browser: the hero video toggle at the top-end corner, the testimonial and app-screen carousel
+  slide widths at 360–1280 px, and the FilePond list re-sorting after "Change order".
+- `TeacherAccountRejected` puts the administrator's rejection reason into the bell entry unescaped (administrator
+  input; escaping it needs the personal data export to decode it in the same change).
+
+## Phase 3 review fixes
+
+Fixes from the eight Phase 3 reviews (security, privacy, content honesty, Phase 2 compatibility, SEO and performance,
+accessibility and RTL, admin UX and cache correctness, institution isolation) and from the gate (2026-11-17). Each has
+a test that fails without it.
+
+**Security and privacy**
+
+- Filament database-notification bodies escape every user-typed replacement with `e()`: the bell drawer renders
+  sanitised HTML that still keeps `a`, `img` and `style` (`NewContactMessage`; deviation: the Phase 1–2
+  `NewTeacherAwaitingApproval` and `NewPartnerApplication` were escaped in the same change).
+- `SafeMarkdown` renders every Markdown image as its alt text (`ImageAltTextExtension`, priority above the default
+  renderer): admin Markdown can never make visitors' browsers request a third-party image.
+- The newsletter confirmation mail carries the subscriber's signed one-click unsubscribe link and the
+  `List-Unsubscribe` / `List-Unsubscribe-Post` headers (RFC 8058); the confirmed page links to the unsubscribe page; the
+  confirmed-subscribers CSV gains an `unsubscribe_url` column (contract §8.2 amended), so every mailing can keep the
+  privacy notice's promise. Deployment: DKIM must sign both headers (`docs/development.md`, checklist item 8).
+- Permanently deleting a contact message or a partner application in the admin panel erases it like the retention
+  commands do (audit entries, bell entries, row, no last entry): `PurgePublicDataCommand::erase()` and
+  `PurgePartnerApplicationsCommand::eraseApplication()`, the latter also used by the account purge (the partner
+  application half was a Phase 2 gap, fixed at the gate).
+- The personal data export lists every newsletter row the purge would delete under `newsletter_subscriptions` (a list;
+  it replaces the unreleased singular `newsletter` key, format `asr-personal-data/1` unchanged).
+- The cookies page lists both theme keys (`filament:theme:mode` and the legacy `theme`); a test reads the keys
+  `useTheme.ts` writes.
+
+**Content honesty**
+
+- The Phase 1 default postal address is retired: a settings data migration (`2026_11_18_300200`, outside Core's range)
+  replaces it with the manifest's `[TO FILL]` placeholder only while it is still the untouched Phase 1 text, and
+  `GeneralSettings::defaults()` reads the manifest. Local and testing footers now show the placeholder; production
+  strips it. `asr:content-check` lists each `general.*` manifest target once.
+- Agreement signing details: the homepage partnership badge shows the signing date only when the agreement is signed
+  or active (as the agreement page and the fact sheet do), and `asr:content-check` does not block on signatories or
+  the signing date before then.
+- `docs/CONTENT_TO_FILL.md`: `agreement.document` is edited in "Phase 9 (agreements registry)", the media mentions row
+  has a label (the admin resource's name) and no redundant `→` target.
+
+**Caching and performance**
+
+- Cached values hold scalars and arrays only: the statistics snapshots are stored through `toStorable()` /
+  `fromStorable()` (an old object entry is treated as missing and replaced), and the page builder keeps an empty
+  section's `data` as `[]` in the cache and turns it into `{}` after reading it. The database and Redis stores
+  unserialize with `cache.serializable_classes` = false and would return `__PHP_Incomplete_Class`. The test suite now
+  serializes the array cache (`CACHE_ARRAY_SERIALIZE=true` in `phpunit.xml`) so this class of bug fails the tests.
+- `SiteImages` reads the rows and their media once per request (`#[Scoped]`, reset by `ContentVersion::bump()`); a
+  home build went from 32 + 32 queries to 1 + 1. The OG renderer reads through it (T6 file, edited by the fixer).
+- An image uploaded to the `og.default` site image now gets its `og` conversion: Spatie registers conversions on a
+  fresh model without a key, so `SiteImage` resolves the key from the media's loaded owner or from the `SiteImages`
+  memo (not `registerMediaConversionsUsingModelInstance`, which lazy-loads `$media->model` on every image URL).
+- The newsletter export pages by its explicit order (`lazy()`), so no row is skipped or repeated.
+- The sections table reads Move up / Move down neighbours from the table's own records and lists addable types with
+  one query (2 queries on `page_sections` instead of 51); `addableTypes()` repeats the rule of
+  `PageSectionPolicy::createOfType`, which still authorises the submitted type — change both together.
+- The company profile page recomputes its "To fill" badges after a save without reloading the page.
+
+**SEO**
+
+- One `<title>` per page: the Blade fallback title is rendered only when the SSR head has none (T1's
+  `app.blade.php`, edited by the fixer); the smoke test checks the raw HTML of `/`, `/fr/about` and `/privacy`.
+
+**Accessibility and RTL**
+
+- Contrast: the live impact and app showcase sections use the dark-tone text colours on their dark surfaces; the empty
+  state has a solid surface. `SectionComponentsTest` guards the contrast of every section component in both themes.
+- Hero video: no longer hidden from assistive technologies; its label falls back to `landing.hero.background_video`;
+  its pause/play toggle sits at the top-end corner above the counters. `BackgroundVideo` is decorative
+  (`aria-hidden`) when it has no label and keeps its toggle above later siblings (`z-10`).
+- Carousels: the slide width lives on the slide (`slide-class`), buttons stay focusable at the ends (`aria-disabled`)
+  and announce no out-of-range slide; the partner marquee gives names their language and direction.
+- The consent sheet keeps focus and the end of the page clear of itself while open (inline `scroll-padding-bottom` on
+  `<html>` and `padding-bottom` on `<body>`, removed on close; no edit of `app.css` or the layout) and scrolls inside
+  itself on short or zoomed viewports (WCAG 1.4.10).
+- Every list of the section forms and of the company profile page has visible Move up / Move down buttons; multiple
+  file uploads (impact reports, press photos) get a "Change order" modal with move buttons
+  (`SectionForm::orderedFiles()`) — the WCAG 2.5.7 alternative chosen over dropping reordering.
+- Directional icons are mirrored on right-to-left pages everywhere; the guard (`ContentComponentIconsTest`) now covers
+  every Vue file.
+- The activity log names Phase 3 subjects with their translated model labels and never shows a sender's or a
+  testimonial author's name.
+
+**Test approach**: there is no JavaScript component test runner (no Vitest, jsdom or `@vue/test-utils`; installs need
+approval), so Vue behaviour is guarded by Pest tests on the component sources; the consent sheet was also checked in
+headless Edge on a scratch copy.

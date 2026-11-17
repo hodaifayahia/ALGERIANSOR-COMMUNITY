@@ -4,6 +4,12 @@
 #              dependencies, front-end build (client + SSR), Pint, Larastan, ESLint, Prettier,
 #              vue-tsc, the permissions matrix check and the Pest suite against MySQL.
 #   sqlite   - fast feedback: the Pest suite on in-memory SQLite (phpunit.xml defaults), PHP only.
+#   lighthouse - the public site behind nginx with gzip, the SSR service on, ASR_SEO_INDEXABLE=true: Lighthouse
+#              13.5 mobile and desktop on every public page with the Phase 3 thresholds (scripts/lighthouse.sh).
+#
+# Phase 3 checks in quality: docs/CONTENT_TO_FILL.md matches the company-profile manifest, the content check
+# runs in report mode on a seeded database, no [TO FILL text is bundled into public/build or bootstrap/ssr, and
+# the gzip budgets of the homepage are met (scripts/budgets.mjs).
 #
 # Local equivalents: `composer ci` (Pint + Larastan + Pest) and `npm run lint`, `npm run format:check`,
 # `npm run types`, `npm run build` (see docs/development.md).
@@ -102,6 +108,19 @@ jobs:
       - name: Build the front end (client + SSR)
         run: npm run build
 
+      - name: No placeholder text in the built bundles
+        run: |
+          if grep -rlF '[TO FILL' public/build bootstrap/ssr; then
+            echo "::error::[TO FILL placeholder text is bundled into the front end (Phase 3 contract §17.3)."
+            exit 1
+          fi
+
+      - name: Homepage gzip budgets and single-locale check
+        run: node scripts/budgets.mjs
+
+      - name: docs/CONTENT_TO_FILL.md is up to date
+        run: php artisan asr:content-to-fill --check
+
       - name: Pint
         run: vendor/bin/pint --test
 
@@ -119,6 +138,12 @@ jobs:
 
       - name: Permissions matrix is up to date
         run: php artisan asr:permissions-matrix --check
+
+      - name: Seed the database and report the content still to fill
+        # Report mode: the seeded placeholders are listed, the step passes (production runs it with --fail).
+        run: |
+          php artisan migrate --seed --force --no-interaction
+          php artisan asr:content-check
 
       - name: Pest (MySQL 8.4)
         env:
@@ -166,3 +191,125 @@ jobs:
         env:
           INERTIA_SSR_ENABLED: false
         run: php artisan test --compact
+
+  lighthouse:
+    name: Lighthouse (nginx + gzip + SSR)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    env:
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_URL: http://127.0.0.1:8080
+      ASR_SEO_INDEXABLE: 'true'
+      DB_CONNECTION: sqlite
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: sync
+      INERTIA_SSR_ENABLED: 'true'
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up PHP ${{ env.PHP_VERSION }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Set up Node ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Prepare the application (production mode, seeded SQLite)
+        run: |
+          cp .env.example .env
+          php artisan key:generate --ansi --force
+          touch database/database.sqlite
+          php artisan migrate --seed --force --no-interaction
+          php artisan storage:link
+
+      - name: Build the front end (client + SSR)
+        run: npm run build
+
+      - name: Install nginx (CI runner only)
+        run: sudo apt-get update && sudo apt-get install -y nginx
+
+      - name: Serve public/ through nginx with gzip, PHP through artisan serve, and start the SSR service
+        run: |
+          mkdir -p /tmp/asr-nginx
+          cat > /tmp/asr-nginx/nginx.conf <<NGINX
+          worker_processes 1;
+          pid /tmp/asr-nginx/nginx.pid;
+          error_log /tmp/asr-nginx/error.log;
+          events { worker_connections 256; }
+          http {
+              include /etc/nginx/mime.types;
+              access_log off;
+              client_body_temp_path /tmp/asr-nginx/body;
+              proxy_temp_path /tmp/asr-nginx/proxy;
+              fastcgi_temp_path /tmp/asr-nginx/fastcgi;
+              uwsgi_temp_path /tmp/asr-nginx/uwsgi;
+              scgi_temp_path /tmp/asr-nginx/scgi;
+              client_max_body_size 110m;
+              gzip on;
+              gzip_comp_level 6;
+              gzip_min_length 256;
+              gzip_proxied any;
+              gzip_vary on;
+              gzip_types text/css text/javascript application/javascript application/json image/svg+xml application/xml text/xml text/plain application/manifest+json;
+              server {
+                  listen 127.0.0.1:8080;
+                  root $GITHUB_WORKSPACE/public;
+                  location /build/ {
+                      gzip_static on;
+                      expires 1y;
+                      add_header Cache-Control "public, immutable";
+                      try_files \$uri =404;
+                  }
+                  location / {
+                      try_files \$uri @app;
+                  }
+                  location @app {
+                      proxy_pass http://127.0.0.1:8000;
+                      proxy_set_header Host \$http_host;
+                      proxy_set_header X-Forwarded-For \$remote_addr;
+                      proxy_set_header X-Forwarded-Proto \$scheme;
+                      proxy_set_header X-Forwarded-Port \$server_port;
+                  }
+              }
+          }
+          NGINX
+          nginx -t -c /tmp/asr-nginx/nginx.conf -p /tmp/asr-nginx
+          nginx -c /tmp/asr-nginx/nginx.conf -p /tmp/asr-nginx
+          nohup php artisan serve --host=127.0.0.1 --port=8000 --no-reload > /tmp/asr-serve.log 2>&1 &
+          nohup php artisan inertia:start-ssr > /tmp/asr-ssr.log 2>&1 &
+          for _ in $(seq 1 60); do
+            if curl -sf -o /dev/null http://127.0.0.1:8080/up && curl -sf -o /dev/null http://127.0.0.1:13714/health; then
+              break
+            fi
+            sleep 1
+          done
+          curl -sI -H 'Accept-Encoding: gzip' http://127.0.0.1:8080/ | grep -i '^content-encoding: gzip'
+
+      - name: Lighthouse 13.5 (mobile + desktop, every public page, thresholds asserted)
+        run: CHROME_PATH="$(command -v google-chrome || command -v chromium)" bash scripts/lighthouse.sh http://127.0.0.1:8080
+
+      - name: Keep the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: storage/lighthouse/
+          if-no-files-found: ignore

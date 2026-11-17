@@ -1,43 +1,33 @@
-# ASR Platform — merged roadmap (Prompt #1 + Prompt #2)
+# ASR Platform — roadmap (12 phases, essentials only)
 
-Specs of record: `docs/spec/master-prompt.md` (#1) and `docs/spec/master-prompt-2.md` (#2).
-Phase contracts: `docs/architecture/phase-N-contract.md`. Decisions: `docs/decisions.md`. Changes: `CHANGELOG.md`.
+Owner decision, 2026-11-17: build only the important, essential features of each module, finish the whole app (including the Android app, manuals and release) by Phase 12, and drop AI and other non-essential extras. This replaces the earlier 20-phase merged plan. The specs (`docs/spec/master-prompt.md`, `docs/spec/master-prompt-2.md`) remain the reference for *what* a feature means; this file decides *which* features are built.
 
-## Why the order differs from the two prompts
-Prompt #2 was written for a finished v1. We are at the end of Phase 1, so following both prompts literally would mean:
-- building the Prompt #1 landing page (§8) and then replacing it with Landing v2 (#2 §3.20): **build Landing v2 directly**;
-- building every module single-institution and then retrofitting the institution layer, partner role and alumni (#2 §3.11–3.13): **lay those foundations now**, while only Phase 1 code exists;
-- building the API at the end: **each module phase ships its `/api/v1` endpoints and tests** (API-first, so the Android app can follow); a later phase completes OpenAPI docs and gaps;
-- auditing a v1 that we have just reviewed twice: the Phase 1 adversarial reviews (52 findings, all fixed) count as the first audit; **the full #2 §1 audit + §2 benchmark runs when all modules exist**, before the API/mobile/manual phases.
+Every phase: lean contract → parallel build with strict file ownership → integration → 3–4 focused reviews → fixes → gate (migrate:fresh --seed, full Pest, Pint, Larastan, ESLint/vue-tsc/Prettier, build + SSR, smoke test) → CHANGELOG + summary → next phase.
 
-Every phase: contract → parallel build with strict file ownership → integration → reviews running alongside → fixes → gate (migrate:fresh --seed, full Pest, Pint, Larastan, ESLint/vue-tsc/Prettier, build + SSR, smoke test) → CHANGELOG + summary → next phase.
+Mobile approach (decided for speed, ADR in Phase 10): the Android app is a Capacitor shell around the responsive platform (public site + panels), with native push notifications, deep links, file upload, splash and an offline screen. The API stays minimal (Sanctum tokens, device registration, notifications), so module phases do not each build a separate `/api/v1` surface.
 
-## Phases
-| # | Phase | Sources |
+| # | Phase | Essentials only |
 |---|---|---|
-| 1 | Foundation: stack, auth, roles, 3 panels, theme, faculties, profiles, onboarding, settings, seed | #1 §16.1 |
-| 2 | v2 foundations: institution layer (single-DB scoping, isolation tests), partner role + /partner panel + partner applications, alumni status, CHANGELOG | #2 §3.11–3.13 |
-| 3 | Public site = Landing v2: section builder, company profile CMS with [TO FILL] placeholders, all homepage sections, /about /for-students /for-teachers /for-partners /impact /media-kit /contact /app (pre-release), FAQ, newsletter (double opt-in), SEO (SSR, hreflang, OG, schema.org, sitemap), privacy-friendly conversion tracking, Lighthouse | #1 §8 + §16.2, #2 §3.20 |
-| 4 | Community: spaces, posts, comments, reactions, polls, moderation, clubs, community upgrades | #1 §5.2 + §16.3, #2 §3.5 + §3.14 |
-| 5 | Messaging (real-time) + notifications center + messaging upgrades | #1 §5.3/§5.15 + §16.4, #2 §3.15 |
-| 6 | Announcements (targeting, scheduling, acknowledgment, analytics) | #1 §5.4 + §16.5 |
-| 7 | Events + initiatives & volunteer hours + impact metrics + unified calendar | #1 §5.5–5.6 + §16.6, #2 §3.16 |
-| 8 | SRFP projects + reviews + voting; MFI journey + Lean Canvas + pitch days | #1 §5.7–5.8 + §16.7 |
-| 9 | Talents, partners, agreements, news/media cell, newsletter sending, partner portal features | #1 §5.9–5.12 + §16.8, #2 §3.11 |
-| 10 | Gamification, certificates, transcript, /verify, impact stories + impact report, verifiable credentials (Open Badges 3.0) | #1 §5.14 + §16.9, #2 §3.8 + §3.10 |
-| 11 | ASR Academy + service-learning + forms & surveys builder | #2 §3.1, §3.2, §3.7 |
-| 12 | Opportunities marketplace + mentorship + challenges & hackathons | #2 §3.3, §3.4, §3.6 |
-| 13 | Support & feedback, admin power tools, lite mode / PWA | #2 §3.17–3.19 |
-| 14 | AI features (provider-agnostic, feature-flagged, logged, quotas) | #2 §3.9 |
-| 15 | Search (Meilisearch), analytics dashboards, exports, security hardening, performance | #1 §16.10 |
-| 16 | Full audit + benchmark (AUDIT.md, BENCHMARK.md, GAP_PLAN.md) and fixes of all critical/high/missing/broken items | #2 §1, §2, §8.1–8.2 |
-| 17 | API v1 completion: OpenAPI docs at /docs/api, gaps, full API test suite | #2 §4 |
-| 18 | Android app (Ionic Vue + Capacitor unless MOBILE.md concludes otherwise): debug build, then signed APK + AAB, /app page, CI | #2 §5 |
-| 19 | Manuals, help center, VitePress docs, tours, automated screenshots, PDFs, quick-start sheets | #2 §6 |
-| 20 | Final regression, release v2.0.0, final report | #2 §8.11, §9 |
+| 1 | Foundation ✅ | Auth, roles, 3 panels, theme, faculties, profiles, onboarding, settings, seed |
+| 2 | Universities, partners, alumni ✅ | Institution scoping, partner role + /partner panel + applications, alumni |
+| 3 | Public website | Landing v2 (as contracted; in progress) |
+| 4 | Community | Spaces (open / request / invite), posts (discussion, question with best answer, reflection, resource), simple polls, comments (2 levels), reactions, mentions, bookmarks, feed (latest / popular), pin, report + moderation queue + bad-word filter, mute/ban; clubs = spaces with officers |
+| 5 | Messaging, notifications, announcements | 1:1 and group chat (polling, no extra server), attachments, block/report; notification centre (database + e-mail, preferences); targeted announcements with read confirmation |
+| 6 | Events & volunteering | Events with registration, capacity, attendance (QR check-in); initiatives with volunteer sign-up and hours approval; one calendar |
+| 7 | Projects | SRFP: submit, review with a rubric, decision, simple voting; MFI: idea → validation → prototype → pitch stages with Lean Canvas |
+| 8 | Talents, partners, news, recognition | Talent profiles; partner organisations + agreements; news posts; newsletter sending; points + badges; certificates (printable, QR) with a public /verify page |
+| 9 | Quality pass | Database search, admin dashboards + exports, mobile-friendliness of every panel page, security and performance hardening, fix all critical/high issues, minimal API (tokens, devices, notifications) |
+| 10 | Android app | Capacitor shell over the responsive platform: login, all modules, native push, deep links, uploads, offline screen; debug APK, then signed APK + AAB; /app page download |
+| 11 | User manuals | Help centre pages in the app (ar/fr/en), one guide per role (student, teacher, admin, partner), PDF quick-start sheets |
+| 12 | Final release | Full regression, deploy checklist, v1.0.0 release notes, final report |
 
-## Things that will need the owner's accounts or assets later (work continues with placeholders meanwhile)
-- Firebase project (push notifications, Crashlytics), Google OAuth client (Google sign-in), Google Play developer account, release keystore custody.
-- An AI provider API key (AI features stay off until set).
-- Real company facts, team, photos, videos and the University of Ghardaïa logo (tracked in `docs/CONTENT_TO_FILL.md`).
-- sudo on the server/WSL for MySQL, Redis/Valkey, Meilisearch, Chromium libraries (`scripts/setup-wsl.sh`).
+## Obligations carried over from Phase 3 (into Phase 8)
+- Newsletter sending: every newsletter carries the subscriber's signed `unsubscribeUrl()` in its body plus the `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers (RFC 8058), as the Phase 3 confirmation e-mail does.
+- Rebind `AgreementSource` to the agreements registry (its first record) and move the `agreement_*` company-profile settings into it with a settings migration (ADR-062).
+- Register the `FeaturedContent` slot `news_social.news` and the module nav entries as each module ships (Community in Phase 4, events in Phase 6, and so on).
+
+## Dropped (can be added after release)
+AI features; ASR Academy (courses); service-learning; forms & surveys builder; opportunities marketplace; mentorship; challenges & hackathons; Open Badges / verifiable credentials; live audio/video rooms; trust levels, reputation, quizzes, scheduling calendar, space analytics; lite mode / PWA; Meilisearch; the full benchmark audit (AUDIT/BENCHMARK/GAP_PLAN); VitePress docs site; automated screenshots.
+
+## Needs the owner's accounts or assets (work continues with placeholders)
+Firebase (push notifications on Android), Google Play developer account, release keystore custody, real company facts/photos and the university logo (`docs/CONTENT_TO_FILL.md`), sudo for MySQL/Redis and Chromium libraries.

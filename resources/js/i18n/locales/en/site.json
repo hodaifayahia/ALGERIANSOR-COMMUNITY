@@ -1,0 +1,14 @@
+{
+    "demo_ribbon": "Demo version: some of the content shown is illustrative, not real.",
+    "language_suggestion": {
+        "label": "Language suggestion",
+        "text": "This page is also available in another language:",
+        "dismiss": "Dismiss this suggestion"
+    },
+    "mobile_bar": {
+        "label": "Quick actions",
+        "join": "Join",
+        "download": "App",
+        "dismiss": "Hide"
+    }
+}

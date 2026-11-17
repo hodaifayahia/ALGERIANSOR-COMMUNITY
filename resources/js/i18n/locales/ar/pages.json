@@ -1,0 +1,148 @@
+{
+    "common": {
+        "copied": "تم النسخ"
+    },
+    "story": {
+        "timeline": "محطات بارزة",
+        "awards": "الجوائز والتكريمات",
+        "facts": {
+            "name": "الشركة",
+            "legal_form": "الشكل القانوني",
+            "founding_year": "سنة التأسيس",
+            "headquarters": "المقر",
+            "registration_number": "رقم التسجيل",
+            "website": "الموقع الإلكتروني",
+            "partner": "بالشراكة مع"
+        }
+    },
+    "mission": {
+        "mission": "رسالتنا",
+        "vision": "رؤيتنا",
+        "values": "قيمنا"
+    },
+    "agreement": {
+        "status": "الحالة",
+        "proposed_note": "اقتُرحت الاتفاقية على جامعة غرداية ولم تُوقَّع بعد، وستُنشر تفاصيلها هنا فور توقيعها.",
+        "parties_heading": "الأطراف",
+        "lead_faculty": "الكلية الرائدة: {faculty}",
+        "commitments": "الالتزامات ونسبة إنجازها",
+        "progress_label": "نسبة إنجاز الالتزام: {commitment}",
+        "objectives": "الأهداف",
+        "reference": "المرجع",
+        "signatories": "الموقِّعون",
+        "dates": {
+            "signed_at": "تاريخ التوقيع",
+            "start_date": "سارية منذ",
+            "end_date": "إلى غاية"
+        },
+        "parties": {
+            "university": "جامعة غرداية",
+            "algeriansor": "ALGERIANSOR COMMUNITY"
+        }
+    },
+    "app": {
+        "download_apk": "حمّل ملف APK",
+        "qr_caption": "امسح الرمز بهاتفك لتنزيل التطبيق",
+        "qr_alt": "رمز QR لرابط تنزيل التطبيق",
+        "requires": "أندرويد {version} أو أحدث",
+        "google_play_soon": "قريبًا على Google Play",
+        "google_play": "احصل عليه من Google Play",
+        "install_guide": "دليل التثبيت خطوة بخطوة",
+        "checksum_heading": "تحقّق من سلامة الملف",
+        "checksum_text": "قارن بصمة SHA-256 للملف الذي نزّلته بالبصمة المعروضة هنا: إن تطابقتا فالملف أصلي لم يُعدَّل.",
+        "checksum_label": "بصمة SHA-256",
+        "copy": "نسخ",
+        "copied": "تم النسخ",
+        "facts": {
+            "version": "الإصدار",
+            "size": "الحجم",
+            "updated": "آخر تحديث",
+            "android": "يتطلب"
+        },
+        "prerelease": {
+            "badge": "قريبًا",
+            "heading": "التطبيق قيد الإعداد",
+            "text": "نُعِدّ تطبيق أندرويد للطلبة والأساتذة. اشترك في النشرة الإخبارية ليصلك خبر إطلاقه، وإلى ذلك الحين استعمل المنصة من متصفح هاتفك.",
+            "cta": "أعلِموني عند الإطلاق"
+        }
+    },
+    "install": {
+        "step": "الخطوة {number}:"
+    },
+    "releases": {
+        "current": "الإصدار الحالي"
+    },
+    "reports": {
+        "download": "تحميل التقرير (PDF)",
+        "empty": "سيُنشر التقرير السنوي الأول في نهاية السنة الجامعية."
+    },
+    "brand": {
+        "download": "تنزيل بصيغة {format}",
+        "university": "جامعة غرداية",
+        "university_note": "يُعرض للعلم فقط، فاستعمال شعار الجامعة يتطلب إذنها.",
+        "variants": {
+            "light": "الشعار للخلفيات الفاتحة",
+            "dark": "الشعار للخلفيات الداكنة"
+        },
+        "logo_alt": {
+            "light": "شعار {name} للخلفيات الفاتحة",
+            "dark": "شعار {name} للخلفيات الداكنة"
+        }
+    },
+    "colors": {
+        "copy": "نسخ الرمز",
+        "hex": "الرمز الست عشري",
+        "rgb": "قيم الأحمر والأخضر والأزرق",
+        "tokens": {
+            "primary": "اللون الأساسي",
+            "secondary": "اللون الثانوي",
+            "accent": "لون التمييز"
+        }
+    },
+    "descriptions": {
+        "copy": "نسخ النص",
+        "facts_heading": "معلومات أساسية",
+        "lengths": {
+            "short": "نص قصير",
+            "medium": "نص متوسط",
+            "long": "نص مطوَّل"
+        },
+        "boilerplates": {
+            "short": "التعريف الرسمي بالشركة (قصير)",
+            "long": "التعريف الرسمي بالشركة (مطوَّل)"
+        },
+        "facts": {
+            "company_name": "الشركة",
+            "name_ar": "الاسم بالعربية",
+            "legal_form": "الشكل القانوني",
+            "founding_year": "سنة التأسيس",
+            "headquarters": "المقر",
+            "website": "الموقع الإلكتروني",
+            "press_email": "التواصل الإعلامي"
+        }
+    },
+    "photos": {
+        "credit": "تصوير: {credit}",
+        "download": "تنزيل"
+    },
+    "fact_sheet": {
+        "title": "البطاقة التعريفية",
+        "open": "فتح البطاقة التعريفية",
+        "back": "العودة إلى الملف الإعلامي",
+        "print": "طباعة أو حفظ بصيغة PDF",
+        "generated": "تُولَّد آليًا من الأرقام الحية، آخر توليد: {date}",
+        "partnership": "الشراكة",
+        "figures": "أرقام أساسية",
+        "demo": "أرقام تجريبية للتوضيح فقط.",
+        "contact": "التواصل",
+        "labels": {
+            "company": "الشركة",
+            "university": "الجامعة",
+            "agreement": "الاتفاقية",
+            "email": "البريد الإلكتروني",
+            "press_email": "التواصل الإعلامي",
+            "phone": "الهاتف",
+            "address": "العنوان"
+        }
+    }
+}

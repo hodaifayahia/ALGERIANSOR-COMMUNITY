@@ -1,0 +1,158 @@
+{
+  "_meta": {
+    "dataset": "agreements",
+    "demo": true,
+    "environments": ["local", "demo"],
+    "fictional": true,
+    "notes": "DEMO cooperation agreements between the University of Ghardaïa and fictional partners (partners.json), for the 'signed agreements highlight' and the /agreements page. Seeded only in local/demo environments. The real ASR agreement between the University of Ghardaïa and ALGERIANSOR COMMUNITY is NOT demo content: it is the first agreement record, seeded in every environment from the company-profile CMS with [TO FILL] placeholders, and must not be taken from this file. Arabic is the source text.",
+    "conventions": {
+      "partner": "partners.json slug",
+      "signed_days_ago": "integer days before the seeding day",
+      "duration_years": "agreement term; expiry = signed date + duration_years years",
+      "status": "active | renewal_due. renewal_due items expire within 60 days of the seeding day, so the 60/30-day renewal reminders (master-prompt section 5.10) have data to show; active items expire later.",
+      "computed_expiry_in_days": "for reviewers only: approximate days from seeding day to expiry (365 days per year); the seeder should compute dates itself"
+    }
+  },
+  "items": [
+    {
+      "slug": "flood-water-heritage-agreement",
+      "partner": "friends-of-the-foggara",
+      "title": {
+        "ar": "اتفاقية توثيق نظام تقسيم مياه السيول وإحيائه",
+        "fr": "Convention de documentation et de revitalisation du système de partage des eaux de crue",
+        "en": "Agreement on documenting and reviving the flood-water sharing system"
+      },
+      "summary": {
+        "ar": "تعاون علمي وميداني لتوثيق السواقي وآبار التغذية وتكوين الطلبة في المعارف التقليدية المتعلقة بالماء.",
+        "fr": "Une coopération scientifique et de terrain pour documenter canaux et puits de recharge et former les étudiants aux savoirs traditionnels de l'eau.",
+        "en": "Scientific and field cooperation to document channels and recharge wells and train students in traditional water knowledge."
+      },
+      "scope": [
+        {
+          "ar": "تأطير خرجات ميدانية مشتركة لرفع مسارات السواقي وآبار التغذية",
+          "fr": "Encadrement de sorties de terrain communes pour relever les canaux et les puits de recharge",
+          "en": "Joint field trips to survey channels and recharge wells"
+        },
+        {
+          "ar": "استقبال طلبة الماستر في تربصات ومذكرات تخرج حول التراث المائي",
+          "fr": "Accueil d'étudiants de master en stage et pour des mémoires sur le patrimoine hydraulique",
+          "en": "Hosting master's students for internships and dissertations on water heritage"
+        },
+        {
+          "ar": "تنظيم يوم دراسي سنوي مفتوح للجمهور حول الماء في الواحات",
+          "fr": "Organisation d'une journée d'étude annuelle ouverte au public sur l'eau dans les oasis",
+          "en": "An annual public study day on water in the oases"
+        }
+      ],
+      "signed_days_ago": 880,
+      "duration_years": 3,
+      "status": "active",
+      "computed_expiry_in_days": 215
+    },
+    {
+      "slug": "clean-energy-schools-agreement",
+      "partner": "oasis-sun-renewables",
+      "title": {
+        "ar": "اتفاقية الطاقة النظيفة في المؤسسات التربوية",
+        "fr": "Convention pour l'énergie propre dans les établissements scolaires",
+        "en": "Agreement on clean energy in schools"
+      },
+      "summary": {
+        "ar": "شراكة لتكوين الطلبة في تركيب المنظومات الشمسية ومرافقة مشاريع تزويد المدارس النائية بالطاقة النظيفة.",
+        "fr": "Un partenariat pour former les étudiants à l'installation solaire et accompagner l'équipement des écoles isolées en énergie propre.",
+        "en": "A partnership to train students in solar installation and support projects that bring clean energy to remote schools."
+      },
+      "scope": [
+        {
+          "ar": "تربصات تطبيقية لطلبة الآلية والكهروميكانيك في ورشات الشركة",
+          "fr": "Stages pratiques des étudiants en automatique et électromécanique dans les ateliers de l'entreprise",
+          "en": "Hands-on internships for automation and electromechanics students in the company's workshops"
+        },
+        {
+          "ar": "مرافقة تقنية لمشروع واحد على الأقل كل سنة لتزويد مدرسة بالطاقة الشمسية",
+          "fr": "Accompagnement technique d'au moins un projet d'équipement solaire d'école par an",
+          "en": "Technical support for at least one school solar project each year"
+        },
+        {
+          "ar": "تنشيط ورشات تحسيسية حول الطاقة المتجددة لفائدة الطلبة والتلاميذ",
+          "fr": "Animation d'ateliers de sensibilisation aux énergies renouvelables pour étudiants et élèves",
+          "en": "Awareness workshops on renewable energy for students and pupils"
+        }
+      ],
+      "signed_days_ago": 600,
+      "duration_years": 2,
+      "status": "active",
+      "computed_expiry_in_days": 130
+    },
+    {
+      "slug": "solidarity-volunteering-agreement",
+      "partner": "nakhla-solidarity-foundation",
+      "title": {
+        "ar": "اتفاقية التضامن والعمل التطوعي",
+        "fr": "Convention de solidarité et de bénévolat",
+        "en": "Solidarity and volunteering agreement"
+      },
+      "summary": {
+        "ar": "إطار لإشراك الطلبة في حملات التضامن ومرافقة الأسر المحتاجة، مع احترام كرامة المستفيدين وخصوصيتهم.",
+        "fr": "Un cadre pour associer les étudiants aux campagnes de solidarité et à l'accompagnement des familles dans le besoin, dans le respect de la dignité et de la vie privée des bénéficiaires.",
+        "en": "A framework for involving students in solidarity campaigns and support for families in need, respecting beneficiaries' dignity and privacy."
+      },
+      "scope": [
+        {
+          "ar": "تنظيم حملات جمع وتوزيع تضامنية مشتركة",
+          "fr": "Organisation de campagnes communes de collecte et de distribution solidaires",
+          "en": "Joint solidarity collection and distribution campaigns"
+        },
+        {
+          "ar": "تكوين المتطوعين في أخلاقيات العمل الخيري وحماية المعطيات الشخصية",
+          "fr": "Formation des bénévoles à l'éthique de l'action caritative et à la protection des données personnelles",
+          "en": "Training volunteers in charity ethics and personal-data protection"
+        },
+        {
+          "ar": "احتساب ساعات التطوع الموثّقة في السجل الجامعي للطلبة",
+          "fr": "Prise en compte des heures de bénévolat vérifiées dans le relevé universitaire des étudiants",
+          "en": "Verified volunteer hours counted on students' university records"
+        },
+        {
+          "ar": "تقرير سنوي مشترك عن الأثر الاجتماعي",
+          "fr": "Rapport annuel commun sur l'impact social",
+          "en": "A joint annual social-impact report"
+        }
+      ],
+      "signed_days_ago": 700,
+      "duration_years": 2,
+      "status": "renewal_due",
+      "computed_expiry_in_days": 30
+    },
+    {
+      "slug": "life-skills-training-agreement",
+      "partner": "inara-training-centre",
+      "title": {
+        "ar": "اتفاقية التكوين في المهارات الحياتية والمهنية",
+        "fr": "Convention de formation aux compétences de vie et professionnelles",
+        "en": "Life and professional skills training agreement"
+      },
+      "summary": {
+        "ar": "دورات تكوينية لفائدة الطلبة في القيادة والتواصل وإدارة المشاريع، تمهيدًا لانخراطهم الفعّال في المبادرات المجتمعية.",
+        "fr": "Des formations pour les étudiants en leadership, communication et gestion de projet, pour préparer leur engagement dans les initiatives citoyennes.",
+        "en": "Training for students in leadership, communication and project management to prepare them for active involvement in community initiatives."
+      },
+      "scope": [
+        {
+          "ar": "دورات قصيرة في القيادة والتواصل وإدارة المشاريع",
+          "fr": "Formations courtes en leadership, communication et gestion de projet",
+          "en": "Short courses in leadership, communication and project management"
+        },
+        {
+          "ar": "مرافقة حاملي المشاريع الاجتماعية في إعداد ملفاتهم",
+          "fr": "Accompagnement des porteurs de projets sociaux dans la préparation de leurs dossiers",
+          "en": "Coaching social-project founders as they prepare their proposals"
+        }
+      ],
+      "signed_days_ago": 340,
+      "duration_years": 1,
+      "status": "renewal_due",
+      "computed_expiry_in_days": 25
+    }
+  ]
+}

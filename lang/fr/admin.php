@@ -269,6 +269,10 @@ return [
             'graduated' => 'Diplomation',
             'graduation_reverted' => 'Diplomation annulée',
             'institution_changed' => 'Changement d’établissement',
+            'archived' => 'Archivage',
+            'consent_withdrawn' => 'Retrait du consentement',
+            'reordered' => 'Nouvel ordre',
+            'exported' => 'Export',
         ],
         'fields' => [
             'date' => 'Date',

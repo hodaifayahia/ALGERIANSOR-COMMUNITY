@@ -106,7 +106,9 @@ wsl -d Ubuntu --cd /home/houdaifa/app -- bash scripts/run php artisan migrate --
 | `npm run build` | بناء ملفات الواجهة وحزمة العرض من جهة الخادم (`bootstrap/ssr`) |
 | `php artisan inertia:start-ssr` | يشغّل خدمة العرض من جهة الخادم بعد البناء |
 | `php artisan asr:permissions-matrix` | يُحدّث جدول الصلاحيات في `docs/permissions.md` |
-| `bash scripts/smoke-test.sh` | فحص سريع لنسخة مبنية ومُعبّأة بالبيانات التجريبية: الصفحات العامة المعروضة من الخادم وتسجيل الدخول |
+| `bash scripts/smoke-test.sh` | فحص سريع لنسخة مبنية ومُعبّأة بالبيانات التجريبية: الصفحات العامة المعروضة من الخادم بلغاتها الثلاث ووسوم تحسين محركات البحث وتسجيل الدخول |
+| `php artisan asr:content-check` | يسرد معلومات الشركة والجامعة التي ما زالت تنتظر الملء (`--fail` قبل كل نشر) |
+| `node scripts/budgets.mjs` | يقيس حجم ملفات الصفحة الرئيسية المضغوطة بعد البناء ويتحقق من تحميل لغة واحدة |
 
 دليل التطوير الكامل (الاصطلاحات، الاختبارات، سير عمل الترجمة، إضافة وحدة جديدة): [`docs/development.md`](docs/development.md).
 
@@ -138,15 +140,15 @@ scripts                    أدوات بيئة WSL
 | المرحلة | المحتوى | الحالة |
 |---|---|---|
 | 1 | الأساس: التقنيات، المصادقة، الأدوار، اللوحات الثلاث، الثيم المشترك (RTL + الوضع الداكن)، الكليات، الملفات الشخصية، معالج الإعداد، الإعدادات، المستخدمون التجريبيون | مكتملة |
-| 2 | أسس الإصدار الثاني: طبقة المؤسسات (عزل البيانات واختباراته)، دور الشريك ولوحة `/partner` وطلبات الشراكة، الخرّيجون | مكتملة، بانتظار المراجعة |
-| 3 | الموقع العام (الصفحة الرئيسية الجديدة وصفحات الجمهور، تحسين محركات البحث) | التالية |
+| 2 | أسس الإصدار الثاني: طبقة المؤسسات (عزل البيانات واختباراته)، دور الشريك ولوحة `/partner` وطلبات الشراكة، الخرّيجون | مكتملة |
+| 3 | الموقع العام: منشئ الأقسام، الملف التعريفي للشركة، الصفحة الرئيسية الجديدة وصفحات الجمهور بثلاث لغات، النشرة البريدية والتواصل، تحسين محركات البحث، القياس المحترم للخصوصية | مكتملة، بانتظار المراجعة |
 | 4–15 | المجتمع، المراسلة، الإعلانات، الفعاليات والمبادرات، المشاريع، المواهب والشركاء، التحفيز والشهادات، الأكاديمية، الفرص والإرشاد، الدعم، الذكاء الاصطناعي، البحث والتحليل | مخطَّطة |
 | 16–20 | التدقيق الشامل، واجهة API، تطبيق أندرويد، الأدلّة، الإصدار 2.0.0 | مخطَّطة |
 
 ## الوثائق
 
 - المواصفات المرجعية: [`docs/spec/master-prompt.md`](docs/spec/master-prompt.md) و[`docs/spec/master-prompt-2.md`](docs/spec/master-prompt-2.md)
-- عقدا المرحلتين الأولى والثانية: [`docs/architecture/phase-1-contract.md`](docs/architecture/phase-1-contract.md) و[`docs/architecture/phase-2-contract.md`](docs/architecture/phase-2-contract.md)
+- عقود المراحل: [`docs/architecture/phase-1-contract.md`](docs/architecture/phase-1-contract.md) و[`docs/architecture/phase-2-contract.md`](docs/architecture/phase-2-contract.md) و[`docs/architecture/phase-3-contract.md`](docs/architecture/phase-3-contract.md)
 - سجل القرارات: [`docs/decisions.md`](docs/decisions.md)
 - جدول الصلاحيات: [`docs/permissions.md`](docs/permissions.md)
 - ملخص القانون 18-07: [`docs/research/law-18-07.md`](docs/research/law-18-07.md)
@@ -256,7 +258,9 @@ the QR code with an authenticator app. Developers can lift the requirement local
 | `npm run build` | Builds the front end and the server-side rendering bundle (`bootstrap/ssr`) |
 | `php artisan inertia:start-ssr` | Starts the server-side rendering service after a build |
 | `php artisan asr:permissions-matrix` | Regenerates the permissions table in `docs/permissions.md` |
-| `bash scripts/smoke-test.sh` | Quick check of a built, seeded install: server-rendered public pages and the demo sign-ins |
+| `bash scripts/smoke-test.sh` | Quick check of a built, seeded install: server-rendered public pages in three languages with their SEO tags, and the demo sign-ins |
+| `php artisan asr:content-check` | Lists the company and university facts still to fill (`--fail` before every deployment) |
+| `node scripts/budgets.mjs` | Measures the homepage's gzip sizes after a build and checks that one language loads |
 
 Full development guide (conventions, tests, translation workflow, adding a module): [`docs/development.md`](docs/development.md).
 
@@ -285,15 +289,15 @@ The full 20-phase roadmap and its sources are in [`docs/ROADMAP.md`](docs/ROADMA
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Foundation: stack, authentication, roles, three panels, shared theme (RTL + dark), faculties, profiles, onboarding wizard, settings, demo users | Complete |
-| 2 | v2 foundations: institution layer (data isolation and its tests), partner role, `/partner` panel and partner applications, alumni | Complete, awaiting review |
-| 3 | Public site (Landing v2 and audience pages, SEO) | Next |
+| 2 | v2 foundations: institution layer (data isolation and its tests), partner role, `/partner` panel and partner applications, alumni | Complete |
+| 3 | Public site: section builder, company profile CMS, Landing v2 and audience pages in three languages, newsletter and contact, SEO, privacy-friendly measurement | Complete, awaiting review |
 | 4–15 | Community, messaging, announcements, events and initiatives, projects, talents and partners, gamification and certificates, academy, opportunities and mentoring, support, AI features, search and analytics | Planned |
 | 16–20 | Full audit, API v1, Android app, manuals, v2.0.0 release | Planned |
 
 ## Documentation
 
 - Specification: [`docs/spec/master-prompt.md`](docs/spec/master-prompt.md) and [`docs/spec/master-prompt-2.md`](docs/spec/master-prompt-2.md)
-- Phase contracts: [`docs/architecture/phase-1-contract.md`](docs/architecture/phase-1-contract.md), [`docs/architecture/phase-2-contract.md`](docs/architecture/phase-2-contract.md)
+- Phase contracts: [`docs/architecture/phase-1-contract.md`](docs/architecture/phase-1-contract.md), [`docs/architecture/phase-2-contract.md`](docs/architecture/phase-2-contract.md), [`docs/architecture/phase-3-contract.md`](docs/architecture/phase-3-contract.md)
 - Decision log: [`docs/decisions.md`](docs/decisions.md)
 - Permissions matrix: [`docs/permissions.md`](docs/permissions.md)
 - Law 18-07 summary: [`docs/research/law-18-07.md`](docs/research/law-18-07.md)

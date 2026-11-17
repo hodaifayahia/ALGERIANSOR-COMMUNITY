@@ -1,0 +1,247 @@
+{
+  "_meta": {
+    "file": "for-audiences.json",
+    "purpose": "Real copy for the persuasive audience pages /for-students, /for-teachers and /for-partners (Prompt #2 §3.20.C) and the university-leadership card (§3.20.B.5).",
+    "phase": 3,
+    "format": [
+      "Every leaf object {ar, fr, en} is one UI string; Arabic is the source. Placeholders use vue-i18n syntax {name} (convert to :name in PHP lang files). No @ or | characters.",
+      "Use cases are illustrative examples of what the platform makes possible, written as invitations (\"join\", \"organise\"), never as reports of past events. Each carries a cause slug from database/data/causes.json (or null) to link to matching initiatives once they exist.",
+      "image values come from the shared placeholder set (palms, water, heritage, desert, digital, solidarity, education, health, environment, culture, sport, entrepreneurship, conference, workshop, media, energy) and are swappable from the admin panel.",
+      "icon values are Lucide names verified on disk in node_modules/@lucide/vue 1.73.0.",
+      "SEO title/description for these pages: landing-copy.json > seo.for_students / for_teachers / for_partners. Testimonials are admin-approved only; until one exists, the block shows its empty_state (production) or seeded demo testimonials (local/demo only)."
+    ],
+    "partner_form_contract": "The \"Become a partner\" form (anchor #apply on /for-partners) creates a pending partner application in the admin (Phase 2 partner applications). It is rate-limited, has an unticked consent checkbox, and stores the consent text version and timestamp. Rejected or withdrawn applications are deleted after {days} (configuration value). Organisation types match the partner directory types of Prompt #1 §5.11.",
+    "validated_with": "python3 -c \"import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))\" for-audiences.json"
+  },
+
+  "students": {
+    "path": "/for-students",
+    "hero": {
+      "image": "solidarity",
+      "eyebrow": {"ar": "للطلبة", "fr": "Étudiants", "en": "For students"},
+      "headline": {"ar": "اجعل سنواتك الجامعية تترك أثرًا في غرداية", "fr": "Faites de vos années d’université une empreinte à Ghardaïa", "en": "Make your university years leave a mark on Ghardaïa"},
+      "intro": {"ar": "شارك في مبادرات حقيقية، واقترح مشاريعك، واخرج من الجامعة بمهارات وشهادات موثَّقة يمكن لأي مشغّل التحقق منها.", "fr": "Participez à de vraies initiatives, proposez vos projets et quittez l’université avec des compétences et des certificats vérifiables par n’importe quel employeur.", "en": "Take part in real initiatives, propose your own projects and leave university with skills and certificates any employer can verify."},
+      "primary_cta": {"ar": "أنشئ حسابك", "fr": "Créer mon compte", "en": "Create your account"},
+      "primary_href": "/register",
+      "secondary_cta": {"ar": "اكتشف المبادرات", "fr": "Découvrir les initiatives", "en": "Explore initiatives"},
+      "secondary_href": "/initiatives"
+    },
+    "use_cases": {
+      "heading": {"ar": "ماذا يمكنك أن تفعل؟", "fr": "Que pouvez-vous faire ?", "en": "What can you do?"},
+      "intro": {"ar": "أمثلة مما تتيحه المنصة، من الواحة إلى قاعة الدرس.", "fr": "Quelques exemples de ce que permet la plateforme, de la palmeraie à l’amphithéâtre.", "en": "A few examples of what the platform makes possible, from the palm grove to the lecture hall."},
+      "items": [
+        {"key": "twiza_cleanup", "icon": "tree-palm", "image": "palms", "cause": "twiza-social-solidarity", "title": {"ar": "انضمّ إلى تويزة لتنظيف السواقي", "fr": "Rejoignez une touiza pour nettoyer les canaux", "en": "Join a twiza to clean irrigation channels"}, "text": {"ar": "شارك زملاءك في حملة جماعية لتنظيف قنوات الري في بساتين النخيل، وسجّل ساعاتك بصورة من الميدان.", "fr": "Participez avec vos camarades à une action collective de nettoyage des canaux d’irrigation de la palmeraie, et enregistrez vos heures avec une photo prise sur place.", "en": "Join your classmates in a collective clean-up of the palm grove’s irrigation channels, and log your hours with a photo from the field."}},
+        {"key": "digital_skills", "icon": "laptop", "image": "digital", "cause": "digital-inclusion", "title": {"ar": "علِّم مهارة رقمية", "fr": "Transmettez une compétence numérique", "en": "Teach a digital skill"}, "text": {"ar": "نظّم مع فريقك ورشة ترافق فيها سكان القصور في استعمال الخدمات الإدارية الإلكترونية.", "fr": "Organisez avec votre équipe un atelier pour accompagner les habitants des ksour dans l’usage des services administratifs en ligne.", "en": "Run a workshop with your team to help residents of the ksour use online public services."}},
+        {"key": "heritage_record", "icon": "landmark", "image": "heritage", "cause": "mzab-heritage-ksour", "title": {"ar": "وثِّق تراث القصور", "fr": "Documentez le patrimoine des ksour", "en": "Document the heritage of the ksour"}, "text": {"ar": "صوِّر العمارة التقليدية واجمع حكاياتها في مشروع يحفظ ذاكرة وادي ميزاب.", "fr": "Photographiez l’architecture traditionnelle et recueillez ses récits dans un projet qui préserve la mémoire du M’zab.", "en": "Photograph traditional architecture and collect its stories in a project that preserves the memory of the M’zab."}},
+        {"key": "water_project", "icon": "droplets", "image": "water", "cause": "water-sharing-conservation", "title": {"ar": "حوِّل فكرتك إلى مشروع", "fr": "Transformez votre idée en projet", "en": "Turn your idea into a project"}, "text": {"ar": "اقترح مشروعًا لترشيد استهلاك المياه في حيّك، واحصل على تقييم الأساتذة ومرشد يرافقك حتى التنفيذ.", "fr": "Proposez un projet d’économie d’eau dans votre quartier, faites-le évaluer par des enseignants et soyez accompagné par un mentor jusqu’à sa réalisation.", "en": "Propose a water-saving project for your neighbourhood, get it assessed by teachers and work with a mentor through to delivery."}},
+        {"key": "talent_profile", "icon": "sparkles", "image": "culture", "cause": null, "title": {"ar": "اعرض موهبتك", "fr": "Montrez votre talent", "en": "Show your talent"}, "text": {"ar": "اعرض تصاميمك أو كتاباتك أو مهاراتك اللغوية في ملف مواهبك، ودَع الأساتذة يدعونك إلى المبادرات التي تناسبك.", "fr": "Présentez vos créations graphiques, vos écrits ou vos compétences linguistiques dans votre profil de talents, et laissez les enseignants vous inviter aux initiatives qui vous correspondent.", "en": "Show your designs, writing or language skills in your talent profile, and let teachers invite you to the initiatives that suit you."}}
+      ]
+    },
+    "benefits": {
+      "heading": {"ar": "ما الذي تكسبه؟", "fr": "Ce que vous y gagnez", "en": "What you gain"},
+      "items": [
+        {"key": "verified", "icon": "badge-check", "title": {"ar": "شهادات موثَّقة", "fr": "Des certificats vérifiables", "en": "Verified certificates"}, "text": {"ar": "شهادات وكشف مشاركة يحمل رمز QR، يتحقق منه أي مشغّل أو جامعة في ثوانٍ.", "fr": "Des certificats et un relevé d’engagement avec code QR, vérifiables en quelques secondes par un employeur ou une université.", "en": "Certificates and an engagement transcript with a QR code that any employer or university can check in seconds."}},
+        {"key": "skills", "icon": "lightbulb", "title": {"ar": "مهارات تُبنى بالممارسة", "fr": "Des compétences acquises par la pratique", "en": "Skills built by doing"}, "text": {"ar": "العمل الجماعي، والتنظيم، والتواصل، وإدارة المشاريع: مهارات تكتسبها في الميدان لا في الكتب فقط.", "fr": "Travail d’équipe, organisation, communication, gestion de projet : des compétences qui s’acquièrent sur le terrain, pas seulement dans les livres.", "en": "Teamwork, organisation, communication and project management: skills you gain in the field, not just from books."}},
+        {"key": "portfolio", "icon": "sparkles", "title": {"ar": "ملف إنجازات يتحدث عنك", "fr": "Un portfolio qui parle pour vous", "en": "A portfolio that speaks for you"}, "text": {"ar": "ساعاتك ومشاريعك وشاراتك ومواهبك في ملف واحد، تتحكم أنت في من يراه.", "fr": "Vos heures, projets, badges et talents réunis dans un profil dont vous contrôlez la visibilité.", "en": "Your hours, projects, badges and talents in one profile, with you deciding who sees it."}},
+        {"key": "levels", "icon": "sprout", "title": {"ar": "من البذرة إلى الواحة", "fr": "De la graine à l’oasis", "en": "From seed to oasis"}, "text": {"ar": "كل عمل موثَّق يمنحك نقاطًا، فتتدرّج من البذرة إلى النخلة ثم إلى الواحة.", "fr": "Chaque action vérifiée vous rapporte des points pour passer de la graine au palmier, puis à l’oasis.", "en": "Every verified action earns points as you grow from seed to palm, then to oasis."}}
+      ]
+    },
+    "steps": {
+      "heading": {"ar": "ابدأ في أربع خطوات", "fr": "Commencez en quatre étapes", "en": "Get started in four steps"},
+      "items": [
+        {"icon": "user-plus", "title": {"ar": "أنشئ حسابك", "fr": "Créez votre compte", "en": "Create your account"}, "text": {"ar": "بريدك، وكليتك، ومستواك، ورقم تسجيلك المطبوع على بطاقة الطالب.", "fr": "Votre e-mail, votre faculté, votre niveau et le numéro d’inscription inscrit sur votre carte d’étudiant.", "en": "Your email, faculty, level and the student number printed on your student card."}},
+        {"icon": "mail-check", "title": {"ar": "أكِّد بريدك", "fr": "Confirmez votre e-mail", "en": "Confirm your email"}, "text": {"ar": "اضغط رابط التأكيد الذي يصلك، فيُفعَّل حسابك مباشرة.", "fr": "Cliquez sur le lien de confirmation reçu : votre compte est aussitôt actif.", "en": "Select the confirmation link you receive and your account is active straight away."}},
+        {"icon": "compass", "title": {"ar": "اختر طريقك", "fr": "Choisissez votre voie", "en": "Find your path"}, "text": {"ar": "أضِف صورتك، واختر القضايا التي تهمك، وانضمّ إلى فضاءات مقترحة عليك.", "fr": "Ajoutez votre photo, choisissez vos causes et rejoignez les espaces qui vous sont suggérés.", "en": "Add your photo, choose your causes and join the spaces suggested to you."}},
+        {"icon": "hand-heart", "title": {"ar": "اعمل واحصل على الاعتراف", "fr": "Agissez et soyez reconnu", "en": "Act and get recognised"}, "text": {"ar": "قدّم طلبك لمبادرة أو سجّل في فعالية، ثم تابِع ساعاتك وهي تُوثَّق.", "fr": "Postulez à une initiative ou inscrivez-vous à un événement, puis suivez la validation de vos heures.", "en": "Apply to an initiative or register for an event, then watch your hours get verified."}}
+      ]
+    },
+    "testimonials": {
+      "heading": {"ar": "طلبة يروون تجربتهم", "fr": "Des étudiants racontent", "en": "Students share their experience"},
+      "empty_state": {"ar": "ستُنشر هنا شهادات الطلبة بعد موافقتهم.", "fr": "Les témoignages d’étudiants seront publiés ici avec leur accord.", "en": "Student testimonials will appear here with their consent."}
+    },
+    "faq_link": {"label": {"ar": "أسئلة الطلبة الشائعة", "fr": "Questions fréquentes des étudiants", "en": "Student FAQ"}, "href": "/#faq-students"},
+    "cta": {
+      "heading": {"ar": "مكانك في البرنامج ينتظرك", "fr": "Votre place vous attend", "en": "Your place in the programme is waiting"},
+      "text": {"ar": "التسجيل يستغرق دقائق، وأول مبادرة قد تكون أقرب مما تتصور.", "fr": "L’inscription prend quelques minutes, et votre première initiative est peut-être plus proche que vous ne le pensez.", "en": "Signing up takes minutes, and your first initiative may be closer than you think."},
+      "button": {"ar": "أنشئ حسابك الآن", "fr": "Créer mon compte maintenant", "en": "Create your account now"},
+      "button_href": "/register",
+      "secondary": {"ar": "تطبيق أندرويد", "fr": "Application Android", "en": "Android app"},
+      "secondary_href": "/app"
+    }
+  },
+
+  "teachers": {
+    "path": "/for-teachers",
+    "hero": {
+      "image": "workshop",
+      "eyebrow": {"ar": "للأساتذة", "fr": "Enseignants", "en": "For teachers"},
+      "headline": {"ar": "حوِّل دروسك إلى أثر يراه طلبتك", "fr": "Transformez vos cours en impact visible", "en": "Turn your teaching into impact your students can see"},
+      "intro": {"ar": "أدوات لإشراك طلبتك، وتأطير مبادراتهم، والتحقق من ساعاتهم وربطها بمقاييسك، في مساحة واحدة.", "fr": "Des outils pour impliquer vos étudiants, encadrer leurs initiatives, valider leurs heures et les relier à vos cours, dans un seul espace.", "en": "Tools to engage your students, supervise their initiatives, verify their hours and link them to your courses, all in one space."},
+      "primary_cta": {"ar": "أنشئ حساب أستاذ", "fr": "Créer un compte enseignant", "en": "Create a teacher account"},
+      "primary_href": "/register",
+      "secondary_cta": {"ar": "أسئلة الأساتذة الشائعة", "fr": "Questions fréquentes des enseignants", "en": "Teacher FAQ"},
+      "secondary_href": "/#faq-teachers",
+      "approval_note": {"ar": "تُفعَّل حسابات الأساتذة بعد مراجعة إدارة البرنامج، وتصلك رسالة بالبريد الإلكتروني عند القبول.", "fr": "Les comptes enseignants sont activés après examen par l’équipe du programme ; vous recevez un e-mail dès leur validation.", "en": "Teacher accounts are activated after review by the programme team; you receive an email once yours is approved."}
+    },
+    "use_cases": {
+      "heading": {"ar": "كيف تستعمل المنصة؟", "fr": "Comment utiliser la plateforme ?", "en": "How you can use the platform"},
+      "intro": {"ar": "أمثلة لما يمكنك إنجازه مع طلبتك.", "fr": "Quelques exemples de ce que vous pouvez faire avec vos étudiants.", "en": "Examples of what you can do with your students."},
+      "items": [
+        {"key": "service_learning", "icon": "chart-column", "image": "education", "cause": null, "title": {"ar": "اربط مبادرة بمقياسك", "fr": "Reliez une initiative à votre cours", "en": "Link an initiative to your course"}, "text": {"ar": "أطلِق مع طلبة مقياس المحاسبة مبادرة لمرافقة الجمعيات المحلية في إعداد تقاريرها، واحصل على تقرير ساعات خاص بالفوج تستعمله في التقييم.", "fr": "Lancez avec les étudiants de votre cours de comptabilité une initiative d’accompagnement des associations locales dans leurs rapports, et obtenez un rapport d’heures par groupe pour l’évaluation.", "en": "Launch an initiative with your accounting students to help local associations prepare their reports, and get a class hours report to use in grading."}},
+        {"key": "reflection", "icon": "messages-square", "image": "water", "cause": "water-sharing-conservation", "title": {"ar": "انشر تأملاتك", "fr": "Partagez vos réflexions", "en": "Share your reflections"}, "text": {"ar": "اكتب تأملًا عن قيمة الماء في الواحة وتقاسمه عبر الفقارات، وافتح النقاش لطلبتك في فضاء خاص بهم.", "fr": "Écrivez une réflexion sur la valeur de l’eau dans l’oasis et son partage par les foggaras, puis ouvrez la discussion à vos étudiants dans leur espace.", "en": "Write a reflection on the value of water in the oasis and how foggaras share it, then open the discussion to your students in their own space."}},
+        {"key": "field_action", "icon": "hand-heart", "image": "environment", "cause": "desertification-sand-encroachment", "title": {"ar": "أطِّر عملًا ميدانيًا", "fr": "Encadrez une action de terrain", "en": "Supervise field action"}, "text": {"ar": "نظّم حملة غرس لمصدّات الرياح في محيط الجامعة، وتحقّق من ساعات المشاركين دفعة واحدة.", "fr": "Organisez une plantation de brise-vent autour de l’université et validez les heures des participants en une seule fois.", "en": "Organise a windbreak planting around the campus and verify all participants’ hours in one go."}},
+        {"key": "project_review", "icon": "list-checks", "image": "entrepreneurship", "cause": null, "title": {"ar": "قيِّم المشاريع الطلابية", "fr": "Évaluez les projets étudiants", "en": "Review student projects"}, "text": {"ar": "قيِّم مقترحات المشاريع وفق معايير الأهمية والجدوى والأثر والابتكار والاستدامة، وأرسل ملاحظاتك لأصحابها.", "fr": "Évaluez les propositions selon leur pertinence, leur faisabilité, leur impact, leur caractère innovant et leur durabilité, et adressez vos remarques aux porteurs.", "en": "Score project proposals on relevance, feasibility, impact, innovation and sustainability, and send your feedback to the teams."}},
+        {"key": "mentoring", "icon": "sprout", "image": "workshop", "cause": null, "title": {"ar": "رافِق روّاد الأعمال الناشئين", "fr": "Accompagnez les futurs entrepreneurs", "en": "Mentor budding entrepreneurs"}, "text": {"ar": "علّق على نموذج Lean Canvas لطلبتك، وتابِع تطور أفكارهم من سنة إلى أخرى في مسار «استثماري المستقبلي».", "fr": "Commentez le Lean Canvas de vos étudiants et suivez l’évolution de leurs idées d’une année à l’autre dans le parcours « Mon investissement d’avenir ».", "en": "Comment on your students’ Lean Canvas and follow how their ideas grow from year to year in the “My Future Investment” path."}}
+      ]
+    },
+    "benefits": {
+      "heading": {"ar": "لماذا تختار المنصة؟", "fr": "Pourquoi la plateforme ?", "en": "Why use the platform"},
+      "items": [
+        {"key": "time", "icon": "clock", "title": {"ar": "وقت أقل للإدارة", "fr": "Moins de temps administratif", "en": "Less admin time"}, "text": {"ar": "تحقّق من الساعات فرديًا أو دفعة واحدة، واترك للمنصة احتساب الحضور والنقاط.", "fr": "Validez les heures une par une ou en lot, et laissez la plateforme compter présences et points.", "en": "Verify hours one by one or in bulk, and let the platform count attendance and points."}},
+        {"key": "announcements", "icon": "megaphone", "title": {"ar": "إعلانات تصل وتُقرأ", "fr": "Des annonces lues", "en": "Announcements that get read"}, "text": {"ar": "استهدف فضاءً أو كلية أو مستوى، واعرف من اطّلع على إعلانك ومن لم يفعل.", "fr": "Ciblez un espace, une faculté ou un niveau, et voyez qui a lu votre annonce et qui ne l’a pas encore fait.", "en": "Target a space, faculty or level, and see who has read your announcement and who has not."}},
+        {"key": "analytics", "icon": "chart-bar", "title": {"ar": "رؤية واضحة لنشاط طلبتك", "fr": "Une vue claire sur l’activité de vos étudiants", "en": "A clear view of student activity"}, "text": {"ar": "إحصاءات فضاءاتك وفعالياتك والطلبة الذين ترافقهم في لوحة واحدة.", "fr": "Les statistiques de vos espaces, de vos événements et des étudiants que vous accompagnez, sur un seul tableau de bord.", "en": "Statistics for your spaces, events and mentees on a single dashboard."}},
+        {"key": "boundaries", "icon": "shield-check", "title": {"ar": "تواصل بشروطك", "fr": "Échanger selon vos règles", "en": "Communication on your terms"}, "text": {"ar": "يراسلك الطلبة الذين يشاركونك فضاءً أو فعالية أو مشروعًا، وتقرّر أنت متى تفتح صندوق رسائلك للجميع.", "fr": "Les étudiants qui partagent avec vous un espace, un événement ou un projet peuvent vous écrire ; vous décidez quand ouvrir votre messagerie à tous.", "en": "Students who share a space, event or project with you can message you; you decide when to open your inbox to everyone."}}
+      ]
+    },
+    "steps": {
+      "heading": {"ar": "انطلق في أربع خطوات", "fr": "Lancez-vous en quatre étapes", "en": "Get going in four steps"},
+      "items": [
+        {"icon": "user-plus", "title": {"ar": "سجّل بصفتك أستاذًا", "fr": "Inscrivez-vous comme enseignant", "en": "Register as a teacher"}, "text": {"ar": "اسمك وبريدك وكليتك وقسمك، ورقمك الوظيفي إن أردت تسريع التحقق.", "fr": "Votre nom, votre e-mail, votre faculté et votre département, et votre matricule si vous voulez accélérer la vérification.", "en": "Your name, email, faculty and department, plus your staff number if you want faster verification."}},
+        {"icon": "user-check", "title": {"ar": "أكِّد بريدك وانتظر القبول", "fr": "Confirmez votre e-mail et attendez la validation", "en": "Confirm your email and await approval"}, "text": {"ar": "تراجع إدارة البرنامج طلبك وتُعلِمك بالبريد فور تفعيل حسابك.", "fr": "L’équipe du programme examine votre demande et vous prévient par e-mail dès l’activation de votre compte.", "en": "The programme team reviews your request and emails you as soon as your account is active."}},
+        {"icon": "messages-square", "title": {"ar": "أنشئ فضاءك الأول", "fr": "Créez votre premier espace", "en": "Create your first space"}, "text": {"ar": "افتح فضاءً لمقياسك أو لقضية تهمك، وادعُ طلبتك إليه.", "fr": "Ouvrez un espace pour votre cours ou pour une cause qui vous tient à cœur, et invitez-y vos étudiants.", "en": "Open a space for your course or for a cause you care about, and invite your students."}},
+        {"icon": "calendar-check", "title": {"ar": "أطلِق أول نشاط", "fr": "Lancez une première activité", "en": "Launch your first activity"}, "text": {"ar": "فعالية أو مبادرة أو دعوة لمشاريع: ابدأ صغيرًا ودَع المنصة تتابع الباقي.", "fr": "Un événement, une initiative ou un appel à projets : commencez petit et laissez la plateforme suivre le reste.", "en": "An event, an initiative or a call for projects: start small and let the platform track the rest."}}
+      ]
+    },
+    "testimonials": {
+      "heading": {"ar": "أساتذة يروون تجربتهم", "fr": "Des enseignants témoignent", "en": "Teachers share their experience"},
+      "empty_state": {"ar": "ستُنشر هنا شهادات الأساتذة بعد موافقتهم.", "fr": "Les témoignages d’enseignants seront publiés ici avec leur accord.", "en": "Teacher testimonials will appear here with their consent."}
+    },
+    "faq_link": {"label": {"ar": "أسئلة الأساتذة الشائعة", "fr": "Questions fréquentes des enseignants", "en": "Teacher FAQ"}, "href": "/#faq-teachers"},
+    "cta": {
+      "heading": {"ar": "طلبتك مستعدون، فهل أنت مستعد؟", "fr": "Vos étudiants sont prêts. Et vous ?", "en": "Your students are ready. Are you?"},
+      "text": {"ar": "أنشئ حسابك اليوم، وكن من الأساتذة الذين ينقلون المسؤولية الاجتماعية من المدرَّج إلى الميدان.", "fr": "Créez votre compte dès aujourd’hui et faites partie des enseignants qui portent la responsabilité sociale de l’amphithéâtre au terrain.", "en": "Create your account today and be one of the teachers taking social responsibility from the lecture hall into the field."},
+      "button": {"ar": "أنشئ حساب أستاذ", "fr": "Créer un compte enseignant", "en": "Create a teacher account"},
+      "button_href": "/register",
+      "secondary": {"ar": "تواصل مع فريق البرنامج", "fr": "Contacter l’équipe du programme", "en": "Contact the programme team"},
+      "secondary_href": "/contact"
+    }
+  },
+
+  "partners": {
+    "path": "/for-partners",
+    "hero": {
+      "image": "entrepreneurship",
+      "eyebrow": {"ar": "للشركاء", "fr": "Partenaires", "en": "For partners"},
+      "headline": {"ar": "استثمر في طاقات شباب غرداية، وقِس أثرك", "fr": "Misez sur la jeunesse de Ghardaïa, mesurez votre impact", "en": "Invest in Ghardaïa’s young talent and measure your impact"},
+      "intro": {"ar": "مؤسسات وجمعيات وهيئات عمومية ووسائل إعلام: افتحوا للطلبة فرصًا ميدانية، وارعوا تحدياتهم، وتابعوا أثر مساهمتكم بالأرقام.", "fr": "Entreprises, associations, institutions publiques et médias : ouvrez des opportunités de terrain aux étudiants, parrainez leurs défis et suivez l’impact de votre contribution en chiffres.", "en": "Companies, associations, public institutions and media: open field opportunities to students, sponsor their challenges and follow the impact of your contribution in numbers."},
+      "primary_cta": {"ar": "قدّم طلب شراكة", "fr": "Demander un partenariat", "en": "Apply to partner"},
+      "primary_href": "#apply",
+      "secondary_cta": {"ar": "تواصل معنا", "fr": "Nous contacter", "en": "Contact us"},
+      "secondary_href": "/contact"
+    },
+    "use_cases": {
+      "heading": {"ar": "كيف تشاركون؟", "fr": "Comment contribuer ?", "en": "How you can take part"},
+      "intro": {"ar": "صيغ مرنة تناسب حجم مؤسستكم وأهدافها.", "fr": "Des formules souples, adaptées à la taille et aux objectifs de votre organisation.", "en": "Flexible options to fit your organisation’s size and goals."},
+      "items": [
+        {"key": "host_volunteers", "icon": "users", "image": "solidarity", "cause": "twiza-social-solidarity", "title": {"ar": "استقبلوا متطوعين", "fr": "Accueillez des bénévoles", "en": "Host volunteers"}, "text": {"ar": "افتحوا لفرق من الطلبة باب المشاركة في أنشطتكم الميدانية، وأكّدوا ساعاتهم مباشرة من فضائكم.", "fr": "Ouvrez vos actions de terrain à des équipes d’étudiants et confirmez leurs heures directement depuis votre espace.", "en": "Open your field activities to student teams and confirm their hours straight from your space."}},
+        {"key": "opportunities", "icon": "briefcase-business", "image": "workshop", "cause": null, "title": {"ar": "انشروا فرصًا ذات أثر", "fr": "Publiez des offres à impact", "en": "Post opportunities with impact"}, "text": {"ar": "تدريبات وفرص تطوع ودعوات لمشاريع ذات بعد اجتماعي، تصل إلى طلبة مهتمين بعد موافقة إدارة البرنامج.", "fr": "Stages, missions de bénévolat et appels à projets à dimension sociale, diffusés auprès d’étudiants motivés après validation par l’équipe du programme.", "en": "Internships, volunteering roles and calls for projects with a social purpose, shown to motivated students once the programme team approves them."}},
+        {"key": "sponsor_challenge", "icon": "trophy", "image": "palms", "cause": "oasis-palm-grove-preservation", "title": {"ar": "ارعَوا تحديًا", "fr": "Parrainez un défi", "en": "Sponsor a challenge"}, "text": {"ar": "موّلوا تحدي أفكار لواحات غرداية أو أسبوعًا للحرم الأخضر، وكافئوا أفضل الحلول.", "fr": "Financez un idéathon pour les oasis de Ghardaïa ou une semaine du campus vert, et récompensez les meilleures solutions.", "en": "Fund an ideathon for Ghardaïa’s oases or a green campus week, and reward the best solutions."}},
+        {"key": "co_initiative", "icon": "droplets", "image": "water", "cause": "water-sharing-conservation", "title": {"ar": "شاركوا في مبادرة", "fr": "Co-portez une initiative", "en": "Co-run an initiative"}, "text": {"ar": "ضعوا خبرتكم مع الطلبة والأساتذة في حملة لترشيد المياه أو مكافحة زحف الرمال، بأهداف وأرقام واضحة.", "fr": "Associez votre expertise à celle des étudiants et des enseignants dans une campagne d’économie d’eau ou de lutte contre l’ensablement, avec des objectifs chiffrés.", "en": "Bring your expertise alongside students and teachers in a water-saving or anti-sand-encroachment campaign with clear, measurable goals."}},
+        {"key": "media_partner", "icon": "radio-tower", "image": "media", "cause": null, "title": {"ar": "كونوا شريكًا إعلاميًا", "fr": "Devenez partenaire média", "en": "Become a media partner"}, "text": {"ar": "رافِقوا مبادرات الطلبة بالتغطية والتعريف، وامنحوا قصص الأثر صوتًا أوسع.", "fr": "Couvrez et faites connaître les initiatives étudiantes pour donner plus d’écho aux récits d’impact.", "en": "Cover and promote student initiatives to give impact stories a wider audience."}}
+      ]
+    },
+    "benefits": {
+      "heading": {"ar": "ما الذي تجنيه مؤسستكم؟", "fr": "Ce que votre organisation y gagne", "en": "What your organisation gains"},
+      "items": [
+        {"key": "talent", "icon": "graduation-cap", "title": {"ar": "طلبة متحمسون", "fr": "Des étudiants motivés", "en": "Motivated students"}, "text": {"ar": "تواصلوا مع طلبة من كل الكليات، يختارون التطوع والعمل الميداني عن قناعة.", "fr": "Rencontrez des étudiants de toutes les facultés qui choisissent l’engagement et le terrain par conviction.", "en": "Meet students from every faculty who choose volunteering and field work out of conviction."}},
+        {"key": "measurable", "icon": "chart-column", "title": {"ar": "أثر قابل للقياس", "fr": "Un impact mesurable", "en": "Measurable impact"}, "text": {"ar": "تقرير أثر خاص بمساهمتكم: الساعات الموثَّقة، والمشاركون، والمستفيدون، وأهداف التنمية المستدامة المعنية.", "fr": "Un rapport d’impact dédié à votre contribution : heures vérifiées, participants, bénéficiaires et ODD concernés.", "en": "An impact report on your contribution: verified hours, participants, beneficiaries and the SDGs involved."}},
+        {"key": "visibility", "icon": "eye", "title": {"ar": "حضور واضح", "fr": "Une visibilité claire", "en": "Clear visibility"}, "text": {"ar": "شعاركم في صفحة الشركاء وعلى الصفحة الرئيسية حسب فئة الشراكة، وصفحة تعريفية بمؤسستكم.", "fr": "Votre logo sur la page des partenaires et sur la page d’accueil selon votre niveau de partenariat, et une page de présentation de votre organisation.", "en": "Your logo on the partners page and the home page according to your partnership tier, plus a profile page for your organisation."}},
+        {"key": "trust", "icon": "shield-check", "title": {"ar": "إطار موثوق", "fr": "Un cadre de confiance", "en": "A trusted framework"}, "text": {"ar": "شراكة في إطار برنامج جامعي، ووصول إلى ملفات الطلبة بموافقتهم فقط، وفقًا للقانون 18-07.", "fr": "Un partenariat dans le cadre d’un programme universitaire, avec un accès aux profils des étudiants uniquement s’ils y consentent, conformément à la loi 18-07.", "en": "A partnership within a university programme, with access to student profiles only with their consent, in line with Law 18-07."}}
+      ]
+    },
+    "steps": {
+      "heading": {"ar": "كيف تصبحون شركاء؟", "fr": "Comment devenir partenaire ?", "en": "How to become a partner"},
+      "items": [
+        {"icon": "send", "title": {"ar": "قدّموا الطلب", "fr": "Envoyez votre demande", "en": "Apply"}, "text": {"ar": "املؤوا نموذج الشراكة أدناه في دقائق.", "fr": "Remplissez le formulaire ci-dessous en quelques minutes.", "en": "Fill in the form below in a few minutes."}},
+        {"icon": "user-check", "title": {"ar": "مراجعة الطلب", "fr": "Examen de la demande", "en": "Review"}, "text": {"ar": "تدرس إدارة البرنامج طلبكم وتتواصل معكم لتحديد صيغة الشراكة.", "fr": "L’équipe du programme étudie votre demande et vous contacte pour définir la forme du partenariat.", "en": "The programme team studies your application and contacts you to agree on the form of partnership."}},
+        {"icon": "building", "title": {"ar": "فضاء الشريك", "fr": "Votre espace partenaire", "en": "Your partner space"}, "text": {"ar": "بعد القبول تحصلون على فضاء خاص تديرون منه ملف مؤسستكم.", "fr": "Une fois la demande acceptée, vous disposez d’un espace dédié pour gérer le profil de votre organisation.", "en": "Once approved, you get a dedicated space to manage your organisation’s profile."}},
+        {"icon": "chart-column-increasing", "title": {"ar": "انشروا وتابعوا الأثر", "fr": "Publiez et suivez l’impact", "en": "Publish and track impact"}, "text": {"ar": "انشروا فرصكم، واستقبلوا المتطوعين، وتابعوا تقرير أثركم.", "fr": "Publiez vos offres, accueillez des bénévoles et suivez votre rapport d’impact.", "en": "Post your opportunities, welcome volunteers and follow your impact report."}}
+      ]
+    },
+    "form": {
+      "anchor": "apply",
+      "heading": {"ar": "كن شريكًا", "fr": "Devenir partenaire", "en": "Become a partner"},
+      "intro": {"ar": "أخبرونا عن مؤسستكم وما تودّون تقديمه، وسنعود إليكم بعد دراسة الطلب.", "fr": "Parlez-nous de votre organisation et de ce que vous souhaitez apporter ; nous reviendrons vers vous après examen de la demande.", "en": "Tell us about your organisation and what you would like to contribute; we will get back to you once we have reviewed your application."},
+      "fields": {
+        "organization_name": {"ar": "اسم المؤسسة", "fr": "Nom de l’organisation", "en": "Organisation name"},
+        "organization_type": {"ar": "نوع المؤسسة", "fr": "Type d’organisation", "en": "Organisation type"},
+        "website": {"ar": "الموقع الإلكتروني", "fr": "Site web", "en": "Website"},
+        "city": {"ar": "المدينة أو الولاية", "fr": "Ville ou wilaya", "en": "City or wilaya"},
+        "contact_name": {"ar": "اسم الشخص المكلف بالتواصل", "fr": "Nom de la personne référente", "en": "Contact person’s name"},
+        "contact_role": {"ar": "صفته في المؤسسة", "fr": "Fonction dans l’organisation", "en": "Role in the organisation"},
+        "contact_email": {"ar": "البريد الإلكتروني المهني", "fr": "Adresse e-mail professionnelle", "en": "Work email address"},
+        "contact_phone": {"ar": "رقم الهاتف", "fr": "Téléphone", "en": "Phone"},
+        "causes": {"ar": "القضايا التي تهمكم", "fr": "Causes qui vous intéressent", "en": "Causes you care about"},
+        "contributions": {"ar": "ما تودّون تقديمه", "fr": "Ce que vous souhaitez apporter", "en": "What you would like to contribute"},
+        "message": {"ar": "رسالة (اختيارية)", "fr": "Message (facultatif)", "en": "Message (optional)"}
+      },
+      "optional": {"ar": "اختياري", "fr": "facultatif", "en": "optional"},
+      "organization_types": {
+        "company": {"ar": "شركة", "fr": "Entreprise", "en": "Company"},
+        "ngo": {"ar": "منظمة غير حكومية", "fr": "ONG", "en": "NGO"},
+        "public_institution": {"ar": "هيئة عمومية", "fr": "Institution publique", "en": "Public institution"},
+        "association": {"ar": "جمعية", "fr": "Association", "en": "Association"},
+        "media": {"ar": "وسيلة إعلام", "fr": "Média", "en": "Media"}
+      },
+      "contribution_types": {
+        "host_volunteers": {"ar": "استقبال متطوعين", "fr": "Accueillir des bénévoles", "en": "Hosting volunteers"},
+        "publish_opportunities": {"ar": "نشر فرص تدريب أو تطوع", "fr": "Publier des offres de stage ou de bénévolat", "en": "Posting internship or volunteering offers"},
+        "sponsor": {"ar": "رعاية فعاليات أو تحديات", "fr": "Parrainer des événements ou des défis", "en": "Sponsoring events or challenges"},
+        "expertise": {"ar": "تقديم الخبرة والإرشاد", "fr": "Apporter expertise et mentorat", "en": "Providing expertise and mentoring"},
+        "media_coverage": {"ar": "التغطية الإعلامية", "fr": "Couverture médiatique", "en": "Media coverage"},
+        "other": {"ar": "أخرى", "fr": "Autre", "en": "Other"}
+      },
+      "consent": {"ar": "أوافق على أن تعالج جامعة غرداية، في إطار برنامج المسؤولية الاجتماعية الجزائرية، البيانات الواردة في هذا الطلب لدراسته والتواصل معي بشأنه فقط. إن رُفض الطلب أو سُحب تُحذف هذه البيانات بعد مهلة عدد أيامها {days}.", "fr": "J’accepte que l’Université de Ghardaïa, dans le cadre du programme de la Responsabilité Sociale Algérienne, traite les données de cette demande uniquement pour l’examiner et me contacter à son sujet. Si la demande est refusée ou retirée, ces données sont supprimées au bout de {days} jours.", "en": "I agree that the University of Ghardaïa, as part of the Algerian Social Responsibility programme, processes the data in this application only to review it and contact me about it. If the application is declined or withdrawn, this data is deleted after {days} days."},
+      "privacy_link": {"ar": "سياسة الخصوصية", "fr": "Politique de confidentialité", "en": "Privacy policy"},
+      "submit": {"ar": "أرسل طلب الشراكة", "fr": "Envoyer la demande", "en": "Send the application"},
+      "submitting": {"ar": "جارٍ الإرسال…", "fr": "Envoi en cours…", "en": "Sending…"},
+      "success_title": {"ar": "تلقّينا طلبكم", "fr": "Demande bien reçue", "en": "Application received"},
+      "success_text": {"ar": "شكرًا لاهتمامكم! ستدرس إدارة البرنامج طلبكم وتتواصل معكم عبر البريد الإلكتروني.", "fr": "Merci de votre intérêt ! L’équipe du programme va étudier votre demande et vous contactera par e-mail.", "en": "Thank you for your interest! The programme team will review your application and contact you by email."},
+      "errors": {
+        "consent_required": {"ar": "يلزم أن توافقوا على معالجة البيانات لإرسال الطلب.", "fr": "Votre accord est nécessaire pour envoyer la demande.", "en": "Your consent is needed to send the application."},
+        "contributions_required": {"ar": "اختاروا مساهمة واحدة على الأقل.", "fr": "Choisissez au moins une contribution.", "en": "Choose at least one contribution."},
+        "rate_limited": {"ar": "محاولات كثيرة متتالية. أعيدوا المحاولة بعد قليل.", "fr": "Trop de tentatives. Réessayez dans quelques instants.", "en": "Too many attempts. Please try again shortly."}
+      }
+    },
+    "testimonials": {
+      "heading": {"ar": "شركاء يروون تجربتهم", "fr": "Des partenaires témoignent", "en": "Partners share their experience"},
+      "empty_state": {"ar": "ستُنشر هنا شهادات الشركاء بعد موافقتهم.", "fr": "Les témoignages de partenaires seront publiés ici avec leur accord.", "en": "Partner testimonials will appear here with their consent."}
+    },
+    "faq_link": {"label": {"ar": "أسئلة الشركاء الشائعة", "fr": "Questions fréquentes des partenaires", "en": "Partner FAQ"}, "href": "/#faq-partners"},
+    "cta": {
+      "heading": {"ar": "لنصنع الأثر معًا", "fr": "Créons l’impact ensemble", "en": "Let’s create impact together"},
+      "text": {"ar": "كل شراكة تفتح للطلبة بابًا جديدًا نحو الميدان، ولمؤسستكم نافذة على جيل يبحث عن المعنى.", "fr": "Chaque partenariat ouvre aux étudiants une nouvelle porte vers le terrain, et à votre organisation une fenêtre sur une génération en quête de sens.", "en": "Every partnership opens a new door to the field for students, and gives your organisation a window onto a generation looking for meaning."},
+      "button": {"ar": "قدّم طلب شراكة", "fr": "Demander un partenariat", "en": "Apply to partner"},
+      "button_href": "#apply",
+      "secondary": {"ar": "حمّل الملف الإعلامي", "fr": "Consulter le kit média", "en": "See the media kit"},
+      "secondary_href": "/media-kit"
+    }
+  },
+
+  "leadership_card": {
+    "_note": "Fourth audience card (Prompt #2 §3.20.B.5: impact reporting, SDG dashboard, national visibility). There is no /for-leadership page: the card links to /impact and /contact. The short version used on the home page is landing-copy.json > audiences.cards[3]; this is the full version for /about and /impact.",
+    "icon": "landmark",
+    "image": "conference",
+    "title": {"ar": "قيادة الجامعة", "fr": "Direction de l’université", "en": "University leadership"},
+    "value": {"ar": "صورة دقيقة ومباشرة عن أثر الجامعة في مجتمعها، جاهزة للتقارير والقرار.", "fr": "Une image précise et en direct de l’impact de l’université sur sa communauté, prête pour les rapports et la décision.", "en": "An accurate, live picture of the university’s impact on its community, ready for reporting and decision-making."},
+    "points": [
+      {"icon": "file-text", "text": {"ar": "تقارير أثر سنوية وفصلية تُولَّد من البيانات الموثَّقة، وتُنشر بعد مراجعة مقدمتها.", "fr": "Des rapports d’impact annuels et semestriels générés à partir des données vérifiées, publiés après relecture de leur introduction.", "en": "Annual and semester impact reports generated from verified data, published once their introduction has been reviewed."}},
+      {"icon": "target", "text": {"ar": "لوحة لأهداف التنمية المستدامة: الساعات والمبادرات والمستفيدون لكل هدف ولكل كلية.", "fr": "Un tableau de bord des ODD : heures, initiatives et bénéficiaires par objectif et par faculté.", "en": "An SDG dashboard: hours, initiatives and beneficiaries per goal and per faculty."}},
+      {"icon": "globe", "text": {"ar": "منصة مهيَّأة لاستقبال جامعات أخرى، تمنح جامعة غرداية حضورًا وطنيًا في المسؤولية الاجتماعية الجزائرية.", "fr": "Une plateforme prête à accueillir d’autres universités, qui donne à l’Université de Ghardaïa une visibilité nationale dans la Responsabilité Sociale Algérienne.", "en": "A platform ready to welcome other universities, giving the University of Ghardaïa national visibility in Algerian Social Responsibility."}}
+    ],
+    "cta": {"ar": "اطّلع على لوحة الأثر", "fr": "Voir le tableau d’impact", "en": "See the impact dashboard"},
+    "cta_href": "/impact",
+    "secondary_cta": {"ar": "تواصل مع فريق البرنامج", "fr": "Contacter l’équipe du programme", "en": "Contact the programme team"},
+    "secondary_href": "/contact?category=partnership"
+  }
+}

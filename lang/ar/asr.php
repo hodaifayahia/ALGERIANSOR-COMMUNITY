@@ -35,9 +35,14 @@ return [
         'approve_partner_application' => 'قبول طلبات الشراكة أو رفضها',
         'view_manage_general_settings' => 'الإعدادات العامة',
         'view_manage_branding_settings' => 'إعدادات الهوية البصرية',
-        'view_manage_homepage_settings' => 'إعدادات الصفحة الرئيسية',
         'view_manage_registration_settings' => 'إعدادات التسجيل',
         'view_manage_feature_settings' => 'تفعيل الوحدات',
+        'view_manage_company_profile_settings' => 'ملف الشركة',
+        'view_manage_public_site_settings' => 'إعدادات الموقع العام',
+        'view_conversion_funnel' => 'تقرير مسار التحويل',
+        'approve_testimonial' => 'قبول الشهادات أو رفضها',
+        'view_consent_testimonial' => 'الاطّلاع على وثائق موافقة أصحاب الشهادات وتنزيلها',
+        'export_newsletter_subscriber' => 'تصدير قائمة المشتركين في النشرة الإخبارية',
     ],
 
     /*

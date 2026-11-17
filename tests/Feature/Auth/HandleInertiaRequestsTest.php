@@ -34,7 +34,9 @@ it('shares the site, locale, guest, flash and branding props', function (): void
 });
 
 it('shares the props in the language chosen by the visitor', function (): void {
+    // An explicit French choice sends the unprefixed home to /fr (ADR P3-A).
     $this->withSession(['locale' => 'fr'])
+        ->followingRedirects()
         ->get(route('home'))
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
             ->where('app.locale', 'fr')
@@ -75,7 +77,8 @@ it('shares the member institution in the current language', function (): void {
     ]);
     asStudent(['institution_id' => $institution->id, 'locale' => Locale::Fr]);
 
-    $this->get(route('home'))
+    $this->followingRedirects()
+        ->get(route('home'))
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
             ->where('auth.user.institution', [
                 'uuid' => $institution->uuid,
@@ -133,6 +136,10 @@ it('keeps redirects between Inertia pages as they are', function (): void {
 it('renders the root view in the visitor language and direction', function (): void {
     $this->withSession(['locale' => 'fr'])
         ->get(route('home'))
+        ->assertRedirect(route('fr.home'));
+
+    $this->withSession(['locale' => 'fr'])
+        ->get(route('fr.home'))
         ->assertOk()
         ->assertSee('<html lang="fr" dir="ltr">', false);
 });

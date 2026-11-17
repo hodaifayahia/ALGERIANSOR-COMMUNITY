@@ -1,0 +1,98 @@
+{
+    "newsletter": {
+        "heading": "Lettre d’information",
+        "intro": "Un message par mois au plus : l’essentiel des actualités, des événements et des chiffres d’impact, rien d’autre.",
+        "email_label": "Votre adresse e-mail",
+        "email_placeholder": "Saisissez votre adresse e-mail",
+        "language_label": "Langue de la lettre",
+        "consent": "J’accepte que l’Université de Ghardaïa, dans le cadre du programme de la Responsabilité Sociale Algérienne, utilise mon adresse e-mail pour m’envoyer la lettre d’information. Je peux me désabonner à tout moment.",
+        "consent_details_toggle": "Comment traitons-nous votre adresse ?",
+        "consent_details": {
+            "controller": "Responsable du traitement : l’Université de Ghardaïa, dans le cadre du programme de la Responsabilité Sociale Algérienne, en partenariat avec ALGERIANSOR COMMUNITY.",
+            "data": "Données : votre adresse e-mail, votre langue préférée, ainsi que la date de votre consentement et de sa confirmation, conservées comme preuve.",
+            "purpose": "Finalité : l’envoi de la lettre uniquement, sans usage publicitaire et sans communication de votre adresse à des tiers.",
+            "retention": "Conservation : votre adresse est gardée tant que vous êtes abonné et supprimée dès votre désabonnement. Les demandes non confirmées sont supprimées au bout de {days} jours.",
+            "rights": "Vos droits : vous pouvez vous désabonner gratuitement grâce au lien présent dans chaque message, et demander l’accès à vos données, leur rectification ou leur suppression, conformément à la loi 18-07."
+        },
+        "privacy_link": "Politique de confidentialité",
+        "submit": "S’abonner",
+        "submitting": "Envoi en cours…",
+        "success": "Vérifiez votre boîte de réception : nous vous avons envoyé un lien pour confirmer votre abonnement. Vous ne recevrez aucune lettre avant cette confirmation.",
+        "honeypot": "Laissez ce champ vide",
+        "status": {
+            "page_title": "Lettre d’information",
+            "confirmed_title": "Abonnement confirmé",
+            "confirmed_text": "Merci ! Vous recevrez notre prochaine lettre par e-mail. Vous pouvez vous désabonner à tout moment grâce au lien en bas de chaque message.",
+            "invalid_title": "Lien invalide ou expiré",
+            "invalid_text": "Les liens de confirmation expirent au bout d’un certain temps. Inscrivez-vous de nouveau depuis la page d’accueil pour recevoir un nouveau lien.",
+            "back_home": "Retour à l’accueil",
+            "unsubscribe_title": "Se désabonner de la lettre d’information ?",
+            "unsubscribe_text": "Confirmez ci-dessous : votre adresse sera aussitôt supprimée de la liste des abonnés.",
+            "unsubscribe_button": "Me désabonner",
+            "unsubscribe_link": "Vous ne vouliez pas vous abonner ? Désabonnez-vous ici",
+            "unsubscribed_title": "Vous êtes désabonné",
+            "unsubscribed_text": "Vous ne recevrez plus la lettre d’information, et votre adresse a été supprimée de la liste des abonnés.",
+            "resubscribe": "Vous avez changé d’avis ? Vous pouvez vous réabonner quand vous le souhaitez."
+        }
+    },
+    "contact": {
+        "fields": {
+            "name": "Nom complet",
+            "email": "Adresse e-mail",
+            "phone": "Téléphone mobile",
+            "phone_hint": "Un numéro de mobile algérien, si vous souhaitez être rappelé.",
+            "organization": "Organisation",
+            "category": "Sujet",
+            "category_placeholder": "Choisissez un sujet",
+            "subject": "Objet",
+            "message": "Votre message",
+            "message_count": "{count} / {max} caractères"
+        },
+        "categories": {
+            "student": "Question d’étudiant",
+            "teacher": "Question d’enseignant",
+            "partnership": "Partenariat",
+            "press": "Presse et médias",
+            "technical": "Problème technique"
+        },
+        "required_note": "Les champs marqués d’un astérisque sont obligatoires.",
+        "consent": "J’accepte que les données de ce formulaire soient traitées uniquement pour répondre à mon message.",
+        "privacy_link": "Politique de confidentialité",
+        "submit": "Envoyer le message",
+        "submitting": "Envoi en cours…",
+        "success": "Votre message est bien arrivé ; nous vous répondrons par e-mail.",
+        "honeypot": "Laissez ce champ vide"
+    },
+    "details": {
+        "email": "E-mail",
+        "press_email": "E-mail presse",
+        "phone": "Téléphone",
+        "address": "Adresse",
+        "office_hours": "Horaires d’accueil",
+        "map_link": "Ouvrir la carte sur OpenStreetMap",
+        "map_label": "Carte de notre emplacement",
+        "new_tab": "(s’ouvre dans un nouvel onglet)",
+        "empty_state": "Nos coordonnées seront bientôt publiées ici."
+    },
+    "news": {
+        "heading": "Dernières actualités",
+        "read_more": "Lire la suite",
+        "published_on": "Publié le {date}",
+        "empty_state": "Les actualités du programme seront bientôt publiées ici. Abonnez-vous à la lettre pour ne rien manquer."
+    },
+    "social": {
+        "heading": "Suivez-nous",
+        "networks": {
+            "email": "E-mail",
+            "youtube": "YouTube",
+            "facebook": "Facebook",
+            "x": "X",
+            "instagram": "Instagram",
+            "tiktok": "TikTok"
+        },
+        "follow_on": "Suivez-nous sur {network}",
+        "write_to_us": "Écrivez-nous",
+        "latest_video": "Dernière vidéo",
+        "empty_state": "Nos comptes seront bientôt indiqués ici."
+    }
+}

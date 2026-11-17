@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToInstitution;
+use App\Models\Contracts\PlatformLevel;
 use App\Models\Scopes\InstitutionScope;
 use App\Providers\SettingsServiceProvider;
 use App\Support\Institutions\CurrentInstitution;
@@ -19,8 +20,10 @@ use Spatie\Activitylog\Models\Activity as BaseActivity;
  * `institution_id` is set on create by a fixed rule (contract D10, ADR-041):
  * 1. subject uses BelongsToInstitution → the subject's institution (null for shared causes, institution-less users);
  * 2. subject is an Institution → its id;
- * 3. any other subject (organisations, partner applications, roles…) → null, whatever the actor's view;
- * 4. no subject: settings entries → null; otherwise the member's institution in member mode, else null.
+ * 3. any other subject (organisations, partner applications, roles, PlatformLevel public-site models…) → null,
+ *    whatever the actor's view;
+ * 4. no subject: settings entries and the platform logs of `asr.activity.platform_logs` (Phase 3, ADR P3-L) → null;
+ *    otherwise the member's institution in member mode, else null.
  *
  * Institution administrators see only their institution's entries; null entries are national-only.
  *
@@ -56,6 +59,10 @@ class Activity extends BaseActivity
             : ($this->subject_type !== null ? (Relation::getMorphedModel($this->subject_type) ?? $this->subject_type) : null);
 
         if ($subjectClass !== null && class_exists($subjectClass)) {
+            if (is_a($subjectClass, PlatformLevel::class, true)) {
+                return null;
+            }
+
             if (is_a($subjectClass, Institution::class, true)) {
                 return $this->existingInstitutionId($subject);
             }
@@ -71,7 +78,8 @@ class Activity extends BaseActivity
             return null;
         }
 
-        if ($this->log_name === SettingsServiceProvider::ACTIVITY_LOG) {
+        if ($this->log_name === SettingsServiceProvider::ACTIVITY_LOG
+            || in_array($this->log_name, (array) config('asr.activity.platform_logs', []), true)) {
             return null;
         }
 

@@ -14,16 +14,21 @@ test('the fonts are bundled from the @fontsource packages of the project', funct
 
     $packages = array_keys(json_decode((string) file_get_contents(base_path('package.json')), true)['devDependencies']);
 
-    expect($matches[1])->toBe([
-        '@fontsource/ibm-plex-sans-arabic/300.css',
-        '@fontsource/ibm-plex-sans-arabic/400.css',
-        '@fontsource/ibm-plex-sans-arabic/500.css',
-        '@fontsource/ibm-plex-sans-arabic/600.css',
-        '@fontsource/ibm-plex-sans-arabic/700.css',
-        '@fontsource-variable/inter/wght.css',
-        '@fontsource/amiri/400.css',
-        '@fontsource/amiri/700.css',
-    ])->and($packages)->toContain('@fontsource/ibm-plex-sans-arabic', '@fontsource-variable/inter', '@fontsource/amiri');
+    // Phase 3 (contract §10.6): Inter stays an import; IBM Plex Sans Arabic and Amiri are declared face by face on
+    // their Arabic and Latin subset files (tests/Feature/PublicSite/Frontend/FontSubsetTest.php checks the details).
+    preg_match_all("/url\\('([^']+)'\\)/", brandStylesheet('css/brand/fonts.css'), $urls);
+
+    $families = collect($urls[1])
+        ->map(fn (string $url): string => (string) preg_replace('#^(\.\./)+node_modules/(@fontsource/[^/]+)/files/.+$#', '$2', $url))
+        ->unique()->sort()->values()->all();
+
+    expect($matches[1])->toBe(['@fontsource-variable/inter/wght.css'])
+        ->and($families)->toBe(['@fontsource/amiri', '@fontsource/ibm-plex-sans-arabic'])
+        ->and($packages)->toContain('@fontsource/ibm-plex-sans-arabic', '@fontsource-variable/inter', '@fontsource/amiri');
+
+    foreach ($urls[1] as $url) {
+        expect(file_exists(resource_path('css/brand/'.$url)))->toBeTrue("{$url} does not exist");
+    }
 });
 
 test('the brand tokens import the fonts', function (): void {

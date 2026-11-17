@@ -1,0 +1,515 @@
+{
+  "_meta": {
+    "dataset": "initiatives",
+    "demo": true,
+    "environments": ["local", "demo"],
+    "fictional": true,
+    "notes": "DEMO showcase content for the public site, seeded only when app()->environment(['local','demo']). Production shows guided empty states instead. Every organiser, club and organisation is fictional; partner names match partners.json. Place names (Ghardaïa, Beni Isguen, Melika, El Atteuf, Bounoura, Daya Ben Dahoua, Metlili, Berriane) are real locations used only as settings. Arabic is the source text.",
+    "conventions": {
+      "dates": "starts_in_days / ends_in_days are integer day offsets from the seeding day (negative = past). ends_in_days null = continuous initiative without an end date.",
+      "status": "open (starts in the future, recruiting, verified_hours 0) | ongoing (started, not ended) | completed (ended, hours verified)",
+      "organizer.type": "teacher | student_club | partner; when type is partner, organizer.partner holds the partners.json slug and organizer.name repeats that item's name. Teacher names are fictional people (title included in the translated name).",
+      "cause": "slug from database/data/causes.json (SDG slug or local cause slug)",
+      "faculty": "faculty code from database/data/faculties.json, or null",
+      "image": "placeholder key: palms, water, heritage, desert, digital, solidarity, education, health, environment, culture, sport, entrepreneurship, conference, workshop, media, energy"
+    },
+    "cross_references": "impact-stories.json links to: palm-grove-twiza-beni-isguen, solidarity-clothing-bank, plastic-free-campus, solar-panels-remote-school"
+  },
+  "items": [
+    {
+      "slug": "palm-grove-twiza-beni-isguen",
+      "title": {
+        "ar": "تويزة تنظيف سواقي بساتين النخيل في بني يزقن",
+        "fr": "Touiza de nettoyage des canaux de la palmeraie de Beni Isguen",
+        "en": "Twiza clean-up of the Beni Isguen palm-grove channels"
+      },
+      "summary": {
+        "ar": "يومان من العمل التطوعي الجماعي لتنظيف السواقي وإزالة الجريد اليابس ومساعدة فلاحي الواحة على استقبال مياه السيول.",
+        "fr": "Deux jours de travail bénévole collectif pour curer les canaux, retirer les palmes sèches et aider les agriculteurs de l'oasis à recevoir les eaux de crue.",
+        "en": "Two days of collective volunteer work to clear irrigation channels, remove dry palm fronds and help oasis farmers get ready for flood water."
+      },
+      "description": {
+        "ar": "على خطى التويزة التي عرفها وادي ميزاب منذ قرون، نزل طلبة كلية علوم الطبيعة والحياة وعلوم الأرض إلى بساتين النخيل في بني يزقن لتنظيف السواقي التي تحمل مياه السيول إلى الغابة، بعد أن سدّتها الرمال والأوراق اليابسة.\n\nعمل المتطوعون في أفواج صغيرة يرافق كلًّا منها فلاح من أهل البستان، يشرح لهم طريقة توزيع الماء بين البساتين وأهمية الحفاظ على مجاريه. وتولّى الأساتذة تأطير الجانب العلمي، من التعرّف على أصناف النخيل المحلية إلى رصد علامات مرض البيوض.\n\nاختُتمت المبادرة بجلسة شاي في ظل النخيل، تبادل فيها الطلبة والفلاحون الأفكار حول مواصلة العمل في المواسم القادمة.",
+        "fr": "Dans l'esprit de la touiza pratiquée depuis des siècles dans la vallée du M'Zab, les étudiants de la Faculté des sciences de la nature et de la vie, et des sciences de la terre se sont rendus dans la palmeraie de Beni Isguen pour curer les canaux qui amènent les eaux de crue aux jardins, obstrués par le sable et les palmes sèches.\n\nLes bénévoles ont travaillé en petits groupes, chacun accompagné d'un agriculteur de la palmeraie qui leur a expliqué la répartition de l'eau entre les jardins et l'importance d'entretenir ses canaux. Les enseignants ont assuré l'encadrement scientifique, de la reconnaissance des variétés locales de palmier dattier au repérage des signes du bayoud.\n\nL'initiative s'est achevée autour d'un thé à l'ombre des palmiers, où étudiants et agriculteurs ont échangé sur la suite à donner lors des prochaines saisons.",
+        "en": "In the spirit of the twiza the M'zab valley has practised for centuries, students from the Faculty of Natural Sciences, Life and Earth Sciences went to the Beni Isguen palm grove to clear the channels that carry flood water to the gardens, which sand and dry fronds had blocked.\n\nVolunteers worked in small groups, each paired with a local farmer who explained how water is shared between gardens and why its channels must be kept clear. Lecturers led the scientific side, from recognising local date-palm varieties to spotting the signs of bayoud disease.\n\nThe initiative ended over tea in the shade of the palms, where students and farmers talked about how to carry the work forward in the coming seasons."
+      },
+      "cause": "oasis-palm-grove-preservation",
+      "faculty": "FSNV",
+      "organizer": {
+        "type": "teacher",
+        "name": {
+          "ar": "د. سليمان بن يوسف",
+          "fr": "Dr Slimane Benyoucef",
+          "en": "Dr Slimane Benyoucef"
+        }
+      },
+      "location": {
+        "ar": "بساتين النخيل، بني يزقن",
+        "fr": "Palmeraie de Beni Isguen",
+        "en": "Beni Isguen palm grove"
+      },
+      "status": "completed",
+      "starts_in_days": -48,
+      "ends_in_days": -46,
+      "volunteers_needed": 60,
+      "volunteers_joined": 58,
+      "verified_hours": 290,
+      "beneficiaries": 35,
+      "image": "palms"
+    },
+    {
+      "slug": "flood-water-channels-digital-map",
+      "title": {
+        "ar": "خريطة رقمية لسواقي تقسيم مياه السيول",
+        "fr": "Carte numérique des canaux de partage des eaux de crue",
+        "en": "A digital map of the flood-water sharing channels"
+      },
+      "summary": {
+        "ar": "طلبة الري والهندسة المدنية يوثّقون مسارات السواقي وآبار التغذية بنظام المعلومات الجغرافية لحفظ هذا الإرث المائي.",
+        "fr": "Des étudiants en hydraulique et génie civil relèvent les tracés des canaux et des puits de recharge dans un SIG afin de préserver ce patrimoine hydraulique.",
+        "en": "Hydraulics and civil-engineering students record channel routes and recharge wells in a GIS to preserve this water heritage."
+      },
+      "description": {
+        "ar": "يُعدّ نظام تقسيم مياه السيول في وادي ميزاب من أذكى ما ابتكره الإنسان في البيئات الجافة، غير أن كثيرًا من سواقيه وآباره لم يُوثَّق بعد بدقة، وبعضها مهدّد بالاندثار.\n\nتجمع هذه المبادرة طلبة قسم الري والهندسة المدنية في خرجات ميدانية أسبوعية، يحدّدون خلالها مواقع السواقي والفتحات وآبار التغذية بأجهزة تحديد المواقع، ثم يُدخلونها في خريطة رقمية مفتوحة يستفيد منها الباحثون والفلاحون والجمعيات المهتمة بالتراث المائي.\n\nيرافق الطلبةَ في الميدان شيوخٌ من أهل الخبرة يروون لهم تاريخ كل ساقية وقواعد اقتسام مائها، فتلتقي المعرفة التقليدية بأدوات الهندسة الحديثة.",
+        "fr": "Le système de partage des eaux de crue de la vallée du M'Zab compte parmi les inventions les plus ingénieuses des milieux arides, mais nombre de ses canaux et puits n'ont jamais été relevés avec précision, et certains risquent de disparaître.\n\nCette initiative réunit les étudiants du département d'hydraulique et de génie civil lors de sorties hebdomadaires sur le terrain. Ils localisent canaux, ouvertures et puits de recharge au GPS, puis les intègrent dans une carte numérique ouverte, utile aux chercheurs, aux agriculteurs et aux associations du patrimoine hydraulique.\n\nSur le terrain, des anciens connaisseurs racontent l'histoire de chaque canal et les règles de partage de son eau : le savoir traditionnel rencontre les outils de l'ingénierie moderne.",
+        "en": "The M'zab valley's flood-water sharing system is one of the cleverest inventions of any arid region, yet many of its channels and wells have never been surveyed precisely, and some are at risk of disappearing.\n\nThis initiative takes hydraulics and civil-engineering students on weekly field trips to locate channels, openings and recharge wells with GPS, then add them to an open digital map for researchers, farmers and water-heritage associations.\n\nIn the field, experienced elders tell the story of each channel and the rules for sharing its water, so traditional knowledge meets modern engineering tools."
+      },
+      "cause": "water-sharing-conservation",
+      "faculty": "FST",
+      "organizer": {
+        "type": "teacher",
+        "name": {
+          "ar": "د. كمال بوزيد",
+          "fr": "Dr Kamel Bouzid",
+          "en": "Dr Kamel Bouzid"
+        }
+      },
+      "location": {
+        "ar": "وادي ميزاب، من العطف إلى غرداية",
+        "fr": "Vallée du M'Zab, d'El Atteuf à Ghardaïa",
+        "en": "M'zab valley, from El Atteuf to Ghardaïa"
+      },
+      "status": "ongoing",
+      "starts_in_days": -20,
+      "ends_in_days": 40,
+      "volunteers_needed": 25,
+      "volunteers_joined": 21,
+      "verified_hours": 168,
+      "beneficiaries": 140,
+      "image": "water"
+    },
+    {
+      "slug": "melika-ksar-photo-archive",
+      "title": {
+        "ar": "أرشيف مصوَّر لأبواب قصر مليكة وأزقّته",
+        "fr": "Archive photographique des portes et ruelles du ksar de Melika",
+        "en": "A photo archive of the doors and alleys of Melika ksar"
+      },
+      "summary": {
+        "ar": "نادي التاريخ والتراث يوثّق بالصورة والوصف تفاصيل العمارة الميزابية في قصر مليكة قبل أن تطالها يد الزمن.",
+        "fr": "Le club Histoire et patrimoine documente en images et en fiches les détails de l'architecture mozabite du ksar de Melika avant que le temps ne les efface.",
+        "en": "The History and Heritage Club records the details of Mozabite architecture in Melika ksar, in photos and notes, before time wears them away."
+      },
+      "description": {
+        "ar": "لكل باب في قصر مليكة حكاية، ولكل زقاق منحنياته التي صُمّمت لتكسر حرّ الشمس وتحفظ خصوصية البيوت. لكن الترميمات العشوائية وغياب التوثيق يهدّدان هذه التفاصيل بالضياع.\n\nيعمل طلبة نادي التاريخ والتراث، بالتنسيق مع أساتذة قسم التاريخ، على تصوير الأبواب والأقواس والنوافذ وفق منهجية موحّدة، وتدوين بطاقة لكل عنصر تذكر موقعه وحالته ومواد بنائه.\n\nسيُتاح الأرشيف للباحثين ولطلبة العمارة، وسيُعرض جزء منه في معرض مفتوح للجمهور في نهاية المبادرة، احترامًا لخصوصية السكان ودون تصوير الأشخاص أو داخل البيوت.",
+        "fr": "Chaque porte du ksar de Melika a son histoire, et chaque ruelle ses courbes conçues pour casser la chaleur et préserver l'intimité des maisons. Mais les restaurations improvisées et l'absence de documentation menacent ces détails.\n\nLes étudiants du club Histoire et patrimoine, avec les enseignants du département d'histoire, photographient portes, arcs et fenêtres selon une méthode commune et rédigent pour chaque élément une fiche indiquant son emplacement, son état et ses matériaux.\n\nL'archive sera ouverte aux chercheurs et aux étudiants en architecture, et une partie sera présentée dans une exposition publique en fin d'initiative, dans le respect de la vie privée des habitants : ni personnes photographiées, ni intérieurs de maisons.",
+        "en": "Every door in Melika ksar has a story, and every alley has curves designed to break the heat and protect the privacy of homes. Improvised repairs and a lack of records put these details at risk.\n\nStudents from the History and Heritage Club, working with lecturers from the history department, photograph doors, arches and windows using a shared method and write a record card for each feature noting its location, condition and materials.\n\nThe archive will be open to researchers and architecture students, and part of it will go on public display at the end of the initiative. Residents' privacy comes first: no people and no house interiors are photographed."
+      },
+      "cause": "mzab-heritage-ksour",
+      "faculty": "FSSH",
+      "organizer": {
+        "type": "student_club",
+        "name": {
+          "ar": "نادي التاريخ والتراث",
+          "fr": "Club Histoire et patrimoine",
+          "en": "History and Heritage Club"
+        }
+      },
+      "location": {
+        "ar": "قصر مليكة، غرداية",
+        "fr": "Ksar de Melika, Ghardaïa",
+        "en": "Melika ksar, Ghardaïa"
+      },
+      "status": "ongoing",
+      "starts_in_days": -35,
+      "ends_in_days": 25,
+      "volunteers_needed": 30,
+      "volunteers_joined": 30,
+      "verified_hours": 410,
+      "beneficiaries": 500,
+      "image": "heritage"
+    },
+    {
+      "slug": "windbreak-planting-daya-ben-dahoua",
+      "title": {
+        "ar": "غرس مصدّات الرياح على أطراف ضاية بن ضحوة",
+        "fr": "Plantation de brise-vent aux abords de Daya Ben Dahoua",
+        "en": "Planting windbreaks on the edge of Daya Ben Dahoua"
+      },
+      "summary": {
+        "ar": "حملة غرس أشجار مقاومة للجفاف لصدّ زحف الرمال عن البساتين والطرقات، بالشراكة مع جمعية حماة الكثبان للبيئة.",
+        "fr": "Une campagne de plantation d'arbres résistants à la sécheresse pour freiner l'ensablement des jardins et des routes, avec l'Association des gardiens des dunes.",
+        "en": "A drought-resistant tree-planting campaign to hold back sand from gardens and roads, with the Dune Guardians Association."
+      },
+      "description": {
+        "ar": "تزحف الرمال كل عام على البساتين والمسالك المحيطة بضاية بن ضحوة، فتغطي السواقي وتُتعب الفلاحين. ومصدّات الرياح المغروسة بعناية من أنجع الحلول وأقلّها تكلفة.\n\nتدعو جمعية حماة الكثبان للبيئة الطلبة والأساتذة إلى يومين من الغرس الميداني، يتعلّم فيهما المشاركون اختيار الأصناف الملائمة وتقنيات الغرس والسقي بالتقطير، ثم يغرسون صفوفًا من الأشجار على الحافة المعرّضة للرياح.\n\nيتكفّل متطوعو الجمعية بمتابعة السقي خلال الأشهر الأولى، ويُدعى المشاركون للعودة في زيارة متابعة لقياس نسبة نجاح الغرس.",
+        "fr": "Chaque année, le sable gagne les jardins et les pistes autour de Daya Ben Dahoua, comble les canaux et épuise les agriculteurs. Des brise-vent bien plantés sont l'une des solutions les plus efficaces et les moins coûteuses.\n\nL'Association des gardiens des dunes invite étudiants et enseignants à deux journées de plantation. Les participants y apprennent à choisir les essences adaptées, les techniques de plantation et l'irrigation au goutte-à-goutte, puis plantent des rangées d'arbres sur la lisière exposée au vent.\n\nLes bénévoles de l'association assurent l'arrosage durant les premiers mois, et les participants sont invités à revenir pour une visite de suivi afin de mesurer le taux de reprise.",
+        "en": "Every year sand creeps over the gardens and tracks around Daya Ben Dahoua, filling channels and wearing farmers out. Well-planted windbreaks are among the most effective and least costly answers.\n\nThe Dune Guardians Association invites students and lecturers to two days of field planting. Participants learn how to choose suitable species, planting techniques and drip irrigation, then plant rows of trees along the wind-exposed edge.\n\nThe association's volunteers water the young trees during the first months, and participants are invited back for a follow-up visit to measure how many have taken root."
+      },
+      "cause": "desertification-sand-encroachment",
+      "faculty": null,
+      "organizer": {
+        "type": "partner",
+        "partner": "dune-guardians-association",
+        "name": {
+          "ar": "جمعية حماة الكثبان للبيئة",
+          "fr": "Association des gardiens des dunes",
+          "en": "Dune Guardians Association"
+        }
+      },
+      "location": {
+        "ar": "أطراف بلدية ضاية بن ضحوة",
+        "fr": "Abords de la commune de Daya Ben Dahoua",
+        "en": "Outskirts of Daya Ben Dahoua commune"
+      },
+      "status": "open",
+      "starts_in_days": 12,
+      "ends_in_days": 13,
+      "volunteers_needed": 80,
+      "volunteers_joined": 47,
+      "verified_hours": 0,
+      "beneficiaries": 0,
+      "image": "desert"
+    },
+    {
+      "slug": "digital-skills-women-ksour",
+      "title": {
+        "ar": "ورشات المهارات الرقمية لنساء القصور",
+        "fr": "Ateliers de compétences numériques pour les femmes des ksour",
+        "en": "Digital-skills workshops for women of the ksour"
+      },
+      "summary": {
+        "ar": "طالبات الإعلام الآلي يرافقن نساء القصور في استخدام الهاتف الذكي والخدمات الإدارية الإلكترونية والحماية من الاحتيال الرقمي.",
+        "fr": "Des étudiantes en informatique accompagnent les femmes des ksour dans l'usage du smartphone, des services publics en ligne et la protection contre les arnaques numériques.",
+        "en": "Computer-science students help women in the ksour use smartphones and online public services and protect themselves from digital scams."
+      },
+      "description": {
+        "ar": "صارت كثير من المعاملات اليومية تمرّ عبر الإنترنت، من حجز المواعيد إلى متابعة ملفات الأبناء الدراسية، لكن نساءً كثيرات في القصور لم تُتح لهن فرصة تعلّم هذه الأدوات.\n\nتنظّم طالبات قسم الرياضيات والإعلام الآلي ورشات أسبوعية صغيرة في فضاءات قريبة من البيوت، بلغة بسيطة ووتيرة تناسب المشاركات. تبدأ الورشات بأساسيات الهاتف الذكي، ثم تنتقل إلى الخدمات الإلكترونية وحماية الحسابات وكلمات المرور.\n\nتُختتم كل دورة بشهادة مشاركة رمزية، ويُشجَّع من أتقنّ المهارات على نقلها بدورهن إلى جاراتهن، في روح التضامن التي تميّز المنطقة.",
+        "fr": "De nombreuses démarches quotidiennes passent désormais par Internet, de la prise de rendez-vous au suivi scolaire des enfants, mais beaucoup de femmes des ksour n'ont pas eu l'occasion d'apprendre ces outils.\n\nLes étudiantes du département de mathématiques et informatique animent chaque semaine de petits ateliers dans des lieux proches des habitations, avec des mots simples et un rythme adapté. On commence par les bases du smartphone, puis viennent les services en ligne, la sécurité des comptes et les mots de passe.\n\nChaque cycle se termine par une attestation de participation symbolique, et celles qui maîtrisent les gestes sont encouragées à les transmettre à leurs voisines, dans l'esprit de solidarité propre à la région.",
+        "en": "More and more everyday tasks happen online, from booking appointments to following children's schoolwork, yet many women in the ksour have never had the chance to learn these tools.\n\nStudents from the mathematics and computer science department run small weekly workshops close to people's homes, in plain language and at a comfortable pace. Sessions start with smartphone basics, then move on to online services, account security and passwords.\n\nEach cycle ends with a symbolic certificate of participation, and women who master the skills are encouraged to pass them on to their neighbours, in the spirit of solidarity the region is known for."
+      },
+      "cause": "digital-inclusion",
+      "faculty": "FST",
+      "organizer": {
+        "type": "student_club",
+        "name": {
+          "ar": "نادي البرمجة والابتكار",
+          "fr": "Club Programmation et innovation",
+          "en": "Coding and Innovation Club"
+        }
+      },
+      "location": {
+        "ar": "فضاءات جوارية في قصري بونورة والعطف",
+        "fr": "Espaces de proximité des ksour de Bounoura et d'El Atteuf",
+        "en": "Neighbourhood spaces in Bounoura and El Atteuf ksour"
+      },
+      "status": "ongoing",
+      "starts_in_days": -28,
+      "ends_in_days": 32,
+      "volunteers_needed": 20,
+      "volunteers_joined": 18,
+      "verified_hours": 236,
+      "beneficiaries": 64,
+      "image": "digital"
+    },
+    {
+      "slug": "solidarity-clothing-bank",
+      "title": {
+        "ar": "بنك الملابس والأدوات التضامني",
+        "fr": "Banque solidaire de vêtements et de fournitures",
+        "en": "Solidarity bank for clothes and supplies"
+      },
+      "summary": {
+        "ar": "جمع الملابس والأدوات المدرسية وفرزها وتوزيعها بكرامة على الأسر المحتاجة بالتنسيق مع مؤسسة نخلة للتضامن الاجتماعي.",
+        "fr": "Collecte, tri et distribution digne de vêtements et de fournitures scolaires aux familles dans le besoin, avec la Fondation Nakhla pour la solidarité.",
+        "en": "Collecting, sorting and respectfully distributing clothes and school supplies to families in need, together with the Nakhla Solidarity Foundation."
+      },
+      "description": {
+        "ar": "انطلقت الفكرة من ملاحظة بسيطة: في كل بيت ملابس وأدوات لم تعد تُستعمل، وفي الأحياء أسر تحتاجها. فأطلق نادي المبادرة الطلابية بنكًا تضامنيًا داخل الجامعة لجمعها.\n\nعلى مدى شهر، استقبل المتطوعون التبرعات في نقاط جمع بالكليات والإقامات الجامعية، ثم فرزوها حسب المقاس والحالة وغسلوا ما يحتاج إلى غسل، ورتّبوها في رفوف كأنها متجر صغير.\n\nوزّعت مؤسسة نخلة قسائم على الأسر المستفيدة لتختار كل أسرة ما يناسبها بنفسها، حفاظًا على كرامتها وبعيدًا عن عدسات التصوير.",
+        "fr": "L'idée est partie d'un constat simple : chaque foyer garde des vêtements et des fournitures inutilisés, et des familles des quartiers en ont besoin. Le club Initiative étudiante a donc lancé une banque solidaire à l'université.\n\nPendant un mois, les bénévoles ont reçu les dons dans des points de collecte des facultés et des résidences universitaires, les ont triés par taille et par état, ont lavé ce qui devait l'être et les ont rangés sur des étagères, comme dans une petite boutique.\n\nLa Fondation Nakhla a remis des bons aux familles bénéficiaires afin que chacune choisisse elle-même ce qui lui convient, dans le respect de sa dignité et loin des objectifs photo.",
+        "en": "The idea came from a simple observation: every home has clothes and supplies it no longer uses, and families in the neighbourhood need them. So the Student Initiative Club set up a solidarity bank on campus.\n\nFor a month, volunteers received donations at collection points in the faculties and halls of residence, sorted them by size and condition, washed what needed washing and arranged everything on shelves like a small shop.\n\nThe Nakhla Foundation gave vouchers to beneficiary families so that each could choose what suited them, with their dignity respected and no cameras around."
+      },
+      "cause": "twiza-social-solidarity",
+      "faculty": "FSECG",
+      "organizer": {
+        "type": "student_club",
+        "name": {
+          "ar": "نادي المبادرة الطلابية",
+          "fr": "Club Initiative étudiante",
+          "en": "Student Initiative Club"
+        }
+      },
+      "location": {
+        "ar": "الحرم الجامعي والإقامات الجامعية، غرداية",
+        "fr": "Campus et résidences universitaires, Ghardaïa",
+        "en": "Campus and halls of residence, Ghardaïa"
+      },
+      "status": "completed",
+      "starts_in_days": -90,
+      "ends_in_days": -60,
+      "volunteers_needed": 40,
+      "volunteers_joined": 40,
+      "verified_hours": 520,
+      "beneficiaries": 210,
+      "image": "solidarity"
+    },
+    {
+      "slug": "free-tutoring-secondary-pupils",
+      "title": {
+        "ar": "دروس دعم مجانية لتلاميذ الثانويات",
+        "fr": "Cours de soutien gratuits pour les lycéens",
+        "en": "Free tutoring for secondary-school pupils"
+      },
+      "summary": {
+        "ar": "طلبة متطوعون يقدّمون حصص دعم في اللغات والمواد العلمية لتلاميذ الأحياء الذين لا تسمح ظروفهم بالدروس الخصوصية.",
+        "fr": "Des étudiants bénévoles donnent des cours de soutien en langues et en matières scientifiques aux élèves des quartiers qui ne peuvent pas s'offrir de cours particuliers.",
+        "en": "Volunteer students give language and science tutoring to neighbourhood pupils whose families cannot afford private lessons."
+      },
+      "description": {
+        "ar": "تثقل الدروس الخصوصية كاهل كثير من الأسر، فيحرم بعض التلاميذ من الدعم الذي يحتاجونه في سنوات حاسمة من مسارهم الدراسي.\n\nبإشراف أساتذة من كلية الآداب واللغات، يقدّم طلبة متطوعون حصصًا أسبوعية في العربية والفرنسية والإنجليزية، ويشاركهم زملاء من الكليات العلمية في الرياضيات والفيزياء. تُنظَّم الحصص في مجموعات صغيرة داخل دار الشباب حي النخيل.\n\nالمبادرة مستمرة طوال السنة الجامعية، ويمكن لكل متطوع اختيار المادة والوقت الذي يناسبه، مع تكوين قصير في أساليب التدريس قبل البدء.",
+        "fr": "Les cours particuliers pèsent lourd sur le budget de nombreuses familles, et certains élèves se retrouvent sans le soutien dont ils ont besoin à des moments décisifs de leur scolarité.\n\nEncadrés par des enseignants de la Faculté des lettres et langues, des étudiants bénévoles donnent chaque semaine des cours d'arabe, de français et d'anglais, rejoints par des camarades des facultés scientifiques en mathématiques et en physique. Les séances ont lieu en petits groupes à la maison de jeunes du quartier des Palmiers.\n\nL'initiative se poursuit toute l'année universitaire : chaque bénévole choisit sa matière et son créneau, après une courte formation aux méthodes d'enseignement.",
+        "en": "Private lessons are a heavy burden for many families, and some pupils go without the support they need at decisive points in their schooling.\n\nSupervised by lecturers from the Faculty of Literature and Languages, volunteer students give weekly lessons in Arabic, French and English, joined by peers from the science faculties for mathematics and physics. Sessions run in small groups at the Palm District Youth House.\n\nThe initiative runs throughout the academic year. Each volunteer chooses a subject and time slot, after a short training session on teaching methods."
+      },
+      "cause": "quality-education",
+      "faculty": "FLL",
+      "organizer": {
+        "type": "teacher",
+        "name": {
+          "ar": "أ. أمينة سالمي",
+          "fr": "Mme Amina Salmi",
+          "en": "Ms Amina Salmi"
+        }
+      },
+      "location": {
+        "ar": "دار الشباب حي النخيل، غرداية",
+        "fr": "Maison de jeunes du quartier des Palmiers, Ghardaïa",
+        "en": "Palm District Youth House, Ghardaïa"
+      },
+      "status": "ongoing",
+      "starts_in_days": -40,
+      "ends_in_days": null,
+      "volunteers_needed": 35,
+      "volunteers_joined": 29,
+      "verified_hours": 612,
+      "beneficiaries": 180,
+      "image": "education"
+    },
+    {
+      "slug": "first-aid-awareness-caravan",
+      "title": {
+        "ar": "قافلة التوعية الصحية والإسعافات الأولية",
+        "fr": "Caravane de sensibilisation à la santé et aux premiers secours",
+        "en": "Health awareness and first-aid caravan"
+      },
+      "summary": {
+        "ar": "قافلة طلابية تجوب الأحياء والقرى لتعليم حركات الإسعاف الأولي والتوعية بالوقاية من ضربات الشمس والأمراض المزمنة.",
+        "fr": "Une caravane étudiante qui sillonne quartiers et villages pour enseigner les gestes de premiers secours et sensibiliser à la prévention des coups de chaleur et des maladies chroniques.",
+        "en": "A student caravan touring neighbourhoods and villages to teach first-aid basics and raise awareness of heatstroke and chronic-disease prevention."
+      },
+      "description": {
+        "ar": "دقائق قليلة قد تفصل بين الحياة والموت عند وقوع حادث أو اختناق، ومعرفة الحركات الصحيحة تصنع الفرق قبل وصول الإسعاف.\n\nيجهّز نادي الصحة والإسعاف الطلابي، بتأطير أساتذة قسم البيولوجيا، ورشات تطبيقية قصيرة على دمى التدريب، إلى جانب ركن للتوعية بقياس الضغط والسكري ونصائح الوقاية من ضربات الشمس في فصل الحر.\n\nتتنقّل القافلة يومين بين حيّين وقرية مجاورة، ويخضع المتطوعون قبلها لتدريب إلزامي، فلا يقدّم أي متطوع معلومة طبية خارج ما تدرّب عليه.",
+        "fr": "Lors d'un accident ou d'un étouffement, quelques minutes peuvent tout changer, et les bons gestes font la différence avant l'arrivée des secours.\n\nLe club étudiant Santé et secourisme, encadré par des enseignants du département de biologie, prépare de courts ateliers pratiques sur mannequins, ainsi qu'un stand de sensibilisation à la mesure de la tension et de la glycémie et à la prévention des coups de chaleur.\n\nLa caravane circulera deux jours entre deux quartiers et un village voisin. Les bénévoles suivent au préalable une formation obligatoire, et aucun ne donne d'information médicale au-delà de ce qu'il a appris.",
+        "en": "In an accident or a choking incident, a few minutes can decide everything, and knowing the right moves makes the difference before help arrives.\n\nThe student Health and First Aid Club, supervised by biology lecturers, is preparing short hands-on workshops with training manikins, plus an awareness stand on blood-pressure and blood-sugar checks and on preventing heatstroke.\n\nThe caravan will spend two days visiting two neighbourhoods and a nearby village. Volunteers complete mandatory training first, and no one gives medical information beyond what they were trained to share."
+      },
+      "cause": "good-health-and-well-being",
+      "faculty": "FSNV",
+      "organizer": {
+        "type": "student_club",
+        "name": {
+          "ar": "نادي الصحة والإسعاف الطلابي",
+          "fr": "Club étudiant Santé et secourisme",
+          "en": "Student Health and First Aid Club"
+        }
+      },
+      "location": {
+        "ar": "أحياء غرداية وقرية مجاورة بمتليلي",
+        "fr": "Quartiers de Ghardaïa et un village voisin à Metlili",
+        "en": "Ghardaïa neighbourhoods and a nearby village in Metlili"
+      },
+      "status": "open",
+      "starts_in_days": 20,
+      "ends_in_days": 21,
+      "volunteers_needed": 30,
+      "volunteers_joined": 12,
+      "verified_hours": 0,
+      "beneficiaries": 0,
+      "image": "health"
+    },
+    {
+      "slug": "plastic-free-campus",
+      "title": {
+        "ar": "جامعة بلا بلاستيك: فرز النفايات في الإقامات الجامعية",
+        "fr": "Campus sans plastique : tri des déchets dans les résidences universitaires",
+        "en": "Plastic-free campus: waste sorting in the halls of residence"
+      },
+      "summary": {
+        "ar": "حملة دامت ثلاثة أشهر لتركيب حاويات الفرز وتوعية الطلبة المقيمين وتقليص استعمال الأكياس والقوارير البلاستيكية.",
+        "fr": "Une campagne de trois mois pour installer des bacs de tri, sensibiliser les résidents et réduire l'usage des sacs et bouteilles en plastique.",
+        "en": "A three-month campaign to install sorting bins, raise residents' awareness and cut the use of plastic bags and bottles."
+      },
+      "description": {
+        "ar": "تُنتج الإقامات الجامعية يوميًا كميات كبيرة من النفايات البلاستيكية ينتهي معظمها في المكبّ أو تحمله الرياح إلى البساتين المجاورة.\n\nأطلق النادي البيئي الأخضر، بتأطير من أساتذة قسم هندسة الطرائق، حملة متكاملة: حاويات فرز في كل جناح، وسفراء بيئيون من الطلبة المقيمين، ومسابقة بين الأجنحة على أقل كمية نفايات غير مفروزة، إلى جانب توزيع قوارير ماء قابلة لإعادة الاستعمال.\n\nسُلّم البلاستيك المفروز إلى ورشة محلية لإعادة التدوير، ونُشرت الأرقام أسبوعيًا على لوحات الإقامة ليرى الطلبة أثر جهدهم.",
+        "fr": "Les résidences universitaires produisent chaque jour beaucoup de déchets plastiques, qui finissent pour la plupart en décharge ou sont emportés par le vent vers les jardins voisins.\n\nLe Club vert, encadré par des enseignants du département de génie des procédés, a lancé une campagne complète : bacs de tri dans chaque aile, ambassadeurs environnement parmi les résidents, concours entre ailes pour le moins de déchets non triés et distribution de gourdes réutilisables.\n\nLe plastique trié a été remis à un atelier local de recyclage, et les chiffres étaient affichés chaque semaine dans la résidence pour que les étudiants voient l'effet de leurs efforts.",
+        "en": "Halls of residence produce large amounts of plastic waste every day, most of which ends up in landfill or is blown by the wind into nearby gardens.\n\nThe Green Club, supervised by process-engineering lecturers, ran a complete campaign: sorting bins in every wing, student environment ambassadors, a contest between wings for the least unsorted waste and reusable water bottles handed out to residents.\n\nThe sorted plastic went to a local recycling workshop, and the figures were posted weekly in the residence so students could see the effect of their efforts."
+      },
+      "cause": "responsible-consumption-and-production",
+      "faculty": "FST",
+      "organizer": {
+        "type": "student_club",
+        "name": {
+          "ar": "النادي البيئي الأخضر",
+          "fr": "Club vert",
+          "en": "Green Club"
+        }
+      },
+      "location": {
+        "ar": "الإقامات الجامعية، غرداية",
+        "fr": "Résidences universitaires, Ghardaïa",
+        "en": "Halls of residence, Ghardaïa"
+      },
+      "status": "completed",
+      "starts_in_days": -150,
+      "ends_in_days": -60,
+      "volunteers_needed": 50,
+      "volunteers_joined": 50,
+      "verified_hours": 740,
+      "beneficiaries": 3000,
+      "image": "environment"
+    },
+    {
+      "slug": "solar-panels-remote-school",
+      "title": {
+        "ar": "ألواح شمسية لمدرسة ابتدائية نائية",
+        "fr": "Des panneaux solaires pour une école primaire isolée",
+        "en": "Solar panels for a remote primary school"
+      },
+      "summary": {
+        "ar": "طلبة الآلية والكهروميكانيك يركّبون منظومة شمسية تضمن الإنارة والتهوية لأقسام مدرسة ابتدائية بعيدة عن الشبكة.",
+        "fr": "Des étudiants en automatique et électromécanique installent un système solaire qui assure éclairage et ventilation aux classes d'une école primaire éloignée du réseau.",
+        "en": "Automation and electromechanics students install a solar system that powers lighting and fans in the classrooms of an off-grid primary school."
+      },
+      "description": {
+        "ar": "في مدرسة ابتدائية صغيرة بعيدة عن المدينة، كانت الانقطاعات الكهربائية تُطفئ المراوح في أشد أيام الحر وتعطّل الحصص المسائية.\n\nصمّم طلبة قسم الآلية والكهروميكانيك منظومة شمسية بسيطة مع بطاريات تخزين، وتكفّلت شركة شمس الواحة للطاقات المتجددة بتوفير الألواح ومرافقة التركيب، فيما أشرف الأساتذة على سلامة الأشغال ومطابقتها للمعايير.\n\nإلى جانب التركيب، قدّم الطلبة حصة مبسّطة للتلاميذ عن الطاقة الشمسية، ودرّبوا عمّال المدرسة على الصيانة الدورية للألواح.",
+        "fr": "Dans une petite école primaire éloignée de la ville, les coupures d'électricité arrêtaient les ventilateurs aux jours les plus chauds et perturbaient les cours de l'après-midi.\n\nLes étudiants du département d'automatique et d'électromécanique ont conçu un système solaire simple avec batteries de stockage. L'entreprise Soleil de l'oasis a fourni les panneaux et accompagné l'installation, tandis que les enseignants veillaient à la sécurité et à la conformité des travaux.\n\nEn plus de l'installation, les étudiants ont donné aux élèves une leçon simple sur l'énergie solaire et formé le personnel de l'école à l'entretien régulier des panneaux.",
+        "en": "At a small primary school far from town, power cuts stopped the fans on the hottest days and disrupted afternoon lessons.\n\nStudents from the automation and electromechanics department designed a simple solar system with storage batteries. Oasis Sun Renewables supplied the panels and supported the installation, while lecturers made sure the work was safe and up to standard.\n\nAlongside the installation, the students gave pupils a simple lesson on solar energy and trained the school staff to maintain the panels."
+      },
+      "cause": "affordable-and-clean-energy",
+      "faculty": "FST",
+      "organizer": {
+        "type": "partner",
+        "partner": "oasis-sun-renewables",
+        "name": {
+          "ar": "شمس الواحة للطاقات المتجددة",
+          "fr": "Soleil de l'oasis – énergies renouvelables",
+          "en": "Oasis Sun Renewables"
+        }
+      },
+      "location": {
+        "ar": "مدرسة ابتدائية ريفية، بلدية بريان",
+        "fr": "École primaire rurale, commune de Berriane",
+        "en": "Rural primary school, Berriane commune"
+      },
+      "status": "completed",
+      "starts_in_days": -70,
+      "ends_in_days": -66,
+      "volunteers_needed": 15,
+      "volunteers_joined": 15,
+      "verified_hours": 150,
+      "beneficiaries": 120,
+      "image": "energy"
+    },
+    {
+      "slug": "mobile-legal-clinic",
+      "title": {
+        "ar": "عيادة قانونية متنقلة للتعريف بالحقوق",
+        "fr": "Clinique juridique mobile pour faire connaître les droits",
+        "en": "Mobile legal clinic on citizens' rights"
+      },
+      "summary": {
+        "ar": "طلبة الحقوق يشرحون للمواطنين، بإشراف أساتذتهم، حقوقهم في مجالات الأسرة والعمل والاستهلاك وحماية المعطيات الشخصية.",
+        "fr": "Sous la supervision de leurs enseignants, des étudiants en droit expliquent aux citoyens leurs droits en matière de famille, de travail, de consommation et de protection des données personnelles.",
+        "en": "Supervised by their lecturers, law students explain citizens' rights in family matters, work, consumer protection and personal-data protection."
+      },
+      "description": {
+        "ar": "يجهل كثير من المواطنين حقوقهم الأساسية أو الإجراءات التي ينبغي اتباعها، فيتردّدون في المطالبة بها أو يقعون ضحية معلومات خاطئة.\n\nتنظّم كلية الحقوق والعلوم السياسية عيادة قانونية متنقلة يتناوب عليها طلبة الماستر بإشراف أساتذة مختصين. تقدّم العيادة شروحًا عامة وتوجيهًا نحو الجهات المختصة، دون أن تحلّ محلّ المحامي أو تتدخّل في النزاعات القائمة.\n\nتتنقّل العيادة أسبوعيًا بين دار الشباب والأسواق الشعبية والفضاءات الجوارية، وتلتزم بسرّية ما يُطرح من أسئلة وعدم الاحتفاظ بأي معطيات شخصية.",
+        "fr": "Beaucoup de citoyens ignorent leurs droits fondamentaux ou les démarches à suivre, et hésitent à les faire valoir ou se fient à de fausses informations.\n\nLa Faculté de droit et des sciences politiques organise une clinique juridique mobile animée à tour de rôle par des étudiants de master, sous la supervision d'enseignants spécialisés. Elle donne des explications générales et oriente vers les services compétents, sans remplacer l'avocat ni intervenir dans des litiges en cours.\n\nLa clinique se déplace chaque semaine entre la maison de jeunes, les marchés populaires et les espaces de proximité. Les questions restent confidentielles et aucune donnée personnelle n'est conservée.",
+        "en": "Many citizens do not know their basic rights or the steps to follow, so they hesitate to claim them or rely on wrong information.\n\nThe Faculty of Law and Political Sciences runs a mobile legal clinic staffed in rotation by master's students under the supervision of specialist lecturers. It offers general explanations and points people to the right services, without replacing a lawyer or stepping into ongoing disputes.\n\nThe clinic moves each week between the youth house, local markets and neighbourhood spaces. Questions stay confidential and no personal data is kept."
+      },
+      "cause": "peace-justice-and-strong-institutions",
+      "faculty": "FDSP",
+      "organizer": {
+        "type": "teacher",
+        "name": {
+          "ar": "د. عبد الحميد رمضاني",
+          "fr": "Dr Abdelhamid Ramdani",
+          "en": "Dr Abdelhamid Ramdani"
+        }
+      },
+      "location": {
+        "ar": "دار الشباب والفضاءات الجوارية، غرداية",
+        "fr": "Maison de jeunes et espaces de proximité, Ghardaïa",
+        "en": "Youth house and neighbourhood spaces, Ghardaïa"
+      },
+      "status": "open",
+      "starts_in_days": 7,
+      "ends_in_days": 67,
+      "volunteers_needed": 20,
+      "volunteers_joined": 14,
+      "verified_hours": 0,
+      "beneficiaries": 0,
+      "image": "workshop"
+    },
+    {
+      "slug": "artisan-women-online-sales",
+      "title": {
+        "ar": "مرافقة الحرفيات في تسويق منتجاتهن رقميًا",
+        "fr": "Accompagner les artisanes dans la vente en ligne de leurs produits",
+        "en": "Helping women artisans sell their products online"
+      },
+      "summary": {
+        "ar": "طلبة العلوم التجارية يساعدون حرفيات تعاونية أنامل القصر على تصوير منتجاتهن وتسعيرها وفتح قنوات بيع إلكترونية.",
+        "fr": "Des étudiants en sciences commerciales aident les artisanes de la coopérative Mains du ksar à photographier, fixer le prix et vendre en ligne leurs créations.",
+        "en": "Commercial-sciences students help the women of the Ksar Hands cooperative photograph, price and sell their crafts online."
+      },
+      "description": {
+        "ar": "تُبدع حرفيات القصور زرابي ومنسوجات وأواني فخارية تحمل روح المنطقة، لكن أغلبهن يعتمدن على البيع المباشر في المواسم والمعارض، فتبقى مداخيلهن غير منتظمة.\n\nيعمل طلبة كلية العلوم الاقتصادية والتجارية وعلوم التسيير مع الحرفيات في ثنائيات: جلسات لتصوير المنتجات بإضاءة طبيعية، وحساب التكلفة والسعر العادل، وكتابة أوصاف جذّابة بالعربية والفرنسية، ثم فتح صفحات بيع ومتابعة الطلبات الأولى.\n\nالهدف أن تصبح كل حرفية قادرة على إدارة متجرها الرقمي بنفسها في نهاية المرافقة، مع بقاء الطلبة سندًا لها عند الحاجة.",
+        "fr": "Les artisanes des ksour créent tapis, tissages et poteries qui portent l'âme de la région, mais la plupart vendent seulement en direct, lors des saisons et des foires, et leurs revenus restent irréguliers.\n\nLes étudiants de la Faculté des sciences économiques et commerciales et des sciences de gestion travaillent en binômes avec les artisanes : séances photo en lumière naturelle, calcul du coût et d'un prix juste, descriptions attrayantes en arabe et en français, puis ouverture de pages de vente et suivi des premières commandes.\n\nL'objectif : qu'à la fin de l'accompagnement, chaque artisane gère seule sa boutique en ligne, les étudiants restant disponibles en cas de besoin.",
+        "en": "The women artisans of the ksour make rugs, weavings and pottery that carry the spirit of the region, but most sell only in person at seasonal fairs, so their income stays irregular.\n\nStudents from the Faculty of Economic and Commercial Sciences and Management Sciences work in pairs with the artisans: photo sessions in natural light, working out costs and a fair price, writing appealing descriptions in Arabic and French, then opening sales pages and handling the first orders.\n\nThe goal is for every artisan to run her online shop on her own by the end of the programme, with students still on hand when needed."
+      },
+      "cause": "decent-work-and-economic-growth",
+      "faculty": "FSECG",
+      "organizer": {
+        "type": "partner",
+        "partner": "ksar-hands-cooperative",
+        "name": {
+          "ar": "تعاونية أنامل القصر للحرف التقليدية",
+          "fr": "Coopérative Mains du ksar",
+          "en": "Ksar Hands Crafts Cooperative"
+        }
+      },
+      "location": {
+        "ar": "مقر التعاونية، قصر بني يزقن",
+        "fr": "Siège de la coopérative, ksar de Beni Isguen",
+        "en": "Cooperative premises, Beni Isguen ksar"
+      },
+      "status": "ongoing",
+      "starts_in_days": -15,
+      "ends_in_days": 45,
+      "volunteers_needed": 18,
+      "volunteers_joined": 16,
+      "verified_hours": 96,
+      "beneficiaries": 22,
+      "image": "entrepreneurship"
+    }
+  ]
+}

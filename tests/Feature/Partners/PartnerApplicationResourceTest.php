@@ -8,9 +8,12 @@ use App\Filament\Admin\Resources\PartnerApplications\Pages\ListPartnerApplicatio
 use App\Filament\Admin\Resources\PartnerApplications\Pages\ViewPartnerApplication;
 use App\Filament\Admin\Resources\PartnerApplications\PartnerApplicationResource;
 use App\Filament\Admin\Widgets\PendingPartnerApplications;
+use App\Models\Activity;
 use App\Models\PartnerApplication;
 use App\Models\User;
+use App\Notifications\Partners\NewPartnerApplication;
 use Filament\Actions\DeleteAction;
+use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Support\Facades\Notification;
@@ -162,6 +165,39 @@ it('deletes and restores an application', function (): void {
 
     expect($application->refresh()->trashed())->toBeFalse();
 });
+
+it('erases a permanently deleted application with its audit entries and the reviewers\' bell entries', function (string $where): void {
+    $erased = PartnerApplication::factory()->create();
+    $kept = PartnerApplication::factory()->create();
+    $this->admin->notifyNow(new NewPartnerApplication($erased));
+    $this->admin->notifyNow(new NewPartnerApplication($kept));
+    $erased->delete();
+
+    $entries = fn (PartnerApplication $application): int => Activity::query()->withoutGlobalScopes()
+        ->where('subject_type', $application->getMorphClass())
+        ->where('subject_id', $application->getKey())
+        ->count();
+
+    expect($entries($erased))->toBeGreaterThan(0);
+
+    if ($where === 'view page') {
+        Livewire::test(ViewPartnerApplication::class, ['record' => $erased->getRouteKey()])
+            ->callAction(ForceDeleteAction::class);
+    } else {
+        Livewire::test(ListPartnerApplications::class)
+            ->set('activeTab', 'all')
+            ->filterTable('trashed', true)
+            ->callAction(TestAction::make(ForceDeleteAction::getDefaultName())->table($erased));
+    }
+
+    $bell = $this->admin->notifications()->get();
+
+    expect(PartnerApplication::withTrashed()->find($erased->id))->toBeNull()
+        ->and($entries($erased))->toBe(0)
+        ->and($bell)->toHaveCount(1)
+        ->and($bell->sole()->data['viewData']['partner_application_uuid'])->toBe($kept->uuid)
+        ->and($entries($kept))->toBeGreaterThan(0);
+})->with(['view page', 'table']);
 
 it('has no create page: applications come from the public form only', function (): void {
     expect(PartnerApplicationResource::getPages())->not->toHaveKey('create')

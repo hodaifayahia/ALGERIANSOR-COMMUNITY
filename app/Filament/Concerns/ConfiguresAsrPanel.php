@@ -5,6 +5,7 @@ namespace App\Filament\Concerns;
 use App\Filament\Shared\Pages\Auth\EditProfile;
 use App\Filament\Shared\Pages\Privacy;
 use App\Filament\Shared\Pages\Security;
+use App\Http\Middleware\AddRobotsTag;
 use App\Http\Middleware\EnsureUserCanAccessPanel;
 use App\Http\Middleware\ResolveCurrentInstitution;
 use App\Http\Middleware\SetLocale;
@@ -75,6 +76,8 @@ trait ConfiguresAsrPanel
             ->databaseNotificationsPollingInterval('30s')
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->middleware([
+                // Outermost, so the guest redirects of the auth middleware are noindex too (Phase 3 §4.2).
+                AddRobotsTag::class,
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,

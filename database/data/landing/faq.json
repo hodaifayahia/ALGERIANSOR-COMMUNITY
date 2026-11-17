@@ -1,0 +1,139 @@
+{
+  "_meta": {
+    "file": "faq.json",
+    "purpose": "Real FAQ seed for Landing v2 section 15 and the FAQ admin (editable in the panel), rendered with schema.org FAQPage markup.",
+    "phase": 3,
+    "groups": [
+      {"key": "general", "sort": 1},
+      {"key": "students", "sort": 2},
+      {"key": "teachers", "sort": 3},
+      {"key": "partners", "sort": 4},
+      {"key": "app", "sort": 5},
+      {"key": "privacy", "sort": 6}
+    ],
+    "group_labels": "landing-copy.json > faq.groups",
+    "fields": "group (key above), question {ar,fr,en}, answer {ar,fr,en} (plain text, no HTML), sort (order inside the group, 1-based).",
+    "facts_used": [
+      "Registration fields, email verification, student accounts active after verification, teacher accounts pending until an administrator approves them (RegistrationSettings.teachers_require_approval, default true): Phase 1 contract §5.",
+      "4-step onboarding after first sign-in: Prompt #1 §5.1.",
+      "2FA mandatory for administrators (ADR-025), available to every member on the shared Security page: Phase 1 contract §3.",
+      "Privacy page: JSON data export; account deletion with password + typed email, immediate sign-out on every device, purge after 30 days (ASR_ACCOUNT_PURGE_AFTER_DAYS), restore on request during that period: ADR-034, lang/*/privacy.php.",
+      "Controller = University of Ghardaïa within the programme: existing privacy policy text (resources/js/i18n/locales > legal.privacy.controller_text).",
+      "Hours verification flow, SRFP teams up to 6, gamification levels Seed > Palm > Oasis, transcript with QR verification: Prompt #1 §5.6, §5.7, §5.14.",
+      "Service-learning class report: Prompt #2 §3.2. Partner portal and student consent for applicant data: Prompt #2 §3.11. Android app coming soon, APK from /app then Google Play, Android 8.0 minimum: Prompt #2 §5.1, §5.3, §3.20.B.9."
+    ],
+    "no_company_facts": "No answer states a fact about ALGERIANSOR COMMUNITY beyond its role from Prompt #2 §3.20.B.3.",
+    "review_when": "general/3 describes modules opening progressively and app/1 the pre-release app: the admin should edit them as modules and the app ship.",
+    "validated_with": "python3 -c \"import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))\" faq.json"
+  },
+  "items": [
+    {
+      "group": "general",
+      "sort": 1,
+      "question": {"ar": "ما منصة المسؤولية الاجتماعية الجزائرية؟", "fr": "Qu’est-ce que la plateforme de la Responsabilité Sociale Algérienne ?", "en": "What is the Algerian Social Responsibility platform?"},
+      "answer": {"ar": "هي المنصة الرقمية لبرنامج المسؤولية الاجتماعية الجزائرية (ASR) في جامعة غرداية، الذي يُنفَّذ بالشراكة مع ALGERIANSOR COMMUNITY. تجمع الطلبة والأساتذة والموظفين ليكتشفوا المبادرات والقضايا التي تهم مجتمعهم، وينضمّوا إلى فضاءات للنقاش، ويعملوا في الميدان، ثم يحصلوا على اعتراف موثَّق بساعات تطوعهم وأثرهم.", "fr": "C’est la plateforme numérique du programme de la Responsabilité Sociale Algérienne (ASR) de l’Université de Ghardaïa, mené en partenariat avec ALGERIANSOR COMMUNITY. Elle réunit étudiants, enseignants et personnels pour découvrir les initiatives et les causes qui comptent pour leur communauté, échanger dans des espaces dédiés, agir sur le terrain et obtenir une reconnaissance vérifiée de leurs heures de bénévolat et de leur impact.", "en": "It is the digital platform of the University of Ghardaïa’s Algerian Social Responsibility (ASR) programme, run in partnership with ALGERIANSOR COMMUNITY. It brings students, teachers and staff together to discover the initiatives and causes that matter to their community, join discussion spaces, act on the ground and earn verified recognition for their volunteer hours and impact."}
+    },
+    {
+      "group": "general",
+      "sort": 2,
+      "question": {"ar": "من يمكنه الانضمام إلى المنصة؟", "fr": "Qui peut rejoindre la plateforme ?", "en": "Who can join the platform?"},
+      "answer": {"ar": "التسجيل مفتوح لطلبة جامعة غرداية وأساتذتها وموظفيها، في جميع الكليات ومن الليسانس إلى الدكتوراه. أما المؤسسات والجمعيات والهيئات العمومية ووسائل الإعلام فتنضم بصفة شريك عبر طلب شراكة تراجعه إدارة البرنامج.", "fr": "L’inscription est ouverte aux étudiants, enseignants et personnels de l’Université de Ghardaïa, dans toutes les facultés et de la licence au doctorat. Les entreprises, associations, institutions publiques et médias rejoignent la plateforme comme partenaires, via une demande de partenariat examinée par l’équipe du programme.", "en": "Registration is open to students, teachers and staff of the University of Ghardaïa, in every faculty and from bachelor’s to doctoral level. Companies, associations, public institutions and media join as partners through a partnership application reviewed by the programme team."}
+    },
+    {
+      "group": "general",
+      "sort": 3,
+      "question": {"ar": "هل كل وحدات المنصة متاحة الآن؟", "fr": "Tous les modules de la plateforme sont-ils déjà disponibles ?", "en": "Are all of the platform’s modules available now?"},
+      "answer": {"ar": "تُفتح وحدات المنصة تدريجيًا. يمكنك اليوم إنشاء حسابك واستكمال ملفك واختيار القضايا التي تهمك، ثم تُضاف الفضاءات والفعاليات والمبادرات والمشاريع وغيرها تباعًا. يُعلَن عن كل وحدة جديدة على المنصة وفي النشرة الإخبارية.", "fr": "Les modules ouvrent progressivement. Vous pouvez dès aujourd’hui créer votre compte, compléter votre profil et choisir vos causes ; les espaces, les événements, les initiatives, les projets et les autres modules suivront. Chaque nouveau module est annoncé sur la plateforme et dans la lettre d’information.", "en": "Modules open step by step. Today you can create your account, complete your profile and choose your causes; spaces, events, initiatives, projects and the other modules follow one after another. Each new module is announced on the platform and in the newsletter."}
+    },
+    {
+      "group": "students",
+      "sort": 1,
+      "question": {"ar": "كيف أنشئ حسابي بصفتي طالبًا؟", "fr": "Comment créer mon compte étudiant ?", "en": "How do I create a student account?"},
+      "answer": {"ar": "اضغط «انضمّ إلى المنصة» وأكمل ثلاث خطوات قصيرة: اسمك بالعربية وبالحروف اللاتينية وبريدك وكلمة المرور، ثم كليتك وقسمك ومستواك ورقم تسجيلك، ثم القضايا التي تهمك ومهاراتك وموافقتك على سياسة الخصوصية وشروط الاستخدام. بعد تأكيد بريدك الإلكتروني يُفعَّل حسابك مباشرة، ويرافقك معالج تعريفي قصير في أول دخول.", "fr": "Cliquez sur « Rejoindre la plateforme » et suivez trois courtes étapes : votre nom en arabe et en caractères latins, votre e-mail et votre mot de passe ; puis votre faculté, votre département, votre niveau et votre numéro d’inscription ; enfin vos causes, vos compétences et votre accord avec la politique de confidentialité et les conditions d’utilisation. Dès que vous confirmez votre adresse e-mail, votre compte est actif, et un court parcours d’accueil vous guide à la première connexion.", "en": "Select “Join the platform” and complete three short steps: your name in Arabic and Latin letters, your email and password; then your faculty, department, level and student number; and finally your causes, skills and agreement to the privacy policy and terms of use. Once you confirm your email address your account is active, and a short welcome wizard guides you at your first sign-in."}
+    },
+    {
+      "group": "students",
+      "sort": 2,
+      "question": {"ar": "كيف تُحتسب ساعات تطوعي وتُوثَّق؟", "fr": "Comment mes heures de bénévolat sont-elles comptées et validées ?", "en": "How are my volunteer hours counted and verified?"},
+      "answer": {"ar": "بعد قبولك في مبادرة، تسجّل ساعاتك مع إثبات (صورة أو وصف لما أنجزته)، ثم يراجعها الأستاذ المؤطر ويتحقق منها. لا تُحتسب إلا الساعات المتحقَّق منها، وكذلك حضورك المؤكَّد في الفعاليات عبر تذكرة QR. تظهر هذه الساعات في كشف مشاركتك وفي أرقام الأثر العامة للمنصة.", "fr": "Une fois accepté dans une initiative, vous enregistrez vos heures avec une preuve (photo ou description de ce que vous avez fait), puis l’enseignant encadrant les examine et les valide. Seules les heures validées comptent, de même que votre présence confirmée aux événements grâce au billet QR. Elles figurent dans votre relevé d’engagement et dans les chiffres d’impact publics de la plateforme.", "en": "Once you are accepted into an initiative, you log your hours with evidence (a photo or a description of what you did), and your supervising teacher reviews and verifies them. Only verified hours count, along with your confirmed attendance at events through your QR ticket. They appear on your engagement transcript and in the platform’s public impact figures."}
+    },
+    {
+      "group": "students",
+      "sort": 3,
+      "question": {"ar": "ماذا أكسب من المشاركة؟", "fr": "Qu’est-ce que je gagne à participer ?", "en": "What do I get out of taking part?"},
+      "answer": {"ar": "تكسب نقاطًا وشارات تتدرّج بها من البذرة إلى النخلة إلى الواحة، وشهادات مشاركة وإنجاز، وكشف مشاركة بصيغة PDF يحمل رمز QR يتيح لأي جهة التحقق من صحته. ويمكنك أيضًا بناء ملف مواهب يعرض مهاراتك وأعمالك، واقتراح مشاريعك الاجتماعية. ولك أن تختار عدم الظهور في لوحات الترتيب العامة.", "fr": "Vous gagnez des points et des badges qui vous font passer de la graine au palmier puis à l’oasis, des certificats de participation et de réussite, et un relevé d’engagement en PDF doté d’un code QR que chacun peut vérifier. Vous pouvez aussi créer un profil de talents qui présente vos compétences et vos réalisations, et proposer vos propres projets sociaux. Vous pouvez choisir de ne pas apparaître dans les classements publics.", "en": "You earn points and badges that take you from seed to palm to oasis, participation and achievement certificates, and a PDF engagement transcript with a QR code that anyone can verify. You can also build a talent profile showing your skills and work, and propose your own social projects. You can choose not to appear on public leaderboards."}
+    },
+    {
+      "group": "teachers",
+      "sort": 1,
+      "question": {"ar": "لماذا يحتاج حساب الأستاذ إلى موافقة؟", "fr": "Pourquoi un compte enseignant doit-il être validé ?", "en": "Why does a teacher account need approval?"},
+      "answer": {"ar": "لحماية الطلبة، والتأكد من أن من يؤطّر الأنشطة ويتحقق من الساعات أستاذ فعلي في الجامعة. بعد التسجيل وتأكيد بريدك تراجع إدارة البرنامج طلبك، وتصلك رسالة بالبريد الإلكتروني عند قبوله، فتدخل إلى مساحة الأستاذ.", "fr": "Pour protéger les étudiants et s’assurer que les personnes qui encadrent les activités et valident les heures sont bien des enseignants de l’université. Après votre inscription et la confirmation de votre e-mail, l’équipe du programme examine votre demande ; vous recevez un e-mail dès qu’elle est acceptée et accédez alors à l’espace enseignant.", "en": "To protect students and make sure that the people who supervise activities and verify hours really are teachers at the university. After you register and confirm your email, the programme team reviews your request; you receive an email as soon as it is approved, and you can then enter the teacher space."}
+    },
+    {
+      "group": "teachers",
+      "sort": 2,
+      "question": {"ar": "ماذا يمكنني أن أفعل في مساحة الأستاذ؟", "fr": "Que puis-je faire dans l’espace enseignant ?", "en": "What can I do in the teacher space?"},
+      "answer": {"ar": "يمكنك إنشاء فضاءات لطلبتك ونشر التأملات والاستطلاعات والأسئلة، ونشر إعلانات موجَّهة إلى فضاءاتك أو كليتك أو مستوى معيّن ومعرفة من اطّلع عليها، وتنظيم الفعاليات والمبادرات، والتحقق من ساعات الطلبة الذين تؤطّرهم، وتقييم مشاريعهم وفق معايير محددة، ومرافقتهم في مسار «استثماري المستقبلي».", "fr": "Vous pouvez créer des espaces pour vos étudiants et y publier réflexions, sondages et questions ; diffuser des annonces ciblées vers vos espaces, votre faculté ou un niveau donné et savoir qui les a lues ; organiser des événements et des initiatives ; valider les heures des étudiants que vous encadrez ; évaluer leurs projets selon des critères définis ; et les accompagner dans le parcours « Mon investissement d’avenir ».", "en": "You can create spaces for your students and post reflections, polls and questions; send announcements targeted at your spaces, your faculty or a given level and see who has read them; organise events and initiatives; verify the hours of the students you supervise; assess their projects against set criteria; and mentor them through the “My Future Investment” path."}
+    },
+    {
+      "group": "teachers",
+      "sort": 3,
+      "question": {"ar": "هل يمكنني ربط الأنشطة بالمقاييس التي أدرّسها؟", "fr": "Puis-je relier les activités aux cours que j’enseigne ?", "en": "Can I link activities to the courses I teach?"},
+      "answer": {"ar": "نعم، فالتعلّم بالخدمة يتيح ربط مبادرة أو مشروع بمقياس تدرّسه (اسم المقياس والسداسي)، فتظهر الساعات الموثَّقة لطلبتك في تقرير خاص بالفوج يمكنك تصديره لاستعماله في التقييم.", "fr": "Oui. L’apprentissage par le service permet de rattacher une initiative ou un projet à l’un de vos cours (intitulé et semestre) : les heures validées de vos étudiants apparaissent alors dans un rapport de groupe que vous pouvez exporter pour l’évaluation.", "en": "Yes. Service-learning lets you link an initiative or project to one of your courses (course name and semester), so your students’ verified hours appear in a class report you can export for grading."}
+    },
+    {
+      "group": "partners",
+      "sort": 1,
+      "question": {"ar": "كيف تصبح مؤسستنا شريكًا؟", "fr": "Comment notre organisation peut-elle devenir partenaire ?", "en": "How can our organisation become a partner?"},
+      "answer": {"ar": "املأ نموذج «كن شريكًا» في صفحة الشركاء: اسم المؤسسة ونوعها، ومجالات اهتمامها، وما تودّ تقديمه، وبيانات الشخص المكلف بالتواصل. يصل الطلب إلى إدارة البرنامج لمراجعته، وبعد قبوله تحصل مؤسستك على فضاء شريك خاص بها.", "fr": "Remplissez le formulaire « Devenir partenaire » de la page dédiée : nom et type de l’organisation, domaines d’intérêt, contribution envisagée et coordonnées de la personne référente. La demande est examinée par l’équipe du programme ; une fois acceptée, votre organisation dispose de son propre espace partenaire.", "en": "Fill in the “Become a partner” form on the partners page: your organisation’s name and type, its areas of interest, what you would like to contribute and your contact person’s details. The programme team reviews the application; once it is approved, your organisation gets its own partner space."}
+    },
+    {
+      "group": "partners",
+      "sort": 2,
+      "question": {"ar": "ماذا يتيح فضاء الشريك؟", "fr": "Que permet l’espace partenaire ?", "en": "What does the partner space offer?"},
+      "answer": {"ar": "إدارة ملف مؤسستك، ونشر فرص تطوع أو تدريب ذات أثر اجتماعي بعد موافقة إدارة البرنامج، والاطلاع على طلبات الطلبة الذين وافقوا على مشاركة ملفاتهم معك، وتأكيد ساعات المتطوعين الذين استقبلتهم، ورعاية الفعاليات والتحديات، ومتابعة تقرير أثر مساهمتك.", "fr": "Il permet de gérer le profil de votre organisation, de publier des offres de bénévolat ou de stage à impact social après validation par l’équipe du programme, de consulter les candidatures des étudiants qui ont accepté de partager leur profil avec vous, de confirmer les heures des bénévoles que vous avez accueillis, de parrainer des événements et des défis, et de suivre le rapport d’impact de votre contribution.", "en": "It lets you manage your organisation’s profile, post volunteering or internship offers with social impact once the programme team approves them, see applications from students who agreed to share their profile with you, confirm the hours of volunteers you hosted, sponsor events and challenges, and follow the impact report of your contribution."}
+    },
+    {
+      "group": "partners",
+      "sort": 3,
+      "question": {"ar": "هل تُشارَك بيانات الطلبة مع الشركاء؟", "fr": "Les données des étudiants sont-elles partagées avec les partenaires ?", "en": "Is student data shared with partners?"},
+      "answer": {"ar": "لا تُشارَك إلا بموافقة الطالب: حين يتقدّم لفرصة نشرها شريك، يختار بنفسه مشاركة ملفه معه. لا يحصل الشركاء على قوائم الطلبة ولا على بياناتهم خارج هذا الإطار، وفقًا للقانون 18-07.", "fr": "Uniquement avec l’accord de l’étudiant : lorsqu’il postule à une offre publiée par un partenaire, il choisit lui-même de lui transmettre son profil. Les partenaires n’obtiennent ni listes d’étudiants ni données en dehors de ce cadre, conformément à la loi 18-07.", "en": "Only with the student’s consent: when a student applies for an offer posted by a partner, they choose whether to share their profile with that partner. Partners get no student lists or data outside this, in line with Law 18-07."}
+    },
+    {
+      "group": "app",
+      "sort": 1,
+      "question": {"ar": "متى يصدر تطبيق أندرويد؟", "fr": "Quand l’application Android sera-t-elle disponible ?", "en": "When will the Android app be available?"},
+      "answer": {"ar": "التطبيق قيد الإعداد وسيصدر قريبًا. سيُتاح أولًا ملف APK للتنزيل المباشر من صفحة التطبيق على هذا الموقع، ثم على Google Play. اشترك في النشرة الإخبارية ليصلك خبر إطلاقه.", "fr": "L’application est en préparation et sortira bientôt. Elle sera d’abord proposée en téléchargement direct (fichier APK) sur la page Application de ce site, puis sur Google Play. Abonnez-vous à la lettre d’information pour être averti de sa sortie.", "en": "The app is being prepared and is coming soon. It will first be available as a direct APK download from the App page of this website, then on Google Play. Subscribe to the newsletter to hear when it launches."}
+    },
+    {
+      "group": "app",
+      "sort": 2,
+      "question": {"ar": "ماذا يضيف التطبيق إلى الموقع؟", "fr": "Qu’apporte l’application par rapport au site ?", "en": "What does the app add to the website?"},
+      "answer": {"ar": "الحساب نفسه والمحتوى نفسه، مع مزايا خاصة بالهاتف: إشعارات فورية، وتذاكر QR للفعاليات تعمل دون اتصال، وتسجيل الساعات بإثبات من الكاميرا، والدخول ببصمة الإصبع أو الوجه، وتصفّح آخر المحتوى المحفوظ حين ينقطع الإنترنت.", "fr": "Le même compte et le même contenu, avec des atouts propres au téléphone : notifications instantanées, billets QR utilisables hors connexion, saisie des heures avec photo, connexion par empreinte digitale ou reconnaissance faciale, et consultation hors ligne des derniers contenus enregistrés.", "en": "The same account and content, plus phone-only advantages: push notifications, QR event tickets that work offline, hour logging with camera evidence, fingerprint or face sign-in, and offline access to the latest saved content."}
+    },
+    {
+      "group": "app",
+      "sort": 3,
+      "question": {"ar": "هل يعمل التطبيق على هاتفي؟ وماذا عن آيفون؟", "fr": "L’application fonctionnera-t-elle sur mon téléphone ? Et sur iPhone ?", "en": "Will the app work on my phone? What about iPhone?"},
+      "answer": {"ar": "يتطلب التطبيق أندرويد 8.0 أو أحدث. لا يوجد حاليًا تطبيق لآيفون، لكن المنصة تعمل كاملة من متصفح أي هاتف أو حاسوب.", "fr": "L’application nécessite Android 8.0 ou une version ultérieure. Il n’existe pas encore d’application pour iPhone, mais la plateforme fonctionne entièrement dans le navigateur de n’importe quel téléphone ou ordinateur.", "en": "The app requires Android 8.0 or later. There is no iPhone app for now, but the platform works fully in the browser of any phone or computer."}
+    },
+    {
+      "group": "privacy",
+      "sort": 1,
+      "question": {"ar": "ما البيانات التي تجمعونها، ولماذا؟", "fr": "Quelles données collectez-vous, et pourquoi ?", "en": "What data do you collect, and why?"},
+      "answer": {"ar": "نجمع فقط ما يلزم لتسيير مشاركتك: هويتك وبريدك، ومسارك الجامعي، ونشاطك على المنصة، إضافة إلى بيانات اختيارية تقرّرها أنت كرقم الهاتف والصورة. تعالجها جامعة غرداية في إطار البرنامج وفقًا للقانون 18-07 وبعد موافقتك الصريحة عند التسجيل، ولا تُباع ولا تُستعمل لأغراض إشهارية. تختار بنفسك من يرى ملفك: العموم، أو أعضاء المنصة، أو أنت وحدك، ويمكنك سحب موافقتك في أي وقت.", "fr": "Nous ne collectons que ce qui est nécessaire à votre participation : votre identité et votre e-mail, votre parcours universitaire, votre activité sur la plateforme, et des données facultatives que vous choisissez de donner, comme votre téléphone ou votre photo. L’Université de Ghardaïa les traite dans le cadre du programme, conformément à la loi 18-07 et avec votre consentement exprès donné à l’inscription ; elles ne sont ni vendues ni utilisées à des fins publicitaires. Vous choisissez qui voit votre profil (tout le monde, les membres ou vous seul) et pouvez retirer votre consentement à tout moment.", "en": "We only collect what your participation requires: your identity and email, your university details, your activity on the platform, and optional data you choose to give, such as your phone number or photo. The University of Ghardaïa processes it as part of the programme, under Law 18-07 and with the explicit consent you give when you register; it is never sold or used for advertising. You choose who sees your profile (everyone, members or only you) and can withdraw your consent at any time."}
+    },
+    {
+      "group": "privacy",
+      "sort": 2,
+      "question": {"ar": "كيف أنزّل بياناتي أو أحذف حسابي؟", "fr": "Comment télécharger mes données ou supprimer mon compte ?", "en": "How do I download my data or delete my account?"},
+      "answer": {"ar": "من صفحة «الخصوصية والبيانات» في مساحتك: يمكنك تنزيل نسخة كاملة من بياناتك في ملف JSON، أو حذف حسابك بعد إدخال كلمة المرور وكتابة بريدك للتأكيد. عند الحذف تُسجَّل خارج جميع أجهزتك ويختفي حسابك فورًا، ثم تُمحى بياناتك نهائيًا بعد 30 يومًا، ويمكن لإدارة البرنامج خلال هذه المهلة استعادة حسابك إن طلبت ذلك.", "fr": "Depuis la page « Confidentialité et données » de votre espace : vous pouvez télécharger une copie complète de vos données dans un fichier JSON, ou supprimer votre compte après avoir saisi votre mot de passe et votre adresse e-mail pour confirmer. Vous êtes alors déconnecté de tous vos appareils et votre compte disparaît immédiatement ; vos données sont définitivement effacées au bout de 30 jours, délai pendant lequel l’équipe du programme peut restaurer votre compte si vous le demandez.", "en": "From the “Privacy and data” page of your space: you can download a full copy of your data as a JSON file, or delete your account after entering your password and typing your email address to confirm. You are then signed out of all your devices and your account disappears at once; your data is permanently erased after 30 days, and until then the programme team can restore your account if you ask."}
+    },
+    {
+      "group": "privacy",
+      "sort": 3,
+      "question": {"ar": "كيف تحمون الحسابات والبيانات؟", "fr": "Comment protégez-vous les comptes et les données ?", "en": "How do you protect accounts and data?"},
+      "answer": {"ar": "كلمات المرور مشفَّرة، والتحقق بخطوتين إلزامي لمديري المنصة ومتاح لكل الأعضاء من صفحة «الأمان»، والملفات الحساسة كإثباتات الساعات محفوظة في مساحة خاصة لا تُفتح إلا بروابط موقَّعة مؤقتة، والعمليات الإدارية مسجَّلة في سجل تدقيق. ولا تحمّل المنصة خطوطًا أو أدوات تتبّع من جهات خارجية.", "fr": "Les mots de passe sont chiffrés, la vérification en deux étapes est obligatoire pour les administrateurs et proposée à tous les membres depuis la page « Sécurité », les fichiers sensibles comme les preuves d’heures sont stockés dans un espace privé accessible uniquement par des liens signés temporaires, et les opérations d’administration sont consignées dans un journal d’audit. La plateforme ne charge ni polices ni outils de suivi de tiers.", "en": "Passwords are hashed, two-factor authentication is mandatory for administrators and available to every member from the “Security” page, sensitive files such as hour evidence are kept in a private area reachable only through temporary signed links, and administrative actions are recorded in an audit log. The platform loads no third-party fonts or tracking tools."}
+    }
+  ]
+}

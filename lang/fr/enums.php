@@ -97,4 +97,201 @@ return [
         'private' => 'Votre profil reste masqué pour tous, à l’exception de l’équipe du programme.',
     ],
 
+    /*
+    | Site public (phase 3).
+    */
+    'public_page_key' => [
+        'home' => 'Accueil',
+        'about' => 'À propos',
+        'app' => 'Application',
+        'for_students' => 'Pour les étudiants',
+        'for_teachers' => 'Pour les enseignants',
+        'for_partners' => 'Pour les partenaires',
+        'impact' => 'Impact',
+        'media_kit' => 'Kit média',
+        'contact' => 'Contact',
+    ],
+
+    'legal_page_key' => [
+        'privacy' => 'Politique de confidentialité',
+        'terms' => 'Conditions d’utilisation',
+        'cookies' => 'Politique relative aux cookies',
+    ],
+
+    'section_type' => [
+        'hero' => 'Bandeau principal',
+        'who_we_are' => 'Qui sommes-nous',
+        'partnership' => 'Le partenariat',
+        'feature_tour' => 'Visite des fonctionnalités',
+        'audiences' => 'Publics',
+        'how_it_works' => 'Comment ça marche',
+        'live_impact' => 'Impact en direct',
+        'featured_now' => 'À la une',
+        'app_showcase' => 'Présentation de l’application',
+        'final_cta' => 'Appel à l’action final',
+        'values_block' => 'Valeurs',
+        'pillars' => 'Piliers',
+        'page_hero' => 'En-tête de page',
+        'use_cases' => 'Cas d’usage',
+        'benefits' => 'Avantages',
+        'rich_text' => 'Texte libre',
+        'testimonials' => 'Témoignages',
+        'partners' => 'Partenaires',
+        'team' => 'Équipe',
+        'media_mentions' => 'Dans les médias',
+        'faq' => 'Questions fréquentes',
+        'story_timeline' => 'Histoire et chronologie',
+        'mission_vision_values' => 'Mission, vision et valeurs',
+        'asr_concept' => 'Le concept du programme',
+        'agreement' => 'Convention de partenariat',
+        'app_download' => 'Téléchargement de l’application',
+        'install_guide' => 'Guide d’installation',
+        'app_requirements' => 'Configuration requise',
+        'app_permissions' => 'Autorisations de l’application',
+        'app_releases' => 'Historique des versions',
+        'app_troubleshooting' => 'Dépannage',
+        'impact_reports' => 'Rapports d’impact',
+        'brand_assets' => 'Logos et éléments de marque',
+        'brand_colors' => 'Couleurs de la marque',
+        'official_descriptions' => 'Descriptions officielles',
+        'press_photos' => 'Photos de presse',
+        'fact_sheet' => 'Fiche d’information',
+        'contact_form' => 'Formulaire de contact',
+        'contact_details' => 'Coordonnées',
+        'news_social' => 'Actualités et réseaux sociaux',
+        'newsletter_signup' => 'Inscription à la newsletter',
+        'partner_application_form' => 'Demande de partenariat',
+    ],
+
+    'section_empty_behaviour' => [
+        'hide' => 'Masquer la section',
+        'empty_state' => 'Afficher un message explicatif',
+    ],
+
+    'section_source' => [
+        'live' => 'Données en direct',
+        'showcase' => 'Contenu de démonstration',
+        'static' => 'Contenu fixe',
+        'empty' => 'Aucune donnée',
+    ],
+
+    'faq_category' => [
+        'general' => 'Général',
+        'students' => 'Étudiants',
+        'teachers' => 'Enseignants',
+        'partners' => 'Partenaires',
+        'app' => 'L’application',
+        'privacy' => 'Confidentialité',
+    ],
+
+    'testimonial_audience' => [
+        'student' => 'Étudiant',
+        'teacher' => 'Enseignant',
+        'partner' => 'Partenaire',
+        'alumni' => 'Diplômé',
+    ],
+
+    'testimonial_status' => [
+        'pending' => 'En attente',
+        'approved' => 'Approuvé',
+        'rejected' => 'Refusé',
+        'archived' => 'Archivé',
+    ],
+
+    'team_group' => [
+        'community' => 'Équipe d’ALGERIANSOR COMMUNITY',
+        'university' => 'Coordinateurs de l’Université de Ghardaïa',
+    ],
+
+    'media_mention_kind' => [
+        'press' => 'Presse écrite',
+        'online' => 'Presse en ligne',
+        'tv' => 'Télévision',
+        'radio' => 'Radio',
+        'podcast' => 'Podcast',
+    ],
+
+    'agreement_status' => [
+        'proposed' => 'Proposée',
+        'under_negotiation' => 'En négociation',
+        'signed' => 'Signée',
+        'active' => 'En vigueur',
+        'expired' => 'Expirée',
+        'terminated' => 'Résiliée',
+    ],
+
+    'agreement_type' => [
+        'framework' => 'Convention-cadre',
+        'partnership' => 'Convention de partenariat',
+        'mou' => 'Protocole d’accord',
+    ],
+
+    'app_release_status' => [
+        'draft' => 'Brouillon',
+        'published' => 'Publiée',
+        'withdrawn' => 'Retirée',
+    ],
+
+    'contact_category' => [
+        'student' => 'Question d’étudiant',
+        'teacher' => 'Question d’enseignant',
+        'partnership' => 'Partenariat',
+        'press' => 'Presse et médias',
+        'technical' => 'Problème technique',
+    ],
+
+    'contact_message_status' => [
+        'new' => 'Nouveau',
+        'in_progress' => 'En cours',
+        'answered' => 'Répondu',
+        'closed' => 'Clôturé',
+        'spam' => 'Indésirable',
+    ],
+
+    'newsletter_subscription_status' => [
+        'pending' => 'En attente de confirmation',
+        'confirmed' => 'Confirmé',
+    ],
+
+    'public_metric' => [
+        'members' => 'Membres',
+        'students' => 'Étudiants',
+        'teachers' => 'Enseignants',
+        'staff' => 'Personnels',
+        'verified_hours' => 'Heures de bénévolat vérifiées',
+        'initiatives_completed' => 'Initiatives menées',
+        'beneficiaries' => 'Bénéficiaires',
+        'partners' => 'Partenaires',
+        'projects_incubated' => 'Projets incubés',
+        'app_downloads' => 'Téléchargements de l’application',
+    ],
+
+    'public_chart' => [
+        'hours_per_month' => 'Heures vérifiées par mois',
+        'members_by_faculty' => 'Membres par faculté',
+        'initiatives_per_sdg' => 'Initiatives par objectif de développement durable',
+    ],
+
+    'conversion_event_type' => [
+        'page_view' => 'Page vue',
+        'hero_impression' => 'Affichage du bandeau principal',
+        'cta_join' => 'Clic « Rejoindre »',
+        'cta_download_app' => 'Clic « Télécharger l’application »',
+        'cta_become_partner' => 'Clic « Devenir partenaire »',
+        'cta_contact' => 'Clic « Nous contacter »',
+        'cta_newsletter' => 'Clic « Newsletter »',
+        'apk_download' => 'Téléchargement de l’APK',
+        'sign_up' => 'Inscription',
+        'newsletter_subscribed' => 'Inscription à la newsletter',
+        'newsletter_confirmed' => 'Confirmation de l’inscription à la newsletter',
+        'contact_submitted' => 'Message de contact envoyé',
+        'partner_application_submitted' => 'Demande de partenariat envoyée',
+        'app_login' => 'Connexion depuis l’application',
+    ],
+
+    'hero_experiment_mode' => [
+        'single' => 'Version unique',
+        'split' => 'Test A/B entre deux versions',
+    ],
+
 ];

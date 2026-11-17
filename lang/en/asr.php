@@ -35,9 +35,14 @@ return [
         'approve_partner_application' => 'Approve or reject partner applications',
         'view_manage_general_settings' => 'General settings',
         'view_manage_branding_settings' => 'Branding settings',
-        'view_manage_homepage_settings' => 'Homepage settings',
         'view_manage_registration_settings' => 'Registration settings',
         'view_manage_feature_settings' => 'Module toggles',
+        'view_manage_company_profile_settings' => 'Company profile',
+        'view_manage_public_site_settings' => 'Public site settings',
+        'view_conversion_funnel' => 'Conversion funnel report',
+        'approve_testimonial' => 'Approve or reject testimonials',
+        'view_consent_testimonial' => 'See and download testimonial consent documents',
+        'export_newsletter_subscriber' => 'Export the newsletter mailing list',
     ],
 
     /*

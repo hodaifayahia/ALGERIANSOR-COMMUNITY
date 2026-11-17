@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Smoke test of a built, seeded local install (Phases 1–2): starts `php artisan serve` and the Inertia SSR service in
-# the background, checks the public pages (server-rendered Arabic, language switch, the "Become a partner" form) and the
+# Smoke test of a built, seeded local install (Phases 1–3): starts `php artisan serve` and the Inertia SSR service in
+# the background, checks the public site (server-rendered Arabic pages with their SEO head tags, the French and English
+# URLs and the language redirects, sitemap and robots, the "Become a partner" form) and the
 # sign-in of the demo accounts (administrators, members, partner, graduate) with curl (cookie jars + CSRF token), then
 # stops both servers.
 #
 # Prerequisites: `npm run build` (client + SSR bundle) and `php artisan migrate --seed` (demo accounts) on the local
-# database; ports 8000 and 13714 free. Signing in updates last_login_at and the sessions table of that database.
+# database; ports 8000 (or SMOKE_PORT) and 13714 free. Signing in updates last_login_at and the sessions table of that database.
 #
 # Inside WSL:              bash scripts/smoke-test.sh
 # From Windows PowerShell: wsl -d Ubuntu --cd /home/houdaifa/app -- bash scripts/smoke-test.sh
@@ -21,14 +22,16 @@ for required in public/build/manifest.json bootstrap/ssr/ssr.js; do
     fi
 done
 
-for port in 8000 13714; do
+PORT="${SMOKE_PORT:-8000}"
+
+for port in "$PORT" 13714; do
     if curl -s -o /dev/null "http://127.0.0.1:$port/"; then
         echo "Port $port is already in use: stop the server that listens on it first." >&2
         exit 2
     fi
 done
 
-BASE=http://127.0.0.1:8000
+BASE="http://127.0.0.1:$PORT"
 WORK=$(mktemp -d)
 PASS=0
 FAIL=0
@@ -37,7 +40,7 @@ cleanup() {
     [ -n "${SERVE_PID:-}" ] && kill -- -"$SERVE_PID" 2>/dev/null
     [ -n "${SSR_PID:-}" ] && kill -- -"$SSR_PID" 2>/dev/null
     sleep 1
-    pkill -f 'php -S 127.0.0.1:8000' 2>/dev/null
+    pkill -f "php -S 127.0.0.1:$PORT" 2>/dev/null
     pkill -f 'bootstrap/ssr/ssr.js' 2>/dev/null
     rm -rf "$WORK"
 }
@@ -76,7 +79,7 @@ login() {
         "$BASE/login"
 }
 
-setsid php artisan serve --host=127.0.0.1 --port=8000 --no-reload >"$WORK/serve.log" 2>&1 &
+setsid php artisan serve --host=127.0.0.1 --port="$PORT" --no-reload >"$WORK/serve.log" 2>&1 &
 SERVE_PID=$!
 setsid php artisan inertia:start-ssr >"$WORK/ssr.log" 2>&1 &
 SSR_PID=$!
@@ -92,18 +95,44 @@ echo "--- servers"
 check "php artisan serve answers /up" '[ "$(curl -s -o /dev/null -w "%{http_code}" "$BASE/up")" = "200" ]'
 check "Inertia SSR service is healthy" '[ "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:13714/health)" = "200" ]'
 
-echo "--- public pages (guest, no Accept-Language: default Arabic)"
+echo "--- public site home (guest, no Accept-Language: default Arabic)"
 HOME_CODE=$(curl -s -o "$WORK/home.html" -w '%{http_code}' "$BASE/")
 check "GET / returns 200" '[ "$HOME_CODE" = "200" ]'
 check "GET / is Arabic and right-to-left" 'grep -q "<html lang=\"ar\" dir=\"rtl\">" "$WORK/home.html"'
+check "GET / renders the section builder page (public/Page)" 'grep -qE "component&quot;:&quot;public.{0,2}/Page&quot;" "$WORK/home.html"'
 check "GET / is server-rendered (SSR markup)" 'ssr_rendered "$WORK/home.html"'
-check "GET / server-rendered hero in Arabic" 'rendered_text "$WORK/home.html" | grep -q "تعلَّمها، عِشها، أثبِتها"'
+check "GET / server-rendered hero headline in Arabic (one h1)" 'rendered_text "$WORK/home.html" | grep -q "تعلَّمها، عِشها، أثبِتها" && [ "$(rendered_text "$WORK/home.html" | grep -o "<h1" | wc -l)" = "1" ]'
 check "GET / loads the built assets" 'grep -q "/build/assets/app-" "$WORK/home.html"'
+check "GET / has a canonical URL in the SSR head" 'grep -qE "<link[^>]*rel=\"canonical\"[^>]*href=\"https?://[^/\"]+/?\"" "$WORK/home.html"'
+check "GET / has hreflang alternates ar, fr, en and x-default" '( for lang in ar fr en x-default; do grep -qE "<link[^>]*rel=\"alternate\"[^>]*hreflang=\"$lang\"" "$WORK/home.html" || exit 1; done )'
+check "GET / has Open Graph and Twitter tags" 'grep -qE "<meta[^>]*property=\"og:image\"" "$WORK/home.html" && grep -qE "<meta[^>]*name=\"twitter:card\"" "$WORK/home.html"'
+check "GET / has schema.org JSON-LD" 'grep -q "application/ld+json" "$WORK/home.html"'
 
-for page in privacy terms forgot-password; do
+echo "--- public site pages (Arabic, unprefixed)"
+for page in about app for-students for-teachers for-partners impact media-kit contact privacy terms cookies forgot-password; do
     CODE=$(curl -s -o "$WORK/$page.html" -w '%{http_code}' "$BASE/$page")
     check "GET /$page returns 200 with SSR markup" '[ "$CODE" = "200" ] && ssr_rendered "$WORK/$page.html"'
 done
+check "GET /for-partners embeds the partner form at #apply" 'rendered_text "$WORK/for-partners.html" | grep -q "id=\"apply\"" && rendered_text "$WORK/for-partners.html" | grep -q "name=\"homepage\""'
+check "GET /media-kit/fact-sheet returns 200" '[ "$(curl -s -o /dev/null -w "%{http_code}" "$BASE/media-kit/fact-sheet")" = "200" ]'
+
+echo "--- localized URLs (French /fr, English /en)"
+for url in /fr /fr/about /fr/contact /en /en/about /en/privacy; do
+    LANG_CODE=${url:1:2}
+    CODE=$(curl -s -o "$WORK/localized.html" -w '%{http_code}' "$BASE$url")
+    check "GET $url returns 200, lang=$LANG_CODE dir=ltr, SSR markup" '[ "$CODE" = "200" ] && grep -q "<html lang=\"$LANG_CODE\" dir=\"ltr\">" "$WORK/localized.html" && ssr_rendered "$WORK/localized.html"'
+done
+curl -s -o "$WORK/fr-about.html" "$BASE/fr/about"
+check "GET /fr/about canonical is /fr/about" 'grep -qE "<link[^>]*rel=\"canonical\"[^>]*href=\"https?://[^/\"]+/fr/about\"" "$WORK/fr-about.html"'
+check "GET /, /fr/about and /privacy have exactly one <title> in the head (the SSR one)" '( for file in home fr-about privacy; do [ "$(sed -n "1,/<\/head>/p" "$WORK/$file.html" | grep -o "<title" | wc -l)" = "1" ] || exit 1; done )'
+
+echo "--- sitemap, robots, noindex"
+SITEMAP_CODE=$(curl -s -o "$WORK/sitemap.xml" -w '%{http_code}' "$BASE/sitemap.xml")
+check "GET /sitemap.xml returns 200 with the localized URLs" '[ "$SITEMAP_CODE" = "200" ] && grep -q "<loc>$BASE/fr/about</loc>" "$WORK/sitemap.xml" && grep -q "hreflang=\"x-default\"" "$WORK/sitemap.xml"'
+ROBOTS_CODE=$(curl -s -o "$WORK/robots.txt" -w '%{http_code}' "$BASE/robots.txt")
+check "GET /robots.txt is generated (200, User-agent line)" '[ "$ROBOTS_CODE" = "200" ] && grep -q "^User-agent:" "$WORK/robots.txt"'
+check "GET /admin carries X-Robots-Tag: noindex" 'curl -s -o /dev/null -D - "$BASE/admin" | grep -qi "^x-robots-tag: noindex"'
+check "GET /app/download answers 404 while no APK is published, or the APK" 'case "$(curl -s -o /dev/null -w "%{http_code}" "$BASE/app/download")" in 404|200) true ;; *) false ;; esac'
 
 for page in login register; do
     CODE=$(curl -s -o "$WORK/$page.html" -w '%{http_code}' "$BASE/$page")
@@ -118,16 +147,20 @@ check "GET /partners/apply is Arabic and right-to-left" 'grep -q "<html lang=\"a
 check "GET /partners/apply is server-rendered (SSR markup)" 'ssr_rendered "$WORK/apply.html"'
 check "GET /partners/apply renders its form on the server" 'rendered_text "$WORK/apply.html" | grep -q "<form"'
 check "GET /partners/apply renders the hidden honeypot field" 'rendered_text "$WORK/apply.html" | grep -q "name=\"homepage\""'
-check "public pages load no third-party fonts or avatars" '! grep -qE "fonts\.(bunny\.net|googleapis\.com)|ui-avatars\.com" "$WORK/home.html" "$WORK/login.html" "$WORK/register.html" "$WORK/apply.html"'
+check "public pages load no third-party fonts, avatars, maps or video embeds" '! grep -qE "fonts\.(bunny\.net|googleapis\.com)|ui-avatars\.com|<iframe|tile\.openstreetmap|i\.ytimg\.com" "$WORK/home.html" "$WORK/login.html" "$WORK/register.html" "$WORK/apply.html" "$WORK/contact.html"'
 
 echo "--- language switch (cookie jar)"
 JAR="$WORK/locale.jar"
 curl -s -o /dev/null -c "$JAR" -b "$JAR" "$BASE/"
-SWITCH_CODE=$(curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "$BASE/locale/fr")
-check "GET /locale/fr redirects" '[ "$SWITCH_CODE" = "302" ]'
-curl -s -o "$WORK/home-fr.html" -c "$JAR" -b "$JAR" "$BASE/"
-check "GET / then renders lang=fr dir=ltr" 'grep -q "<html lang=\"fr\" dir=\"ltr\">" "$WORK/home-fr.html"'
-check "GET / French hero is server-rendered" 'rendered_text "$WORK/home-fr.html" | grep -q "Apprendre, vivre, prouver"'
+SWITCH=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" -H "Referer: $BASE/about" "$BASE/locale/fr")
+check "GET /locale/fr from /about redirects to /fr/about ($SWITCH)" '[ "$SWITCH" = "302 $BASE/fr/about" ]'
+ROOT_REDIRECT=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" "$BASE/")
+check "GET / then redirects the visitor who chose French to /fr ($ROOT_REDIRECT)" '[ "$ROOT_REDIRECT" = "302 $BASE/fr" ]'
+curl -s -o "$WORK/home-fr.html" -c "$JAR" -b "$JAR" -L "$BASE/"
+check "following it renders lang=fr dir=ltr" 'grep -q "<html lang=\"fr\" dir=\"ltr\">" "$WORK/home-fr.html"'
+check "the French hero headline is server-rendered" 'rendered_text "$WORK/home-fr.html" | grep -q "la vivre, la prouver"'
+NO_SESSION=$(curl -s -o /dev/null -w '%{http_code}' -H "Accept-Language: fr" "$BASE/")
+check "GET / without a session is never redirected, even for a French browser ($NO_SESSION)" '[ "$NO_SESSION" = "200" ]'
 
 echo "--- panels need a session"
 ADMIN_LOCATION=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE/admin")

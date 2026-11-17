@@ -1,16 +1,21 @@
 <?php
 
+use App\Http\Controllers\PublicSite\NewsletterController;
+use App\Http\Middleware\AddRobotsTag;
 use App\Http\Middleware\EnsureUserCanAccessPanel;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\RedirectToPreferredLocale;
 use App\Http\Middleware\ResolveCurrentInstitution;
 use App\Http\Middleware\ServePublicPagesPlatformWide;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\UseRouteLocale;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Exceptions\InvalidSignatureException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -27,12 +32,23 @@ return Application::configure(basePath: dirname(__DIR__))
             AddLinkHeadersForPreloadedAssets::class,
         ]);
 
+        // Outermost, so redirects of route middleware (auth, signed) are noindex too (Phase 3 contract §4.2).
+        $middleware->web(prepend: [AddRobotsTag::class]);
+
         // `institution`: future API route groups, placed after auth:sanctum. `institution.public`: every public
-        // page runs unrestricted, whatever the visitor's auth state (ADR-041, D20).
+        // page runs unrestricted, whatever the visitor's auth state (ADR-041, D20). `public.locale` and
+        // `public.preferred-locale`: localized public pages (Phase 3 P3-A).
         $middleware->alias([
             'institution' => ResolveCurrentInstitution::class,
             'institution.public' => ServePublicPagesPlatformWide::class,
+            'public.locale' => UseRouteLocale::class,
+            'public.preferred-locale' => RedirectToPreferredLocale::class,
         ]);
+
+        // The analytics consent cookie is written by the browser (resources/js/lib/tracking.ts), so it is not
+        // encrypted. One-click unsubscribe POSTs (RFC 8058) carry no CSRF token: the URL signature protects them.
+        $middleware->encryptCookies(except: ['asr_consent']);
+        $middleware->preventRequestForgery(except: ['newsletter/unsubscribe/*']);
 
         // The panels have no Filament login page: guests go to Fortify's login.
         $middleware->redirectGuestsTo(fn (): string => route('login'));
@@ -68,4 +84,14 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // A tampered or expired newsletter link opens the explanatory status page (still 403), not the bare error
+        // page (Phase 3 contract §8.2). POSTs keep the plain 403.
+        $exceptions->render(function (InvalidSignatureException $exception, Request $request) {
+            if (! $request->isMethod('GET') || ! $request->is('newsletter/*')) {
+                return null;
+            }
+
+            return NewsletterController::status('invalid')->toResponse($request)->setStatusCode(403);
+        });
     })->create();

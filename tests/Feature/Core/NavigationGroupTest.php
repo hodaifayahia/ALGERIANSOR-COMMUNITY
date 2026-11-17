@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Lang;
 test('the navigation groups follow the order of the admin sidebar', function (): void {
     expect(NavigationGroup::cases())->toBe([
         NavigationGroup::Program,
+        NavigationGroup::Website,
         NavigationGroup::Community,
         NavigationGroup::Activities,
         NavigationGroup::Projects,
@@ -26,7 +27,7 @@ test('the navigation groups carry the Arabic menu labels of the programme', func
     app()->setLocale('ar');
 
     expect(array_map(fn (NavigationGroup $group): string => $group->getLabel(), NavigationGroup::cases()))
-        ->toBe(['البرنامج', 'المجتمع', 'الأنشطة', 'المشاريع', 'الشراكات', 'الأعضاء', 'الاتصال', 'الاعتراف', 'الإعدادات']);
+        ->toBe(['البرنامج', 'الموقع العام', 'المجتمع', 'الأنشطة', 'المشاريع', 'الشراكات', 'الأعضاء', 'الاتصال', 'الاعتراف', 'الإعدادات']);
 });
 
 test('every navigation group is labelled in every locale', function (string $locale): void {

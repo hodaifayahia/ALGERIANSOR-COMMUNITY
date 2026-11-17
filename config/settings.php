@@ -1,9 +1,11 @@
 <?php
 
 use App\Settings\BrandingSettings;
+use App\Settings\CompanyProfileSettings;
 use App\Settings\FeatureSettings;
 use App\Settings\GeneralSettings;
 use App\Settings\HomepageSettings;
+use App\Settings\PublicSiteSettings;
 use App\Settings\RegistrationSettings;
 use Spatie\LaravelSettings\SettingsCasts\DataCast;
 use Spatie\LaravelSettings\SettingsCasts\DateTimeInterfaceCast;
@@ -26,6 +28,8 @@ return [
         HomepageSettings::class,
         RegistrationSettings::class,
         FeatureSettings::class,
+        CompanyProfileSettings::class,
+        PublicSiteSettings::class,
     ],
 
     /*

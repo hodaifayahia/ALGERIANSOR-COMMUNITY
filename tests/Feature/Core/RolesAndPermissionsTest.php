@@ -2,22 +2,42 @@
 
 use App\Enums\Role;
 use App\Models\Activity;
+use App\Models\AppRelease;
 use App\Models\Cause;
+use App\Models\ContactMessage;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\FaqItem;
 use App\Models\Institution;
+use App\Models\MediaMention;
+use App\Models\NewsletterSubscriber;
 use App\Models\Organization;
+use App\Models\PageSection;
 use App\Models\PartnerApplication;
+use App\Models\PublicPage;
+use App\Models\SiteImage;
+use App\Models\TeamMember;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Policies\ActivityPolicy;
+use App\Policies\AppReleasePolicy;
 use App\Policies\CausePolicy;
+use App\Policies\ContactMessagePolicy;
 use App\Policies\DepartmentPolicy;
 use App\Policies\FacultyPolicy;
+use App\Policies\FaqItemPolicy;
 use App\Policies\InstitutionPolicy;
+use App\Policies\MediaMentionPolicy;
+use App\Policies\NewsletterSubscriberPolicy;
 use App\Policies\OrganizationPolicy;
+use App\Policies\PageSectionPolicy;
 use App\Policies\PartnerApplicationPolicy;
+use App\Policies\PublicPagePolicy;
 use App\Policies\RolePolicy;
+use App\Policies\SiteImagePolicy;
+use App\Policies\TeamMemberPolicy;
+use App\Policies\TestimonialPolicy;
 use App\Policies\UserPolicy;
 use App\Policies\UserProfilePolicy;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -64,7 +84,6 @@ test('the config covers the Phase 1 permissions', function (): void {
         'View:Activity',
         'View:ManageGeneralSettings',
         'View:ManageBrandingSettings',
-        'View:ManageHomepageSettings',
         'View:ManageRegistrationSettings',
         'View:ManageFeatureSettings',
         'Approve:User',
@@ -85,15 +104,17 @@ test('Shield custom permissions and super admin follow the ASR config', function
 test('the seeder gives the admin every permission and the other roles their lists', function (): void {
     expect(Permission::query()->count())->toBe(count(config('asr-permissions.permissions')))
         ->and(RoleModel::findByName(Role::Admin->value)->permissions)->toHaveCount(Permission::query()->count())
-        ->and(RoleModel::findByName(Role::MediaCell->value)->permissions->pluck('name')->all())->toBe(['Access:AdminPanel'])
+        ->and(RoleModel::findByName(Role::MediaCell->value)->permissions->pluck('name')->all())->toEqualCanonicalizing(config('asr-permissions.roles.media_cell'))
         ->and(RoleModel::findByName(Role::Teacher->value)->permissions)->toBeEmpty()
         ->and(RoleModel::findByName(Role::Student->value)->permissions)->toBeEmpty();
 });
 
-test('the seeder is idempotent and repairs drifted roles', function (): void {
+test('the seeder is idempotent, repairs drifted roles and deletes permissions absent from the config', function (): void {
     RoleModel::findByName(Role::Teacher->value)->givePermissionTo('ViewAny:User');
     RoleModel::findByName(Role::Admin->value)->revokePermissionTo('Delete:User');
     Permission::findOrCreate('View:CustomWidget', 'web');
+    RoleModel::findByName(Role::Admin->value)->givePermissionTo('View:CustomWidget');
+    createUser(Role::Student)->givePermissionTo('View:CustomWidget');
 
     $this->seed(RolesAndPermissionsSeeder::class);
     $this->seed(RolesAndPermissionsSeeder::class);
@@ -102,7 +123,20 @@ test('the seeder is idempotent and repairs drifted roles', function (): void {
         ->and(Permission::query()->where('name', 'ViewAny:User')->count())->toBe(1)
         ->and(RoleModel::findByName(Role::Teacher->value)->permissions)->toBeEmpty()
         ->and(RoleModel::findByName(Role::Admin->value)->hasPermissionTo('Delete:User'))->toBeTrue()
-        ->and(RoleModel::findByName(Role::Admin->value)->hasPermissionTo('View:CustomWidget'))->toBeTrue();
+        ->and(Permission::query()->where('name', 'View:CustomWidget')->exists())->toBeFalse()
+        ->and(Permission::query()->count())->toBe(count(config('asr-permissions.permissions')));
+});
+
+test('the seeder prunes the retired homepage settings permission from an existing database', function (): void {
+    Permission::findOrCreate('View:ManageHomepageSettings', 'web');
+    RoleModel::findByName(Role::MediaCell->value)->givePermissionTo('View:ManageHomepageSettings');
+    RoleModel::findByName(Role::Admin->value)->givePermissionTo('View:ManageHomepageSettings');
+
+    $this->seed(RolesAndPermissionsSeeder::class);
+
+    expect(Permission::query()->where('name', 'View:ManageHomepageSettings')->exists())->toBeFalse()
+        ->and(createUser(Role::Admin)->checkPermissionTo('View:ManageHomepageSettings'))->toBeFalse()
+        ->and(RoleModel::findByName(Role::MediaCell->value)->permissions->pluck('name')->all())->toEqualCanonicalizing(config('asr-permissions.roles.media_cell'));
 });
 
 test('permission checks see the seeded roles immediately', function (): void {
@@ -126,12 +160,22 @@ test('policies are registered for every model', function (string $model, string 
     'institution' => [Institution::class, InstitutionPolicy::class],
     'organization' => [Organization::class, OrganizationPolicy::class],
     'partner application' => [PartnerApplication::class, PartnerApplicationPolicy::class],
+    'public page' => [PublicPage::class, PublicPagePolicy::class],
+    'page section' => [PageSection::class, PageSectionPolicy::class],
+    'site image' => [SiteImage::class, SiteImagePolicy::class],
+    'FAQ item' => [FaqItem::class, FaqItemPolicy::class],
+    'testimonial' => [Testimonial::class, TestimonialPolicy::class],
+    'team member' => [TeamMember::class, TeamMemberPolicy::class],
+    'media mention' => [MediaMention::class, MediaMentionPolicy::class],
+    'app release' => [AppRelease::class, AppReleasePolicy::class],
+    'contact message' => [ContactMessage::class, ContactMessagePolicy::class],
+    'newsletter subscriber' => [NewsletterSubscriber::class, NewsletterSubscriberPolicy::class],
 ]);
 
 test('the config covers the Phase 2 permissions', function (): void {
     $groups = config('asr-permissions.groups');
 
-    expect(array_keys($groups))->toBe(['users', 'institutions', 'faculties', 'departments', 'causes', 'organizations', 'partner_applications', 'roles', 'activity', 'settings', 'panels'])
+    expect(array_keys($groups))->toBe(['users', 'institutions', 'faculties', 'departments', 'causes', 'organizations', 'partner_applications', 'roles', 'activity', 'website', 'engagement', 'settings', 'reports', 'panels'])
         ->and($groups['users'])->toContain('Graduate:User')
         ->and($groups['institutions'])->toBe(['ViewAny:Institution', 'View:Institution', 'Create:Institution', 'Update:Institution', 'Delete:Institution', 'Access:AllInstitutions'])
         ->and($groups['organizations'])->toBe(['ViewAny:Organization', 'View:Organization', 'Create:Organization', 'Update:Organization', 'Delete:Organization', 'Restore:Organization', 'ForceDelete:Organization', 'DeleteAny:Organization'])

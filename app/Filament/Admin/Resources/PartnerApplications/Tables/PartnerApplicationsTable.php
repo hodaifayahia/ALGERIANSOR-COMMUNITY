@@ -9,7 +9,6 @@ use App\Models\PartnerApplication;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Actions\ViewAction;
 use Filament\Support\Enums\FontWeight;
@@ -86,7 +85,7 @@ class PartnerApplicationsTable
                     PartnerApplicationActions::resendInvitation(),
                     DeleteAction::make(),
                     RestoreAction::make(),
-                    ForceDeleteAction::make(),
+                    PartnerApplicationActions::forceDelete(),
                 ])
                     ->label(__('partners.common.more_actions'))
                     ->tooltip(__('partners.common.more_actions')),

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\Locale;
 use App\Http\Middleware\SetLocale;
 use App\Models\User;
+use App\Support\PublicSite\LocalizedUrl;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -31,7 +32,8 @@ class LocaleController extends Controller
             $user->update(['locale' => $locale]);
         }
 
-        return Inertia::location($this->previousUrl($request));
+        // A localized public page goes back in the chosen language (`/fr/about` → `/en/about`, Phase 3 P3-A).
+        return Inertia::location(LocalizedUrl::swap($this->previousUrl($request), $locale));
     }
 
     /**

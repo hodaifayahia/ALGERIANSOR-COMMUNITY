@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\OrganizationType;
-use App\Enums\PartnershipInterest;
 use App\Enums\Role;
 use App\Http\Requests\Partners\StorePartnerApplicationRequest;
 use App\Models\PartnerApplication;
 use App\Models\User;
 use App\Notifications\Partners\NewPartnerApplication;
 use App\Notifications\Partners\PartnerApplicationReceived;
+use App\Support\Partners\PartnerApplicationFormProps;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -40,21 +39,17 @@ class PartnerApplicationController extends Controller
 
     public function create(Request $request): Response
     {
+        // The same props as the `partner_application_form` section of /for-partners (Phase 3 contract §8.3).
         return Inertia::render('partners/Apply', [
-            'applicationsOpen' => StorePartnerApplicationRequest::applicationsOpen(),
+            ...app(PartnerApplicationFormProps::class)(),
             'submitted' => $request->hasSession() && $request->session()->get(self::SUBMITTED_FLASH) === true,
-            'organizationTypes' => self::options(OrganizationType::options()),
-            'interests' => self::options(PartnershipInterest::options()),
-            'consentVersion' => (string) config('asr.privacy.consent_version'),
-            'rejectedRetentionDays' => (int) config('asr.partners.rejected_retention_days'),
-            'messageMaxLength' => StorePartnerApplicationRequest::MESSAGE_MAX_LENGTH,
         ]);
     }
 
     public function store(StorePartnerApplicationRequest $request): RedirectResponse
     {
         if ($request->isSpam()) {
-            return $this->submitted();
+            return $this->submitted($request);
         }
 
         /** @var array{organization_name: string, organization_type: string, website?: string|null, city?: string|null, contact_name: string, contact_name_ar?: string|null, contact_role?: string|null, contact_email: string, contact_phone?: string|null, interests: list<string>, message?: string|null} $data */
@@ -99,7 +94,7 @@ class PartnerApplicationController extends Controller
         RateLimiter::hit($ipKey, self::IP_DECAY_SECONDS);
         RateLimiter::hit($emailKey, self::EMAIL_DECAY_SECONDS);
 
-        return $this->submitted();
+        return $this->submitted($request);
     }
 
     /**
@@ -135,27 +130,17 @@ class PartnerApplicationController extends Controller
     }
 
     /**
-     * The same answer for a stored application and for a dropped bot submission.
+     * The same answer for a stored application and for a dropped bot submission: back to the form page, or to the
+     * localized `/for-partners` page when the embedded form sent its allowlisted `redirect_to` (Phase 3 contract §8.3).
      */
-    protected function submitted(): RedirectResponse
+    protected function submitted(StorePartnerApplicationRequest $request): RedirectResponse
     {
-        return redirect()->route('partners.apply.create')
+        $target = $request->redirectTarget();
+
+        $redirect = $target !== null ? redirect()->to($target) : redirect()->route('partners.apply.create');
+
+        return $redirect
             ->with('success', __('become-partner.flash.submitted'))
             ->with(self::SUBMITTED_FLASH, true);
-    }
-
-    /**
-     * @param  array<string, string>  $options
-     * @return list<array{value: string, label: string}>
-     */
-    private static function options(array $options): array
-    {
-        $list = [];
-
-        foreach ($options as $value => $label) {
-            $list[] = ['value' => (string) $value, 'label' => $label];
-        }
-
-        return $list;
     }
 }

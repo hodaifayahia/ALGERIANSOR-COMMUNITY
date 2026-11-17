@@ -1,0 +1,29 @@
+{
+    "learn_more": "Learn more",
+    "view_all": "View all",
+    "coming_soon": "Coming soon",
+    "previous": "Previous",
+    "next": "Next",
+    "carousel": "carousel",
+    "slide": "slide",
+    "slide_status": "Slide {current} of {total}",
+    "pause_motion": "Pause animation",
+    "resume_motion": "Resume animation",
+    "module_coming": "This module is being prepared and will open soon.",
+    "demo_badge": "Demo content",
+    "demo_notice": "This section shows demo content for illustration only; it will be replaced by real data when the module opens.",
+    "embed_consent": {
+        "youtube_text": "This video is hosted on YouTube. Playing it connects your browser to Google’s servers, which may collect data about your use.",
+        "play": "Play the video",
+        "open_external": "Watch on YouTube",
+        "map_text": "The map comes from an external service and only loads with your consent.",
+        "map_load": "Show the map"
+    },
+    "video_pause": "Pause the video",
+    "video_play": "Play the video",
+    "map_open": "View on the map",
+    "show_table": "Show the data as a table",
+    "hide_table": "Hide the table",
+    "chart_category": "Category",
+    "chart_value": "Value"
+}

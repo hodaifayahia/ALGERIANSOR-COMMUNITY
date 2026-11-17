@@ -1,0 +1,98 @@
+{
+    "common": {
+        "learn_more": "اعرف المزيد",
+        "view_all": "عرض الكل",
+        "coming_soon": "قريبًا",
+        "module_coming": "هذه الوحدة قيد الإعداد وستُفتح قريبًا.",
+        "demo_badge": "محتوى تجريبي"
+    },
+    "hero": {
+        "mockup_alt": "لقطة شاشة من تطبيق المنصة على هاتف: {screen}",
+        "background_video": "فيديو في خلفية الصفحة",
+        "trust": {
+            "in_partnership_with": "بالشراكة مع",
+            "university_logo_alt": "شعار جامعة غرداية",
+            "company_logo_alt": "شعار ALGERIANSOR COMMUNITY",
+            "counters_label": "أرقام حية من المنصة"
+        },
+        "screens": {
+            "feed": "آخر المنشورات",
+            "qr_ticket": "تذكرة الفعالية برمز QR",
+            "hours_logging": "تسجيل ساعات التطوع",
+            "chat": "المحادثات",
+            "badges": "الشارات"
+        }
+    },
+    "partnership": {
+        "statuses": {
+            "proposed": "مقترحة",
+            "under_negotiation": "قيد التفاوض",
+            "signed": "موقَّعة",
+            "active": "سارية",
+            "expired": "منتهية",
+            "terminated": "مفسوخة"
+        },
+        "signed_on": "وُقِّعت في {date}"
+    },
+    "feature_tour": {
+        "view_web": "على الويب",
+        "view_app": "في التطبيق",
+        "screenshot_alt": "لقطة شاشة: {feature}"
+    },
+    "how_it_works": {
+        "video": {
+            "heading": "شاهد كيف تعمل المنصة في دقيقة",
+            "play": "تشغيل الفيديو التعريفي",
+            "thumbnail_alt": "صورة مصغَّرة للفيديو التعريفي بالمنصة",
+            "unavailable": "سيُنشر الفيديو التعريفي قريبًا."
+        }
+    },
+    "impact": {
+        "updated_at": "آخر تحديث: {time}",
+        "full_report": "اطّلع على تقرير الأثر الكامل",
+        "empty_state": "ستظهر الأرقام هنا مع أولى الأنشطة الموثَّقة على المنصة."
+    },
+    "featured_now": {
+        "events": {
+            "heading": "فعاليات قادمة",
+            "register": "سجّل الآن",
+            "online": "عن بُعد",
+            "hybrid": "حضوري وعن بُعد",
+            "spots_left": "المقاعد المتبقية: {count}",
+            "view_all": "كل الفعاليات",
+            "empty_state": "لا توجد فعاليات قادمة حاليًا. اشترك في النشرة الإخبارية لتصلك المواعيد الجديدة."
+        },
+        "opportunities": {
+            "heading": "فرص مفتوحة",
+            "deadline": "آخر أجل: {date}",
+            "apply": "قدّم طلبك",
+            "view_all": "كل الفرص",
+            "empty_state": "لا توجد فرص مفتوحة الآن. تُنشر هنا فرص التطوع والتدريب والمسابقات فور فتحها."
+        },
+        "story": {
+            "heading": "أحدث قصة أثر",
+            "read": "اقرأ القصة",
+            "empty_state": "ستُنشر هنا أولى قصص الأثر بعد اكتمال المبادرات."
+        }
+    },
+    "app_showcase": {
+        "download_apk": "حمّل ملف APK",
+        "qr_caption": "امسح الرمز بهاتفك لتنزيل التطبيق",
+        "version": "الإصدار {version}",
+        "size": "الحجم: {size}",
+        "updated": "آخر تحديث: {date}",
+        "google_play_soon": "قريبًا على Google Play",
+        "google_play": "احصل عليه من Google Play",
+        "install_guide": "دليل التثبيت خطوة بخطوة",
+        "screens_label": "شاشات التطبيق",
+        "requires_android": "يتطلب أندرويد {version} أو إصدارًا أحدث"
+    },
+    "actions": {
+        "join": "انضمّ إلى المنصة",
+        "contact": "تواصل معنا"
+    },
+    "values_block": {
+        "verse_source": "سورة المائدة، الآية 2",
+        "hadith_source": "حديث متفق عليه، رواه البخاري ومسلم"
+    }
+}

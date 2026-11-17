@@ -8,6 +8,13 @@ Phase 2 (v2 foundations: institutions, partners, alumni) added no dependency: ev
 and was checked in `vendor/` (Filament 5.11 render hooks, actions and table widgets, `EloquentUserProvider::withQuery()`,
 Laravel Context, spatie activitylog 5 custom model, sluggable `extraScope`).
 
+Phase 3 (public site, Landing v2) added no dependency either. It uses bacon/bacon-qr-code (APK QR code), league/commonmark
+(`SafeMarkdown`), league/csv (`EscapeFormula` in the subscriber export), Imagick + Pango (Open Graph images), Vue 3.5 lazy
+hydration, reka-ui tabs and accordion, @vueuse/core and the @fontsource subset files, all checked in `vendor/` and
+`node_modules/` (contract §16). Carousels, motion and charts are built without swiper, motion-v/gsap or chart.js (CSS
+scroll-snap, CSS animations behind `prefers-reduced-motion`, inline SVG charts with a data table). The CI Lighthouse job runs
+`npx --yes lighthouse@13.5.0` as a transient tool (Node ≥ 22.19), not a project dependency.
+
 Legend: ✅ installed and compatible · ⏳ compatible, installed in a later phase · ⚠️ installed with a caveat ·
 ❌ incompatible, replaced.
 
@@ -62,15 +69,15 @@ Legend: ✅ installed and compatible · ⏳ compatible, installed in a later pha
 | @inertiajs/vue3 | Inertia v2 | 2.3.29 | 3.11.0 | ✅ | v2 pinned (ADR-009); SSR rendered without the `render` option because of Vue 3.5.45 (ADR-031) |
 | tailwindcss + @tailwindcss/vite | Tailwind CSS v4 | 4.3.5 | 4.3.5 | ✅ | CSS-first `@theme` tokens shared with the Filament theme |
 | vite + laravel-vite-plugin | — | 8.3.8 + 3.2.1 | 8.3.8 + 3.2.1 | ✅ | |
-| vue-i18n | i18n | 11.4.20 | 11.4.20 | ✅ | Catalogues per namespace in `resources/js/i18n/locales/<locale>/<namespace>.json`, merged with `import.meta.glob` (ADR-046) |
+| vue-i18n | i18n | 11.4.20 | 11.4.20 | ✅ | Catalogues per namespace in `resources/js/i18n/locales/<locale>/<namespace>.json` (ADR-046), one dynamic chunk per locale (`i18n/messages/<locale>.ts`, ADR-058) |
 | @vueuse/core | utilities | 15.0.0 | 15.0.0 | ✅ | |
 | lucide-vue-next | icons | @lucide/vue 1.73.0 | lucide-vue-next 1.0.0 is deprecated | ✅ | Replaced by `@lucide/vue` (ADR-011) |
 | reka-ui | headless components | 2.11.0 | 2.11.0 | ✅ | |
-| motion-v or gsap | animation | — | motion-v 2.12.0 / gsap 3.15.1 | ⏳ | Phase 2; choose one, respect `prefers-reduced-motion` |
-| swiper | carousels | — | 14.4.0 | ⏳ | Phase 2 |
-| chart.js | public impact charts | — | 4.6.1 | ⏳ | Phase 2 / 9 |
+| motion-v or gsap | animation | — | motion-v 2.12.0 / gsap 3.15.1 | — | Not needed: Phase 3 uses CSS animations gated by `prefers-reduced-motion` and the `v-reveal` directive |
+| swiper | carousels | — | 14.4.0 | — | Not needed: Phase 3 carousels use CSS scroll-snap with keyboard support (`ScrollCarousel.vue`) |
+| chart.js | public impact charts | — | 4.6.1 | — | Not needed so far: Phase 3 charts are inline SVG with a data table (`components/charts`); reconsider in Phase 10 |
 | laravel-echo | real time | — | 2.6.3 | ⏳ | Phase 4, with Reverb |
-| @fontsource (IBM Plex Sans Arabic, Inter variable, Amiri) | self-hosted fonts | 5.3.x | — | ✅ | No third-party font requests (ADR-013) |
+| @fontsource (IBM Plex Sans Arabic, Inter variable, Amiri) | self-hosted fonts | 5.3.x | — | ✅ | No third-party font requests (ADR-013); since Phase 3 only the Arabic and Latin subset files, declared face by face with `unicode-range` |
 
 ## Tooling
 

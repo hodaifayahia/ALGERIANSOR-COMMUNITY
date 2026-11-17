@@ -1,0 +1,98 @@
+{
+    "newsletter": {
+        "heading": "Newsletter",
+        "intro": "At most one email a month: the main news, events and impact figures, nothing else.",
+        "email_label": "Your email address",
+        "email_placeholder": "Enter your email address",
+        "language_label": "Newsletter language",
+        "consent": "I agree that the University of Ghardaïa, as part of the Algerian Social Responsibility programme, may use my email address to send me the newsletter. I can unsubscribe at any time.",
+        "consent_details_toggle": "How we handle your address",
+        "consent_details": {
+            "controller": "Data controller: the University of Ghardaïa, as part of the Algerian Social Responsibility programme in partnership with ALGERIANSOR COMMUNITY.",
+            "data": "Data: your email address, your preferred language, and the date of your consent and its confirmation, kept as proof.",
+            "purpose": "Purpose: sending the newsletter only, with no advertising use and no sharing of your address with third parties.",
+            "retention": "Retention: we keep your address while you are subscribed and delete it as soon as you unsubscribe. Unconfirmed requests are deleted after {days} days.",
+            "rights": "Your rights: you can unsubscribe free of charge using the link in every email, and ask to access, correct or delete your data, under Law 18-07."
+        },
+        "privacy_link": "Privacy policy",
+        "submit": "Subscribe",
+        "submitting": "Sending…",
+        "success": "Check your inbox: we have sent you a link to confirm your subscription. You will not receive any newsletter until you confirm.",
+        "honeypot": "Leave this field empty",
+        "status": {
+            "page_title": "Newsletter",
+            "confirmed_title": "Subscription confirmed",
+            "confirmed_text": "Thank you! Our next newsletter will reach your inbox. You can unsubscribe at any time with the link at the bottom of every email.",
+            "invalid_title": "Invalid or expired link",
+            "invalid_text": "Confirmation links expire after a while. Subscribe again from the home page to get a new link.",
+            "back_home": "Back to the home page",
+            "unsubscribe_title": "Unsubscribe from the newsletter?",
+            "unsubscribe_text": "Confirm below and your address will be deleted from the subscriber list straight away.",
+            "unsubscribe_button": "Unsubscribe",
+            "unsubscribe_link": "Subscribed by mistake? Unsubscribe here",
+            "unsubscribed_title": "You have unsubscribed",
+            "unsubscribed_text": "You will no longer receive the newsletter, and your address has been removed from the subscriber list.",
+            "resubscribe": "Changed your mind? You can subscribe again whenever you like."
+        }
+    },
+    "contact": {
+        "fields": {
+            "name": "Full name",
+            "email": "Email address",
+            "phone": "Mobile phone",
+            "phone_hint": "An Algerian mobile number, if you would like us to call you back.",
+            "organization": "Organisation",
+            "category": "Topic",
+            "category_placeholder": "Choose a topic",
+            "subject": "Subject",
+            "message": "Your message",
+            "message_count": "{count} / {max} characters"
+        },
+        "categories": {
+            "student": "Student question",
+            "teacher": "Teacher question",
+            "partnership": "Partnership",
+            "press": "Press and media",
+            "technical": "Technical issue"
+        },
+        "required_note": "Fields marked with an asterisk are required.",
+        "consent": "I agree that the data in this form is processed only to answer my message.",
+        "privacy_link": "Privacy policy",
+        "submit": "Send the message",
+        "submitting": "Sending…",
+        "success": "Your message has arrived; we will reply by email.",
+        "honeypot": "Leave this field empty"
+    },
+    "details": {
+        "email": "Email",
+        "press_email": "Press email",
+        "phone": "Phone",
+        "address": "Address",
+        "office_hours": "Office hours",
+        "map_link": "Open the map on OpenStreetMap",
+        "map_label": "Map of our location",
+        "new_tab": "(opens in a new tab)",
+        "empty_state": "Our contact details will be published here soon."
+    },
+    "news": {
+        "heading": "Latest news",
+        "read_more": "Read more",
+        "published_on": "Published on {date}",
+        "empty_state": "Programme news will be published here soon. Subscribe to the newsletter so you do not miss anything."
+    },
+    "social": {
+        "heading": "Follow us",
+        "networks": {
+            "email": "Email",
+            "youtube": "YouTube",
+            "facebook": "Facebook",
+            "x": "X",
+            "instagram": "Instagram",
+            "tiktok": "TikTok"
+        },
+        "follow_on": "Follow us on {network}",
+        "write_to_us": "Write to us",
+        "latest_video": "Latest video",
+        "empty_state": "Our accounts will be listed here soon."
+    }
+}

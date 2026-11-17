@@ -2,6 +2,10 @@
     "nav": {
         "become_partner": "Become a partner"
     },
+    "section": {
+        "success_title": "Application received",
+        "success_text": "Thank you for your interest! The programme team will review your application and contact you by email."
+    },
     "apply": {
         "title": "Become a partner",
         "eyebrow": "Partnerships",

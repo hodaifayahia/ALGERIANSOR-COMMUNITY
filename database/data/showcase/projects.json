@@ -1,0 +1,251 @@
+{
+  "_meta": {
+    "dataset": "projects",
+    "demo": true,
+    "environments": ["local", "demo"],
+    "fictional": true,
+    "notes": "DEMO showcase of SRFP (future projects) student projects for the public /projects page and the homepage project showcase. Seeded only in local/demo environments. All teams, results and figures are fictional; no product claims about real companies. Arabic is the source text.",
+    "conventions": {
+      "stage": "idea | prototype | pilot | scaling (public showcase stage; the internal SRFP workflow state enum is defined in the phase 8 contract)",
+      "team_size": "number of students in the team",
+      "votes": "community votes shown on the showcase",
+      "faculty": "faculty code of the lead team",
+      "cause": "slug from database/data/causes.json",
+      "image": "placeholder key (see initiatives.json _meta)"
+    }
+  },
+  "items": [
+    {
+      "slug": "smart-palm-irrigation-sensor",
+      "title": {
+        "ar": "حسّاس ري ذكي لبساتين النخيل",
+        "fr": "Capteur d'irrigation intelligent pour les palmeraies",
+        "en": "Smart irrigation sensor for palm groves"
+      },
+      "summary": {
+        "ar": "جهاز منخفض التكلفة يقيس رطوبة التربة ويُنبّه الفلاح عبر رسالة قصيرة متى يحتاج النخيل إلى السقي.",
+        "fr": "Un boîtier peu coûteux qui mesure l'humidité du sol et prévient l'agriculteur par SMS quand les palmiers ont besoin d'eau.",
+        "en": "A low-cost device that measures soil moisture and texts the farmer when the palms need water."
+      },
+      "problem": {
+        "ar": "يسقي كثير من الفلاحين بساتينهم وفق العادة لا وفق حاجة التربة، فيُهدر جزء من الماء الجوفي الثمين، بينما تعطش أشجار أخرى في ذروة الحر.",
+        "fr": "Beaucoup d'agriculteurs irriguent par habitude plutôt que selon les besoins du sol : une partie de la précieuse eau souterraine est gaspillée, tandis que d'autres arbres manquent d'eau au plus fort de la chaleur.",
+        "en": "Many farmers water by habit rather than by what the soil needs, wasting precious groundwater while other trees go thirsty at the peak of the heat."
+      },
+      "solution": {
+        "ar": "حسّاسات تعمل بالطاقة الشمسية تُغرس عند جذور النخيل وترسل قراءاتها إلى هاتف الفلاح برسائل قصيرة لا تحتاج إلى إنترنت، مع توصية بسيطة: اسقِ اليوم أو انتظر.",
+        "fr": "Des capteurs solaires plantés au pied des palmiers envoient leurs relevés au téléphone de l'agriculteur par SMS, sans besoin d'Internet, avec une recommandation simple : arroser aujourd'hui ou attendre.",
+        "en": "Solar-powered sensors placed at the roots of the palms send readings to the farmer's phone by text message, with no internet needed, and a simple recommendation: water today or wait."
+      },
+      "stage": "prototype",
+      "team_size": 4,
+      "faculty": "FST",
+      "cause": "water-sharing-conservation",
+      "votes": 214,
+      "image": "water"
+    },
+    {
+      "slug": "palm-waste-organic-compost",
+      "title": {
+        "ar": "تحويل مخلّفات النخيل إلى سماد عضوي",
+        "fr": "Transformer les déchets de palmier en compost",
+        "en": "Turning palm waste into organic compost"
+      },
+      "summary": {
+        "ar": "وحدة تسميد صغيرة تحوّل الجريد والكرناف اليابس إلى سماد يُعاد إلى البساتين بدل حرقه.",
+        "fr": "Une petite unité de compostage qui transforme palmes et bases de palmes sèches en amendement pour les jardins, au lieu de les brûler.",
+        "en": "A small composting unit that turns dry fronds and frond bases into fertiliser for the gardens instead of burning them."
+      },
+      "problem": {
+        "ar": "تتراكم مخلّفات تقليم النخيل كل موسم، فتُحرق في الغالب مسبّبةً الدخان وخطر الحرائق، أو تُترك مأوى للآفات.",
+        "fr": "Chaque saison, les déchets de taille des palmiers s'accumulent : le plus souvent brûlés, ils produisent fumée et risques d'incendie, ou restent sur place et abritent des ravageurs.",
+        "en": "Pruning waste piles up every season; it is usually burned, causing smoke and fire risk, or left to shelter pests."
+      },
+      "solution": {
+        "ar": "آلة فرم بسيطة يتقاسمها فلاحو الحي، وطريقة تسميد مجرّبة في مخبر قسم العلوم الفلاحية تُنتج سمادًا يحسّن خصوبة التربة الرملية ويحتفظ بالرطوبة.",
+        "fr": "Un broyeur simple partagé entre les agriculteurs du quartier et une méthode de compostage testée au laboratoire du département des sciences agronomiques, qui donne un amendement améliorant la fertilité et la rétention d'eau des sols sableux.",
+        "en": "A simple shredder shared by local farmers and a composting method tested in the agricultural-sciences lab, producing compost that improves the fertility and water retention of sandy soil."
+      },
+      "stage": "pilot",
+      "team_size": 5,
+      "faculty": "FSNV",
+      "cause": "oasis-palm-grove-preservation",
+      "votes": 187,
+      "image": "environment"
+    },
+    {
+      "slug": "trilingual-ksour-audio-guide",
+      "title": {
+        "ar": "دليل صوتي ثلاثي اللغات لزوار القصور",
+        "fr": "Audioguide trilingue pour les visiteurs des ksour",
+        "en": "Trilingual audio guide for ksour visitors"
+      },
+      "summary": {
+        "ar": "مسارات صوتية بالعربية والفرنسية والإنجليزية يرويها طلبة الإعلام، تُشغَّل بمسح رمز عند مداخل القصور.",
+        "fr": "Des parcours audio en arabe, français et anglais racontés par des étudiants en communication, lancés en scannant un code à l'entrée des ksour.",
+        "en": "Audio trails in Arabic, French and English narrated by communication students, started by scanning a code at the ksour entrances."
+      },
+      "problem": {
+        "ar": "يزور القصورَ سياح وطلبة كثيرون دون أن يفهموا قيمتها أو قواعد زيارتها، فتضيع فرصة التعريف بالتراث وقد تُمسّ خصوصية السكان.",
+        "fr": "De nombreux touristes et étudiants visitent les ksour sans en saisir la valeur ni les règles de visite : l'occasion de faire connaître le patrimoine se perd, et l'intimité des habitants peut être heurtée.",
+        "en": "Many tourists and students visit the ksour without grasping their value or the visiting etiquette, so a chance to share the heritage is lost and residents' privacy can suffer."
+      },
+      "solution": {
+        "ar": "دليل صوتي خفيف يعمل دون تطبيق، يروي تاريخ كل محطة ويذكّر بآداب الزيارة، أُعدّت نصوصه بالتعاون مع أساتذة قسم التاريخ وراجعها أهل الاختصاص.",
+        "fr": "Un audioguide léger, sans application, qui raconte l'histoire de chaque étape et rappelle les règles de bonne conduite ; ses textes ont été préparés avec des enseignants du département d'histoire et relus par des spécialistes.",
+        "en": "A lightweight audio guide that works without an app, telling the story of each stop and reminding visitors of local etiquette; the scripts were written with history lecturers and reviewed by specialists."
+      },
+      "stage": "prototype",
+      "team_size": 3,
+      "faculty": "FSSH",
+      "cause": "mzab-heritage-ksour",
+      "votes": 156,
+      "image": "heritage"
+    },
+    {
+      "slug": "volunteer-tutoring-matching-platform",
+      "title": {
+        "ar": "منصة لربط التلاميذ بالمتطوعين في الدعم المدرسي",
+        "fr": "Plateforme de mise en relation entre élèves et tuteurs bénévoles",
+        "en": "Platform matching pupils with volunteer tutors"
+      },
+      "summary": {
+        "ar": "فكرة لتنظيم الدعم المدرسي التطوعي: يحدّد التلميذ المادة والوقت، وتقترح المنصة متطوعًا مناسبًا قريبًا منه.",
+        "fr": "Une idée pour organiser le soutien scolaire bénévole : l'élève indique matière et créneau, la plateforme propose un tuteur adapté près de chez lui.",
+        "en": "An idea for organising volunteer tutoring: pupils choose a subject and time slot, and the platform suggests a suitable tutor nearby."
+      },
+      "problem": {
+        "ar": "يرغب طلبة كثيرون في التطوع لتدريس التلاميذ، لكن التنسيق يتم عبر مجموعات دردشة عشوائية، فتضيع الطلبات ويتكرّر العمل.",
+        "fr": "Beaucoup d'étudiants veulent donner des cours bénévoles, mais la coordination passe par des groupes de discussion désordonnés : des demandes se perdent et les efforts se dupliquent.",
+        "en": "Many students want to tutor pupils as volunteers, but coordination happens in messy chat groups, so requests get lost and effort is duplicated."
+      },
+      "solution": {
+        "ar": "نظام مواعيد بسيط بموافقة الأولياء، يحفظ الحد الأدنى من المعطيات، ويتيح للمتطوعين تسجيل ساعاتهم لتُحتسب في سجل التطوع.",
+        "fr": "Un système de rendez-vous simple avec l'accord des parents, qui ne conserve que le minimum de données et permet aux bénévoles d'enregistrer leurs heures dans leur relevé de bénévolat.",
+        "en": "A simple booking system with parental consent that keeps only minimal data and lets volunteers log their hours on their volunteer record."
+      },
+      "stage": "idea",
+      "team_size": 4,
+      "faculty": "FLL",
+      "cause": "quality-education",
+      "votes": 98,
+      "image": "education"
+    },
+    {
+      "slug": "solar-dryer-dates-vegetables",
+      "title": {
+        "ar": "مجفّف شمسي للتمور والخضر",
+        "fr": "Séchoir solaire pour dattes et légumes",
+        "en": "Solar dryer for dates and vegetables"
+      },
+      "summary": {
+        "ar": "مجفّف من مواد محلية يستغل شمس الصحراء لحفظ فائض التمور والطماطم والفلفل بجودة صحية.",
+        "fr": "Un séchoir en matériaux locaux qui utilise le soleil saharien pour conserver dans de bonnes conditions d'hygiène les surplus de dattes, tomates et poivrons.",
+        "en": "A dryer built from local materials that uses the desert sun to preserve surplus dates, tomatoes and peppers hygienically."
+      },
+      "problem": {
+        "ar": "يضيع جزء من محاصيل الأسر الفلاحية الصغيرة لعدم وجود وسائل حفظ، والتجفيف التقليدي في العراء يعرّضها للغبار والحشرات.",
+        "fr": "Une partie des récoltes des petites familles agricoles est perdue faute de moyens de conservation, et le séchage traditionnel à l'air libre les expose à la poussière et aux insectes.",
+        "en": "Small farming families lose part of their harvest for lack of storage, and traditional open-air drying exposes produce to dust and insects."
+      },
+      "solution": {
+        "ar": "مجفّف مغلق بتهوية طبيعية وغطاء شفاف، يُصنع في ورشة محلية بتكلفة معقولة، جُرّب لدى ثلاث أسر في بريان وأعطى منتجًا نظيفًا قابلًا للبيع.",
+        "fr": "Un séchoir fermé à ventilation naturelle et couvercle transparent, fabriqué dans un atelier local à coût raisonnable, testé chez trois familles de Berriane avec un produit propre et vendable.",
+        "en": "An enclosed, naturally ventilated dryer with a clear cover, made in a local workshop at reasonable cost and tested with three families in Berriane, giving a clean, saleable product."
+      },
+      "stage": "pilot",
+      "team_size": 4,
+      "faculty": "FST",
+      "cause": "affordable-and-clean-energy",
+      "votes": 241,
+      "image": "energy"
+    },
+    {
+      "slug": "plain-language-rights-guide",
+      "title": {
+        "ar": "دليل الحقوق المبسّط للمواطن",
+        "fr": "Guide des droits en langage simple",
+        "en": "Plain-language guide to citizens' rights"
+      },
+      "summary": {
+        "ar": "بطاقات مصوّرة ومقاطع صوتية قصيرة تشرح الإجراءات الإدارية والحقوق الأساسية بلغة يفهمها الجميع.",
+        "fr": "Des fiches illustrées et de courts audios qui expliquent les démarches administratives et les droits essentiels dans une langue accessible à tous.",
+        "en": "Illustrated cards and short audio clips explaining administrative procedures and basic rights in language everyone understands."
+      },
+      "problem": {
+        "ar": "تُكتب النصوص القانونية والإدارية بلغة معقّدة، فيتعثّر المواطن في إجراءات بسيطة أو يقع ضحية وسطاء غير موثوقين.",
+        "fr": "Les textes juridiques et administratifs sont rédigés dans une langue complexe : les citoyens butent sur des démarches simples ou tombent sur des intermédiaires peu fiables.",
+        "en": "Legal and administrative texts are written in complex language, so citizens stumble over simple procedures or fall prey to unreliable middlemen."
+      },
+      "solution": {
+        "ar": "سلسلة بطاقات يعدّها طلبة الحقوق ويراجعها أساتذتهم، تُوزَّع ورقيًا في الفضاءات العامة ورقميًا عبر رمز مسح، مع تنبيه واضح بأنها لا تغني عن الاستشارة المختصة.",
+        "fr": "Une série de fiches préparées par des étudiants en droit et relues par leurs enseignants, diffusées sur papier dans les lieux publics et en numérique via un code à scanner, avec la mention claire qu'elles ne remplacent pas un conseil professionnel.",
+        "en": "A series of cards written by law students and checked by their lecturers, handed out on paper in public places and online through a scannable code, with a clear note that they do not replace professional advice."
+      },
+      "stage": "idea",
+      "team_size": 3,
+      "faculty": "FDSP",
+      "cause": "peace-justice-and-strong-institutions",
+      "votes": 72,
+      "image": "workshop"
+    },
+    {
+      "slug": "ksour-artisans-solidarity-marketplace",
+      "title": {
+        "ar": "سوق إلكتروني تضامني لحرفيات القصور",
+        "fr": "Place de marché solidaire en ligne pour les artisanes des ksour",
+        "en": "Online solidarity marketplace for ksour artisans"
+      },
+      "summary": {
+        "ar": "متجر إلكتروني مشترك يبيع منتجات الحرفيات بأسعار عادلة ويعيد الجزء الأكبر من العائد إليهن مباشرة.",
+        "fr": "Une boutique en ligne commune qui vend les créations des artisanes à prix juste et leur reverse directement l'essentiel des recettes.",
+        "en": "A shared online shop that sells artisans' work at fair prices and returns most of the revenue directly to them."
+      },
+      "problem": {
+        "ar": "تبيع الحرفيات منتجاتهن غالبًا لوسطاء بأسعار زهيدة، ولا تملك أغلبهن الوقت أو الأدوات لإدارة متجر خاص.",
+        "fr": "Les artisanes vendent souvent leurs créations à des intermédiaires à bas prix, et la plupart n'ont ni le temps ni les outils pour gérer leur propre boutique.",
+        "en": "Artisans often sell to middlemen at low prices, and most lack the time or tools to run a shop of their own."
+      },
+      "solution": {
+        "ar": "متجر جماعي يتولّى الطلبة فيه التصوير والتسويق والشحن، بالشراكة مع تعاونية أنامل القصر، ويتوسّع حاليًا ليضم حرفيات من متليلي وبريان.",
+        "fr": "Une boutique collective où les étudiants prennent en charge photos, marketing et expédition, en partenariat avec la coopérative Mains du ksar, en cours d'extension à des artisanes de Metlili et de Berriane.",
+        "en": "A collective shop where students handle photos, marketing and shipping, in partnership with the Ksar Hands cooperative, now expanding to artisans in Metlili and Berriane."
+      },
+      "stage": "scaling",
+      "team_size": 6,
+      "faculty": "FSECG",
+      "cause": "decent-work-and-economic-growth",
+      "votes": 305,
+      "image": "entrepreneurship"
+    },
+    {
+      "slug": "greywater-reuse-residences",
+      "title": {
+        "ar": "إعادة استعمال المياه الرمادية في الإقامات الجامعية",
+        "fr": "Réutilisation des eaux grises dans les résidences universitaires",
+        "en": "Greywater reuse in the halls of residence"
+      },
+      "summary": {
+        "ar": "منظومة ترشيح بسيطة تعالج مياه المغاسل لسقي المساحات الخضراء في الإقامات الجامعية.",
+        "fr": "Un système de filtration simple qui traite l'eau des lavabos pour arroser les espaces verts des résidences universitaires.",
+        "en": "A simple filtration system that treats washbasin water to irrigate green spaces in the halls of residence."
+      },
+      "problem": {
+        "ar": "تُستعمل مياه الشرب لسقي المساحات الخضراء في منطقة يشحّ فيها الماء، بينما تذهب مياه المغاسل كلها إلى الصرف.",
+        "fr": "Dans une région où l'eau est rare, on arrose les espaces verts à l'eau potable, tandis que toute l'eau des lavabos part à l'égout.",
+        "en": "In a water-scarce region, drinking water is used to irrigate green spaces, while all the washbasin water goes down the drain."
+      },
+      "solution": {
+        "ar": "مرشّح متعدّد الطبقات من الرمل والحصى والنباتات صمّمه طلبة قسم هندسة الطرائق، يُختبر نموذجه الأول في جناح واحد مع تحاليل دورية لجودة الماء.",
+        "fr": "Un filtre multicouche sable, gravier et plantes conçu par des étudiants en génie des procédés, dont le premier prototype est testé dans une aile, avec des analyses régulières de la qualité de l'eau.",
+        "en": "A layered sand, gravel and plant filter designed by process-engineering students, with a first prototype being tested in one wing and regular water-quality analyses."
+      },
+      "stage": "prototype",
+      "team_size": 4,
+      "faculty": "FST",
+      "cause": "clean-water-and-sanitation",
+      "votes": 133,
+      "image": "water"
+    }
+  ]
+}

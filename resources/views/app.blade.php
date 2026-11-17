@@ -40,7 +40,25 @@
         @endif
         <link rel="apple-touch-icon" href="{{ asset(\App\Support\Brand\BrandAssets::APPLE_TOUCH_ICON) }}">
 
-        <title inertia>{{ \App\Settings\GeneralSettings::translatedOrDefault('site_name') }}</title>
+        {{--
+            Font preloads (Phase 3 contract §10.6, T1): the above-the-fold Arabic subsets of IBM Plex Sans Arabic
+            (regular text and bold headings), on Arabic pages only, from a production build only (the files must be in
+            the Vite manifest). Nothing else is preloaded here.
+        --}}
+        @if ($locale === \App\Enums\Locale::Ar && file_exists(public_path('build/manifest.json')) && ! file_exists(public_path('hot')))
+            @foreach (['node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2', 'node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2'] as $fontFile)
+                @php
+                    try {
+                        $fontUrl = \Illuminate\Support\Facades\Vite::asset($fontFile);
+                    } catch (\Throwable) {
+                        $fontUrl = null;
+                    }
+                @endphp
+                @if (filled($fontUrl))
+                    <link rel="preload" href="{{ $fontUrl }}" as="font" type="font/woff2" crossorigin>
+                @endif
+            @endforeach
+        @endif
 
         {{-- Without a build or a running dev server the page still renders (server-rendered markup, no assets). --}}
         @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
@@ -52,6 +70,14 @@
             <style>{!! $brandCss !!}</style>
         @endif
         @inertiaHead
+        {{--
+            Fallback title (site name), only when server-side rendering gave no head (SSR off or down) or a head without
+            a title. The SSR head carries the per-page `<title inertia>` of the current locale; a second, earlier one would
+            be the document title for crawlers and link previews that do not run JavaScript.
+        --}}
+        @if (empty($__inertiaSsrResponse) || ! str_contains($__inertiaSsrResponse->head, '<title'))
+            <title inertia>{{ \App\Settings\GeneralSettings::translatedOrDefault('site_name') }}</title>
+        @endif
     </head>
     <body class="min-h-screen bg-sand-50 text-ink-900 antialiased dark:bg-ink-950 dark:text-sand-50">
         @inertia

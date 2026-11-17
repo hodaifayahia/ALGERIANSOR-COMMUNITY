@@ -4,10 +4,9 @@ namespace App\Filament\Admin\Pages\Settings;
 
 use App\Enums\Locale;
 use App\Filament\Navigation\NavigationGroup;
+use App\Filament\Support\TranslatableFieldset;
 use App\Models\User;
 use Filament\Facades\Filament;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Fieldset;
 use UnitEnum;
@@ -132,30 +131,6 @@ abstract class AsrSettingsPage extends SettingsPage
      */
     protected function translatableFieldset(string $property, string $label, int $maxLength, bool $isMultiline = false): Fieldset
     {
-        $inputs = [];
-
-        foreach (Locale::cases() as $locale) {
-            $input = $isMultiline
-                ? Textarea::make("{$property}.{$locale->value}")->rows(3)
-                : TextInput::make("{$property}.{$locale->value}");
-
-            $inputs[] = $input
-                ->label($locale->getLabel())
-                ->validationAttribute(__('settings.common.translation_attribute', [
-                    'field' => $label,
-                    'locale' => $locale->getLabel(),
-                ]))
-                ->required($locale === Locale::Ar)
-                ->maxLength($maxLength)
-                ->extraInputAttributes([
-                    'dir' => $locale->direction(),
-                    'lang' => $locale->value,
-                ]);
-        }
-
-        return Fieldset::make($label)
-            ->key("{$property}-translations", isInheritable: false)
-            ->columns(['default' => 1, 'lg' => 3])
-            ->schema($inputs);
+        return TranslatableFieldset::make($property, $label, $maxLength, $isMultiline);
     }
 }

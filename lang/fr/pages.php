@@ -1,0 +1,346 @@
+<?php
+
+/*
+ * Public pages admin (section builder, preview), company profile page, app releases, the content-to-fill widget and
+ * the content check / content-to-fill command output (Phase 3 contract §11.1, owner: T4).
+ */
+
+return [
+
+    'resource' => [
+        'navigation' => 'Pages publiques',
+        'model' => 'page publique',
+        'plural' => 'pages publiques',
+        'subheading' => 'Chaque page du site public est une liste de sections : réordonnez-les, affichez-les ou masquez-les, et modifiez leur contenu et leur texte pour les moteurs de recherche.',
+        'actions' => [
+            'preview' => 'Aperçu',
+            'open' => 'Ouvrir la page',
+        ],
+        'sections' => [
+            'seo' => [
+                'heading' => 'Moteurs de recherche et partage',
+                'description' => 'Le titre et la description de la page dans chaque langue, l’image affichée lors d’un partage et l’autorisation d’indexation.',
+            ],
+        ],
+        'fields' => [
+            'meta_title' => 'Titre de la page',
+            'meta_description' => 'Description de la page',
+            'og_image' => 'Image de partage',
+            'is_indexable' => 'Les moteurs de recherche peuvent indexer cette page',
+        ],
+        'hints' => [
+            'is_indexable' => 'S’applique uniquement là où l’indexation est activée pour tout le site (production).',
+            'og_image' => 'JPEG, PNG ou WebP, idéalement 1200 × 630 px. À défaut, une image est générée à partir du titre de la page.',
+        ],
+        'columns' => [
+            'page' => 'Page',
+            'sections' => 'Sections',
+            'sections_count' => ':visible visibles sur :total',
+            'indexable' => 'Indexée',
+            'updated_at' => 'Mise à jour',
+        ],
+    ],
+
+    'sections' => [
+        'title' => 'Sections',
+        'model' => 'section',
+        'plural' => 'sections',
+        'columns' => [
+            'type' => 'Section',
+            'heading' => 'Titre',
+            'no_heading' => 'Sans titre',
+            'anchor' => 'Ancre',
+            'visible' => 'Visible',
+        ],
+        'actions' => [
+            'preview' => 'Aperçu de cette section',
+            'add' => 'Ajouter une section',
+            'add_submit' => 'Ajouter',
+            'move_up' => 'Monter',
+            'move_down' => 'Descendre',
+        ],
+        'form' => [
+            'general' => 'Titre et affichage',
+            'content' => 'Contenu : :type',
+        ],
+        'fields' => [
+            'eyebrow' => 'Surtitre (courte ligne au-dessus du titre)',
+            'type' => 'Type de section',
+        ],
+        'hints' => [
+            'type' => 'Seuls les types autorisés sur cette page et pas encore présents sont proposés (le texte libre peut être ajouté plusieurs fois). La section est ajoutée visible à la fin de la page.',
+        ],
+        'notifications' => [
+            'added' => 'Section « :type » ajoutée à la fin de la page. Modifiez-la pour en saisir le contenu.',
+        ],
+    ],
+
+    'preview' => [
+        'title' => 'Aperçu : :page',
+        'back_to_edit' => 'Retour à la page',
+        'open' => 'Ouvrir dans un nouvel onglet',
+        'expires' => 'Les sections masquées sont entourées de pointillés. Ce lien d’aperçu est valable :minutes minutes.',
+        'locale' => 'Langue',
+        'width' => 'Largeur',
+        'variant' => 'Variante de l’en-tête',
+        'frame_title' => 'Aperçu de la page « :page »',
+        'widths' => [
+            '360' => 'Téléphone (360 px)',
+            '768' => 'Tablette (768 px)',
+            '1280' => 'Ordinateur (1280 px)',
+        ],
+        'variants' => [
+            'a' => 'Variante A',
+            'b' => 'Variante B',
+        ],
+    ],
+
+    'section_forms' => [
+        'notes' => [
+            'company_profile' => 'Les textes de cette section proviennent de la page du profil de l’entreprise (Site public → Profil de l’entreprise).',
+            'concept' => 'Les paragraphes de cette section sont le concept du programme saisi sur la page du profil de l’entreprise.',
+            'agreement' => 'Le résumé de l’accord se modifie sur la page du profil de l’entreprise (Accord). Un lien facultatif peut être ajouté en dessous.',
+            'app_releases' => 'Les versions se gèrent dans Site public → Versions de l’application : cette section affiche celles qui sont publiées.',
+            'brand_assets' => 'Les logos se téléversent dans Paramètres → Paramètres généraux. Le logo de l’université est seulement affiché, une fois téléversé sur sa fiche d’établissement.',
+            'brand_colors' => 'Les couleurs se modifient sur la page du profil de l’entreprise (Presse) et suivent les couleurs de la marque.',
+            'descriptions' => 'Les descriptions et textes officiels se modifient sur la page du profil de l’entreprise (Programme et Presse).',
+            'fact_sheet' => 'La fiche d’information est générée à partir du profil de l’entreprise et des chiffres en direct. L’introduction peut contenir {date}, remplacé par la date de ces chiffres.',
+        ],
+        'fields' => [
+            'story_heading' => 'Titre de l’histoire',
+            'timeline_heading' => 'Titre des grandes étapes',
+            'mission_label' => 'Libellé de la mission',
+            'vision_label' => 'Libellé de la vision',
+            'values_heading' => 'Titre des valeurs',
+            'link_label' => 'Texte du lien',
+            'link_href' => 'Adresse du lien',
+            'steps' => 'Étapes',
+            'step_key' => 'Clé de l’étape',
+            'title' => 'Titre',
+            'text' => 'Texte',
+            'requirements' => 'Configuration requise',
+            'permissions' => 'Autorisations',
+            'key' => 'Clé',
+            'note' => 'Remarque',
+            'limit' => 'Nombre de versions affichées',
+            'issues' => 'Problèmes et solutions',
+            'question' => 'Problème',
+            'answer' => 'Solution',
+            'new_report' => 'Informations du nouveau rapport',
+            'report_title_in' => 'Titre du rapport (:locale)',
+            'report_year' => 'Année du rapport',
+            'photo_credit' => 'Crédit photo (pour les photos téléversées maintenant)',
+            'usage_note' => 'Consignes d’utilisation du logo',
+        ],
+        'hints' => [
+            'step_key' => 'Lettres latines, chiffres, - et _ uniquement. Les clés download, allow, open et sign_in affichent la capture d’écran correspondante des images du site.',
+            'requirements' => 'Écrivez {size} pour la taille du fichier actuel de l’application (la ligne est masquée tant qu’aucune version n’est publiée) et {min_android} pour sa version minimale d’Android.',
+            'reports' => 'Fichiers PDF. Saisissez d’abord le titre et l’année ci-dessus : ils sont enregistrés avec les rapports téléversés maintenant. Exportez le fichier sans métadonnées personnelles.',
+            'press_photos' => 'JPEG, PNG ou WebP. Ne téléversez que des photos dont les personnes représentées ont accepté la publication. Les fichiers publics sont réencodés sans données de localisation.',
+        ],
+    ],
+
+    'company_profile' => [
+        'navigation' => 'Profil de l’entreprise',
+        'title' => 'Profil de l’entreprise',
+        'subheading' => 'Toutes les informations publiées sur ALGERIANSOR COMMUNITY, le programme et le partenariat. Les champs marqués « À compléter » ne sont pas affichés publiquement tant qu’ils ne sont pas remplis.',
+        'to_fill' => 'À compléter',
+        'sections' => [
+            'programme' => [
+                'heading' => 'Programme',
+                'description' => 'Le nom et les descriptions du programme de la Responsabilité Sociale Algérienne, et son concept expliqué simplement.',
+            ],
+            'university' => [
+                'heading' => 'Université',
+                'description' => 'La faculté qui pilote le programme à l’Université de Ghardaïa.',
+            ],
+            'company' => [
+                'heading' => 'Entreprise',
+                'description' => 'Les informations officielles d’ALGERIANSOR COMMUNITY. Ne saisissez jamais une information non confirmée.',
+            ],
+            'story' => [
+                'heading' => 'Valeurs et histoire',
+                'description' => 'Les valeurs, l’histoire de la fondation, l’histoire complète et les grandes étapes affichées sur la page « Le programme ».',
+            ],
+            'agreement' => [
+                'heading' => 'Accord',
+                'description' => 'Le résumé de l’accord de coopération avec l’Université de Ghardaïa. Les informations de signature s’affichent lorsque son statut est signé ou en vigueur.',
+            ],
+            'contact' => [
+                'heading' => 'Contact et vidéos',
+                'description' => 'Les coordonnées complémentaires, la carte du bureau et les vidéos YouTube (chargées seulement après un clic du visiteur).',
+            ],
+            'press' => [
+                'heading' => 'Presse',
+                'description' => 'Les textes et couleurs officiels du kit média.',
+            ],
+            'privacy' => [
+                'heading' => 'Protection des données',
+                'description' => 'La référence de la déclaration auprès de l’autorité nationale de protection des données personnelles (loi 18-07), affichée sur la page de confidentialité une fois saisie.',
+            ],
+        ],
+        'fields' => [
+            'programme_name' => 'Nom du programme',
+            'programme_short_name' => 'Nom court du programme',
+            'programme_description_short' => 'Description courte',
+            'programme_description_medium' => 'Description moyenne',
+            'programme_description_long' => 'Description longue',
+            'programme_concept' => 'Le concept, simplement',
+            'item_title' => 'Titre',
+            'item_text' => 'Texte',
+            'item_description' => 'Description',
+            'university_lead_faculty_id' => 'Faculté pilote',
+            'company_name' => 'Nom de l’entreprise',
+            'company_name_ar' => 'Nom officiel en arabe',
+            'company_legal_form' => 'Forme juridique',
+            'company_registration_number' => 'Numéro d’enregistrement ou d’agrément',
+            'company_founding_year' => 'Année de création',
+            'company_headquarters' => 'Siège',
+            'company_tagline' => 'Slogan',
+            'company_summary' => 'Présentation courte',
+            'company_mission' => 'Mission',
+            'company_vision' => 'Vision',
+            'company_website' => 'Site web de l’entreprise',
+            'company_values' => 'Valeurs (3 à 5)',
+            'company_founding_story' => 'Histoire de la fondation en trois phrases',
+            'company_full_story' => 'Histoire complète',
+            'company_timeline' => 'Grandes étapes',
+            'timeline_date' => 'Date',
+            'company_awards' => 'Prix et distinctions',
+            'award_year' => 'Année',
+            'award_issuer' => 'Décerné par',
+            'award_url' => 'Lien',
+            'agreement_title' => 'Intitulé de l’accord',
+            'agreement_status' => 'Statut de l’accord',
+            'agreement_type' => 'Type d’accord',
+            'agreement_parties' => 'Parties',
+            'party_name' => 'Partie',
+            'party_represented_by' => 'Représentée par',
+            'agreement_commitments' => 'Engagements',
+            'party' => 'Partie responsable',
+            'commitment_text' => 'Engagement',
+            'commitment_progress' => 'Avancement',
+            'agreement_objectives' => 'Objectifs',
+            'agreement_reference' => 'Numéro de référence',
+            'agreement_signed_at' => 'Date de signature',
+            'agreement_start_date' => 'Date d’entrée en vigueur',
+            'agreement_end_date' => 'Date de fin',
+            'agreement_signatories' => 'Signataires',
+            'signatory_name' => 'Nom',
+            'signatory_title' => 'Qualité',
+            'agreement_responsible_persons' => 'Personnes chargées du suivi',
+            'contact_map_latitude' => 'Latitude du bureau',
+            'contact_map_longitude' => 'Longitude du bureau',
+            'contact_office_hours' => 'Horaires d’ouverture',
+            'contact_response_time_note' => 'Délai de réponse habituel',
+            'contact_press_email' => 'Adresse e-mail presse',
+            'featured_video_url' => 'Vidéo mise en avant dans le bloc réseaux sociaux (YouTube)',
+            'explainer_video_url' => 'Vidéo explicative (YouTube)',
+            'press_boilerplate_short' => 'Présentation officielle courte',
+            'press_boilerplate_long' => 'Présentation officielle longue',
+            'brand_colors' => 'Couleurs officielles',
+            'color_token' => 'Jeton',
+            'color_hex' => 'Code hexadécimal',
+            'color_name' => 'Nom de la couleur',
+            'privacy_anpdp_reference' => 'Référence de la déclaration (loi 18-07)',
+        ],
+        'helpers' => [
+            'university_lead_faculty_id' => 'Facultés de l’Université de Ghardaïa.',
+            'markdown' => 'Markdown limité : paragraphes, **gras**, *italique*, listes et liens. Le HTML est supprimé.',
+            'timeline_date' => 'Une année (2026), un mois (2026-11) ou une date complète (2026-11-18).',
+            'agreement_responsible_persons' => 'Réservé aux administrateurs : jamais affiché publiquement.',
+        ],
+        'university' => [
+            'heading' => 'Université de Ghardaïa',
+            'text' => 'Le nom, le site web et le logo de l’université se modifient sur sa fiche d’établissement, seule source utilisée par le site public. Nom actuel : :name.',
+            'edit' => 'Modifier le nom, le site web et le logo de l’université',
+        ],
+        'general_link' => [
+            'heading' => 'Coordonnées et réseaux sociaux',
+            'text' => 'L’adresse e-mail de contact, le téléphone, l’adresse postale et les liens des réseaux sociaux se modifient dans les paramètres généraux.',
+            'action' => 'Ouvrir les paramètres généraux',
+        ],
+        'parties' => [
+            'university' => 'Université de Ghardaïa',
+            'algeriansor' => 'ALGERIANSOR COMMUNITY',
+        ],
+    ],
+
+    'app_releases' => [
+        'navigation' => 'Versions de l’application',
+        'model' => 'version de l’application',
+        'plural' => 'versions de l’application',
+        'subheading' => 'Les fichiers d’installation Android (APK). La dernière version publiée est proposée sur la page de l’application et par le lien de téléchargement.',
+        'record_title' => 'Version :version (code :code)',
+        'sections' => [
+            'release' => 'Version',
+            'file' => 'Fichier d’installation',
+            'changelog' => 'Nouveautés',
+        ],
+        'fields' => [
+            'version_name' => 'Version',
+            'version_code' => 'Code de version',
+            'code_short' => 'Code : :code',
+            'min_android' => 'Version minimale d’Android',
+            'apk' => 'Fichier APK',
+            'size_bytes' => 'Taille',
+            'sha256' => 'Empreinte SHA-256',
+            'changelog' => 'Changements de cette version',
+            'status' => 'Statut',
+            'published_at' => 'Publiée le',
+            'download_count' => 'Téléchargements',
+        ],
+        'hints' => [
+            'version_name' => 'Par exemple 1.2.0, comme affiché dans l’application.',
+            'version_code' => 'Le versionCode de la compilation Android : un nombre entier, plus élevé à chaque nouvelle version.',
+            'apk' => 'Paquet Android (.apk), taille maximale en mégaoctets : :size. Le fichier reste privé et est vérifié avant d’être accepté ; sa taille et son empreinte SHA-256 sont calculées à l’enregistrement.',
+            'changelog' => 'Markdown limité : paragraphes, listes, gras et liens. Le HTML est supprimé.',
+        ],
+        'actions' => [
+            'publish' => 'Publier',
+            'withdraw' => 'Retirer',
+        ],
+        'confirm' => [
+            'publish' => 'La version devient téléchargeable depuis la page de l’application si elle est la dernière version publiée.',
+            'withdraw' => 'La version ne sera plus proposée au téléchargement. Son historique est conservé.',
+        ],
+        'notifications' => [
+            'published' => 'Version publiée.',
+            'withdrawn' => 'Version retirée.',
+        ],
+        'errors' => [
+            'not_an_apk' => 'Ce fichier n’est pas un paquet Android (APK) valide.',
+        ],
+    ],
+
+    'widget' => [
+        'heading' => 'Contenu à compléter',
+        'placeholders' => 'Textes provisoires publiés',
+        'missing' => 'Informations obligatoires manquantes',
+        'open' => 'Compléter le profil de l’entreprise',
+        'done' => 'Rien à compléter',
+    ],
+
+    'content_check' => [
+        'clean' => 'Aucun texte provisoire ni contenu obligatoire manquant ne serait publié.',
+        'summary' => 'Problèmes qui seraient publiés : :blocking (constats au total : :total).',
+        'columns' => [
+            'location' => 'Emplacement',
+            'field' => 'Champ',
+            'status' => 'Statut',
+        ],
+        'statuses' => [
+            'placeholder' => 'Texte provisoire publié',
+            'missing_required' => 'Valeur obligatoire manquante',
+            'hidden' => 'Non publié (information)',
+            'optional' => 'Facultatif, non renseigné',
+        ],
+    ],
+
+    'content_to_fill' => [
+        'written' => 'Fichier écrit : :path',
+        'up_to_date' => 'Le fichier :path est à jour.',
+        'stale' => 'Le fichier :path est absent ou obsolète : lancez php artisan asr:content-to-fill.',
+    ],
+
+];

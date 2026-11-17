@@ -2,6 +2,8 @@
 
 use App\Console\Commands\PurgeDeletedAccountsCommand;
 use App\Console\Commands\PurgePartnerApplicationsCommand;
+use App\Console\Commands\PurgePublicDataCommand;
+use App\Jobs\RefreshPublicStats;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -28,5 +30,17 @@ Schedule::command(PurgeDeletedAccountsCommand::class)
 // Law 18-07 (ADR-044, D22): retention periods of partner applications (erase, expire, anonymise).
 Schedule::command(PurgePartnerApplicationsCommand::class)
     ->dailyAt('03:30')
+    ->onOneServer()
+    ->withoutOverlapping();
+
+// Law 18-07 (Phase 3 contract §8.4): retention of newsletter, contact and conversion data.
+Schedule::command(PurgePublicDataCommand::class)
+    ->dailyAt('03:30')
+    ->onOneServer()
+    ->withoutOverlapping();
+
+// Public statistics (contract §6.1): refreshed by the queue, dispatched only from here, never from a request.
+Schedule::job(new RefreshPublicStats)
+    ->everyFiveMinutes()
     ->onOneServer()
     ->withoutOverlapping();

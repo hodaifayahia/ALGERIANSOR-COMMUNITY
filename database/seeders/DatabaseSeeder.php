@@ -30,5 +30,8 @@ class DatabaseSeeder extends Seeder
                 DemoPartnerSeeder::class,
             ]);
         }
+
+        // Public site rows (Phase 3), in every environment; showcase data is read at runtime, never seeded.
+        $this->call(PublicSiteSeeder::class);
     }
 }

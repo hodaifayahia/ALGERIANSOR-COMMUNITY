@@ -1,0 +1,148 @@
+{
+    "common": {
+        "copied": "Copied"
+    },
+    "story": {
+        "timeline": "Milestones",
+        "awards": "Awards and distinctions",
+        "facts": {
+            "name": "Company",
+            "legal_form": "Legal form",
+            "founding_year": "Founded",
+            "headquarters": "Headquarters",
+            "registration_number": "Registration number",
+            "website": "Website",
+            "partner": "In partnership with"
+        }
+    },
+    "mission": {
+        "mission": "Our mission",
+        "vision": "Our vision",
+        "values": "Our values"
+    },
+    "agreement": {
+        "status": "Status",
+        "proposed_note": "The agreement has been proposed to the University of Ghardaïa and is not signed yet. Its details will be published here once it is.",
+        "parties_heading": "The parties",
+        "lead_faculty": "Lead faculty: {faculty}",
+        "commitments": "Commitments and progress",
+        "progress_label": "Progress of the commitment: {commitment}",
+        "objectives": "Objectives",
+        "reference": "Reference",
+        "signatories": "Signatories",
+        "dates": {
+            "signed_at": "Signed on",
+            "start_date": "In force from",
+            "end_date": "Until"
+        },
+        "parties": {
+            "university": "University of Ghardaïa",
+            "algeriansor": "ALGERIANSOR COMMUNITY"
+        }
+    },
+    "app": {
+        "download_apk": "Download the APK",
+        "qr_caption": "Scan the code with your phone to download the app",
+        "qr_alt": "QR code of the app download link",
+        "requires": "Android {version} or later",
+        "google_play_soon": "Coming to Google Play",
+        "google_play": "Get it on Google Play",
+        "install_guide": "Step-by-step install guide",
+        "checksum_heading": "Check the file’s integrity",
+        "checksum_text": "Compare the SHA-256 fingerprint of the file you downloaded with the one shown here: if they match, the file is genuine.",
+        "checksum_label": "SHA-256 fingerprint",
+        "copy": "Copy",
+        "copied": "Copied",
+        "facts": {
+            "version": "Version",
+            "size": "Size",
+            "updated": "Updated",
+            "android": "Requires"
+        },
+        "prerelease": {
+            "badge": "Coming soon",
+            "heading": "The app is on its way",
+            "text": "We are preparing the Android app for students and teachers. Subscribe to the newsletter to hear when it launches; until then, use the platform in your phone’s browser.",
+            "cta": "Tell me when it launches"
+        }
+    },
+    "install": {
+        "step": "Step {number}:"
+    },
+    "releases": {
+        "current": "Current version"
+    },
+    "reports": {
+        "download": "Download the report (PDF)",
+        "empty": "The first annual report will be published at the end of the academic year."
+    },
+    "brand": {
+        "download": "Download {format}",
+        "university": "University of Ghardaïa",
+        "university_note": "Shown for information only: using the university’s logo requires its permission.",
+        "variants": {
+            "light": "Logo for light backgrounds",
+            "dark": "Logo for dark backgrounds"
+        },
+        "logo_alt": {
+            "light": "Logo of {name} for light backgrounds",
+            "dark": "Logo of {name} for dark backgrounds"
+        }
+    },
+    "colors": {
+        "copy": "Copy the code",
+        "hex": "HEX",
+        "rgb": "RGB",
+        "tokens": {
+            "primary": "Primary colour",
+            "secondary": "Secondary colour",
+            "accent": "Accent colour"
+        }
+    },
+    "descriptions": {
+        "copy": "Copy the text",
+        "facts_heading": "Key facts",
+        "lengths": {
+            "short": "Short",
+            "medium": "Medium",
+            "long": "Long"
+        },
+        "boilerplates": {
+            "short": "Company boilerplate (short)",
+            "long": "Company boilerplate (long)"
+        },
+        "facts": {
+            "company_name": "Company",
+            "name_ar": "Arabic name",
+            "legal_form": "Legal form",
+            "founding_year": "Founded",
+            "headquarters": "Headquarters",
+            "website": "Website",
+            "press_email": "Press contact"
+        }
+    },
+    "photos": {
+        "credit": "Photo: {credit}",
+        "download": "Download"
+    },
+    "fact_sheet": {
+        "title": "Fact sheet",
+        "open": "Open the fact sheet",
+        "back": "Back to the media kit",
+        "print": "Print / save as PDF",
+        "generated": "Generated automatically from live figures, last generated: {date}",
+        "partnership": "The partnership",
+        "figures": "Key figures",
+        "demo": "Demo figures, for illustration only.",
+        "contact": "Contact",
+        "labels": {
+            "company": "Company",
+            "university": "University",
+            "agreement": "Agreement",
+            "email": "Email",
+            "press_email": "Press contact",
+            "phone": "Phone",
+            "address": "Address"
+        }
+    }
+}

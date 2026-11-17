@@ -1,9 +1,11 @@
 <?php
 
 use App\Settings\BrandingSettings;
+use App\Settings\CompanyProfileSettings;
 use App\Settings\FeatureSettings;
 use App\Settings\GeneralSettings;
 use App\Settings\HomepageSettings;
+use App\Settings\PublicSiteSettings;
 use App\Settings\RegistrationSettings;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Lang;
@@ -32,7 +34,7 @@ it('leaves no settings translation empty', function (string $locale): void {
 it('names every settings group, module and social network', function (string $locale): void {
     $keys = [];
 
-    foreach ([GeneralSettings::class, BrandingSettings::class, HomepageSettings::class, RegistrationSettings::class, FeatureSettings::class] as $settings) {
+    foreach ([GeneralSettings::class, BrandingSettings::class, HomepageSettings::class, RegistrationSettings::class, FeatureSettings::class, CompanyProfileSettings::class, PublicSiteSettings::class] as $settings) {
         $keys[] = 'settings.groups.'.$settings::group();
     }
 

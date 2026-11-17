@@ -2,6 +2,10 @@
  * Shared Inertia props (App\Http\Middleware\HandleInertiaRequests, contract §5) and common page types.
  */
 
+import type { SharedSite } from './public';
+
+export type * from './public';
+
 export type LocaleCode = 'ar' | 'fr' | 'en';
 
 export type TextDirection = 'rtl' | 'ltr';
@@ -73,6 +77,8 @@ export interface SharedProps {
     };
     flash: SharedFlash;
     branding: SharedBranding;
+    /** Public site chrome (Phase 3 contract §4.4). */
+    site: SharedSite;
 }
 
 export interface SelectOption<TValue extends string | number = string> {

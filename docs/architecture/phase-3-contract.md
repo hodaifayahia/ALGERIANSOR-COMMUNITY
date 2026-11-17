@@ -917,6 +917,8 @@ closed / spam, assign to me, internal note, `mailto:` reply link, delete/restore
   league/csv `Writer` with the `League\Csv\EscapeFormula` formatter so cells starting with `=`, `+`, `-`, `@`, tab or CR are neutralised —
   RFC 5322 local parts may start with `=`; UTF-8 BOM; columns email, locale, confirmed_at, consent_version), nothing stored on disk, one
   activity entry (log `newsletter`, event `exported`, count only, `institution_id` null).
+  *Amended at the Phase 3 gate (2026-11-17):* a fifth column `unsubscribe_url` (the subscriber's signed, non-expiring
+  `unsubscribeUrl()`), so a mailing sent from the export can carry the one-click link the privacy notice promises.
 
 ### 8.3 Partner application
 Section `partner_application_form` embeds the **Phase 2 form**; it does not define a second one.

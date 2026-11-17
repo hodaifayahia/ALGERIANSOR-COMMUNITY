@@ -1,0 +1,98 @@
+{
+    "common": {
+        "learn_more": "En savoir plus",
+        "view_all": "Tout voir",
+        "coming_soon": "Bientôt",
+        "module_coming": "Ce module est en préparation et ouvrira bientôt.",
+        "demo_badge": "Contenu de démonstration"
+    },
+    "hero": {
+        "mockup_alt": "Capture d’écran de l’application sur un téléphone : {screen}",
+        "background_video": "Vidéo d’arrière-plan de la page",
+        "trust": {
+            "in_partnership_with": "En partenariat avec",
+            "university_logo_alt": "Logo de l’Université de Ghardaïa",
+            "company_logo_alt": "Logo d’ALGERIANSOR COMMUNITY",
+            "counters_label": "Chiffres en direct de la plateforme"
+        },
+        "screens": {
+            "feed": "Fil d’actualité",
+            "qr_ticket": "Billet d’événement avec code QR",
+            "hours_logging": "Saisie des heures de bénévolat",
+            "chat": "Messagerie",
+            "badges": "Badges"
+        }
+    },
+    "partnership": {
+        "statuses": {
+            "proposed": "Proposé",
+            "under_negotiation": "En négociation",
+            "signed": "Signé",
+            "active": "En vigueur",
+            "expired": "Expiré",
+            "terminated": "Résilié"
+        },
+        "signed_on": "Signé le {date}"
+    },
+    "feature_tour": {
+        "view_web": "Sur le web",
+        "view_app": "Dans l’application",
+        "screenshot_alt": "Capture d’écran : {feature}"
+    },
+    "how_it_works": {
+        "video": {
+            "heading": "La plateforme expliquée en une minute",
+            "play": "Lire la vidéo de présentation",
+            "thumbnail_alt": "Miniature de la vidéo de présentation",
+            "unavailable": "La vidéo de présentation sera bientôt en ligne."
+        }
+    },
+    "impact": {
+        "updated_at": "Dernière mise à jour : {time}",
+        "full_report": "Voir le rapport d’impact complet",
+        "empty_state": "Les chiffres apparaîtront ici dès les premières activités vérifiées sur la plateforme."
+    },
+    "featured_now": {
+        "events": {
+            "heading": "Événements à venir",
+            "register": "S’inscrire",
+            "online": "En ligne",
+            "hybrid": "Hybride",
+            "spots_left": "Places restantes : {count}",
+            "view_all": "Tous les événements",
+            "empty_state": "Aucun événement à venir pour le moment. Abonnez-vous à la lettre d’information pour connaître les prochaines dates."
+        },
+        "opportunities": {
+            "heading": "Opportunités ouvertes",
+            "deadline": "Date limite : {date}",
+            "apply": "Postuler",
+            "view_all": "Toutes les opportunités",
+            "empty_state": "Aucune opportunité ouverte pour l’instant. Les offres de bénévolat, de stage et de concours apparaîtront ici dès leur ouverture."
+        },
+        "story": {
+            "heading": "Dernier récit d’impact",
+            "read": "Lire le récit",
+            "empty_state": "Les premiers récits d’impact seront publiés ici à la fin des initiatives."
+        }
+    },
+    "app_showcase": {
+        "download_apk": "Télécharger l’APK",
+        "qr_caption": "Scannez le code avec votre téléphone pour télécharger l’application",
+        "version": "Version {version}",
+        "size": "Taille : {size}",
+        "updated": "Mise à jour : {date}",
+        "google_play_soon": "Bientôt sur Google Play",
+        "google_play": "Disponible sur Google Play",
+        "install_guide": "Guide d’installation pas à pas",
+        "screens_label": "Écrans de l’application",
+        "requires_android": "Nécessite Android {version} ou une version ultérieure"
+    },
+    "actions": {
+        "join": "Rejoindre la plateforme",
+        "contact": "Nous contacter"
+    },
+    "values_block": {
+        "verse_source": "Sourate Al-Ma’ida, verset 2",
+        "hadith_source": "Hadith rapporté par al-Bukhari et Muslim"
+    }
+}

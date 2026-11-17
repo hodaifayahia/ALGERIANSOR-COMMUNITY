@@ -269,6 +269,10 @@ return [
             'graduated' => 'Graduated',
             'graduation_reverted' => 'Graduation reverted',
             'institution_changed' => 'Institution changed',
+            'archived' => 'Archived',
+            'consent_withdrawn' => 'Consent withdrawn',
+            'reordered' => 'Reordered',
+            'exported' => 'Exported',
         ],
         'fields' => [
             'date' => 'Date',

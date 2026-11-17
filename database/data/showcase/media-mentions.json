@@ -1,0 +1,92 @@
+{
+  "_meta": {
+    "dataset": "media-mentions",
+    "demo": true,
+    "environments": ["local", "demo"],
+    "fictional": true,
+    "notes": "DEMO 'In the media' items for the homepage section 13 (master-prompt-2 section 3.20.B). Seeded only in local/demo environments. Every outlet is invented (oases-wave-radio is also a demo partner in partners.json); there are no URLs or logos, so the section renders an outlet-type icon and the outlet name, and the link is omitted (seed url as null). Titles describe the demo initiatives and never state facts about ALGERIANSOR COMMUNITY. Outlet names were not checked against real media registers, which is one more reason never to seed them in production. Arabic is the source text.",
+    "conventions": {
+      "outlet_type": "tv | radio | press | web",
+      "outlet_name": "translatable outlet name",
+      "title": "translatable headline of the piece",
+      "days_ago": "integer days before the seeding day when the piece appeared"
+    }
+  },
+  "items": [
+    {
+      "slug": "oases-wave-flood-water-map-interview",
+      "outlet_type": "radio",
+      "outlet_name": {
+        "ar": "موجة الواحات",
+        "fr": "Onde des oasis",
+        "en": "Oases Wave"
+      },
+      "title": {
+        "ar": "ضيوف الفقرة الطلابية: فريق الخريطة الرقمية لسواقي تقسيم المياه",
+        "fr": "Invités de la rubrique étudiante : l'équipe de la carte numérique des canaux de partage des eaux",
+        "en": "Student slot guests: the team behind the digital map of the water-sharing channels"
+      },
+      "days_ago": 6
+    },
+    {
+      "slug": "madar-campus-volunteer-hours-platform",
+      "outlet_type": "web",
+      "outlet_name": {
+        "ar": "منصة مدار الجامعات",
+        "fr": "Madar Campus",
+        "en": "Madar Campus"
+      },
+      "title": {
+        "ar": "ساعات تطوع موثّقة وشهادات رقمية: تجربة طلبة جامعة غرداية",
+        "fr": "Heures de bénévolat vérifiées et attestations numériques : l'expérience des étudiants de l'Université de Ghardaïa",
+        "en": "Verified volunteer hours and digital certificates: the experience of University of Ghardaïa students"
+      },
+      "days_ago": 20
+    },
+    {
+      "slug": "souhoub-news-palm-grove-twiza-report",
+      "outlet_type": "tv",
+      "outlet_name": {
+        "ar": "قناة سهوب الإخبارية",
+        "fr": "Souhoub News",
+        "en": "Souhoub News"
+      },
+      "title": {
+        "ar": "روبورتاج: طلبة يحيون التويزة في بساتين النخيل ببني يزقن",
+        "fr": "Reportage : des étudiants font revivre la touiza dans la palmeraie de Beni Isguen",
+        "en": "Report: students revive twiza in the Beni Isguen palm grove"
+      },
+      "days_ago": 40
+    },
+    {
+      "slug": "chebka-echo-solar-school",
+      "outlet_type": "press",
+      "outlet_name": {
+        "ar": "يومية أصداء الشبكة",
+        "fr": "Les Échos de la Chebka",
+        "en": "Chebka Echo"
+      },
+      "title": {
+        "ar": "بسواعد طلابية: ألواح شمسية تنير مدرسة ابتدائية نائية ببريان",
+        "fr": "Grâce à des étudiants, des panneaux solaires éclairent une école primaire isolée de Berriane",
+        "en": "Student-built solar panels light up a remote primary school in Berriane"
+      },
+      "days_ago": 62
+    },
+    {
+      "slug": "oases-development-monthly-usr-feature",
+      "outlet_type": "press",
+      "outlet_name": {
+        "ar": "مجلة واحات وتنمية",
+        "fr": "Oasis et Développement",
+        "en": "Oases and Development"
+      },
+      "title": {
+        "ar": "المسؤولية الاجتماعية الجامعية في الجنوب: من الشعار إلى الميدان",
+        "fr": "La responsabilité sociale universitaire dans le Sud : du slogan au terrain",
+        "en": "University social responsibility in the South: from slogan to fieldwork"
+      },
+      "days_ago": 110
+    }
+  ]
+}

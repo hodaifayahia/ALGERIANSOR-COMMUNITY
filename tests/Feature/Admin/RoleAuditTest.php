@@ -65,7 +65,11 @@ it('audits the permissions granted to and revoked from a role', function (): voi
 
 it('audits a permission change saved in the role editor', function (): void {
     $this->actingAs($this->admin);
-    $role = RoleModel::findByName(Role::MediaCell->value);
+    // A custom role holding only custom permissions: the media cell now also holds Phase 3 resource permissions,
+    // which the editor's resource tabs list only once their resources exist.
+    $role = RoleModel::create(['name' => 'editor', 'guard_name' => 'web']);
+    $role->givePermissionTo('Access:AdminPanel');
+    Activity::query()->forSubject($role)->delete();
 
     Livewire::test(EditRole::class, ['record' => $role->getRouteKey()])
         ->fillForm(['custom_permissions_tab' => ['Access:AdminPanel', 'Impersonate:User']])

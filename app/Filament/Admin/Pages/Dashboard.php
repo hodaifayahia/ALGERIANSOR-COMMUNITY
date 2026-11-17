@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Pages;
 
+use App\Filament\Admin\Widgets\ContentToFillWidget;
 use App\Filament\Admin\Widgets\InstitutionsOverview;
 use App\Filament\Admin\Widgets\MembersByFacultyChart;
 use App\Filament\Admin\Widgets\MembersOverview;
@@ -42,6 +43,7 @@ class Dashboard extends BaseDashboard
             PendingPartnerApplications::class,
             RegistrationsChart::class,
             MembersByFacultyChart::class,
+            ContentToFillWidget::class,
         ];
     }
 

@@ -195,6 +195,16 @@ return [
             'App\\Filament\\Admin\\Resources\\Institutions\\InstitutionResource' => ['viewAny', 'view', 'create', 'update', 'delete'],
             'App\\Filament\\Admin\\Resources\\Organizations\\OrganizationResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
             'App\\Filament\\Admin\\Resources\\PartnerApplications\\PartnerApplicationResource' => ['viewAny', 'view', 'update', 'delete', 'restore', 'forceDelete'],
+            // Public site (Phase 3).
+            'App\\Filament\\Admin\\Resources\\PublicPages\\PublicPageResource' => ['viewAny', 'view', 'update'],
+            'App\\Filament\\Admin\\Resources\\SiteImages\\SiteImageResource' => ['viewAny', 'view', 'update'],
+            'App\\Filament\\Admin\\Resources\\FaqItems\\FaqItemResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\TeamMembers\\TeamMemberResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\MediaMentions\\MediaMentionResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\Testimonials\\TestimonialResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny', 'restoreAny', 'forceDeleteAny'],
+            'App\\Filament\\Admin\\Resources\\AppReleases\\AppReleaseResource' => ['viewAny', 'view', 'create', 'update', 'delete'],
+            'App\\Filament\\Admin\\Resources\\ContactMessages\\ContactMessageResource' => ['viewAny', 'view', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny', 'restoreAny', 'forceDeleteAny'],
+            'App\\Filament\\Admin\\Resources\\NewsletterSubscribers\\NewsletterSubscriberResource' => ['viewAny', 'view', 'delete', 'deleteAny'],
         ],
         'exclude' => [
             //
@@ -257,6 +267,8 @@ return [
             'App\\Filament\\Partner\\Widgets\\PartnerWelcome',
             'App\\Filament\\Partner\\Widgets\\OrganizationCompleteness',
             'App\\Filament\\Student\\Widgets\\AlumniCard',
+            // Visible with View:ManageCompanyProfileSettings (Phase 3).
+            'App\\Filament\\Admin\\Widgets\\ContentToFillWidget',
         ],
     ],
 
@@ -277,6 +289,9 @@ return [
         'Access:AdminPanel' => 'Access the admin panel',
         'Access:AllInstitutions' => 'Every institution (national scope)',
         'Approve:PartnerApplication' => 'Approve or reject partner applications',
+        'Approve:Testimonial' => 'Approve or reject testimonials',
+        'ViewConsent:Testimonial' => 'See and download testimonial consent documents',
+        'Export:NewsletterSubscriber' => 'Export the newsletter mailing list',
     ],
 
     /*

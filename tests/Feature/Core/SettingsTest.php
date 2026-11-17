@@ -2,9 +2,11 @@
 
 use App\Settings\AsrSettings;
 use App\Settings\BrandingSettings;
+use App\Settings\CompanyProfileSettings;
 use App\Settings\FeatureSettings;
 use App\Settings\GeneralSettings;
 use App\Settings\HomepageSettings;
+use App\Settings\PublicSiteSettings;
 use App\Settings\RegistrationSettings;
 use Illuminate\Support\Facades\Schema;
 
@@ -14,6 +16,8 @@ dataset('settings classes', [
     'homepage' => [HomepageSettings::class, 'homepage'],
     'registration' => [RegistrationSettings::class, 'registration'],
     'features' => [FeatureSettings::class, 'features'],
+    'company profile' => [CompanyProfileSettings::class, 'company_profile'],
+    'public site' => [PublicSiteSettings::class, 'public_site'],
 ]);
 
 test('settings classes are registered with their group', function (string $class, string $group): void {

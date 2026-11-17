@@ -3,16 +3,27 @@
 use App\Enums\Locale;
 use App\Enums\OrganizationType;
 use App\Enums\PartnerApplicationStatus;
+use App\Enums\PublicPageKey;
 use App\Enums\Role;
+use App\Enums\SectionType;
 use App\Filament\Admin\Resources\Activities\Support\ActivityPresenter;
 use App\Models\Activity;
+use App\Models\AppRelease;
 use App\Models\Cause;
+use App\Models\ContactMessage;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Models\FaqItem;
 use App\Models\Institution;
+use App\Models\MediaMention;
 use App\Models\Organization;
+use App\Models\PageSection;
 use App\Models\PartnerApplication;
+use App\Models\PublicPage;
+use App\Models\TeamMember;
+use App\Models\Testimonial;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Lang;
 use Spatie\Permission\Models\Role as RoleModel;
@@ -46,6 +57,14 @@ it('labels and links every audited subject type', function (): void {
         'models.organization.singular' => Organization::factory()->create(),
         'models.partner_application.singular' => PartnerApplication::factory()->create(),
         'models.role.singular' => RoleModel::findByName(Role::Teacher->value),
+        'models.public_page.singular' => PublicPage::factory()->forKey(PublicPageKey::Home)->create(),
+        'models.page_section.singular' => PageSection::factory()->create(),
+        'models.testimonial.singular' => Testimonial::factory()->create(),
+        'models.team_member.singular' => TeamMember::factory()->create(),
+        'models.faq_item.singular' => FaqItem::factory()->create(),
+        'models.media_mention.singular' => MediaMention::factory()->create(),
+        'models.app_release.singular' => AppRelease::factory()->create(),
+        'models.contact_message.singular' => ContactMessage::factory()->create(),
     ];
 
     expect(array_values(array_map(fn (array $type): string => $type['label'], ActivityPresenter::SUBJECT_TYPES)))
@@ -59,6 +78,34 @@ it('labels and links every audited subject type', function (): void {
             ->and(ActivityPresenter::subjectTitle($entry))->not->toBe(__('admin.activities.deleted_subject'))
             ->and(ActivityPresenter::subjectTypeOptions())->toHaveKey(Relation::getMorphAlias($subject::class));
     }
+});
+
+it('labels public site entries in Arabic, names pages and sections, and never names a contact message sender', function (): void {
+    $this->actingAs(User::factory()->admin()->withTwoFactor()->create());
+    app()->setLocale(Locale::Ar->value);
+
+    $testimonial = Testimonial::factory()->create();
+    $section = PageSection::factory()->forType(SectionType::Faq)->create();
+    $message = ContactMessage::factory()->create(['name' => 'Visiteur Privé']);
+
+    $entry = fn (Model $subject, string $event): Activity => Activity::query()->with('subject')
+        ->findOrFail(activity()->performedOn($subject)->event($event)->log($event)?->id);
+
+    $archived = $entry($testimonial, 'archived');
+    $sectionEntry = $entry($section, 'updated');
+    $pageEntry = $entry($section->page, 'reordered');
+    $messageEntry = $entry($message, 'updated');
+
+    expect(ActivityPresenter::subjectColumnLabel($archived))->toBe(__('models.testimonial.singular'))
+        ->and(ActivityPresenter::subjectColumnLabel($archived))->not->toBe('Testimonial')
+        ->and(ActivityPresenter::eventLabel('archived'))->toBe(__('admin.activities.events.archived'))
+        ->and(ActivityPresenter::subjectTypeOptions())->toHaveKey(Relation::getMorphAlias(Testimonial::class), __('models.testimonial.singular'))
+        ->and(ActivityPresenter::subjectTitle($sectionEntry))->toBe(SectionType::Faq->getLabel())
+        ->and(ActivityPresenter::subjectUrl($sectionEntry))->toBeNull()
+        ->and(ActivityPresenter::subjectTitle($pageEntry))->toBe($section->page->key->getLabel())
+        ->and(ActivityPresenter::subjectUrl($pageEntry))->not->toBeNull()
+        ->and(ActivityPresenter::subjectTitle($messageEntry))->toBe('#'.$message->id)
+        ->and(ActivityPresenter::subjectSummary($messageEntry))->not->toContain('Visiteur Privé');
 });
 
 it('names partner applications and organisations, and reads their enums', function (): void {

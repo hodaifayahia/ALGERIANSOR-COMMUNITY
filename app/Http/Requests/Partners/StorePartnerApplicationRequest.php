@@ -2,10 +2,13 @@
 
 namespace App\Http\Requests\Partners;
 
+use App\Enums\Locale;
 use App\Enums\OrganizationType;
 use App\Enums\PartnershipInterest;
+use App\Enums\PublicPageKey;
 use App\Models\PartnerApplication;
 use App\Settings\FeatureSettings;
+use App\Support\PublicSite\LocalizedUrl;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -27,6 +30,9 @@ class StorePartnerApplicationRequest extends FormRequest
 {
     /** Hidden field that people never fill (off-screen, aria-hidden, out of the tab order). */
     public const string HONEYPOT_FIELD = 'homepage';
+
+    /** Optional return address of the embedded form (allowlisted, see redirectTarget()). */
+    public const string REDIRECT_FIELD = 'redirect_to';
 
     public const string CONTACT_NAME_AR_PATTERN = '/^[\p{Arabic}\s\'.\-]+$/u';
 
@@ -53,6 +59,28 @@ class StorePartnerApplicationRequest extends FormRequest
     public function isSpam(): bool
     {
         return filled($this->input(self::HONEYPOT_FIELD));
+    }
+
+    /**
+     * Where to go after a submission made from the form embedded in `/for-partners` (Phase 3 contract §8.3): the
+     * optional `redirect_to` field is honoured only when it is that page's URL in one of the three locales, so it can
+     * never be used as an open redirect. Null = back to the form page.
+     */
+    public function redirectTarget(): ?string
+    {
+        $target = $this->input(self::REDIRECT_FIELD);
+
+        if (! is_string($target) || $target === '') {
+            return null;
+        }
+
+        foreach (Locale::cases() as $locale) {
+            if (hash_equals(LocalizedUrl::page(PublicPageKey::ForPartners, $locale), $target)) {
+                return $target;
+            }
+        }
+
+        return null;
     }
 
     protected function prepareForValidation(): void

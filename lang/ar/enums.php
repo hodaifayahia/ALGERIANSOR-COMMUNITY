@@ -97,4 +97,201 @@ return [
         'private' => 'ملفك محجوب عن الجميع باستثناء إدارة البرنامج.',
     ],
 
+    /*
+    | الموقع العام (المرحلة 3).
+    */
+    'public_page_key' => [
+        'home' => 'الصفحة الرئيسية',
+        'about' => 'من نحن',
+        'app' => 'التطبيق',
+        'for_students' => 'للطلبة',
+        'for_teachers' => 'للأساتذة',
+        'for_partners' => 'للشركاء',
+        'impact' => 'الأثر',
+        'media_kit' => 'الملف الإعلامي',
+        'contact' => 'اتصل بنا',
+    ],
+
+    'legal_page_key' => [
+        'privacy' => 'سياسة الخصوصية',
+        'terms' => 'شروط الاستخدام',
+        'cookies' => 'سياسة ملفات تعريف الارتباط',
+    ],
+
+    'section_type' => [
+        'hero' => 'الواجهة الرئيسية',
+        'who_we_are' => 'من نحن',
+        'partnership' => 'الشراكة',
+        'feature_tour' => 'جولة في خدمات المنصة',
+        'audiences' => 'الفئات المستهدفة',
+        'how_it_works' => 'كيف تعمل المنصة',
+        'live_impact' => 'الأثر المباشر',
+        'featured_now' => 'مختارات الآن',
+        'app_showcase' => 'عرض التطبيق',
+        'final_cta' => 'دعوة ختامية إلى المشاركة',
+        'values_block' => 'القيم',
+        'pillars' => 'الركائز',
+        'page_hero' => 'ترويسة الصفحة',
+        'use_cases' => 'أمثلة الاستخدام',
+        'benefits' => 'المزايا',
+        'rich_text' => 'نص حر',
+        'testimonials' => 'الشهادات',
+        'partners' => 'الشركاء',
+        'team' => 'الفريق',
+        'media_mentions' => 'في وسائل الإعلام',
+        'faq' => 'الأسئلة الشائعة',
+        'story_timeline' => 'قصتنا ومسيرتنا',
+        'mission_vision_values' => 'الرسالة والرؤية والقيم',
+        'asr_concept' => 'مفهوم البرنامج',
+        'agreement' => 'اتفاقية الشراكة',
+        'app_download' => 'تنزيل التطبيق',
+        'install_guide' => 'دليل التثبيت',
+        'app_requirements' => 'متطلبات التشغيل',
+        'app_permissions' => 'أذونات التطبيق',
+        'app_releases' => 'سجل الإصدارات',
+        'app_troubleshooting' => 'حل المشكلات',
+        'impact_reports' => 'تقارير الأثر',
+        'brand_assets' => 'الشعارات وعناصر الهوية',
+        'brand_colors' => 'ألوان الهوية البصرية',
+        'official_descriptions' => 'النصوص التعريفية الرسمية',
+        'press_photos' => 'صور صحفية',
+        'fact_sheet' => 'البطاقة التعريفية',
+        'contact_form' => 'نموذج الاتصال',
+        'contact_details' => 'معلومات الاتصال',
+        'news_social' => 'الأخبار ومواقع التواصل',
+        'newsletter_signup' => 'الاشتراك في النشرة الإخبارية',
+        'partner_application_form' => 'طلب الشراكة',
+    ],
+
+    'section_empty_behaviour' => [
+        'hide' => 'إخفاء القسم',
+        'empty_state' => 'عرض رسالة توضيحية',
+    ],
+
+    'section_source' => [
+        'live' => 'بيانات حية',
+        'showcase' => 'محتوى تجريبي',
+        'static' => 'محتوى ثابت',
+        'empty' => 'بلا بيانات',
+    ],
+
+    'faq_category' => [
+        'general' => 'عامة',
+        'students' => 'الطلبة',
+        'teachers' => 'الأساتذة',
+        'partners' => 'الشركاء',
+        'app' => 'التطبيق',
+        'privacy' => 'الخصوصية',
+    ],
+
+    'testimonial_audience' => [
+        'student' => 'طالب',
+        'teacher' => 'أستاذ',
+        'partner' => 'شريك',
+        'alumni' => 'خرّيج',
+    ],
+
+    'testimonial_status' => [
+        'pending' => 'قيد المراجعة',
+        'approved' => 'مقبولة',
+        'rejected' => 'مرفوضة',
+        'archived' => 'مؤرشفة',
+    ],
+
+    'team_group' => [
+        'community' => 'فريق ALGERIANSOR COMMUNITY',
+        'university' => 'منسقو جامعة غرداية',
+    ],
+
+    'media_mention_kind' => [
+        'press' => 'صحافة مكتوبة',
+        'online' => 'صحافة إلكترونية',
+        'tv' => 'تلفزيون',
+        'radio' => 'إذاعة',
+        'podcast' => 'بودكاست',
+    ],
+
+    'agreement_status' => [
+        'proposed' => 'مقترحة',
+        'under_negotiation' => 'قيد التفاوض',
+        'signed' => 'موقَّعة',
+        'active' => 'سارية المفعول',
+        'expired' => 'منتهية الصلاحية',
+        'terminated' => 'مفسوخة',
+    ],
+
+    'agreement_type' => [
+        'framework' => 'اتفاقية إطار',
+        'partnership' => 'اتفاقية شراكة',
+        'mou' => 'مذكرة تفاهم',
+    ],
+
+    'app_release_status' => [
+        'draft' => 'مسودة',
+        'published' => 'منشور',
+        'withdrawn' => 'مسحوب',
+    ],
+
+    'contact_category' => [
+        'student' => 'سؤال طالب',
+        'teacher' => 'سؤال أستاذ',
+        'partnership' => 'شراكة',
+        'press' => 'صحافة وإعلام',
+        'technical' => 'مشكلة تقنية',
+    ],
+
+    'contact_message_status' => [
+        'new' => 'جديدة',
+        'in_progress' => 'قيد المعالجة',
+        'answered' => 'تمّ الرد عليها',
+        'closed' => 'مغلقة',
+        'spam' => 'رسالة مزعجة',
+    ],
+
+    'newsletter_subscription_status' => [
+        'pending' => 'بانتظار التأكيد',
+        'confirmed' => 'مؤكَّد',
+    ],
+
+    'public_metric' => [
+        'members' => 'الأعضاء',
+        'students' => 'الطلبة',
+        'teachers' => 'الأساتذة',
+        'staff' => 'الموظفون',
+        'verified_hours' => 'ساعات التطوع الموثَّقة',
+        'initiatives_completed' => 'المبادرات المنجزة',
+        'beneficiaries' => 'المستفيدون',
+        'partners' => 'الشركاء',
+        'projects_incubated' => 'المشاريع المحتضنة',
+        'app_downloads' => 'تنزيلات التطبيق',
+    ],
+
+    'public_chart' => [
+        'hours_per_month' => 'الساعات الموثَّقة شهريًا',
+        'members_by_faculty' => 'الأعضاء حسب الكلية',
+        'initiatives_per_sdg' => 'المبادرات حسب أهداف التنمية المستدامة',
+    ],
+
+    'conversion_event_type' => [
+        'page_view' => 'مشاهدة صفحة',
+        'hero_impression' => 'ظهور الواجهة الرئيسية',
+        'cta_join' => 'نقرة على «انضم»',
+        'cta_download_app' => 'نقرة على «نزّل التطبيق»',
+        'cta_become_partner' => 'نقرة على «كن شريكًا»',
+        'cta_contact' => 'نقرة على «اتصل بنا»',
+        'cta_newsletter' => 'نقرة على «النشرة الإخبارية»',
+        'apk_download' => 'تنزيل ملف التطبيق',
+        'sign_up' => 'إنشاء حساب',
+        'newsletter_subscribed' => 'اشتراك في النشرة الإخبارية',
+        'newsletter_confirmed' => 'تأكيد الاشتراك في النشرة الإخبارية',
+        'contact_submitted' => 'إرسال رسالة عبر نموذج الاتصال',
+        'partner_application_submitted' => 'إرسال طلب شراكة',
+        'app_login' => 'تسجيل الدخول من التطبيق',
+    ],
+
+    'hero_experiment_mode' => [
+        'single' => 'نسخة واحدة',
+        'split' => 'اختبار مقارن بين نسختين',
+    ],
+
 ];

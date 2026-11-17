@@ -163,7 +163,7 @@ it('follows the configured retention period', function (): void {
 it('runs every day', function (): void {
     Artisan::call('schedule:list');
 
-    expect(Artisan::output())->toMatch('/15 3 \* \* \*\s+php artisan asr:purge-deleted-accounts/');
+    expect(Artisan::output())->toMatch('/15\s+3 \* \* \*\s+php artisan asr:purge-deleted-accounts/');
 });
 
 it('refuses to purge an account that has not been deleted', function (): void {

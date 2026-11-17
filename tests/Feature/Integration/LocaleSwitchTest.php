@@ -39,7 +39,10 @@ it('remembers the language a member picks in the user menu and flips the panel d
 
     expect($page->getContent())->toMatch('/<html\s+lang="en"\s+dir="ltr"/');
 
-    $this->get('/')
+    // The member's saved language is an explicit choice: the unprefixed home sends them to /en (ADR P3-A).
+    $this->get('/')->assertRedirect(url('/en'));
+
+    $this->get('/en')
         ->assertSee('<html lang="en" dir="ltr">', false)
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
             ->where('app.locale', 'en')

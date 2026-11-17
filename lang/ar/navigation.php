@@ -7,6 +7,7 @@ return [
     */
     'groups' => [
         'program' => 'البرنامج',
+        'website' => 'الموقع العام',
         'community' => 'المجتمع',
         'activities' => 'الأنشطة',
         'projects' => 'المشاريع',

@@ -2,12 +2,18 @@
 
 namespace App\Actions\Account;
 
+use App\Console\Commands\PurgePartnerApplicationsCommand;
+use App\Console\Commands\PurgePublicDataCommand;
 use App\Models\Activity;
+use App\Models\ContactMessage;
+use App\Models\NewsletterSubscriber;
 use App\Models\PartnerApplication;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Notifications\Auth\NewTeacherAwaitingApproval;
-use App\Notifications\Partners\NewPartnerApplication;
 use App\Support\Institutions\CurrentInstitution;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -17,7 +23,7 @@ use LogicException;
  * Erases a soft-deleted account for good (PurgeDeletedAccountsCommand): profile photo files, API tokens,
  * the member's notifications and those other members received about the account, sessions and password
  * reset tokens, the activity log entries about the member, the partner application that created the account,
- * then the account itself (the profile, causes, passkeys and organisation memberships follow through their
+ * the member's testimonials, contact messages and newsletter address (Phase 3), then the account itself (the profile, causes, passkeys and organisation memberships follow through their
  * foreign keys, roles through spatie/laravel-permission).
  *
  * Activity log entries the member made on other records are kept for the audit trail, without the
@@ -55,10 +61,16 @@ class PurgeDeletedAccount
 
     private function purge(User $user): void
     {
-        // Files cannot be rolled back: remove the photo (original and conversions) before the database work.
-        $user->deleteAllMedia();
+        $testimonials = Testimonial::withTrashed()->where('user_id', $user->getKey())->get();
 
-        DB::transaction(function () use ($user): void {
+        // Files cannot be rolled back: remove the photos (originals and conversions) and the testimonials' consent
+        // documents before the database work.
+        $user->deleteAllMedia();
+        $testimonials->each(fn (Testimonial $testimonial) => $testimonial->deleteAllMedia());
+
+        DB::transaction(function () use ($user, $testimonials): void {
+            $this->erasePublicSiteData($user, $testimonials);
+
             $morphClass = $user->getMorphClass();
             $userId = $user->getKey();
 
@@ -89,28 +101,50 @@ class PurgeDeletedAccount
 
     /**
      * The "Become a partner" applications that led to a partner account hold the contact person's name, e-mail,
-     * phone and message: they are erased with the account (Law 18-07 right to erasure) the way the retention command
-     * erases applications, with their audit entries and the reviewers' bell entries (NewPartnerApplication keeps the
-     * application's UUID in `viewData.partner_application_uuid`). The organisation stays, with its own audit trail.
+     * phone and message: they are erased with the account (Law 18-07 right to erasure) by the retention command's
+     * PurgePartnerApplicationsCommand::eraseApplication(), with their audit entries and the reviewers' bell entries.
+     * The organisation stays, with its own audit trail.
      */
     private function erasePartnerApplications(User $user): void
     {
         PartnerApplication::withTrashed()
             ->where('user_id', $user->getKey())
             ->get()
-            ->each(function (PartnerApplication $application): void {
-                Activity::query()
-                    ->where('subject_type', $application->getMorphClass())
-                    ->where('subject_id', $application->getKey())
-                    ->delete();
+            ->each(fn (PartnerApplication $application) => PurgePartnerApplicationsCommand::eraseApplication($application));
+    }
 
-                DB::table('notifications')
-                    ->where('type', NewPartnerApplication::class)
-                    ->where('data->viewData->partner_application_uuid', $application->uuid)
-                    ->delete();
+    /**
+     * What the member left on the public site (Law 18-07, Phase 3 contract §8.5): their testimonials (with their audit
+     * entries), and the contact messages and newsletter address linked to the account or written with its e-mail
+     * address (compared without case).
+     *
+     * @param  EloquentCollection<int, Testimonial>  $testimonials
+     */
+    private function erasePublicSiteData(User $user, EloquentCollection $testimonials): void
+    {
+        $email = Str::lower((string) $user->email);
 
-                activity()->withoutLogging(fn () => $application->forceDelete());
-            });
+        $testimonials->each(function (Testimonial $testimonial): void {
+            Activity::query()
+                ->where('subject_type', $testimonial->getMorphClass())
+                ->where('subject_id', $testimonial->getKey())
+                ->delete();
+
+            activity()->withoutLogging(fn () => $testimonial->forceDelete());
+        });
+
+        ContactMessage::withTrashed()
+            ->where(fn (Builder $query): Builder => $query
+                ->where('user_id', $user->getKey())
+                ->when($email !== '', fn (Builder $byEmail): Builder => $byEmail->orWhereRaw('lower(email) = ?', [$email])))
+            ->get()
+            ->each(fn (ContactMessage $message) => PurgePublicDataCommand::erase($message));
+
+        NewsletterSubscriber::query()
+            ->where(fn (Builder $query): Builder => $query
+                ->where('user_id', $user->getKey())
+                ->when($email !== '', fn (Builder $byEmail): Builder => $byEmail->orWhere('email', $email)))
+            ->delete();
     }
 
     /**

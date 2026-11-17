@@ -1,0 +1,66 @@
+{
+    "testimonials": {
+        "label": "Témoignages",
+        "roles": {
+            "student": "Étudiant",
+            "teacher": "Enseignant",
+            "partner": "Partenaire",
+            "alumni": "Ancien étudiant"
+        },
+        "play_video": "Voir le témoignage en vidéo",
+        "consent_note": "Les témoignages et les photos sont publiés avec l’accord des personnes concernées.",
+        "empty_state": "Les témoignages d’étudiants, d’enseignants et de partenaires seront publiés ici avec leur accord."
+    },
+    "partners": {
+        "tiers": {
+            "strategic": "Partenaires stratégiques",
+            "supporting": "Partenaires de soutien",
+            "media": "Partenaires médias"
+        },
+        "agreements_heading": "Accords signés",
+        "marquee_label": "Logos des partenaires",
+        "become_partner": "Devenir partenaire",
+        "empty_state": "Les logos des partenaires et les accords signés apparaîtront ici dès leur validation. Vous représentez une organisation ? Soyez parmi nos premiers partenaires.",
+        "other": "Autres partenaires",
+        "signed_on": "Signé le {date}",
+        "valid_until": "Valable jusqu’au {date}",
+        "website": "Site web de {name}"
+    },
+    "team": {
+        "groups": {
+            "community": "Équipe d’ALGERIANSOR COMMUNITY",
+            "university": "Coordinateurs de l’Université de Ghardaïa"
+        },
+        "linkedin": "Profil LinkedIn de {name}",
+        "photo_alt": "Photo de {name}",
+        "empty_state": "L’équipe sera présentée ici prochainement."
+    },
+    "media": {
+        "types": {
+            "press": "Presse écrite",
+            "online": "Presse en ligne",
+            "tv": "Télévision",
+            "radio": "Radio",
+            "podcast": "Podcast"
+        },
+        "read": "Lire l’article",
+        "watch": "Voir l’émission",
+        "listen": "Écouter l’émission",
+        "empty_state": "Les articles et émissions consacrés au programme seront rassemblés ici.",
+        "new_tab": "(s’ouvre dans un nouvel onglet)",
+        "published_on": "Date de publication"
+    },
+    "faq": {
+        "groups": {
+            "general": "Général",
+            "students": "Étudiants",
+            "teachers": "Enseignants",
+            "partners": "Partenaires",
+            "app": "L’application",
+            "privacy": "Confidentialité"
+        },
+        "more": "Vous n’avez pas trouvé votre réponse ? Écrivez-nous",
+        "empty_state": "Les réponses aux questions les plus fréquentes seront publiées ici. Une question dès maintenant ? Écrivez-nous.",
+        "contact": "Écrivez-nous"
+    }
+}

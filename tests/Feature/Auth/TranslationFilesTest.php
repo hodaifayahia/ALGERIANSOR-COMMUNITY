@@ -56,8 +56,11 @@ it('offers the same page namespaces in Arabic, French and English', function (st
 })->with(['ar', 'fr', 'en']);
 
 it('offers the same page strings in Arabic, French and English', function (string $locale): void {
-    $reference = flattenTranslations(pageStrings('ar'));
-    $translation = flattenTranslations(pageStrings($locale));
+    // An empty namespace file ({}) is a stub that holds no message yet (Phase 3 contract §11.2).
+    $withMessages = fn (array $catalogue): array => array_filter($catalogue, fn (mixed $messages): bool => $messages !== []);
+
+    $reference = flattenTranslations($withMessages(pageStrings('ar')));
+    $translation = flattenTranslations($withMessages(pageStrings($locale)));
 
     expect(array_keys($translation))->toEqualCanonicalizing(array_keys($reference))
         ->and(array_filter($translation, fn (mixed $value): bool => ! is_string($value) || trim($value) === ''))->toBe([]);

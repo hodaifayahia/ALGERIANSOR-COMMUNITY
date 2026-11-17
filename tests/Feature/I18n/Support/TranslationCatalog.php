@@ -56,7 +56,9 @@ final class TranslationCatalog
     }
 
     /**
-     * A locale's namespaces merged into one message tree (namespace => messages), like resources/js/i18n/index.ts.
+     * A locale's namespaces merged into one message tree (namespace => messages), like resources/js/i18n/messages.
+     * An empty namespace file (`{}`, a stub created before its owner adds messages) holds no message and is left out;
+     * the namespace file parity is checked on frontendFiles().
      *
      * @return array<string, mixed>
      *
@@ -67,7 +69,11 @@ final class TranslationCatalog
         $catalogue = [];
 
         foreach (self::frontendFiles($locale) as $namespace => $path) {
-            $catalogue[$namespace] = self::load($path);
+            $messages = self::load($path);
+
+            if ($messages !== []) {
+                $catalogue[$namespace] = $messages;
+            }
         }
 
         return $catalogue;

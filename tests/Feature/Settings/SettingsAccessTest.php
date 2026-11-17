@@ -5,19 +5,18 @@ use App\Enums\Role;
 use App\Filament\Admin\Pages\Settings\ManageBrandingSettings;
 use App\Filament\Admin\Pages\Settings\ManageFeatureSettings;
 use App\Filament\Admin\Pages\Settings\ManageGeneralSettings;
-use App\Filament\Admin\Pages\Settings\ManageHomepageSettings;
 use App\Filament\Admin\Pages\Settings\ManageRegistrationSettings;
 use App\Models\User;
 use BezhanSalleh\FilamentShield\Facades\FilamentShield;
 
 /*
  * Access to the admin settings pages: each page opens with its Shield page permission (View:Manage…Settings).
+ * The homepage settings page was retired in Phase 3 (ADR P3-F); the Website group's pages are tested in tests/Feature/PublicSite.
  */
 
 dataset('settings pages', [
     'general' => [ManageGeneralSettings::class, '/admin/settings/general', 'general', 'View:ManageGeneralSettings'],
     'branding' => [ManageBrandingSettings::class, '/admin/settings/branding', 'branding', 'View:ManageBrandingSettings'],
-    'homepage' => [ManageHomepageSettings::class, '/admin/settings/homepage', 'homepage', 'View:ManageHomepageSettings'],
     'registration' => [ManageRegistrationSettings::class, '/admin/settings/registration', 'registration', 'View:ManageRegistrationSettings'],
     'features' => [ManageFeatureSettings::class, '/admin/settings/features', 'features', 'View:ManageFeatureSettings'],
 ]);
@@ -54,9 +53,9 @@ it('forbids every settings page to admin panel members without its permission', 
 
 it('opens a settings page to a member holding only that page permission', function (): void {
     $member = createUser(Role::MediaCell);
-    $member->givePermissionTo('View:ManageHomepageSettings');
+    $member->givePermissionTo('View:ManageBrandingSettings');
 
-    $this->actingAs($member)->get('/admin/settings/homepage')->assertOk();
+    $this->actingAs($member)->get('/admin/settings/branding')->assertOk();
     $this->actingAs($member)->get('/admin/settings/general')->assertForbidden();
 });
 
@@ -83,7 +82,6 @@ it('lists the settings pages in order under the settings group for administrator
             __('navigation.groups.settings', [], 'ar'),
             url('/admin/settings/general'),
             url('/admin/settings/branding'),
-            url('/admin/settings/homepage'),
             url('/admin/settings/registration'),
             url('/admin/settings/features'),
         ], false);
@@ -91,14 +89,13 @@ it('lists the settings pages in order under the settings group for administrator
 
 it('lists only the settings pages that the member may open', function (): void {
     $member = createUser(Role::MediaCell);
-    $member->givePermissionTo('View:ManageHomepageSettings');
+    $member->givePermissionTo('View:ManageBrandingSettings');
 
     $this->actingAs($member)
-        ->get('/admin/settings/homepage')
+        ->get('/admin/settings/branding')
         ->assertOk()
-        ->assertSee(url('/admin/settings/homepage'), false)
+        ->assertSee(url('/admin/settings/branding'), false)
         ->assertDontSee(url('/admin/settings/general'), false)
-        ->assertDontSee(url('/admin/settings/branding'), false)
         ->assertDontSee(url('/admin/settings/registration'), false)
         ->assertDontSee(url('/admin/settings/features'), false);
 });
