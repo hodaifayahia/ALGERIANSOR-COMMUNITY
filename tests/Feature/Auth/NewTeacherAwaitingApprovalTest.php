@@ -62,7 +62,7 @@ it('stores a Filament database notification with a review action', function (): 
         ->toHaveKey('title', 'Nouvelle demande d’inscription à valider')
         ->toHaveKey('body', 'Youcef Bahmed (« Enseignant », Université de Ghardaïa) attend la validation de son compte.')
         ->toHaveKey('status', 'warning')
-        ->toHaveKey('viewData', ['member_uuid' => $teacher->uuid])
+        ->toHaveKey('viewData', ['member_uuid' => $teacher->uuid, 'category' => 'administration'])
         ->and($payload['actions'][0]['label'])->toBe('Examiner')
         ->and($payload['actions'][0]['url'])->toStartWith(url('/admin'));
 });

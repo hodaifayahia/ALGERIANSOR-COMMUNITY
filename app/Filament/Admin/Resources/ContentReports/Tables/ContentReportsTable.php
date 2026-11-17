@@ -2,12 +2,14 @@
 
 namespace App\Filament\Admin\Resources\ContentReports\Tables;
 
+use App\Enums\ConversationType;
 use App\Enums\ReportReason;
 use App\Enums\ReportStatus;
 use App\Filament\Admin\Resources\ContentReports\Actions\ContentReportActions;
 use App\Filament\Admin\Resources\Support\InstitutionFields;
 use App\Models\Comment;
 use App\Models\ContentReport;
+use App\Models\Message;
 use App\Models\Post;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\ViewAction;
@@ -39,7 +41,7 @@ class ContentReportsTable
                 TextColumn::make('excerpt')
                     ->label(__('moderation.admin.fields.excerpt'))
                     ->state(fn (ContentReport $record): string => self::excerpt($record))
-                    ->description(fn (ContentReport $record): ?string => ContentReportActions::target($record)?->author?->display_name)
+                    ->description(fn (ContentReport $record): ?string => self::authorName($record))
                     ->limit(90)
                     ->wrap(),
                 TextColumn::make('space')
@@ -84,11 +86,13 @@ class ContentReportsTable
                     ->options([
                         'post' => __('models.post.singular'),
                         'comment' => __('models.comment.singular'),
+                        'message' => __('models.message.singular'),
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         $class = match ($data['value'] ?? null) {
                             'post' => Post::class,
                             'comment' => Comment::class,
+                            'message' => Message::class,
                             default => null,
                         };
 
@@ -122,6 +126,7 @@ class ContentReportsTable
                 'reportable' => fn (MorphTo $morphTo) => $morphTo->morphWith([
                     Post::class => ['space', 'author'],
                     Comment::class => ['post.space', 'author'],
+                    Message::class => ['sender', 'conversation'],
                 ]),
             ])
             ->select('content_reports.*')
@@ -138,13 +143,47 @@ class ContentReportsTable
 
     public static function typeLabel(ContentReport $record): string
     {
+        if ($record->reportable_type === (new Message)->getMorphClass()) {
+            return __('models.message.singular');
+        }
+
         return __(ContentReportActions::target($record) instanceof Comment || $record->reportable_type === (new Comment)->getMorphClass()
             ? 'models.comment.singular'
             : 'models.post.singular');
     }
 
+    /**
+     * The author of the reported post or comment, or the sender of the reported message.
+     */
+    public static function authorName(ContentReport $record): ?string
+    {
+        $message = ContentReportActions::message($record);
+
+        return $message !== null ? $message->sender?->display_name : ContentReportActions::target($record)?->author?->display_name;
+    }
+
+    /**
+     * Where a reported message was sent (ADR P56-E: the group's name, never the conversation itself).
+     */
+    public static function conversationName(ContentReport $record): ?string
+    {
+        $conversation = ContentReportActions::message($record)?->conversation;
+
+        if ($conversation === null) {
+            return null;
+        }
+
+        return $conversation->isGroup() ? (string) $conversation->title : ConversationType::Direct->getLabel();
+    }
+
     public static function excerpt(ContentReport $record): string
     {
+        $message = ContentReportActions::message($record);
+
+        if ($message !== null) {
+            return $message->excerpt(140);
+        }
+
         $target = ContentReportActions::target($record);
 
         if ($target === null) {

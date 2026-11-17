@@ -2,9 +2,12 @@
 
 namespace App\Notifications\Community;
 
+use App\Enums\NotificationCategory;
 use App\Models\Comment;
 use App\Models\Post;
 use App\Models\User;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use App\Support\Community\CommunityUrls;
 use App\Support\Institutions\CurrentInstitution;
 use Filament\Actions\Action;
@@ -15,29 +18,28 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Support\Facades\Gate;
+use LogicException;
 
 /**
  * A post or a comment was hidden automatically after reaching the report threshold (Phase 4 contract §9, §10, ADR
- * P4-H); sent to the space's owner and moderators so they review it. Database channel only, queued after commit, in
+ * P4-H); sent to the space's owner and moderators so they review it. Database (+ mail by preference), queued after commit, in
  * the recipient's language, and only if the recipient can still see the item when the job runs. Nobody acted, so
  * `viewData.actor_uuid` is the author's UUID: the account purge then erases it with the author.
  */
 #[DeleteWhenMissingModels]
-class ContentAutoHidden extends Notification implements ShouldQueue
+class ContentAutoHidden extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public function __construct(public Post|Comment $content)
     {
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database'];
+        return NotificationCategory::Community;
     }
 
     public function shouldSend(object $notifiable, string $channel): bool
@@ -51,11 +53,12 @@ class ContentAutoHidden extends Notification implements ShouldQueue
         );
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function toDatabase(User $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
+        if (! $notifiable instanceof User) {
+            throw new LogicException('This notification is sent to members only.');
+        }
+
         $post = CurrentInstitution::instance()->runUnrestricted(function (): ?Post {
             $post = $this->content instanceof Comment ? $this->content->post : $this->content;
             $post?->loadMissing('space');
@@ -93,6 +96,6 @@ class ContentAutoHidden extends Notification implements ShouldQueue
             ]);
         }
 
-        return $notification->getDatabaseMessage();
+        return $notification;
     }
 }

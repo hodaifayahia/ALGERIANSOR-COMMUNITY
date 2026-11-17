@@ -86,6 +86,7 @@ return [
             'author' => 'Auteur du contenu',
             'published_at' => 'Publié le',
             'none' => 'Non renseigné',
+            'conversation' => 'Conversation',
         ],
         'sections' => [
             'target' => 'Contenu signalé',
@@ -125,6 +126,18 @@ return [
                 'heading' => 'Bannir l’auteur de l’espace',
                 'description' => 'L’auteur ne pourra plus participer à cet espace ; le contenu est masqué et ses signalements ouverts sont considérés comme traités.',
                 'submit' => 'Bannir et masquer',
+            ],
+            'dismiss_message' => [
+                'label' => 'Classer sans suite',
+                'heading' => 'Classer sans suite les signalements du message',
+                'description' => 'Le message est acceptable : tous ses signalements ouverts sont fermés sans action.',
+                'submit' => 'Classer sans suite',
+            ],
+            'remove_message' => [
+                'label' => 'Supprimer le message',
+                'heading' => 'Supprimer le message pour tous',
+                'description' => 'Le texte et les pièces jointes sont supprimés, les participants voient « Ce message a été supprimé » et ses signalements ouverts sont considérés comme traités.',
+                'submit' => 'Supprimer',
             ],
         ],
         'notifications' => [

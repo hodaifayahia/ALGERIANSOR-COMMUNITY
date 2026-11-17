@@ -19,8 +19,14 @@ use App\Notifications\Community\MentionedInContent;
 use App\Notifications\Community\NewCommentOnPost;
 use App\Notifications\Community\NewReplyToComment;
 use App\Notifications\Community\SpaceInvitationReceived;
+use App\Notifications\Volunteering\VolunteerHoursSubmitted;
+use App\Notifications\Volunteering\VolunteerSignedUp;
+use App\Support\Announcements\AnnouncementEraser;
 use App\Support\Community\CommunityEraser;
+use App\Support\Events\EventEraser;
 use App\Support\Institutions\CurrentInstitution;
+use App\Support\Messaging\MessagingEraser;
+use App\Support\Volunteering\VolunteeringEraser;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Notifications\DatabaseNotification;
@@ -59,6 +65,9 @@ class PurgeDeletedAccount
         MembershipApproved::class,
         SpaceInvitationReceived::class,
         ContentAutoHidden::class,
+        // Volunteering (Phases 5-6, ADR P56-M): sent to the supervisor about the volunteer (viewData.actor_uuid).
+        VolunteerHoursSubmitted::class,
+        VolunteerSignedUp::class,
     ];
 
     /**
@@ -85,6 +94,14 @@ class PurgeDeletedAccount
         // Community content first (Phase 4, ADR P4-O): posts with their attachments, comments, reactions, votes,
         // bookmarks, memberships and reports.
         app(CommunityEraser::class)->eraseMember($user);
+
+        // Campus data (Phases 5-6, ADR P56-M): messages with their files, participations and blocks; announcement reads;
+        // event registrations; volunteer rows and hours. Authored announcements, organised events and supervised
+        // initiatives stay, with a null author.
+        app(MessagingEraser::class)->eraseMember($user);
+        app(AnnouncementEraser::class)->eraseMember($user);
+        app(EventEraser::class)->eraseMember($user);
+        app(VolunteeringEraser::class)->eraseMember($user);
 
         // Files cannot be rolled back: remove the photos (originals and conversions) and the testimonials' consent
         // documents before the database work.

@@ -207,6 +207,10 @@ return [
             'App\\Filament\\Admin\\Resources\\NewsletterSubscribers\\NewsletterSubscriberResource' => ['viewAny', 'view', 'delete', 'deleteAny'],
             'App\\Filament\\Admin\\Resources\\Spaces\\SpaceResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
             'App\\Filament\\Admin\\Resources\\ContentReports\\ContentReportResource' => ['viewAny', 'view'],
+            // Communication and activities (Phases 5-6), shared by /admin and /teacher (teachers: rule-based).
+            'App\\Filament\\Shared\\Resources\\Announcements\\AnnouncementResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            'App\\Filament\\Shared\\Resources\\Events\\EventResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            'App\\Filament\\Shared\\Resources\\Initiatives\\InitiativeResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
         ],
         'exclude' => [
             //
@@ -246,6 +250,17 @@ return [
             'App\\Filament\\Teacher\\Pages\\Community\\Spaces',
             'App\\Filament\\Teacher\\Pages\\Community\\ViewSpace',
             'App\\Filament\\Teacher\\Pages\\Community\\ViewPost',
+            // Campus pages (Phases 5-6): rule-based access (canAccess per panel + module rules), no permission.
+            'App\\Filament\\Shared\\Pages\\Messaging\\Messages',
+            'App\\Filament\\Shared\\Pages\\Notifications\\NotificationCenter',
+            'App\\Filament\\Shared\\Pages\\Notifications\\NotificationSettings',
+            'App\\Filament\\Shared\\Pages\\Announcements\\Announcements',
+            'App\\Filament\\Shared\\Pages\\Events\\Events',
+            'App\\Filament\\Shared\\Pages\\Events\\ViewEvent',
+            'App\\Filament\\Shared\\Pages\\Events\\EventCheckIn',
+            'App\\Filament\\Shared\\Pages\\Volunteering\\Volunteering',
+            'App\\Filament\\Shared\\Pages\\Volunteering\\ViewInitiative',
+            'App\\Filament\\Shared\\Pages\\Calendar\\Calendar',
         ],
     ],
 
@@ -280,6 +295,10 @@ return [
             'App\\Filament\\Student\\Widgets\\AlumniCard',
             // Visible with View:ManageCompanyProfileSettings (Phase 3).
             'App\\Filament\\Admin\\Widgets\\ContentToFillWidget',
+            // Member hub widgets (Phases 5-6): rule-based, each checks its feature flag.
+            'App\\Filament\\Shared\\Widgets\\ActiveAnnouncements',
+            'App\\Filament\\Shared\\Widgets\\UpcomingEvents',
+            'App\\Filament\\Shared\\Widgets\\VolunteerHoursStat',
         ],
     ],
 

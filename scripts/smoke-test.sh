@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke test of a built, seeded local install (Phases 1–4): starts `php artisan serve` and the Inertia SSR service in
+# Smoke test of a built, seeded local install (Phases 1–6): starts `php artisan serve` and the Inertia SSR service in
 # the background, checks the public site (server-rendered Arabic pages with their SEO head tags, the French and English
 # URLs and the language redirects, sitemap and robots, the "Become a partner" form) and the
 # sign-in of the demo accounts (administrators, members, partner, graduate) with curl (cookie jars + CSRF token), then
@@ -246,6 +246,38 @@ check "GET an unknown post answers 404 ($MISSING_POST)" '[ "$MISSING_POST" = "40
 PARTNER_COMMUNITY=$(curl -s -o /dev/null -w '%{http_code}' -c "$PARTNER_JAR" -b "$PARTNER_JAR" "$BASE/student/community")
 check "GET /student/community never opens to the partner ($PARTNER_COMMUNITY)" '[ "$PARTNER_COMMUNITY" != "200" ]'
 for resource in spaces community-reports settings/community; do
+    ADMIN_RESOURCE=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$ADMIN_JAR" -b "$ADMIN_JAR" "$BASE/admin/$resource")
+    check "GET /admin/$resource is behind the admin 2FA requirement ($ADMIN_RESOURCE)" '[ "$ADMIN_RESOURCE" = "302 $BASE/admin/security" ]'
+done
+
+echo "--- campus (Phases 5-6): messages, notifications, announcements, events, volunteering, calendar"
+for panel in student teacher; do
+    JAR_VAR="$WORK/$panel.jar"
+    for page in messages notifications notifications/settings announcements events calendar volunteering; do
+        PAGE_CODE=$(curl -s -o "$WORK/$panel-campus.html" -w '%{http_code}' -c "$JAR_VAR" -b "$JAR_VAR" "$BASE/$panel/$page")
+        check "GET /$panel/$page returns 200" '[ "$PAGE_CODE" = "200" ]'
+    done
+    EVENTS_CODE=$(curl -s -o "$WORK/$panel-events.html" -w '%{http_code}' -c "$JAR_VAR" -b "$JAR_VAR" "$BASE/$panel/events")
+    EVENT_URL=$(grep -oE "/$panel/events/[0-9a-f-]{36}" "$WORK/$panel-events.html" | head -n 1)
+    EVENT_CODE=$(curl -s -o /dev/null -w '%{http_code}' -c "$JAR_VAR" -b "$JAR_VAR" "$BASE$EVENT_URL")
+    check "GET ${EVENT_URL:-/$panel/events/<uuid>} (a seeded event) returns 200" '[ "$EVENTS_CODE" = "200" ] && [ -n "$EVENT_URL" ] && [ "$EVENT_CODE" = "200" ]'
+done
+for resource in events announcements initiatives; do
+    MANAGE_CODE=$(curl -s -o /dev/null -w '%{http_code}' -c "$TEACHER_JAR" -b "$TEACHER_JAR" "$BASE/teacher/manage/$resource")
+    check "GET /teacher/manage/$resource returns 200" '[ "$MANAGE_CODE" = "200" ]'
+done
+STUDENT_MANAGE=$(curl -s -o /dev/null -w '%{http_code}' -c "$STUDENT_JAR" -b "$STUDENT_JAR" "$BASE/teacher/manage/events")
+check "GET /teacher/manage/events never opens to the student ($STUDENT_MANAGE)" '[ "$STUDENT_MANAGE" != "200" ]'
+PARTNER_NOTIFICATIONS=$(curl -s -o /dev/null -w '%{http_code}' -c "$PARTNER_JAR" -b "$PARTNER_JAR" "$BASE/partner/notifications")
+check "GET /partner/notifications returns 200 for the partner" '[ "$PARTNER_NOTIFICATIONS" = "200" ]'
+PARTNER_MESSAGES=$(curl -s -o /dev/null -w '%{http_code}' -c "$PARTNER_JAR" -b "$PARTNER_JAR" "$BASE/partner/messages")
+check "GET /partner/messages never opens to the partner ($PARTNER_MESSAGES)" '[ "$PARTNER_MESSAGES" != "200" ]'
+for path in events fr/events en/events; do
+    PUBLIC_EVENTS=$(curl -s -o "$WORK/public-events.html" -w '%{http_code}' "$BASE/$path")
+    check "GET /$path returns 200 with SSR markup" '[ "$PUBLIC_EVENTS" = "200" ] && ssr_rendered "$WORK/public-events.html"'
+done
+check "GET /en/events is English and left-to-right" 'grep -q "<html lang=\"en\" dir=\"ltr\">" "$WORK/public-events.html"'
+for resource in manage/announcements manage/events manage/initiatives settings/messaging; do
     ADMIN_RESOURCE=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$ADMIN_JAR" -b "$ADMIN_JAR" "$BASE/admin/$resource")
     check "GET /admin/$resource is behind the admin 2FA requirement ($ADMIN_RESOURCE)" '[ "$ADMIN_RESOURCE" = "302 $BASE/admin/security" ]'
 done

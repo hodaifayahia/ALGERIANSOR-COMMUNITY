@@ -2,10 +2,13 @@
 
 namespace App\Notifications\Partners;
 
+use App\Enums\NotificationCategory;
 use App\Enums\PartnershipInterest;
 use App\Filament\Admin\Resources\PartnerApplications\PartnerApplicationResource;
 use App\Models\PartnerApplication;
 use App\Models\User;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Support\Icons\Heroicon;
@@ -24,21 +27,19 @@ use Illuminate\Notifications\Notification;
  * admin panel. The database entry keeps the application's UUID (`viewData.partner_application_uuid`) so that the
  * retention command can find it with the application.
  */
-class NewPartnerApplication extends Notification implements ShouldQueue
+class NewPartnerApplication extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public function __construct(public PartnerApplication $application)
     {
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database', 'mail'];
+        return NotificationCategory::Administration;
     }
 
     public function toMail(object $notifiable): MailMessage
@@ -65,10 +66,8 @@ class NewPartnerApplication extends Notification implements ShouldQueue
      *
      * The drawer renders the body as sanitised HTML, which keeps links, images and inline styles, and the translator
      * does not escape replacements: the organisation name typed in the public form is escaped so it shows as text.
-     *
-     * @return array<string, mixed>
      */
-    public function toDatabase(object $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
         return FilamentNotification::make()
             ->title(__('become-partner.notifications.new.title'))
@@ -81,8 +80,7 @@ class NewPartnerApplication extends Notification implements ShouldQueue
                     ->url($this->reviewUrl())
                     ->markAsRead(),
             ])
-            ->viewData(['partner_application_uuid' => $this->application->uuid])
-            ->getDatabaseMessage();
+            ->viewData(['partner_application_uuid' => $this->application->uuid]);
     }
 
     /**

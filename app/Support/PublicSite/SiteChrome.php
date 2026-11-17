@@ -109,7 +109,7 @@ class SiteChrome
             $route = Modules::routeName($feature);
 
             if ($route !== null && Modules::available($feature)) {
-                $moduleNav[] = ['key' => $feature, 'url' => route($route)];
+                $moduleNav[] = ['key' => $feature, 'url' => LocalizedUrl::route($route, [], $locale)];
             }
         }
 

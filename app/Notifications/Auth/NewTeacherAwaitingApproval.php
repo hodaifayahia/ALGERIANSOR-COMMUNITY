@@ -2,7 +2,10 @@
 
 namespace App\Notifications\Auth;
 
+use App\Enums\NotificationCategory;
 use App\Models\User;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use App\Settings\GeneralSettings;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
@@ -23,21 +26,19 @@ use Illuminate\Support\Facades\Route;
  * Database (Filament bell of the admin panel) + mail. Laravel renders both in each administrator's own
  * language (User implements HasLocalePreference), after the registration transaction has committed.
  */
-class NewTeacherAwaitingApproval extends Notification implements ShouldQueue
+class NewTeacherAwaitingApproval extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public function __construct(public User $member)
     {
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database', 'mail'];
+        return NotificationCategory::Administration;
     }
 
     public function toMail(object $notifiable): MailMessage
@@ -79,10 +80,8 @@ class NewTeacherAwaitingApproval extends Notification implements ShouldQueue
      *
      * The bell renders the body as sanitised HTML, which keeps links, images and inline styles, and the translator does
      * not escape replacements: the name typed at sign-up and the institution name are escaped so they show as text.
-     *
-     * @return array<string, mixed>
      */
-    public function toDatabase(object $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
         return FilamentNotification::make()
             ->title(__('account.notifications.new_member.title'))
@@ -99,8 +98,7 @@ class NewTeacherAwaitingApproval extends Notification implements ShouldQueue
                     ->url($this->reviewUrl())
                     ->markAsRead(),
             ])
-            ->viewData(['member_uuid' => $this->member->uuid])
-            ->getDatabaseMessage();
+            ->viewData(['member_uuid' => $this->member->uuid]);
     }
 
     /**

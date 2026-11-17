@@ -2,8 +2,11 @@
 
 namespace App\Notifications\Community;
 
+use App\Enums\NotificationCategory;
 use App\Models\Space;
 use App\Models\User;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use App\Support\Community\CommunityUrls;
 use App\Support\Institutions\CurrentInstitution;
 use Filament\Actions\Action;
@@ -14,16 +17,18 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Support\Facades\Gate;
+use LogicException;
 
 /**
- * A join request was approved (Phase 4 contract §9): sent to the requester. Database channel only, queued after
+ * A join request was approved (Phase 4 contract §9): sent to the requester. Database (+ mail by preference), queued after
  * commit, in the recipient's language; sent only if the member can still see the space. `viewData.actor_uuid`
  * names the coordinator who approved it.
  */
 #[DeleteWhenMissingModels]
-class MembershipApproved extends Notification implements ShouldQueue
+class MembershipApproved extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public function __construct(
         public Space $space,
@@ -32,12 +37,9 @@ class MembershipApproved extends Notification implements ShouldQueue
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database'];
+        return NotificationCategory::Community;
     }
 
     public function shouldSend(object $notifiable, string $channel): bool
@@ -51,11 +53,12 @@ class MembershipApproved extends Notification implements ShouldQueue
         );
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function toDatabase(User $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
+        if (! $notifiable instanceof User) {
+            throw new LogicException('This notification is sent to members only.');
+        }
+
         $notification = FilamentNotification::make()
             ->title(__('spaces.notifications.approved.title', ['space' => e($this->space->name)]))
             ->body(__('spaces.notifications.approved.body'))
@@ -77,6 +80,6 @@ class MembershipApproved extends Notification implements ShouldQueue
             ]);
         }
 
-        return $notification->getDatabaseMessage();
+        return $notification;
     }
 }

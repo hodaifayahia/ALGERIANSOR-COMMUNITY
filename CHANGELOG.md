@@ -8,7 +8,58 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
-Phase 4 — Community, essentials only (roadmap of 12 phases). Becomes `0.4.0` once the phase is accepted.
+Phases 5 and 6 — messaging, notifications and announcements; events, volunteering and calendar, essentials only
+(roadmap of 12 phases). Becomes `0.6.0` once the phases are accepted. Decisions ADR-082 to ADR-095
+(`docs/architecture/phase-5-6-contract.md`).
+
+### Added
+
+- Messages in `/student`, `/teacher` and `/admin`: one-to-one and group conversations (up to 50 members, rename, add,
+  remove, leave), private image/PDF attachments behind an authorised download route, edit within 15 minutes, delete for
+  me or for everyone, clear a conversation, block and unblock, unread badges, refresh by polling every 10 seconds
+  (ADR-084). Who may start a conversation with whom follows the messaging rules and the institution (ADR-085).
+- Message reports in the existing `/admin` report queue with their own dismiss and remove actions; administrators see
+  only the reported message (ADR-086, ADR-087). Admin → Settings → Messaging (attachment size, whether students may
+  message other students).
+- Notification centre in all four panels (category filter, mark read, mark all read, clear old read notifications) and
+  notification settings: in-app notifications always, e-mail per category (announcements, community, events,
+  volunteering, administration, account), account e-mails locked on (ADR-088).
+- Announcements by administrators, institution administrators and teachers (teachers to their own spaces): audiences
+  all, role, faculty, department, level or space; national announcements; priority; publish and expiry dates;
+  attachments; "I have read it" acknowledgement with a read report; an announcements page and a dashboard widget; sent
+  by `announcements:dispatch` every 5 minutes (ADR-090).
+- Events by teachers and administrators: on site or online, capacity, waiting list with automatic promotion,
+  registration deadline, register and cancel, QR ticket, organiser check-in by scanned URL or typed code, attendance CSV
+  export, a reminder 24 hours before (`events:send-reminders`), an events page and an upcoming-events widget (ADR-091).
+- Public `/events` page (Arabic, `/fr/events`, `/en/events`), the events link in the public navigation and the featured
+  events slot (ADR-092).
+- Volunteering: initiatives with sessions, immediate sign-up while places remain, withdraw, hours logged by the
+  volunteer and approved or rejected by the supervisor, approved and pending totals on the dashboard and the
+  volunteering page (ADR-093).
+- Calendar page (month grid and list) with the member's organised events, registered events and initiative sessions.
+- Permissions for announcements, events, initiatives, message reports and messaging settings in the `communication` and
+  `activities` groups (`docs/permissions.md` regenerated); members act by rules (ADR-083).
+- Arabic demo data for messages, announcements, events and initiatives in demo environments only.
+- Cross-track journeys (`tests/Feature/Integration/Campus`) and campus checks in `scripts/smoke-test.sh`.
+
+### Changed
+
+- Every existing notification sent to members (community, teacher approval, partner applications, contact messages,
+  graduation) goes through the e-mail preference; contact messages now also e-mail administrators unless they turn
+  the administration category off. Approval and rejection of a teacher account always send their e-mail.
+- Module links of the public navigation now follow the language of the page (`/fr/events`, `/en/events`).
+
+### Security
+
+- Conversations, announcements, events and initiatives of another institution answer 404; message files and
+  announcement attachments are served only to members who can see them, as downloads with `nosniff`.
+- The account purge erases the member's messages and their files, conversation participations, blocks, notification
+  preferences, announcement reads, event registrations, volunteer rows and hours, and the volunteering notifications that
+  name the member; the personal-data export gains `messaging`, `announcements`, `events` and `volunteering` (ADR-094).
+
+## [0.4.0] - 2026-11-17
+
+Phase 4 — Community, essentials only (roadmap of 12 phases).
 
 ### Added
 

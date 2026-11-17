@@ -4,6 +4,9 @@ namespace App\Providers\Filament;
 
 use App\Filament\Concerns\AppliesAsrBranding;
 use App\Filament\Concerns\ConfiguresAsrPanel;
+use App\Filament\Shared\Resources\Announcements\AnnouncementResource;
+use App\Filament\Shared\Resources\Events\EventResource;
+use App\Filament\Shared\Resources\Initiatives\InitiativeResource;
 use App\Filament\Teacher\Pages\Dashboard;
 use App\Http\Middleware\EnsureOnboardingIsComplete;
 use Filament\Panel;
@@ -25,6 +28,11 @@ class TeacherPanelProvider extends PanelProvider
         ])
             ->pages([
                 Dashboard::class,
+            ])
+            ->resources([
+                AnnouncementResource::class,
+                EventResource::class,
+                InitiativeResource::class,
             ])
             ->sidebarCollapsibleOnDesktop();
 

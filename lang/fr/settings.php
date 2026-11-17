@@ -14,6 +14,7 @@ return [
         'public_site' => 'Site public',
         'features' => 'Modules',
         'community' => 'Communauté',
+        'messaging' => 'Messagerie',
     ],
 
     /*
@@ -44,6 +45,24 @@ return [
             'navigation' => 'Communauté',
             'title' => 'Paramètres de la communauté',
             'subheading' => 'Les listes d’expressions interdites dans les publications et les commentaires, et le nombre de signalements qui masque automatiquement un contenu en attendant sa vérification. S’applique à tous les établissements.',
+        ],
+        'messaging' => [
+            'navigation' => 'Messagerie',
+            'title' => 'Paramètres de la messagerie',
+            'subheading' => 'La taille maximale des pièces jointes et la possibilité pour les étudiants d’écrire à leurs camarades. S’applique à tous les établissements.',
+        ],
+    ],
+
+    'messaging' => [
+        'fields' => [
+            'attachment_max_kb' => [
+                'label' => 'Taille maximale d’une pièce jointe (Ko)',
+                'helper' => 'De 512 à 20480 Ko par fichier.',
+            ],
+            'students_can_message_students' => [
+                'label' => 'Autoriser les étudiants à écrire à leurs camarades',
+                'helper' => 'Uniquement à un camarade qui partage un espace, un événement ou une initiative.',
+            ],
         ],
     ],
 

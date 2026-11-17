@@ -196,6 +196,42 @@ $groups = [
         'View:ManageCommunitySettings',
     ],
 
+    // Communication (Phases 5-6, ADR P56-B): announcements (soft-deleted) and the platform-level messaging settings
+    // page. Teachers write announcements to the spaces they moderate through rule-based abilities, never permissions;
+    // messaging itself needs no permission (MessagingAccess rules).
+    'communication' => [
+        'ViewAny:Announcement',
+        'View:Announcement',
+        'Create:Announcement',
+        'Update:Announcement',
+        'Delete:Announcement',
+        'Restore:Announcement',
+        'ForceDelete:Announcement',
+        'DeleteAny:Announcement',
+        'View:ManageMessagingSettings',
+    ],
+
+    // Activities (Phases 5-6): events and volunteering initiatives (soft-deleted). Teachers organise their own events
+    // and supervise their own initiatives through rule-based abilities.
+    'activities' => [
+        'ViewAny:Event',
+        'View:Event',
+        'Create:Event',
+        'Update:Event',
+        'Delete:Event',
+        'Restore:Event',
+        'ForceDelete:Event',
+        'DeleteAny:Event',
+        'ViewAny:Initiative',
+        'View:Initiative',
+        'Create:Initiative',
+        'Update:Initiative',
+        'Delete:Initiative',
+        'Restore:Initiative',
+        'ForceDelete:Initiative',
+        'DeleteAny:Initiative',
+    ],
+
     // Settings pages (App\Filament\Admin\Pages\Settings\*), Shield page permission format.
     // View:ManageHomepageSettings was removed in Phase 3 (the hero moved to the section builder, ADR P3-F);
     // RolesAndPermissionsSeeder deletes permissions that are no longer listed here.
@@ -291,6 +327,9 @@ return [
             'View:Activity',
             // Community of their institution (Phase 4): everything but the platform-level settings page.
             ...array_values(array_diff($groups['community'], ['View:ManageCommunitySettings'])),
+            // Announcements, events and initiatives of their institution (Phases 5-6), without the messaging settings.
+            ...array_values(array_diff($groups['communication'], ['View:ManageMessagingSettings'])),
+            ...$groups['activities'],
         ],
 
         // Phase 1: teachers and students only use their own profile, security, privacy and onboarding

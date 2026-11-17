@@ -46,6 +46,7 @@ return [
         'resolve_content_report' => 'معالجة بلاغات المجتمع',
         'moderate_post' => 'الإشراف على منشورات المجتمع وتعليقاته',
         'view_manage_community_settings' => 'إعدادات المجتمع',
+        'view_manage_messaging_settings' => 'إعدادات الرسائل',
     ],
 
     /*

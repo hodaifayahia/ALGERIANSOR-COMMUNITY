@@ -8,6 +8,9 @@ use App\Enums\Role;
 use App\Filament\Shared\Pages\Auth\EditProfile;
 use App\Filament\Shared\Pages\Privacy;
 use App\Filament\Shared\Pages\Security;
+use App\Filament\Shared\Widgets\ActiveAnnouncements;
+use App\Filament\Shared\Widgets\UpcomingEvents;
+use App\Filament\Shared\Widgets\VolunteerHoursStat;
 use App\Filament\Teacher\Pages\Community\Feed;
 use App\Filament\Teacher\Pages\Community\Spaces;
 use App\Http\Middleware\EnsureTwoFactorIsConfigured;
@@ -51,7 +54,11 @@ class Dashboard extends BaseDashboard
      */
     public function getWidgets(): array
     {
-        return [];
+        return [
+            ActiveAnnouncements::class,
+            UpcomingEvents::class,
+            VolunteerHoursStat::class,
+        ];
     }
 
     /**

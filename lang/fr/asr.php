@@ -46,6 +46,7 @@ return [
         'resolve_content_report' => 'Traiter les signalements de la communauté',
         'moderate_post' => 'Modérer les publications et commentaires de la communauté',
         'view_manage_community_settings' => 'Paramètres de la communauté',
+        'view_manage_messaging_settings' => 'Paramètres de la messagerie',
     ],
 
     /*

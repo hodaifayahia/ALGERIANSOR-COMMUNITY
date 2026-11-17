@@ -40,7 +40,7 @@ class ContentReportInfolist
                             ->visible(fn (ContentReport $record): bool => filled(($target = ContentReportActions::target($record)) instanceof Post ? $target->title : null)),
                         TextEntry::make('target_body')
                             ->label(__('models.attributes.body'))
-                            ->state(fn (ContentReport $record): ?string => ContentReportActions::target($record)?->safeBody())
+                            ->state(fn (ContentReport $record): ?string => (ContentReportActions::message($record) ?? ContentReportActions::target($record))?->safeBody())
                             ->html()
                             ->placeholder(__('moderation.admin.fields.target_missing'))
                             ->extraAttributes(['class' => 'prose prose-sm max-w-none dark:prose-invert']),
@@ -56,15 +56,21 @@ class ContentReportInfolist
                     ->schema([
                         TextEntry::make('target_author')
                             ->label(__('moderation.admin.fields.author'))
-                            ->state(fn (ContentReport $record): ?string => ContentReportActions::target($record)?->author?->display_name)
+                            ->state(fn (ContentReport $record): ?string => ContentReportsTable::authorName($record))
                             ->placeholder(__('community.common.deleted_member')),
                         TextEntry::make('target_space')
                             ->label(__('models.attributes.space'))
                             ->state(fn (ContentReport $record): ?string => ContentReportsTable::spaceName($record))
+                            ->visible(fn (ContentReport $record): bool => ContentReportActions::message($record) === null)
+                            ->placeholder(__('moderation.admin.fields.none')),
+                        TextEntry::make('target_conversation')
+                            ->label(__('moderation.admin.fields.conversation'))
+                            ->state(fn (ContentReport $record): ?string => ContentReportsTable::conversationName($record))
+                            ->visible(fn (ContentReport $record): bool => ContentReportActions::message($record) !== null)
                             ->placeholder(__('moderation.admin.fields.none')),
                         TextEntry::make('target_created_at')
                             ->label(__('moderation.admin.fields.published_at'))
-                            ->state(fn (ContentReport $record): mixed => ContentReportActions::target($record)?->created_at)
+                            ->state(fn (ContentReport $record): mixed => (ContentReportActions::message($record) ?? ContentReportActions::target($record))?->created_at)
                             ->isoDateTime('LLL')
                             ->placeholder(__('moderation.admin.fields.none')),
                     ]),
@@ -124,6 +130,12 @@ class ContentReportInfolist
 
     private static function state(ContentReport $record): string
     {
+        $message = ContentReportActions::message($record);
+
+        if ($message !== null) {
+            return $message->trashed() ? __('moderation.admin.states.removed') : __('moderation.admin.states.visible');
+        }
+
         $target = ContentReportActions::target($record);
 
         return match (true) {

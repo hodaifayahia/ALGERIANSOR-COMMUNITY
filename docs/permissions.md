@@ -213,6 +213,41 @@ Legend: ✅ granted · — not granted.
 | `Moderate:Post` | Moderate (hide, unhide, remove, restore) community posts and their comments | ✅ | ✅ | — | — | — | — |
 | `View:ManageCommunitySettings` | Open the community settings page | ✅ | — | — | — | — | — |
 
+### Communication (announcements, messaging settings)
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Announcement` | List announcements | ✅ | ✅ | — | — | — | — |
+| `View:Announcement` | View announcement details | ✅ | ✅ | — | — | — | — |
+| `Create:Announcement` | Create announcements | ✅ | ✅ | — | — | — | — |
+| `Update:Announcement` | Edit announcements | ✅ | ✅ | — | — | — | — |
+| `Delete:Announcement` | Delete announcements | ✅ | ✅ | — | — | — | — |
+| `Restore:Announcement` | Restore deleted announcements | ✅ | ✅ | — | — | — | — |
+| `ForceDelete:Announcement` | Permanently delete announcements | ✅ | ✅ | — | — | — | — |
+| `DeleteAny:Announcement` | Bulk delete announcements | ✅ | ✅ | — | — | — | — |
+| `View:ManageMessagingSettings` | Open the messaging settings page | ✅ | — | — | — | — | — |
+
+### Activities (events, volunteering initiatives)
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Event` | List events | ✅ | ✅ | — | — | — | — |
+| `View:Event` | View event details | ✅ | ✅ | — | — | — | — |
+| `Create:Event` | Create events | ✅ | ✅ | — | — | — | — |
+| `Update:Event` | Edit events | ✅ | ✅ | — | — | — | — |
+| `Delete:Event` | Delete events | ✅ | ✅ | — | — | — | — |
+| `Restore:Event` | Restore deleted events | ✅ | ✅ | — | — | — | — |
+| `ForceDelete:Event` | Permanently delete events | ✅ | ✅ | — | — | — | — |
+| `DeleteAny:Event` | Bulk delete events | ✅ | ✅ | — | — | — | — |
+| `ViewAny:Initiative` | List volunteering initiatives | ✅ | ✅ | — | — | — | — |
+| `View:Initiative` | View volunteering initiative details | ✅ | ✅ | — | — | — | — |
+| `Create:Initiative` | Create volunteering initiatives | ✅ | ✅ | — | — | — | — |
+| `Update:Initiative` | Edit volunteering initiatives | ✅ | ✅ | — | — | — | — |
+| `Delete:Initiative` | Delete volunteering initiatives | ✅ | ✅ | — | — | — | — |
+| `Restore:Initiative` | Restore deleted volunteering initiatives | ✅ | ✅ | — | — | — | — |
+| `ForceDelete:Initiative` | Permanently delete volunteering initiatives | ✅ | ✅ | — | — | — | — |
+| `DeleteAny:Initiative` | Bulk delete volunteering initiatives | ✅ | ✅ | — | — | — | — |
+
 ### Settings pages
 
 | Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
@@ -273,8 +308,10 @@ Legend: ✅ granted · — not granted.
 - **Public pages** — pages are seeded per page key and never created or deleted; the hero section is never moved, hidden or deleted, and a type that is not repeatable appears at most once per page (`PublicPagePolicy`, `PageSectionPolicy`).
 - **Testimonials** — only pending or rejected testimonials with recorded consent that are not deleted can be approved (`TestimonialPolicy::approve`).
 - **APK releases** — only drafts can be deleted; publishing needs an uploaded APK (`AppReleasePolicy`).
+- **Messaging** — no permission: active administrators, teachers and students use it while the `messaging` module is on; partners have no messaging. The rules apply to starting a conversation or adding someone to a group (replying only needs active participation and no block): national administrators reach anyone, institution administrators anyone of their institution, teachers the teachers, students and administrators of their institution, students their institution's administrators, teachers they share a space, event or initiative with (or whose inbox is open) and, when the messaging settings allow it, students they share such a context with; a block in either direction stops it (`MessagingAccess`, `ConversationPolicy`, `MessagePolicy`).
+- **Announcements, events and initiatives** — teachers hold no permission: they write announcements only to the spaces they own or moderate, and manage only the events they organise and the initiatives they supervise; students and teachers register for events and volunteer through rule-based abilities (`AnnouncementPolicy`, `EventPolicy`, `InitiativePolicy`, `VolunteerHourPolicy`). National announcements (no institution) are written by national administrators only; institution administrators act on their institution only, and the messaging settings page is national-only.
 - **Contact messages and newsletter** — both come from the public forms only (`create` is never allowed) and subscribers are never edited; exporting the mailing list needs `Export:NewsletterSubscriber` (`ContactMessagePolicy`, `NewsletterSubscriberPolicy`).
 - **Community** — members take part without any permission: active teachers and students (staff and alumni included) of an institution, while the `community` module is on, act according to their space membership and space role (owner, moderator, member) (`CommunityAccess`, `SpacePolicy`, `PostPolicy`, `CommentPolicy`); partners and administrators have no member pages. Only teachers create spaces from their panel, only teachers post reflections, and polls are for teachers or the space's owner and moderators; clubs are created in `/admin` only.
 - **Community** — spaces, posts, comments and reports belong to one institution: content of another institution, invite-only spaces for non-members, spaces a member is banned from, hidden content for anyone but its author and the space's moderators, and posts of deleted spaces or deleted authors answer 404. The community permissions act on the administrator's institution only (national administrators: every institution); the community settings page (banned words, automatic hide threshold) is national-only.
 
-_135 permissions, 6 roles._
+_160 permissions, 6 roles._

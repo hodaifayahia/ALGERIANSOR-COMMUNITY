@@ -1299,3 +1299,180 @@ The CHANGELOG closes Phase 3 as `0.3.0` and opens Phase 4 under Unreleased.
 - The teachers' "Reflections" hub teaser now links to the feed filtered on reflections.
 - Cross-track journeys in `tests/Feature/Integration/Community`; community checks in `scripts/smoke-test.sh` (the admin
   resources are checked behind the administrators' 2FA requirement; their behaviour is covered by Pest).
+
+## ADR-082 — Shared campus pages and resources (P56-A)
+
+- **Status:** accepted · Phases 5-6 (contract §8)
+- **Decision:** member and organiser pages live in `App\Filament\Shared\Pages\…`, discovered in all four panels, and
+  `canAccess()` restricts them by panel and rules; the announcements, events and initiatives resources live in
+  `App\Filament\Shared\Resources\…`, registered in the admin and teacher panels, with teacher scoping in
+  `getEloquentQuery()` and the policies.
+
+## ADR-083 — Rule-based member abilities on campus (P56-B)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** teachers and students still hold no permission; their abilities come from ownership, participation,
+  membership and the messaging rules. Administrator abilities are Shield permissions in the `communication` and
+  `activities` groups.
+
+## ADR-084 — Polling, no server push (P56-C)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** no WebSockets. One `wire:poll.10s.visible` refreshes the conversation list and the open thread together
+  (deviation: the contract planned a separate 30 s list refresh, which would need a child component); the navigation
+  badge is recomputed on full page loads.
+
+## ADR-085 — Messaging rules apply to starting a conversation (P56-D)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** the rules (shared space, event or initiative, open inbox, institution, blocks) apply when a conversation
+  is started or someone is added to a group; replying needs only an active participation and, in a one-to-one
+  conversation, no block.
+- **Institution:** a conversation belongs to the single non-null institution of its participants, so a national
+  administrator's conversation with a member belongs to that member's institution; a conversation spanning institutions
+  is shared (null). Messages and message reports copy it.
+
+## ADR-086 — Message reports in the existing queue (P56-E)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** message reports are `content_reports` rows with a `Message` target, in the `/admin` report queue with
+  their own dismiss and remove actions; no automatic hiding; administrators see only the reported message, its sender
+  and the conversation title, never the conversation.
+
+## ADR-087 — Delete for everyone keeps the row (P56-F)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** deleting for everyone soft-deletes the message, blanks its body, removes its files and shows
+  «حُذفت هذه الرسالة»; deleting for me writes a `message_deletions` row. Nothing is written to the activity log for
+  messages.
+
+## ADR-088 — Notification categories and e-mail preferences (P56-G)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** categories announcements, community, events, volunteering, administration and account, stored in
+  `data.viewData.category`; in-app always; e-mail per member preference (community off by default, the others on),
+  `account` locked on; e-mail only to active members with a verified address; urgent announcements force the e-mail.
+- **Exception:** teacher approval and rejection e-mails are forced (`forcesMail()`), since a rejected member is never
+  active and an approved one may not have verified their address yet; the other account e-mails follow the locked
+  preference.
+
+## ADR-089 — Partners on campus (P56-H)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** partners get the notification centre and its settings only; no messaging; an announcement may target
+  the partner role.
+
+## ADR-090 — Announcements (P56-I)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** national announcements (null institution, national administrators only) or institution announcements;
+  teachers target the spaces they own or moderate. `announcements:dispatch` runs every 5 minutes and sends
+  `AnnouncementPublished` once (`notified_at`); bodies are sanitised with `ContentSanitizer`.
+- **Limits:** national announcements target only all, role or level (faculties, departments and spaces belong to one
+  institution); an announcement that expired before it was sent is never sent.
+
+## ADR-091 — Events, waiting list and check-in (P56-J)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** registration is immediate while seats remain, else waitlisted when the waiting list is on, else refused;
+  cancelling frees the seat and promotes the oldest waitlisted registration, which is notified. Tickets are 32-character
+  random codes; the QR code encodes `route('events.check-in', $code)`; only the organiser or administrators of the
+  institution with `Update:Event` check in.
+
+## ADR-092 — Public events (P56-K)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** `asr.public_site.module_routes.events = 'events.index'`; the featured events slot lists the published,
+  public, upcoming events of the primary institution (`Institution::primaryId()`); every viewer gets the same "log in to
+  register" link so the payload stays cacheable. Module links of the public navigation follow the page language.
+
+## ADR-093 — Volunteering (P56-L)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** sign-up is immediate while places remain; the supervisor may remove a volunteer, who cannot sign up
+  again (a volunteer who withdrew can); hours are at most 12 per entry, not in the future and within the initiative's
+  dates; approved hours are final.
+
+## ADR-094 — Campus data and personal data (P56-M, Law 18-07)
+
+- **Status:** accepted · Phases 5-6
+- **Decision:** the purge erases the member's messages and their files, participations, blocks, preferences, reads,
+  registrations, volunteer rows and hours, and the reports by or about them; announcements, events and initiatives the
+  member authored stay with a null author. The export gains `messaging`, `announcements`, `events` and `volunteering`.
+  Notifications carry `viewData.actor_uuid` where an actor exists; `VolunteerHoursSubmitted` and `VolunteerSignedUp`
+  are in the purge list.
+
+## ADR-095 — QR codes through one wrapper (P56-N)
+
+- **Status:** accepted · Phases 5-6 · **flagged for Phase 9**
+- **Decision:** `chillerlan/php-qrcode` 5.0.5 is installed only as a transitive dependency (not in `composer.json`);
+  `App\Support\Events\EventTicketQr` is the only class that uses it, so it can be swapped. Phase 9 must either require it
+  explicitly in `composer.json` (with the owner's approval) or replace it, because a `composer update` of the package
+  that pulls it in could remove it.
+
+## Phases 5-6 tracks and integration notes
+
+Deviations from the Phases 5-6 contract reported by Core and the five tracks and accepted by the Integrator
+(2026-11-17). One line each; the rationale is in the code docblocks and the tests.
+
+**Core**
+
+- `PurgeDeletedAccount::NOTIFICATIONS_ABOUT_THE_ACCOUNT` names the volunteering notifications by `::class`.
+
+**p5-messaging**
+
+- Public methods beyond the §6 signatures: `MessageService::dismissReports()` and `throttle()`,
+  `ConversationQuery::forgetUnread()`, `BlockService::hasBlocked()`.
+- A member re-added to a group, or a reactivated participant, does not see what was said while away
+  (`cleared_before_id` set to the last message).
+- The inbox preview shows the latest message unless the member cleared the conversation; a deleted-for-me message may
+  still appear there (hidden in the thread, its file answers 404), to keep the inbox at a constant query count.
+- The unread badge is memoised in the request attributes; the per-conversation badges refresh with the poll.
+- `ContentReportActions::target()` returns null for messages, so the Post/Comment actions stay hidden for them.
+
+**p5-notifications**
+
+- `NewContactMessage` (administration) now also e-mails administrators through `PreferenceAwareMail`;
+  `NewTeacherAwaitingApproval` and `NewPartnerApplication` keep their own `toMail`, only the decision to send follows the
+  preference.
+- Three existing tests assert `category` in the `viewData` payload; the 8 community class comments read "Database (+ mail
+  by preference)".
+- Known: the JSON-path category filter is tested on SQLite only (MySQL compiles it to `json_unquote(json_extract(…))`,
+  to verify in the MySQL run); "mark all read" and "clear" drop the relation's ordering for the bulk query.
+
+**p5-announcements**
+
+- `markRead()` ignores members outside the audience (an administrator previewing); `acknowledge()` refuses them through
+  the policy.
+- Forced urgent mail is still withheld from inactive members and unverified addresses (`AnnouncementPublished::via()`).
+- `readSummary()` and the read report count the current audience only.
+- Helpers `AnnouncementService::audiencesFor()` and `targetableSpacesQuery()` keep the form and the service on the same
+  rules; the read report is a table widget under the announcement view.
+- Not built: restoring trashed announcements in the resource and bulk actions. The acknowledged column runs one audience
+  count per visible row that requires acknowledgement.
+
+**p6-events**
+
+- `RegistrationService::remove()` backs the relation manager's "remove" (cancel + promotion); helpers
+  `EventTicketQr::url()` and `PublicEventsProvider::events()`/`summary()`; one abstract `EventNotification` base class.
+- Re-registering after a cancellation replaces the cancelled row (new ticket, fair place in the waiting list).
+- The online link is shown only to registered members and managers.
+- Notification titles escape the event title with `e()`, as in Phase 4.
+
+**p6-volunteering**
+
+- `InitiativeService::create()`'s first argument is the acting user: a teacher supervises their own initiative, an
+  administrator passes `supervisor_id` (or null: administrators review the hours), a national administrator passes
+  `institution_id`.
+- `VolunteerHoursService::pendingTotal()` and the activity constants; the hours widget is a stats widget showing
+  approved and pending hours.
+- Pending hours of a volunteer who withdrew can still be reviewed; the calendar's registered events include waitlisted
+  registrations; the supervisor gets a "manage" link on the initiative page.
+
+**Integrator**
+
+- `SiteChrome` builds module links with `LocalizedUrl::route()` (French and English pages linked to the Arabic `/events`).
+- Arabic strings with a varying number name the unit first (`messaging.errors.rate_limited`, `notifications.center.clear_old*`).
+- Phase 3 tests updated for the events module link; the stub-route test of core now covers only unknown files; the
+  level case of `AnnouncementTargetingTest` pins the other students' levels (random factory levels made it flaky).
+- Cross-track journeys in `tests/Feature/Integration/Campus`; campus checks in `scripts/smoke-test.sh`.

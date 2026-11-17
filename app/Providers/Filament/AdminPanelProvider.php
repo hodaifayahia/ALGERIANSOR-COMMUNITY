@@ -6,6 +6,9 @@ use App\Filament\Admin\Pages\Dashboard;
 use App\Filament\Concerns\AppliesAsrBranding;
 use App\Filament\Concerns\ConfiguresAsrPanel;
 use App\Filament\Navigation\NavigationGroup;
+use App\Filament\Shared\Resources\Announcements\AnnouncementResource;
+use App\Filament\Shared\Resources\Events\EventResource;
+use App\Filament\Shared\Resources\Initiatives\InitiativeResource;
 use App\Http\Middleware\EnsureTwoFactorIsConfigured;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Navigation\NavigationGroup as FilamentNavigationGroup;
@@ -29,6 +32,11 @@ class AdminPanelProvider extends PanelProvider
         ])
             ->pages([
                 Dashboard::class,
+            ])
+            ->resources([
+                AnnouncementResource::class,
+                EventResource::class,
+                InitiativeResource::class,
             ])
             ->navigationGroups($this->navigationGroups())
             // Institution switcher of national administrators (renders nothing for anyone else).

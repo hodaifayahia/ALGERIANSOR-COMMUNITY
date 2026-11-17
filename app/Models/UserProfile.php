@@ -40,6 +40,7 @@ use Illuminate\Support\Carbon;
  * @property ProfileVisibility $visibility
  * @property int|null $graduation_year
  * @property Carbon|null $graduated_at
+ * @property bool $open_inbox
  * @property int|null $graduated_by
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -62,6 +63,7 @@ use Illuminate\Support\Carbon;
     'graduation_year',
     'graduated_at',
     'graduated_by',
+    'open_inbox',
 ])]
 class UserProfile extends Model
 {
@@ -75,6 +77,7 @@ class UserProfile extends Model
      */
     protected $attributes = [
         'visibility' => 'platform',
+        'open_inbox' => false,
     ];
 
     /**
@@ -106,6 +109,7 @@ class UserProfile extends Model
             'skills' => 'array',
             'graduation_year' => 'integer',
             'graduated_at' => 'datetime',
+            'open_inbox' => 'boolean',
         ];
     }
 

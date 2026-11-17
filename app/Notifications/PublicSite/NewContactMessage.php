@@ -2,8 +2,11 @@
 
 namespace App\Notifications\PublicSite;
 
+use App\Enums\NotificationCategory;
 use App\Filament\Admin\Resources\ContactMessages\ContactMessageResource;
 use App\Models\ContactMessage;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Support\Icons\Heroicon;
@@ -20,9 +23,10 @@ use Illuminate\Notifications\Notification;
  * message's UUID (`viewData.contact_message_uuid`) so the retention command and the account purge erase it with the
  * message.
  */
-class NewContactMessage extends Notification implements ShouldQueue
+class NewContactMessage extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public const string UUID_KEY = 'contact_message_uuid';
 
@@ -36,12 +40,9 @@ class NewContactMessage extends Notification implements ShouldQueue
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database'];
+        return NotificationCategory::Administration;
     }
 
     /**
@@ -49,10 +50,8 @@ class NewContactMessage extends Notification implements ShouldQueue
      *
      * The drawer renders the body as sanitised HTML, which keeps links, images and inline styles, and the translator
      * does not escape replacements: the name typed by an anonymous visitor is escaped here so it always shows as text.
-     *
-     * @return array<string, mixed>
      */
-    public function toDatabase(object $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
         return FilamentNotification::make()
             ->title(__('engagement.notifications.new_contact.title'))
@@ -68,7 +67,6 @@ class NewContactMessage extends Notification implements ShouldQueue
                     ->url(ContactMessageResource::getUrl('view', ['record' => $this->message], panel: 'admin'))
                     ->markAsRead(),
             ])
-            ->viewData([self::UUID_KEY => $this->message->uuid])
-            ->getDatabaseMessage();
+            ->viewData([self::UUID_KEY => $this->message->uuid]);
     }
 }

@@ -119,7 +119,7 @@ return [
         // Route name of each module's public page once the module exists (all "coming soon" in Phase 3).
         'module_routes' => [
             'community' => null,
-            'events' => null,
+            'events' => 'events.index',
             'initiatives' => null,
             'projects' => null,
             'incubator' => null,
@@ -184,6 +184,53 @@ return [
             'invitations_per_hour' => 50,
             'downloads_per_minute' => 60,
         ],
+    ],
+
+    // Messaging (Phases 5-6 contract §3, ADR P56-C/D). The attachment size and the student-to-student toggle live in
+    // MessagingSettings. Limits per member: `messaging:{bucket}:{user id}` and throttle:messaging-files.
+    'messaging' => [
+        'group_max_participants' => 50,
+        'edit_window_minutes' => 15,
+        'body_max' => 4000,
+        'attachments_max_files' => 4,
+        'attachment_mimes' => ['jpeg', 'png', 'webp', 'pdf'],
+        'page_size' => 30,
+        'title_max' => 120,
+        'limits' => [
+            'messages_per_minute' => 20,
+            'conversations_per_hour' => 20,
+            'reports_per_hour' => 20,
+            'downloads_per_minute' => 60,
+        ],
+    ],
+
+    // Announcements (ADR P56-I): attachments on the private disk, served by throttle:announcement-files.
+    'announcements' => [
+        'title_max' => 160,
+        'body_max' => 20000,
+        'attachments_max_files' => 5,
+        'attachment_max_kb' => 10240,
+        'attachment_mimes' => ['pdf', 'docx', 'pptx', 'xlsx', 'jpeg', 'png', 'webp'],
+        'dashboard_limit' => 5,
+        'downloads_per_minute' => 60,
+    ],
+
+    // Events (ADR P56-J/K).
+    'events' => [
+        'title_max' => 160,
+        'description_max' => 20000,
+        'reminder_hours' => 24,
+        'public_limit' => 24,
+        'limits' => [
+            'registrations_per_hour' => 30,
+            'check_ins_per_minute' => 60,
+        ],
+    ],
+
+    // Volunteering (ADR P56-L).
+    'volunteering' => [
+        'max_hours_per_entry' => 12,
+        'description_max' => 1000,
     ],
 
     // First-party conversion tracking (ADR P3-H): cookies are set only with analytics consent.

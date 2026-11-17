@@ -33,6 +33,8 @@ class PermissionsMatrixCommand extends Command
         'website' => 'Public website content',
         'engagement' => 'Contact messages and newsletter',
         'community' => 'Community (spaces, posts, reports)',
+        'communication' => 'Communication (announcements, messaging settings)',
+        'activities' => 'Activities (events, volunteering initiatives)',
         'settings' => 'Settings pages',
         'reports' => 'Reports',
         'panels' => 'Panels',
@@ -80,6 +82,9 @@ class PermissionsMatrixCommand extends Command
         'Space' => ['community spaces and clubs', 'community space or club'],
         'Post' => ['community posts', 'community post'],
         'ContentReport' => ['community content reports', 'community content report'],
+        'Announcement' => ['announcements', 'announcement'],
+        'Event' => ['events', 'event'],
+        'Initiative' => ['volunteering initiatives', 'volunteering initiative'],
     ];
 
     /**
@@ -111,6 +116,8 @@ class PermissionsMatrixCommand extends Command
         '**Public pages** — pages are seeded per page key and never created or deleted; the hero section is never moved, hidden or deleted, and a type that is not repeatable appears at most once per page (`PublicPagePolicy`, `PageSectionPolicy`).',
         '**Testimonials** — only pending or rejected testimonials with recorded consent that are not deleted can be approved (`TestimonialPolicy::approve`).',
         '**APK releases** — only drafts can be deleted; publishing needs an uploaded APK (`AppReleasePolicy`).',
+        '**Messaging** — no permission: active administrators, teachers and students use it while the `messaging` module is on; partners have no messaging. The rules apply to starting a conversation or adding someone to a group (replying only needs active participation and no block): national administrators reach anyone, institution administrators anyone of their institution, teachers the teachers, students and administrators of their institution, students their institution\'s administrators, teachers they share a space, event or initiative with (or whose inbox is open) and, when the messaging settings allow it, students they share such a context with; a block in either direction stops it (`MessagingAccess`, `ConversationPolicy`, `MessagePolicy`).',
+        '**Announcements, events and initiatives** — teachers hold no permission: they write announcements only to the spaces they own or moderate, and manage only the events they organise and the initiatives they supervise; students and teachers register for events and volunteer through rule-based abilities (`AnnouncementPolicy`, `EventPolicy`, `InitiativePolicy`, `VolunteerHourPolicy`). National announcements (no institution) are written by national administrators only; institution administrators act on their institution only, and the messaging settings page is national-only.',
         '**Contact messages and newsletter** — both come from the public forms only (`create` is never allowed) and subscribers are never edited; exporting the mailing list needs `Export:NewsletterSubscriber` (`ContactMessagePolicy`, `NewsletterSubscriberPolicy`).',
         '**Community** — members take part without any permission: active teachers and students (staff and alumni included) of an institution, while the `community` module is on, act according to their space membership and space role (owner, moderator, member) (`CommunityAccess`, `SpacePolicy`, `PostPolicy`, `CommentPolicy`); partners and administrators have no member pages. Only teachers create spaces from their panel, only teachers post reflections, and polls are for teachers or the space\'s owner and moderators; clubs are created in `/admin` only.',
         '**Community** — spaces, posts, comments and reports belong to one institution: content of another institution, invite-only spaces for non-members, spaces a member is banned from, hidden content for anyone but its author and the space\'s moderators, and posts of deleted spaces or deleted authors answer 404. The community permissions act on the administrator\'s institution only (national administrators: every institution); the community settings page (banned words, automatic hide threshold) is national-only.',

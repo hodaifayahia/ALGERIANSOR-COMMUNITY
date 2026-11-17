@@ -2,8 +2,11 @@
 
 namespace App\Notifications\Community;
 
+use App\Enums\NotificationCategory;
 use App\Models\Space;
 use App\Models\User;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use App\Support\Community\CommunityUrls;
 use App\Support\Institutions\CurrentInstitution;
 use Filament\Actions\Action;
@@ -14,16 +17,18 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Support\Facades\Gate;
+use LogicException;
 
 /**
- * A member was invited to join a space (Phase 4 contract §9): sent to the invitee. Database channel only, queued
+ * A member was invited to join a space (Phase 4 contract §9): sent to the invitee. Database (+ mail by preference), queued
  * after commit, in the recipient's language; dropped when the invitation is no longer open. `viewData.actor_uuid`
  * names who invited.
  */
 #[DeleteWhenMissingModels]
-class SpaceInvitationReceived extends Notification implements ShouldQueue
+class SpaceInvitationReceived extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public function __construct(
         public Space $space,
@@ -32,12 +37,9 @@ class SpaceInvitationReceived extends Notification implements ShouldQueue
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database'];
+        return NotificationCategory::Community;
     }
 
     public function shouldSend(object $notifiable, string $channel): bool
@@ -51,11 +53,12 @@ class SpaceInvitationReceived extends Notification implements ShouldQueue
         );
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function toDatabase(User $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
+        if (! $notifiable instanceof User) {
+            throw new LogicException('This notification is sent to members only.');
+        }
+
         $notification = FilamentNotification::make()
             ->title(__('spaces.notifications.invited.title', [
                 'name' => e($this->actor->display_name),
@@ -80,6 +83,6 @@ class SpaceInvitationReceived extends Notification implements ShouldQueue
             ]);
         }
 
-        return $notification->getDatabaseMessage();
+        return $notification;
     }
 }

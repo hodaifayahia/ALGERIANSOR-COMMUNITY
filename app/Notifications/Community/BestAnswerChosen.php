@@ -2,9 +2,12 @@
 
 namespace App\Notifications\Community;
 
+use App\Enums\NotificationCategory;
 use App\Models\Comment;
 use App\Models\Post;
 use App\Models\User;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use App\Support\Community\CommunityUrls;
 use App\Support\Institutions\CurrentInstitution;
 use Filament\Actions\Action;
@@ -15,6 +18,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Support\Facades\Gate;
+use LogicException;
 
 /**
  * The recipient's comment was chosen as the best answer of a question (Phase 4 contract §9, ADR P4-J). Database
@@ -23,9 +27,10 @@ use Illuminate\Support\Facades\Gate;
  * the actor.
  */
 #[DeleteWhenMissingModels]
-class BestAnswerChosen extends Notification implements ShouldQueue
+class BestAnswerChosen extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public function __construct(
         public Comment $comment,
@@ -34,12 +39,9 @@ class BestAnswerChosen extends Notification implements ShouldQueue
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database'];
+        return NotificationCategory::Community;
     }
 
     public function shouldSend(object $notifiable, string $channel): bool
@@ -53,11 +55,12 @@ class BestAnswerChosen extends Notification implements ShouldQueue
         );
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function toDatabase(User $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
+        if (! $notifiable instanceof User) {
+            throw new LogicException('This notification is sent to members only.');
+        }
+
         $post = $this->post();
 
         $notification = FilamentNotification::make()
@@ -84,7 +87,7 @@ class BestAnswerChosen extends Notification implements ShouldQueue
             ]);
         }
 
-        return $notification->getDatabaseMessage();
+        return $notification;
     }
 
     private function post(): ?Post

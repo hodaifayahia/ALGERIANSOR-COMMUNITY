@@ -3,6 +3,8 @@
 namespace App\Filament\Concerns;
 
 use App\Filament\Shared\Pages\Auth\EditProfile;
+use App\Filament\Shared\Pages\Notifications\NotificationCenter;
+use App\Filament\Shared\Pages\Notifications\NotificationSettings;
 use App\Filament\Shared\Pages\Privacy;
 use App\Filament\Shared\Pages\Security;
 use App\Http\Middleware\AddRobotsTag;
@@ -71,6 +73,16 @@ trait ConfiguresAsrPanel
                     ->icon(Heroicon::OutlinedLockClosed)
                     ->url(fn (): string => Privacy::getUrl())
                     ->sort(2),
+                Action::make('notifications')
+                    ->label(fn (): string => __('navigation.pages.notifications'))
+                    ->icon(Heroicon::OutlinedBell)
+                    ->url(fn (): string => NotificationCenter::getUrl())
+                    ->sort(3),
+                Action::make('notificationSettings')
+                    ->label(fn (): string => __('navigation.pages.notification_settings'))
+                    ->icon(Heroicon::OutlinedAdjustmentsHorizontal)
+                    ->url(fn (): string => NotificationSettings::getUrl())
+                    ->sort(4),
             ])
             ->databaseNotifications()
             ->databaseNotificationsPollingInterval('30s')

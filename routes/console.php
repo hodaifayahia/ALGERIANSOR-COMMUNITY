@@ -1,8 +1,10 @@
 <?php
 
+use App\Console\Commands\DispatchAnnouncements;
 use App\Console\Commands\PurgeDeletedAccountsCommand;
 use App\Console\Commands\PurgePartnerApplicationsCommand;
 use App\Console\Commands\PurgePublicDataCommand;
+use App\Console\Commands\SendEventReminders;
 use App\Jobs\RefreshPublicStats;
 use App\Models\ContentReport;
 use Illuminate\Foundation\Inspiring;
@@ -49,5 +51,17 @@ Schedule::command('model:prune', ['--model' => [ContentReport::class]])
 // Public statistics (contract §6.1): refreshed by the queue, dispatched only from here, never from a request.
 Schedule::job(new RefreshPublicStats)
     ->everyFiveMinutes()
+    ->onOneServer()
+    ->withoutOverlapping();
+
+// Announcements (ADR P56-I): due announcements are sent once, every five minutes.
+Schedule::command(DispatchAnnouncements::class)
+    ->everyFiveMinutes()
+    ->onOneServer()
+    ->withoutOverlapping();
+
+// Events (ADR P56-J): reminders of the events starting within asr.events.reminder_hours, once per event.
+Schedule::command(SendEventReminders::class)
+    ->hourly()
     ->onOneServer()
     ->withoutOverlapping();

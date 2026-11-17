@@ -279,6 +279,8 @@ return [
             'removed' => 'Removed by moderation',
             'reports_dismissed' => 'Reports dismissed',
             'reports_actioned' => 'Reports actioned',
+            'hours_approved' => 'Volunteer hours approved',
+            'hours_rejected' => 'Volunteer hours rejected',
             'member_banned' => 'Member banned',
             'member_unbanned' => 'Member unbanned',
             'member_muted' => 'Member muted',

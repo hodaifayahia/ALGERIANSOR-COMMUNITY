@@ -2,9 +2,13 @@
 
 use App\Enums\Locale;
 use App\Http\Controllers\AcceptInvitationController;
+use App\Http\Controllers\Announcements\AnnouncementFileController;
 use App\Http\Controllers\Community\CommunityFileController;
+use App\Http\Controllers\Events\AttendanceExportController;
+use App\Http\Controllers\Events\TicketCheckInController;
 use App\Http\Controllers\HomeRedirectController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\Messaging\MessageFileController;
 use App\Http\Controllers\PartnerApplicationController;
 use App\Http\Controllers\PendingAccountController;
 use App\Http\Controllers\PublicSite\AppDownloadController;
@@ -14,6 +18,7 @@ use App\Http\Controllers\PublicSite\LegalPageController;
 use App\Http\Controllers\PublicSite\NewsletterController;
 use App\Http\Controllers\PublicSite\OgImageController;
 use App\Http\Controllers\PublicSite\PreviewController;
+use App\Http\Controllers\PublicSite\PublicEventController;
 use App\Http\Controllers\PublicSite\PublicPageController;
 use App\Http\Controllers\PublicSite\RobotsController;
 use App\Http\Controllers\PublicSite\SitemapController;
@@ -69,6 +74,11 @@ Route::middleware('institution.public')->group(function () use ($publicPages): v
         }
 
         Route::get('/media-kit/fact-sheet', FactSheetController::class)->name('media-kit.fact-sheet');
+
+        // Public events (Phases 5-6 contract §8.4, ADR P56-K).
+        Route::get('/events', [PublicEventController::class, 'index'])
+            ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
+            ->name('events.index');
 
         foreach (['privacy', 'terms', 'cookies'] as $legal) {
             Route::get('/'.$legal, [LegalPageController::class, $legal])
@@ -166,4 +176,23 @@ Route::middleware('auth')->group(function (): void {
         ->middleware('throttle:community-files')
         ->whereUuid('media')
         ->name('community.files.show');
+
+    // Campus (Phases 5-6 contract §8.4): private attachments, the ticket QR target and the attendance export.
+    Route::get('/messages/files/{media}', MessageFileController::class)
+        ->middleware('throttle:messaging-files')
+        ->whereUuid('media')
+        ->name('messaging.files.show');
+
+    Route::get('/announcements/files/{media}', AnnouncementFileController::class)
+        ->middleware('throttle:announcement-files')
+        ->whereUuid('media')
+        ->name('announcements.files.show');
+
+    Route::get('/events/check-in/{code}', TicketCheckInController::class)
+        ->where('code', '[A-Za-z0-9]{32}')
+        ->name('events.check-in');
+
+    Route::get('/events/{event}/attendance', AttendanceExportController::class)
+        ->whereUuid('event')
+        ->name('events.attendance');
 });

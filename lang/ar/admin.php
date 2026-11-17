@@ -279,6 +279,8 @@ return [
             'removed' => 'الحذف من طرف المشرفين',
             'reports_dismissed' => 'رفض البلاغات دون إجراء',
             'reports_actioned' => 'معالجة البلاغات',
+            'hours_approved' => 'اعتماد ساعات تطوع',
+            'hours_rejected' => 'رفض ساعات تطوع',
             'member_banned' => 'حظر عضو',
             'member_unbanned' => 'رفع الحظر عن عضو',
             'member_muted' => 'كتم مشاركة عضو',

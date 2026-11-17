@@ -99,7 +99,7 @@ it('builds the automatic hide notification in the Filament format, naming no rep
 
     $payload = (new ContentAutoHidden($post))->toDatabase($owner);
 
-    expect($payload['viewData'])->toBe(['actor_uuid' => $world->student['a']->uuid, 'target_uuid' => $post->uuid])
+    expect($payload['viewData'])->toBe(['actor_uuid' => $world->student['a']->uuid, 'target_uuid' => $post->uuid, 'category' => 'community'])
         ->and($payload['title'])->toBe(__('moderation.notifications.auto_hidden.title_post'))
         ->and($payload['body'])->toContain($world->open['a']->name)
         ->and($payload['actions'][0]['url'])->toContain($post->uuid)

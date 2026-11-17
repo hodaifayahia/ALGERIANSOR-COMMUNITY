@@ -175,7 +175,7 @@ test('policies are registered for every model', function (string $model, string 
 test('the config covers the Phase 2 permissions', function (): void {
     $groups = config('asr-permissions.groups');
 
-    expect(array_keys($groups))->toBe(['users', 'institutions', 'faculties', 'departments', 'causes', 'organizations', 'partner_applications', 'roles', 'activity', 'website', 'engagement', 'community', 'settings', 'reports', 'panels'])
+    expect(array_keys($groups))->toBe(['users', 'institutions', 'faculties', 'departments', 'causes', 'organizations', 'partner_applications', 'roles', 'activity', 'website', 'engagement', 'community', 'communication', 'activities', 'settings', 'reports', 'panels'])
         ->and($groups['users'])->toContain('Graduate:User')
         ->and($groups['institutions'])->toBe(['ViewAny:Institution', 'View:Institution', 'Create:Institution', 'Update:Institution', 'Delete:Institution', 'Access:AllInstitutions'])
         ->and($groups['organizations'])->toBe(['ViewAny:Organization', 'View:Organization', 'Create:Organization', 'Update:Organization', 'Delete:Organization', 'Restore:Organization', 'ForceDelete:Organization', 'DeleteAny:Organization'])

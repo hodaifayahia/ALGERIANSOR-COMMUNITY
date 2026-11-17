@@ -279,6 +279,8 @@ return [
             'removed' => 'Suppression par la modération',
             'reports_dismissed' => 'Signalements classés sans suite',
             'reports_actioned' => 'Signalements traités',
+            'hours_approved' => 'Heures de bénévolat validées',
+            'hours_rejected' => 'Heures de bénévolat refusées',
             'member_banned' => 'Membre banni',
             'member_unbanned' => 'Bannissement levé',
             'member_muted' => 'Membre mis en sourdine',

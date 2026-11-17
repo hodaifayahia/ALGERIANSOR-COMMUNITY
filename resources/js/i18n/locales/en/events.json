@@ -1,0 +1,10 @@
+{
+    "title": "Events",
+    "intro": "Workshops, conferences and field actions organised by the teachers and students of the University of Ghardaïa as part of social responsibility. Sign in to your space to book your seat.",
+    "empty": "No upcoming events for now.",
+    "seats_left": "Seats left: {count}",
+    "unlimited_seats": "Unlimited seats",
+    "full": "Fully booked",
+    "login_cta": "Sign in to register",
+    "registration_closed": "Registration closed"
+}

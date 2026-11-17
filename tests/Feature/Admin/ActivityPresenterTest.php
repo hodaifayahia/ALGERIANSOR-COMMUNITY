@@ -8,14 +8,17 @@ use App\Enums\Role;
 use App\Enums\SectionType;
 use App\Filament\Admin\Resources\Activities\Support\ActivityPresenter;
 use App\Models\Activity;
+use App\Models\Announcement;
 use App\Models\AppRelease;
 use App\Models\Cause;
 use App\Models\Comment;
 use App\Models\ContactMessage;
 use App\Models\ContentReport;
 use App\Models\Department;
+use App\Models\Event;
 use App\Models\Faculty;
 use App\Models\FaqItem;
+use App\Models\Initiative;
 use App\Models\Institution;
 use App\Models\MediaMention;
 use App\Models\Organization;
@@ -47,7 +50,7 @@ it('labels every event of the audit trail in every language', function (Locale $
         'approved', 'rejected', 'invitation_sent', 'invitation_accepted', 'withdrawn', 'contact_anonymised', 'expired',
         'graduated', 'graduation_reverted', 'institution_changed',
         'hidden', 'unhidden', 'auto_hidden', 'removed', 'reports_dismissed', 'reports_actioned', 'member_banned',
-        'member_unbanned', 'member_muted', 'role_changed', 'ownership_transferred',
+        'member_unbanned', 'member_muted', 'role_changed', 'ownership_transferred', 'hours_approved', 'hours_rejected',
     );
 })->with(Locale::cases());
 
@@ -75,6 +78,9 @@ it('labels and links every audited subject type', function (): void {
         'models.post.singular' => Post::factory()->create(),
         'models.comment.singular' => Comment::factory()->create(),
         'models.content_report.singular' => ContentReport::factory()->create(),
+        'models.announcement.singular' => Announcement::factory()->create(),
+        'models.event.singular' => Event::factory()->create(),
+        'models.initiative.singular' => Initiative::factory()->create(),
     ];
 
     expect(array_values(array_map(fn (array $type): string => $type['label'], ActivityPresenter::SUBJECT_TYPES)))

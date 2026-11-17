@@ -2,10 +2,13 @@
 
 namespace App\Notifications\Community;
 
+use App\Enums\NotificationCategory;
 use App\Enums\SpaceMemberStatus;
 use App\Models\Space;
 use App\Models\SpaceMember;
 use App\Models\User;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use App\Support\Community\CommunityUrls;
 use App\Support\Institutions\CurrentInstitution;
 use Filament\Actions\Action;
@@ -16,6 +19,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Support\Facades\Gate;
+use LogicException;
 
 /**
  * A member asked to join a space on request (Phase 4 contract §9): sent to its owner and coordinators. Database
@@ -24,9 +28,10 @@ use Illuminate\Support\Facades\Gate;
  * account purge.
  */
 #[DeleteWhenMissingModels]
-class MembershipRequested extends Notification implements ShouldQueue
+class MembershipRequested extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public function __construct(
         public SpaceMember $request,
@@ -36,12 +41,9 @@ class MembershipRequested extends Notification implements ShouldQueue
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database'];
+        return NotificationCategory::Community;
     }
 
     public function shouldSend(object $notifiable, string $channel): bool
@@ -59,11 +61,12 @@ class MembershipRequested extends Notification implements ShouldQueue
         );
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function toDatabase(User $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
+        if (! $notifiable instanceof User) {
+            throw new LogicException('This notification is sent to members only.');
+        }
+
         $notification = FilamentNotification::make()
             ->title(__('spaces.notifications.requested.title', ['name' => e($this->actor->display_name)]))
             ->body(__('spaces.notifications.requested.body', ['space' => e($this->space->name)]))
@@ -85,6 +88,6 @@ class MembershipRequested extends Notification implements ShouldQueue
             ]);
         }
 
-        return $notification->getDatabaseMessage();
+        return $notification;
     }
 }

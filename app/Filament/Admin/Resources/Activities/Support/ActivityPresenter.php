@@ -30,15 +30,21 @@ use App\Filament\Admin\Resources\Support\InstitutionFields;
 use App\Filament\Admin\Resources\TeamMembers\TeamMemberResource;
 use App\Filament\Admin\Resources\Testimonials\TestimonialResource;
 use App\Filament\Admin\Resources\Users\UserResource;
+use App\Filament\Shared\Resources\Announcements\AnnouncementResource;
+use App\Filament\Shared\Resources\Events\EventResource;
+use App\Filament\Shared\Resources\Initiatives\InitiativeResource;
 use App\Models\Activity;
+use App\Models\Announcement;
 use App\Models\AppRelease;
 use App\Models\Cause;
 use App\Models\Comment;
 use App\Models\ContactMessage;
 use App\Models\ContentReport;
 use App\Models\Department;
+use App\Models\Event;
 use App\Models\Faculty;
 use App\Models\FaqItem;
+use App\Models\Initiative;
 use App\Models\Institution;
 use App\Models\MediaMention;
 use App\Models\Organization;
@@ -97,6 +103,10 @@ final class ActivityPresenter
         Post::class => ['label' => 'models.post.singular', 'resource' => null],
         Comment::class => ['label' => 'models.comment.singular', 'resource' => null],
         ContentReport::class => ['label' => 'models.content_report.singular', 'resource' => ContentReportResource::class],
+        // Campus (Phases 5-6): institution-scoped entries (national announcements: national-only).
+        Announcement::class => ['label' => 'models.announcement.singular', 'resource' => AnnouncementResource::class],
+        Event::class => ['label' => 'models.event.singular', 'resource' => EventResource::class],
+        Initiative::class => ['label' => 'models.initiative.singular', 'resource' => InitiativeResource::class],
     ];
 
     /**
@@ -144,6 +154,9 @@ final class ActivityPresenter
         'member_muted',
         'role_changed',
         'ownership_transferred',
+        // Volunteering (Phases 5-6): manual entries on the initiative, properties.hour_uuid.
+        'hours_approved',
+        'hours_rejected',
     ];
 
     /**
@@ -193,9 +206,9 @@ final class ActivityPresenter
     public static function eventColor(?string $event): string
     {
         return match ($event) {
-            'created', 'approved', 'reactivated', 'restored', 'permissions_granted', 'invitation_accepted', 'graduated', 'unhidden', 'member_unbanned' => 'success',
+            'created', 'approved', 'reactivated', 'restored', 'permissions_granted', 'invitation_accepted', 'graduated', 'unhidden', 'member_unbanned', 'hours_approved' => 'success',
             'updated', 'access_updated', 'invitation_sent', 'institution_changed', 'graduation_reverted', 'reordered', 'role_changed', 'ownership_transferred', 'reports_dismissed' => 'info',
-            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn', 'consent_withdrawn', 'removed', 'member_banned' => 'danger',
+            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn', 'consent_withdrawn', 'removed', 'member_banned', 'hours_rejected' => 'danger',
             'impersonation_started', 'impersonation_ended', 'contact_anonymised', 'expired', 'archived', 'exported', 'hidden', 'auto_hidden', 'reports_actioned', 'member_muted' => 'warning',
             default => 'gray',
         };
@@ -295,6 +308,7 @@ final class ActivityPresenter
             $subject instanceof PageSection => $subject->type->getLabel(),
             $subject instanceof AppRelease => $subject->version_name,
             $subject instanceof Space => $subject->name,
+            $subject instanceof Announcement, $subject instanceof Event, $subject instanceof Initiative => $subject->title,
             // Other subjects (contact messages, testimonials, team members…) by number: no personal data in the log.
             $subject instanceof Model => '#'.$subject->getKey(),
             default => __('admin.activities.deleted_subject'),

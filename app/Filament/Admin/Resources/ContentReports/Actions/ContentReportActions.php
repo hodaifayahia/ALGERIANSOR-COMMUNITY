@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\ContentReports\Actions;
 use App\Enums\ReportStatus;
 use App\Models\Comment;
 use App\Models\ContentReport;
+use App\Models\Message;
 use App\Models\Post;
 use App\Models\Space;
 use App\Models\User;
@@ -12,6 +13,8 @@ use App\Support\Community\CommunityException;
 use App\Support\Community\ModerationService;
 use App\Support\Community\ReportService;
 use App\Support\Community\SpaceMembership;
+use App\Support\Messaging\MessageService;
+use App\Support\Messaging\MessagingException;
 use Closure;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
@@ -38,7 +41,49 @@ final class ContentReportActions
      */
     public static function all(): array
     {
-        return [self::dismiss(), self::hide(), self::remove(), self::banAuthor()];
+        return [self::dismiss(), self::hide(), self::remove(), self::banAuthor(), self::dismissMessage(), self::removeMessage()];
+    }
+
+    /**
+     * Message reports (Phases 5-6, ADR P56-E): the message is acceptable; its open reports are dismissed.
+     */
+    public static function dismissMessage(): Action
+    {
+        return self::make('dismiss_message', Heroicon::OutlinedCheckCircle, 'success')
+            ->visible(fn (ContentReport $record): bool => $record->status === ReportStatus::Open && self::message($record) !== null)
+            ->action(function (ContentReport $record, array $data): void {
+                self::runOnMessage($record, function (User $actor, Message $message, ?string $note): void {
+                    app(MessageService::class)->dismissReports($actor, $message, $note);
+                }, $data, 'dismissed');
+            });
+    }
+
+    /**
+     * Message reports (Phases 5-6, ADR P56-E): the message is deleted for everyone; its open reports are actioned.
+     */
+    public static function removeMessage(): Action
+    {
+        return self::make('remove_message', Heroicon::OutlinedTrash, 'danger')
+            ->visible(fn (ContentReport $record): bool => $record->status === ReportStatus::Open && ! (self::message($record)?->trashed() ?? true))
+            ->action(function (ContentReport $record, array $data): void {
+                self::runOnMessage($record, function (User $actor, Message $message, ?string $note): void {
+                    app(MessageService::class)->adminRemove($actor, $message, $note);
+                }, $data, 'removed');
+            });
+    }
+
+    /**
+     * The reported message (Phases 5-6), soft-deleted ones included; null for posts and comments.
+     */
+    public static function message(ContentReport $record): ?Message
+    {
+        if ($record->reportable_type !== (new Message)->getMorphClass()) {
+            return null;
+        }
+
+        $target = $record->getRelationValue('reportable');
+
+        return $target instanceof Message ? $target : null;
     }
 
     public static function dismiss(): Action
@@ -109,6 +154,38 @@ final class ContentReportActions
         $target = $record->reportable;
 
         return $target instanceof Post || $target instanceof Comment ? $target : null;
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @param  Closure(User, Message, ?string): void  $write
+     */
+    private static function runOnMessage(ContentReport $record, Closure $write, array $data, string $successKey): void
+    {
+        $actor = Filament::auth()->user();
+        $message = self::message($record);
+
+        if (! $actor instanceof User || $message === null) {
+            return;
+        }
+
+        $note = is_string($data['note'] ?? null) && trim($data['note']) !== '' ? trim($data['note']) : null;
+
+        try {
+            $write($actor, $message, $note);
+        } catch (MessagingException $exception) {
+            Notification::make()->danger()->title($exception->getMessage())->send();
+
+            return;
+        } catch (AuthorizationException) {
+            Notification::make()->danger()->title(__('community.errors.not_allowed'))->send();
+
+            return;
+        }
+
+        $record->refresh();
+
+        Notification::make()->success()->title(__("moderation.admin.notifications.{$successKey}"))->send();
     }
 
     private static function make(string $key, Heroicon $icon, string $color): Action

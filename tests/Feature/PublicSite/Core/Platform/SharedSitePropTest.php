@@ -28,7 +28,7 @@ it('shares the site chrome with the shape of the contract', function (): void {
                 ])
                 ->where('demo', false)
                 ->where('indexable', false)
-                ->where('module_nav', [])
+                ->where('module_nav', [['key' => 'events', 'url' => url('/events')]])
                 ->where('urls.home', url('/'))
                 ->where('urls.about', url('/about'))
                 ->where('urls.fact_sheet', url('/media-kit/fact-sheet'))

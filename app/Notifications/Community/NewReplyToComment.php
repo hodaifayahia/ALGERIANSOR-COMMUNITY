@@ -2,9 +2,12 @@
 
 namespace App\Notifications\Community;
 
+use App\Enums\NotificationCategory;
 use App\Models\Comment;
 use App\Models\Post;
 use App\Models\User;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use App\Support\Community\CommunityUrls;
 use App\Support\Institutions\CurrentInstitution;
 use Filament\Actions\Action;
@@ -15,16 +18,18 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Support\Facades\Gate;
+use LogicException;
 
 /**
- * Someone replied to the recipient's comment (Phase 4 contract §9). Database channel only, queued after commit, in the
+ * Someone replied to the recipient's comment (Phase 4 contract §9). Database (+ mail by preference), queued after commit, in the
  * recipient's language; sent only while the recipient can still see the reply. The payload carries
  * `viewData.actor_uuid` so the account purge erases it with the actor.
  */
 #[DeleteWhenMissingModels]
-class NewReplyToComment extends Notification implements ShouldQueue
+class NewReplyToComment extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public function __construct(
         public Comment $reply,
@@ -33,12 +38,9 @@ class NewReplyToComment extends Notification implements ShouldQueue
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database'];
+        return NotificationCategory::Community;
     }
 
     public function shouldSend(object $notifiable, string $channel): bool
@@ -52,11 +54,12 @@ class NewReplyToComment extends Notification implements ShouldQueue
         );
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function toDatabase(User $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
+        if (! $notifiable instanceof User) {
+            throw new LogicException('This notification is sent to members only.');
+        }
+
         $post = $this->post();
 
         $notification = FilamentNotification::make()
@@ -83,7 +86,7 @@ class NewReplyToComment extends Notification implements ShouldQueue
             ]);
         }
 
-        return $notification->getDatabaseMessage();
+        return $notification;
     }
 
     private function post(): ?Post

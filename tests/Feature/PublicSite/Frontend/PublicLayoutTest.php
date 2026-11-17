@@ -75,8 +75,18 @@ it('renders module links only from site.module_nav', function (): void {
 });
 
 it('receives no module link while every module is off', function (): void {
+    config(['asr.public_site.module_routes.events' => null]);
+
     $this->get('/')
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page->where('site.module_nav', []));
+});
+
+it('receives module links in the language of the page', function (): void {
+    $this->get('/fr')
+        ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page->where('site.module_nav', [['key' => 'events', 'url' => url('/fr/events')]]));
+
+    $this->get('/en')
+        ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page->where('site.module_nav', [['key' => 'events', 'url' => url('/en/events')]]));
 });
 
 it('has a label for every module the server can list, in every locale', function (): void {

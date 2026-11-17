@@ -2,9 +2,12 @@
 
 namespace App\Notifications\Community;
 
+use App\Enums\NotificationCategory;
 use App\Models\Comment;
 use App\Models\Post;
 use App\Models\User;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use App\Support\Community\CommunityUrls;
 use App\Support\Institutions\CurrentInstitution;
 use Filament\Actions\Action;
@@ -15,16 +18,18 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Support\Facades\Gate;
+use LogicException;
 
 /**
- * A member was mentioned in a post or a comment (Phase 4 contract §9). Database channel only, queued after commit,
+ * A member was mentioned in a post or a comment (Phase 4 contract §9). Database (+ mail by preference), queued after commit,
  * in the recipient's language. Sent only if the recipient can still see the content when the job runs; the payload
  * carries `viewData.actor_uuid` so the account purge erases it with the actor.
  */
 #[DeleteWhenMissingModels]
-class MentionedInContent extends Notification implements ShouldQueue
+class MentionedInContent extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public function __construct(
         public Post|Comment $content,
@@ -33,12 +38,9 @@ class MentionedInContent extends Notification implements ShouldQueue
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database'];
+        return NotificationCategory::Community;
     }
 
     /**
@@ -55,11 +57,12 @@ class MentionedInContent extends Notification implements ShouldQueue
         );
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function toDatabase(User $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
+        if (! $notifiable instanceof User) {
+            throw new LogicException('This notification is sent to members only.');
+        }
+
         $post = $this->post();
         $space = $post?->space;
         $title = $post === null ? '' : (filled($post->title) ? (string) $post->title : $post->excerpt(60));
@@ -90,7 +93,7 @@ class MentionedInContent extends Notification implements ShouldQueue
             ]);
         }
 
-        return $notification->getDatabaseMessage();
+        return $notification;
     }
 
     private function post(): ?Post

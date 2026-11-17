@@ -86,6 +86,7 @@ return [
             'author' => 'Author of the content',
             'published_at' => 'Published',
             'none' => 'Not set',
+            'conversation' => 'Conversation',
         ],
         'sections' => [
             'target' => 'Reported content',
@@ -125,6 +126,18 @@ return [
                 'heading' => 'Ban the author from the space',
                 'description' => 'The author can no longer take part in this space; the content is hidden and its open reports count as handled.',
                 'submit' => 'Ban and hide',
+            ],
+            'dismiss_message' => [
+                'label' => 'Dismiss reports',
+                'heading' => 'Dismiss the message’s reports',
+                'description' => 'The message is acceptable: all its open reports are closed without action.',
+                'submit' => 'Dismiss',
+            ],
+            'remove_message' => [
+                'label' => 'Remove message',
+                'heading' => 'Remove the message for everyone',
+                'description' => 'The text and attachments are removed, participants see “This message was deleted” and its open reports count as handled.',
+                'submit' => 'Remove',
             ],
         ],
         'notifications' => [

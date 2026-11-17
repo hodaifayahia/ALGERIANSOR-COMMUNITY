@@ -367,4 +367,84 @@ return [
         '30d' => 'Un mois',
     ],
 
+    'conversation_type' => [
+        'direct' => 'Conversation privée',
+        'group' => 'Groupe',
+    ],
+
+    'notification_category' => [
+        'announcements' => 'Annonces',
+        'community' => 'Communauté',
+        'events' => 'Événements',
+        'volunteering' => 'Bénévolat',
+        'administration' => 'Tâches d’administration',
+        'account' => 'Compte et sécurité',
+    ],
+
+    'announcement_priority' => [
+        'normal' => 'Normale',
+        'important' => 'Importante',
+        'urgent' => 'Urgente',
+    ],
+
+    'announcement_audience' => [
+        'all' => 'Tout le monde',
+        'role' => 'Par rôle',
+        'faculty' => 'Par faculté',
+        'department' => 'Par département',
+        'level' => 'Par niveau',
+        'space' => 'Un espace',
+    ],
+
+    'event_format' => [
+        'on_site' => 'Présentiel',
+        'online' => 'En ligne',
+        'hybrid' => 'Hybride',
+    ],
+
+    'event_type' => [
+        'workshop' => 'Atelier',
+        'field_action' => 'Action de terrain',
+        'conference' => 'Séminaire ou conférence',
+        'campaign' => 'Campagne',
+        'other' => 'Autre',
+    ],
+
+    'event_status' => [
+        'draft' => 'Brouillon',
+        'published' => 'Publié',
+        'cancelled' => 'Annulé',
+    ],
+
+    'registration_status' => [
+        'registered' => 'Inscrit',
+        'waitlisted' => 'En liste d’attente',
+        'cancelled' => 'Annulée',
+    ],
+
+    'initiative_status' => [
+        'draft' => 'Brouillon',
+        'open' => 'Inscriptions ouvertes',
+        'closed' => 'Inscriptions closes',
+        'completed' => 'Terminée',
+    ],
+
+    'volunteer_status' => [
+        'active' => 'Bénévole actif',
+        'withdrawn' => 'S’est retiré',
+        'removed' => 'Retiré par l’encadrant',
+    ],
+
+    'hours_status' => [
+        'pending' => 'En attente de validation',
+        'approved' => 'Validées',
+        'rejected' => 'Refusées',
+    ],
+
+    'calendar_entry_kind' => [
+        'organised_event' => 'Événement que j’organise',
+        'registered_event' => 'Événement où je suis inscrit',
+        'initiative_session' => 'Séance de bénévolat',
+    ],
+
 ];

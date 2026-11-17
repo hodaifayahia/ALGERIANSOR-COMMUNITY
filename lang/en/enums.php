@@ -367,4 +367,84 @@ return [
         '30d' => 'One month',
     ],
 
+    'conversation_type' => [
+        'direct' => 'Direct conversation',
+        'group' => 'Group',
+    ],
+
+    'notification_category' => [
+        'announcements' => 'Announcements',
+        'community' => 'Community',
+        'events' => 'Events',
+        'volunteering' => 'Volunteering',
+        'administration' => 'Administration tasks',
+        'account' => 'Account and security',
+    ],
+
+    'announcement_priority' => [
+        'normal' => 'Normal',
+        'important' => 'Important',
+        'urgent' => 'Urgent',
+    ],
+
+    'announcement_audience' => [
+        'all' => 'Everyone',
+        'role' => 'By role',
+        'faculty' => 'By faculty',
+        'department' => 'By department',
+        'level' => 'By level',
+        'space' => 'One space',
+    ],
+
+    'event_format' => [
+        'on_site' => 'On site',
+        'online' => 'Online',
+        'hybrid' => 'Hybrid',
+    ],
+
+    'event_type' => [
+        'workshop' => 'Workshop',
+        'field_action' => 'Field action',
+        'conference' => 'Seminar or conference',
+        'campaign' => 'Campaign',
+        'other' => 'Other',
+    ],
+
+    'event_status' => [
+        'draft' => 'Draft',
+        'published' => 'Published',
+        'cancelled' => 'Cancelled',
+    ],
+
+    'registration_status' => [
+        'registered' => 'Registered',
+        'waitlisted' => 'On the waiting list',
+        'cancelled' => 'Cancelled',
+    ],
+
+    'initiative_status' => [
+        'draft' => 'Draft',
+        'open' => 'Sign-up open',
+        'closed' => 'Sign-up closed',
+        'completed' => 'Completed',
+    ],
+
+    'volunteer_status' => [
+        'active' => 'Active volunteer',
+        'withdrawn' => 'Withdrew',
+        'removed' => 'Removed',
+    ],
+
+    'hours_status' => [
+        'pending' => 'Awaiting approval',
+        'approved' => 'Approved',
+        'rejected' => 'Rejected',
+    ],
+
+    'calendar_entry_kind' => [
+        'organised_event' => 'Event I organise',
+        'registered_event' => 'Event I registered for',
+        'initiative_session' => 'Volunteering session',
+    ],
+
 ];

@@ -367,4 +367,84 @@ return [
         '30d' => 'شهر واحد',
     ],
 
+    'conversation_type' => [
+        'direct' => 'محادثة ثنائية',
+        'group' => 'مجموعة',
+    ],
+
+    'notification_category' => [
+        'announcements' => 'الإعلانات',
+        'community' => 'المجتمع',
+        'events' => 'الفعاليات',
+        'volunteering' => 'التطوع',
+        'administration' => 'مهام الإدارة',
+        'account' => 'الحساب والأمان',
+    ],
+
+    'announcement_priority' => [
+        'normal' => 'عادي',
+        'important' => 'مهم',
+        'urgent' => 'عاجل',
+    ],
+
+    'announcement_audience' => [
+        'all' => 'الجميع',
+        'role' => 'حسب الدور',
+        'faculty' => 'حسب الكلية',
+        'department' => 'حسب القسم',
+        'level' => 'حسب المستوى',
+        'space' => 'فضاء محدد',
+    ],
+
+    'event_format' => [
+        'on_site' => 'حضوري',
+        'online' => 'عن بُعد',
+        'hybrid' => 'مختلط',
+    ],
+
+    'event_type' => [
+        'workshop' => 'ورشة عمل',
+        'field_action' => 'عمل ميداني',
+        'conference' => 'ندوة أو مؤتمر',
+        'campaign' => 'حملة',
+        'other' => 'أخرى',
+    ],
+
+    'event_status' => [
+        'draft' => 'مسودة',
+        'published' => 'منشورة',
+        'cancelled' => 'ملغاة',
+    ],
+
+    'registration_status' => [
+        'registered' => 'مسجّل',
+        'waitlisted' => 'في قائمة الانتظار',
+        'cancelled' => 'ملغى',
+    ],
+
+    'initiative_status' => [
+        'draft' => 'مسودة',
+        'open' => 'التسجيل مفتوح',
+        'closed' => 'التسجيل مغلق',
+        'completed' => 'منتهية',
+    ],
+
+    'volunteer_status' => [
+        'active' => 'متطوع نشط',
+        'withdrawn' => 'انسحب',
+        'removed' => 'أُبعد',
+    ],
+
+    'hours_status' => [
+        'pending' => 'بانتظار الاعتماد',
+        'approved' => 'معتمدة',
+        'rejected' => 'مرفوضة',
+    ],
+
+    'calendar_entry_kind' => [
+        'organised_event' => 'فعالية أنظّمها',
+        'registered_event' => 'فعالية مسجّل فيها',
+        'initiative_session' => 'حصة تطوعية',
+    ],
+
 ];

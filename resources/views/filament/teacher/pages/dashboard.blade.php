@@ -33,6 +33,15 @@
             </x-slot>
         </x-asr.greeting>
 
+        @php($campusWidgets = array_values(array_filter($this->getWidgets(), fn (string $widget): bool => $widget::canView())))
+        @if ($campusWidgets !== [])
+            <div class="grid gap-6 lg:grid-cols-3">
+                @foreach ($campusWidgets as $campusWidget)
+                    @livewire($campusWidget, key('asr-campus-'.class_basename($campusWidget)))
+                @endforeach
+            </div>
+        @endif
+
         <div class="grid gap-6 lg:grid-cols-5">
             <x-asr.card
                 class="lg:col-span-2"

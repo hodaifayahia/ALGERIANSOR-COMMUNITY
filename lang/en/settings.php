@@ -14,6 +14,7 @@ return [
         'public_site' => 'Public site',
         'features' => 'Modules',
         'community' => 'Community',
+        'messaging' => 'Messaging',
     ],
 
     /*
@@ -44,6 +45,24 @@ return [
             'navigation' => 'Community',
             'title' => 'Community settings',
             'subheading' => 'The lists of expressions banned from posts and comments, and the number of reports that hides content automatically until it is reviewed. Applies to every institution.',
+        ],
+        'messaging' => [
+            'navigation' => 'Messaging',
+            'title' => 'Messaging settings',
+            'subheading' => 'The maximum size of message attachments and whether students may write to fellow students. Applies to every institution.',
+        ],
+    ],
+
+    'messaging' => [
+        'fields' => [
+            'attachment_max_kb' => [
+                'label' => 'Maximum attachment size (KB)',
+                'helper' => 'From 512 to 20480 KB per file.',
+            ],
+            'students_can_message_students' => [
+                'label' => 'Allow students to message fellow students',
+                'helper' => 'Only a fellow student who shares a space, an event or an initiative.',
+            ],
         ],
     ],
 

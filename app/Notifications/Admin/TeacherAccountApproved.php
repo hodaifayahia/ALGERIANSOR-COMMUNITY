@@ -2,7 +2,10 @@
 
 namespace App\Notifications\Admin;
 
+use App\Enums\NotificationCategory;
 use App\Models\User;
+use App\Notifications\Concerns\SendsByPreference;
+use App\Notifications\Contracts\CategorisedNotification;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Support\Icons\Heroicon;
@@ -10,6 +13,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use LogicException;
 
 /**
  * Sent when an administrator approves a pending account (teachers, and staff when approval is required).
@@ -17,21 +21,27 @@ use Illuminate\Notifications\Notification;
  * Queued after the surrounding transaction commits. Laravel renders it in the member's preferred
  * locale (User implements HasLocalePreference), for the mail and the panel notification alike.
  */
-class TeacherAccountApproved extends Notification implements ShouldQueue
+class TeacherAccountApproved extends Notification implements CategorisedNotification, ShouldQueue
 {
     use Queueable;
+    use SendsByPreference;
 
     public function __construct()
     {
         $this->afterCommit();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public static function category(): NotificationCategory
     {
-        return ['database', 'mail'];
+        return NotificationCategory::Account;
+    }
+
+    /**
+     * The approval e-mail is the account's opening message: it is sent even before the address is verified.
+     */
+    protected function forcesMail(): bool
+    {
+        return true;
     }
 
     public function toMail(User $notifiable): MailMessage
@@ -47,11 +57,13 @@ class TeacherAccountApproved extends Notification implements ShouldQueue
 
     /**
      * Filament's database notification format, shown in the panel's notification drawer.
-     *
-     * @return array<string, mixed>
      */
-    public function toDatabase(User $notifiable): array
+    public function toFilament(object $notifiable): FilamentNotification
     {
+        if (! $notifiable instanceof User) {
+            throw new LogicException('This notification is sent to members only.');
+        }
+
         return FilamentNotification::make()
             ->title(__('admin.notifications.account_approved.title'))
             ->body(__('admin.notifications.account_approved.body'))
@@ -62,7 +74,6 @@ class TeacherAccountApproved extends Notification implements ShouldQueue
                     ->label(__('admin.notifications.account_approved.action'))
                     ->url($notifiable->homeUrl())
                     ->markAsRead(),
-            ])
-            ->getDatabaseMessage();
+            ]);
     }
 }

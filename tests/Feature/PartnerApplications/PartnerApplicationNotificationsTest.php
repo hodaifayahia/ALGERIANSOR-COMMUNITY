@@ -137,7 +137,7 @@ it('tells the reviewers about the organisation, not about the contact person', f
     expect($database['title'])->toBe(__('become-partner.notifications.new.title'))
         ->and($database['body'])->toContain('Coopérative de démonstration')
         ->and($database['actions'][0]['url'])->toBe(PartnerApplicationResource::getUrl('index', panel: 'admin'))
-        ->and($database['viewData'])->toBe(['partner_application_uuid' => $application->uuid]);
+        ->and($database['viewData'])->toBe(['partner_application_uuid' => $application->uuid, 'category' => 'administration']);
 });
 
 it('escapes an organisation name written as HTML, which the notification drawer renders as sanitised HTML', function (): void {

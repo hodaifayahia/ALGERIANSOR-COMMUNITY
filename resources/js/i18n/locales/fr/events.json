@@ -1,0 +1,10 @@
+{
+    "title": "Événements",
+    "intro": "Ateliers, conférences et actions de terrain organisés par les enseignants et les étudiants de l’Université de Ghardaïa dans le cadre de la responsabilité sociale. Connectez-vous à votre espace pour réserver votre place.",
+    "empty": "Aucun événement à venir pour le moment.",
+    "seats_left": "Places restantes : {count}",
+    "unlimited_seats": "Places illimitées",
+    "full": "Complet",
+    "login_cta": "Se connecter pour s’inscrire",
+    "registration_closed": "Inscriptions closes"
+}
