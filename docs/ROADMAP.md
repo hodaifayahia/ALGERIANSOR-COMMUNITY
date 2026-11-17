@@ -10,16 +10,16 @@ Mobile approach (decided for speed, ADR in Phase 10): the Android app is a Capac
 |---|---|---|
 | 1 | Foundation ✅ | Auth, roles, 3 panels, theme, faculties, profiles, onboarding, settings, seed |
 | 2 | Universities, partners, alumni ✅ | Institution scoping, partner role + /partner panel + applications, alumni |
-| 3 | Public website | Landing v2 (as contracted; in progress) |
-| 4 | Community | Spaces (open / request / invite), posts (discussion, question with best answer, reflection, resource), simple polls, comments (2 levels), reactions, mentions, bookmarks, feed (latest / popular), pin, report + moderation queue + bad-word filter, mute/ban; clubs = spaces with officers |
-| 5 | Messaging, notifications, announcements | 1:1 and group chat (polling, no extra server), attachments, block/report; notification centre (database + e-mail, preferences); targeted announcements with read confirmation |
-| 6 | Events & volunteering | Events with registration, capacity, attendance (QR check-in); initiatives with volunteer sign-up and hours approval; one calendar |
-| 7 | Projects | SRFP: submit, review with a rubric, decision, simple voting; MFI: idea → validation → prototype → pitch stages with Lean Canvas |
-| 8 | Talents, partners, news, recognition | Talent profiles; partner organisations + agreements; news posts; newsletter sending; points + badges; certificates (printable, QR) with a public /verify page |
+| 3 | Public website ✅ | Landing v2 (as contracted) |
+| 4 | Community ✅ | Spaces (open / request / invite), posts (discussion, question with best answer, reflection, resource), simple polls, comments (2 levels), reactions, mentions, bookmarks, feed (latest / popular), pin, report + moderation queue + bad-word filter, mute/ban; clubs = spaces with officers |
+| 5 | Messaging, notifications, announcements ✅ | 1:1 and group chat (polling, no extra server), attachments, block/report; notification centre (database + e-mail, preferences); targeted announcements with read confirmation |
+| 6 | Events & volunteering ✅ | Events with registration, capacity, attendance (QR check-in); initiatives with volunteer sign-up and hours approval; one calendar |
+| 7 | Projects ✅ | SRFP: submit, review with a rubric, decision, simple voting; MFI: idea → validation → prototype → pitch stages with Lean Canvas |
+| 8 | Talents, partners, news, recognition ✅ | Talent profiles; partner organisations + agreements; news posts; newsletter sending; points + badges; certificates (printable, QR) with a public /verify page |
 | 9 | Quality pass ✅ | Database search, admin dashboards + exports, mobile-friendliness of every panel page, security and performance hardening, fix all critical/high issues, minimal API (tokens, devices, notifications) |
 | 10 | Android app ✅ | Capacitor shell over the responsive platform: login, all modules, native push, deep links, uploads, offline screen; debug APK, then signed APK + AAB; /app page download |
 | 11 | User manuals ✅ | Help centre pages in the app (ar/fr/en), one guide per role (student, teacher, admin, partner), PDF quick-start sheets |
-| 12 | Final release | Full regression, deploy checklist, v1.0.0 release notes, final report |
+| 12 | Final release ✅ | Full regression, deploy checklist, v1.0.0 release notes, final report |
 
 ## Obligations carried over from Phase 3 (into Phase 8)
 - [x] Newsletter sending: every newsletter carries the subscriber's signed `unsubscribeUrl()` in its body plus the `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers (RFC 8058), as the Phase 3 confirmation e-mail does. Done in Phase 8 (ADR-112).

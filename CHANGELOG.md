@@ -8,8 +8,17 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
-Phases 10 and 11 — Android app as a Capacitor shell and the help centre, essentials only. Become `0.10.0` and
-`0.11.0` once accepted. Decisions ADR-125 to ADR-131 (`docs/architecture/phase-10-11-contract.md`).
+## [1.0.0] - 2026-11-18
+
+First stable release (Phase 12). It bundles Phases 5 to 11, which were never tagged separately: messaging,
+notifications and announcements; events, volunteering and the calendar; SRFP projects and the MFI incubator; talents,
+agreements, news, newsletter sending, points, badges and certificates; the quality pass (search, admin insights and
+exports, mobile layouts, security headers, minimal API); the Android app; and the help centre. Phase 12 adds no
+features: full regression, deployment checklist (`docs/DEPLOYMENT.md`), release notes
+(`docs/RELEASE_NOTES_v1.0.0.md`) and the final report (`docs/FINAL_REPORT.md`).
+
+Phases 10 and 11 — Android app as a Capacitor shell and the help centre, essentials only. Decisions ADR-125 to
+ADR-131 (`docs/architecture/phase-10-11-contract.md`).
 
 ### Added (Phases 10-11)
 
@@ -36,7 +45,7 @@ Phases 10 and 11 — Android app as a Capacitor shell and the help centre, essen
   support contact to confirm.
 
 Phase 9 — quality pass: search, admin insights and exports, mobile-friendliness, security and performance hardening,
-minimal API, essentials only. Becomes `0.9.0` once the phase is accepted. Decisions ADR-117 to ADR-124
+minimal API, essentials only. Decisions ADR-117 to ADR-124
 (`docs/architecture/phase-9-contract.md`).
 
 ### Added (Phase 9)
@@ -64,7 +73,7 @@ minimal API, essentials only. Becomes `0.9.0` once the phase is accepted. Decisi
 - `chillerlan/php-qrcode` is a direct dependency (ADR-095 amended).
 
 Phase 8 — talents, partners and agreements, news and newsletter, recognition (points, badges, certificates), essentials
-only. Becomes `0.8.0` once the phase is accepted. Decisions ADR-106 to ADR-116 (`docs/architecture/phase-8-contract.md`).
+only. Decisions ADR-106 to ADR-116 (`docs/architecture/phase-8-contract.md`).
 
 ### Added (Phase 8)
 
@@ -94,8 +103,7 @@ only. Becomes `0.8.0` once the phase is accepted. Decisions ADR-106 to ADR-116 (
   `AgreementSource` reads the primary agreement (ADR-062 amended, ADR-110).
 - Clearing a best answer in the community now reverses its points.
 
-Phase 7 — projects: SRFP (future projects) and MFI (My Future Investment), essentials only. Becomes `0.7.0` once the
-phase is accepted. Decisions ADR-096 to ADR-105 (`docs/architecture/phase-7-contract.md`).
+Phase 7 — projects: SRFP (future projects) and MFI (My Future Investment), essentials only. Decisions ADR-096 to ADR-105 (`docs/architecture/phase-7-contract.md`).
 
 ### Added (Phase 7)
 
@@ -120,10 +128,9 @@ phase is accepted. Decisions ADR-096 to ADR-105 (`docs/architecture/phase-7-cont
   purge (ADR-103); Arabic demo projects, journeys and pitch days.
 
 Phases 5 and 6 — messaging, notifications and announcements; events, volunteering and calendar, essentials only
-(roadmap of 12 phases). Becomes `0.6.0` once the phases are accepted. Decisions ADR-082 to ADR-095
-(`docs/architecture/phase-5-6-contract.md`).
+(roadmap of 12 phases). Decisions ADR-082 to ADR-095 (`docs/architecture/phase-5-6-contract.md`).
 
-### Added
+### Added (Phases 5-6)
 
 - Messages in `/student`, `/teacher` and `/admin`: one-to-one and group conversations (up to 50 members, rename, add,
   remove, leave), private image/PDF attachments behind an authorised download route, edit within 15 minutes, delete for
@@ -153,14 +160,14 @@ Phases 5 and 6 — messaging, notifications and announcements; events, volunteer
 - Arabic demo data for messages, announcements, events and initiatives in demo environments only.
 - Cross-track journeys (`tests/Feature/Integration/Campus`) and campus checks in `scripts/smoke-test.sh`.
 
-### Changed
+### Changed (Phases 5-6)
 
 - Every existing notification sent to members (community, teacher approval, partner applications, contact messages,
   graduation) goes through the e-mail preference; contact messages now also e-mail administrators unless they turn
   the administration category off. Approval and rejection of a teacher account always send their e-mail.
 - Module links of the public navigation now follow the language of the page (`/fr/events`, `/en/events`).
 
-### Security
+### Security (Phases 5-6)
 
 - Conversations, announcements, events and initiatives of another institution answer 404; message files and
   announcement attachments are served only to members who can see them, as downloads with `nosniff`.
@@ -422,7 +429,9 @@ Phase 1 — Foundation.
 - Rate limits on sign-in, two-factor challenges, registration, password reset links and password confirmation.
 - Avatar originals kept on the private disk; only re-encoded WebP conversions are public (ADR-016).
 
-[Unreleased]: docs/architecture/phase-4-contract.md
+[Unreleased]: docs/ROADMAP.md
+[1.0.0]: docs/RELEASE_NOTES_v1.0.0.md
+[0.4.0]: docs/architecture/phase-4-contract.md
 [0.3.0]: docs/architecture/phase-3-contract.md
 [0.2.0]: docs/architecture/phase-2-contract.md
 [0.1.0]: docs/architecture/phase-1-contract.md
