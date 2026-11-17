@@ -377,6 +377,7 @@ return [
         'community' => 'Community',
         'events' => 'Events',
         'volunteering' => 'Volunteering',
+        'projects' => 'Projects and incubation',
         'administration' => 'Administration tasks',
         'account' => 'Account and security',
     ],
@@ -439,6 +440,75 @@ return [
         'pending' => 'Awaiting approval',
         'approved' => 'Approved',
         'rejected' => 'Rejected',
+    ],
+
+    'project_status' => [
+        'draft' => 'Draft',
+        'submitted' => 'Submitted',
+        'under_review' => 'Under review',
+        'needs_changes' => 'Changes requested',
+        'accepted' => 'Accepted',
+        'in_progress' => 'In progress',
+        'completed' => 'Completed',
+        'rejected' => 'Rejected',
+    ],
+
+    'project_category' => [
+        'environment' => 'Environment',
+        'education' => 'Education',
+        'health' => 'Health',
+        'culture' => 'Culture and heritage',
+        'digital' => 'Digital',
+        'solidarity' => 'Social solidarity',
+        'csr_accounting' => 'CSR accounting',
+        'other' => 'Other',
+    ],
+
+    'project_member_role' => [
+        'lead' => 'Team lead',
+        'member' => 'Member',
+    ],
+
+    'review_criterion' => [
+        'relevance' => 'Relevance',
+        'feasibility' => 'Feasibility',
+        'impact' => 'Impact',
+        'innovation' => 'Innovation',
+        'sustainability' => 'Sustainability',
+    ],
+
+    'review_recommendation' => [
+        'accept' => 'Accept',
+        'revise' => 'Revise',
+        'reject' => 'Reject',
+    ],
+
+    'mfi_stage' => [
+        'idea' => 'Idea',
+        'validation' => 'Validation',
+        'prototype' => 'Prototype',
+        'pitch' => 'Pitch to the jury',
+        'launch' => 'Launch',
+    ],
+
+    'stage_submission_status' => [
+        'pending' => 'Awaiting review',
+        'approved' => 'Approved',
+        'returned' => 'Returned for changes',
+    ],
+
+    'pitch_day_status' => [
+        'draft' => 'Draft',
+        'scoring' => 'Scoring in progress',
+        'closed' => 'Closed',
+    ],
+
+    'pitch_criterion' => [
+        'problem' => 'Problem clarity',
+        'solution' => 'Solution',
+        'market' => 'Market',
+        'team' => 'Team',
+        'presentation' => 'Presentation quality',
     ],
 
     'calendar_entry_kind' => [

@@ -21,8 +21,11 @@ use App\Filament\Admin\Resources\Faculties\FacultyResource;
 use App\Filament\Admin\Resources\FaqItems\FaqItemResource;
 use App\Filament\Admin\Resources\Institutions\InstitutionResource;
 use App\Filament\Admin\Resources\MediaMentions\MediaMentionResource;
+use App\Filament\Admin\Resources\MfiJourneys\MfiJourneyResource;
 use App\Filament\Admin\Resources\Organizations\OrganizationResource;
 use App\Filament\Admin\Resources\PartnerApplications\PartnerApplicationResource;
+use App\Filament\Admin\Resources\PitchDays\PitchDayResource;
+use App\Filament\Admin\Resources\Projects\ProjectResource;
 use App\Filament\Admin\Resources\PublicPages\PublicPageResource;
 use App\Filament\Admin\Resources\Roles\RoleResource;
 use App\Filament\Admin\Resources\Spaces\SpaceResource;
@@ -47,10 +50,13 @@ use App\Models\FaqItem;
 use App\Models\Initiative;
 use App\Models\Institution;
 use App\Models\MediaMention;
+use App\Models\MfiJourney;
 use App\Models\Organization;
 use App\Models\PageSection;
 use App\Models\PartnerApplication;
+use App\Models\PitchDay;
 use App\Models\Post;
+use App\Models\Project;
 use App\Models\PublicPage;
 use App\Models\Space;
 use App\Models\TeamMember;
@@ -107,6 +113,10 @@ final class ActivityPresenter
         Announcement::class => ['label' => 'models.announcement.singular', 'resource' => AnnouncementResource::class],
         Event::class => ['label' => 'models.event.singular', 'resource' => EventResource::class],
         Initiative::class => ['label' => 'models.initiative.singular', 'resource' => InitiativeResource::class],
+        // Projects and incubator (Phase 7): institution-scoped entries.
+        Project::class => ['label' => 'models.project.singular', 'resource' => ProjectResource::class],
+        MfiJourney::class => ['label' => 'models.mfi_journey.singular', 'resource' => MfiJourneyResource::class],
+        PitchDay::class => ['label' => 'models.pitch_day.singular', 'resource' => PitchDayResource::class],
     ];
 
     /**
@@ -157,6 +167,14 @@ final class ActivityPresenter
         // Volunteering (Phases 5-6): manual entries on the initiative, properties.hour_uuid.
         'hours_approved',
         'hours_rejected',
+        // Projects and incubator (Phase 7): manual entries on the project, the journey and the pitch day.
+        'status_changed',
+        'reviewers_assigned',
+        'voting_opened',
+        'voting_closed',
+        'stage_approved',
+        'stage_returned',
+        'pitch_closed',
     ];
 
     /**
@@ -206,9 +224,9 @@ final class ActivityPresenter
     public static function eventColor(?string $event): string
     {
         return match ($event) {
-            'created', 'approved', 'reactivated', 'restored', 'permissions_granted', 'invitation_accepted', 'graduated', 'unhidden', 'member_unbanned', 'hours_approved' => 'success',
-            'updated', 'access_updated', 'invitation_sent', 'institution_changed', 'graduation_reverted', 'reordered', 'role_changed', 'ownership_transferred', 'reports_dismissed' => 'info',
-            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn', 'consent_withdrawn', 'removed', 'member_banned', 'hours_rejected' => 'danger',
+            'created', 'approved', 'reactivated', 'restored', 'permissions_granted', 'invitation_accepted', 'graduated', 'unhidden', 'member_unbanned', 'hours_approved', 'stage_approved', 'pitch_closed' => 'success',
+            'updated', 'access_updated', 'invitation_sent', 'institution_changed', 'graduation_reverted', 'reordered', 'role_changed', 'ownership_transferred', 'reports_dismissed', 'status_changed', 'reviewers_assigned', 'voting_opened', 'voting_closed' => 'info',
+            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn', 'consent_withdrawn', 'removed', 'member_banned', 'hours_rejected', 'stage_returned' => 'danger',
             'impersonation_started', 'impersonation_ended', 'contact_anonymised', 'expired', 'archived', 'exported', 'hidden', 'auto_hidden', 'reports_actioned', 'member_muted' => 'warning',
             default => 'gray',
         };
@@ -308,7 +326,9 @@ final class ActivityPresenter
             $subject instanceof PageSection => $subject->type->getLabel(),
             $subject instanceof AppRelease => $subject->version_name,
             $subject instanceof Space => $subject->name,
-            $subject instanceof Announcement, $subject instanceof Event, $subject instanceof Initiative => $subject->title,
+            $subject instanceof Announcement, $subject instanceof Event, $subject instanceof Initiative,
+            $subject instanceof Project, $subject instanceof PitchDay => $subject->title,
+            $subject instanceof MfiJourney => $subject->venture_name ?? $subject->student->display_name ?? '#'.$subject->getKey(),
             // Other subjects (contact messages, testimonials, team members…) by number: no personal data in the log.
             $subject instanceof Model => '#'.$subject->getKey(),
             default => __('admin.activities.deleted_subject'),

@@ -286,6 +286,13 @@ return [
             'member_muted' => 'Member muted',
             'role_changed' => 'Role changed',
             'ownership_transferred' => 'Space ownership transferred',
+            'status_changed' => 'Status changed',
+            'reviewers_assigned' => 'Reviewers assigned',
+            'voting_opened' => 'Voting opened',
+            'voting_closed' => 'Voting closed',
+            'stage_approved' => 'Stage approved',
+            'stage_returned' => 'Stage returned for changes',
+            'pitch_closed' => 'Pitch day closed and results published',
         ],
         'fields' => [
             'date' => 'Date',

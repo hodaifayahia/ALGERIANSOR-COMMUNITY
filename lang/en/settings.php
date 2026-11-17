@@ -15,6 +15,7 @@ return [
         'features' => 'Modules',
         'community' => 'Community',
         'messaging' => 'Messaging',
+        'projects' => 'Projects and incubation',
     ],
 
     /*
@@ -50,6 +51,35 @@ return [
             'navigation' => 'Messaging',
             'title' => 'Messaging settings',
             'subheading' => 'The maximum size of message attachments and whether students may write to fellow students. Applies to every institution.',
+        ],
+        'projects' => [
+            'navigation' => 'Projects',
+            'title' => 'Project settings',
+            'subheading' => 'Team size, rubric weights, project voting and the maximum attachment size. Applies to every institution.',
+        ],
+    ],
+
+    'projects' => [
+        'sections' => [
+            'rubric' => 'Rubric weights',
+        ],
+        'fields' => [
+            'max_team_size' => [
+                'label' => 'Maximum team size',
+                'helper' => 'From 2 to 10 members, the lead included.',
+            ],
+            'rubric_weights' => [
+                'label' => 'Criterion weights',
+                'helper' => 'Weight of each criterion, from 0 to 100. A weight of 0 means the criterion is not scored.',
+            ],
+            'voting_enabled' => [
+                'label' => 'Enable project voting',
+                'helper' => 'The committee opens a voting window on accepted projects.',
+            ],
+            'attachment_max_kb' => [
+                'label' => 'Maximum attachment size (KB)',
+                'helper' => 'From 512 to 20480 KB per file.',
+            ],
         ],
     ],
 

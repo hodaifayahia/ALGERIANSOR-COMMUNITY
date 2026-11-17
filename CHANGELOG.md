@@ -8,6 +8,31 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+Phase 7 — projects: SRFP (future projects) and MFI (My Future Investment), essentials only. Becomes `0.7.0` once the
+phase is accepted. Decisions ADR-096 to ADR-105 (`docs/architecture/phase-7-contract.md`).
+
+### Added (Phase 7)
+
+- SRFP projects in `/student`: a lead drafts a social-responsibility project (problem, target community, solution,
+  category, causes, budget, duration, private attachments), adds up to six students of the institution, submits,
+  withdraws and resubmits; the public-page consent can be withdrawn at any time (ADR-102).
+- Workflow draft → submitted → under review → needs changes → accepted → in progress → completed (or rejected), each
+  step logged and notified to the team (ADR-098, ADR-099). Admin → SRFP projects: assign teacher reviewers, decide with
+  a note, start, complete, open and close voting.
+- Review with a five-criterion rubric (weights in Admin → Settings → Projects), recommendation, public and private
+  comments, weighted total /100 (ADR-100); "Projects to review" page for teachers.
+- Simple support voting on showcased projects with a committee-set window; counts shown once the window closes
+  (ADR-101).
+- MFI journey in `/student`: idea → validation → prototype → pitch → launch, a versioned Lean Canvas, stage submissions
+  with private evidence files approved or returned by the chosen mentor or the committee, mentor feedback, a
+  social-enterprise flag linked to an SRFP project. "Mentees" page for teachers; Admin → Incubator journeys.
+- Pitch days (Admin → Pitch days): jurors, entries at the pitch stage or later, scoring on five criteria, closing with
+  ranks and winners; "Juries" page for jurors.
+- Public `/projects` and `/incubator` pages (Arabic, French, English) without personal names (ADR-102); module links in
+  the public navigation.
+- Notification category "Projects" (ADR-104); projects and incubator data in the personal-data export and the account
+  purge (ADR-103); Arabic demo projects, journeys and pitch days.
+
 Phases 5 and 6 — messaging, notifications and announcements; events, volunteering and calendar, essentials only
 (roadmap of 12 phases). Becomes `0.6.0` once the phases are accepted. Decisions ADR-082 to ADR-095
 (`docs/architecture/phase-5-6-contract.md`).

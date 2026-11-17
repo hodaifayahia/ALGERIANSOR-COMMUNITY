@@ -7,6 +7,7 @@ use App\Settings\FeatureSettings;
 use App\Settings\GeneralSettings;
 use App\Settings\HomepageSettings;
 use App\Settings\MessagingSettings;
+use App\Settings\ProjectSettings;
 use App\Settings\PublicSiteSettings;
 use App\Settings\RegistrationSettings;
 use Spatie\LaravelSettings\SettingsCasts\DataCast;
@@ -34,6 +35,7 @@ return [
         PublicSiteSettings::class,
         CommunitySettings::class,
         MessagingSettings::class,
+        ProjectSettings::class,
     ],
 
     /*

@@ -21,10 +21,13 @@ use App\Models\FaqItem;
 use App\Models\Initiative;
 use App\Models\Institution;
 use App\Models\MediaMention;
+use App\Models\MfiJourney;
 use App\Models\Organization;
 use App\Models\PageSection;
 use App\Models\PartnerApplication;
+use App\Models\PitchDay;
 use App\Models\Post;
+use App\Models\Project;
 use App\Models\PublicPage;
 use App\Models\Space;
 use App\Models\TeamMember;
@@ -51,6 +54,8 @@ it('labels every event of the audit trail in every language', function (Locale $
         'graduated', 'graduation_reverted', 'institution_changed',
         'hidden', 'unhidden', 'auto_hidden', 'removed', 'reports_dismissed', 'reports_actioned', 'member_banned',
         'member_unbanned', 'member_muted', 'role_changed', 'ownership_transferred', 'hours_approved', 'hours_rejected',
+        'status_changed', 'reviewers_assigned', 'voting_opened', 'voting_closed', 'stage_approved', 'stage_returned',
+        'pitch_closed',
     );
 })->with(Locale::cases());
 
@@ -81,6 +86,9 @@ it('labels and links every audited subject type', function (): void {
         'models.announcement.singular' => Announcement::factory()->create(),
         'models.event.singular' => Event::factory()->create(),
         'models.initiative.singular' => Initiative::factory()->create(),
+        'models.project.singular' => Project::factory()->create(),
+        'models.mfi_journey.singular' => MfiJourney::factory()->create(),
+        'models.pitch_day.singular' => PitchDay::factory()->create(),
     ];
 
     expect(array_values(array_map(fn (array $type): string => $type['label'], ActivityPresenter::SUBJECT_TYPES)))

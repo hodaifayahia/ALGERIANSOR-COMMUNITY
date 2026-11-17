@@ -1,0 +1,16 @@
+{
+    "title": "Mon investissement futur",
+    "intro": "Un programme d'incubation qui accompagne les étudiants de l'idée au lancement de leur projet entrepreneurial, avec des enseignants mentors et des journées de pitch devant un jury.",
+    "stages_title": "Les étapes du parcours",
+    "stages": {
+        "idea": "Formuler l'idée et remplir le Lean Canvas.",
+        "validation": "Valider le problème et la solution auprès de clients potentiels.",
+        "prototype": "Construire un prototype et le tester sur le terrain.",
+        "pitch": "Présenter le projet devant un jury lors d'une journée de pitch.",
+        "launch": "Lancer le projet avec l'accompagnement de l'incubateur."
+    },
+    "winners_title": "Les lauréats des journées de pitch",
+    "rank": "Rang {rank}",
+    "social_enterprise": "Entreprise sociale",
+    "empty": "Aucun résultat de journée de pitch n'a encore été publié."
+}

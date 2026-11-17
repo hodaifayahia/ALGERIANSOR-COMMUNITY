@@ -377,6 +377,7 @@ return [
         'community' => 'Communauté',
         'events' => 'Événements',
         'volunteering' => 'Bénévolat',
+        'projects' => 'Projets et incubation',
         'administration' => 'Tâches d’administration',
         'account' => 'Compte et sécurité',
     ],
@@ -439,6 +440,75 @@ return [
         'pending' => 'En attente de validation',
         'approved' => 'Validées',
         'rejected' => 'Refusées',
+    ],
+
+    'project_status' => [
+        'draft' => 'Brouillon',
+        'submitted' => 'Soumis',
+        'under_review' => 'En évaluation',
+        'needs_changes' => 'Modifications demandées',
+        'accepted' => 'Accepté',
+        'in_progress' => 'En cours de réalisation',
+        'completed' => 'Réalisé',
+        'rejected' => 'Refusé',
+    ],
+
+    'project_category' => [
+        'environment' => 'Environnement',
+        'education' => 'Éducation',
+        'health' => 'Santé',
+        'culture' => 'Culture et patrimoine',
+        'digital' => 'Numérique',
+        'solidarity' => 'Solidarité sociale',
+        'csr_accounting' => 'Comptabilité de la RSE',
+        'other' => 'Autre',
+    ],
+
+    'project_member_role' => [
+        'lead' => 'Chef d’équipe',
+        'member' => 'Membre',
+    ],
+
+    'review_criterion' => [
+        'relevance' => 'Pertinence',
+        'feasibility' => 'Faisabilité',
+        'impact' => 'Impact',
+        'innovation' => 'Innovation',
+        'sustainability' => 'Durabilité',
+    ],
+
+    'review_recommendation' => [
+        'accept' => 'Accepter',
+        'revise' => 'Réviser',
+        'reject' => 'Refuser',
+    ],
+
+    'mfi_stage' => [
+        'idea' => 'Idée',
+        'validation' => 'Validation',
+        'prototype' => 'Prototype',
+        'pitch' => 'Pitch devant le jury',
+        'launch' => 'Lancement',
+    ],
+
+    'stage_submission_status' => [
+        'pending' => 'En attente d’examen',
+        'approved' => 'Validée',
+        'returned' => 'Renvoyée pour modification',
+    ],
+
+    'pitch_day_status' => [
+        'draft' => 'Brouillon',
+        'scoring' => 'Notation en cours',
+        'closed' => 'Clôturée',
+    ],
+
+    'pitch_criterion' => [
+        'problem' => 'Clarté du problème',
+        'solution' => 'Solution',
+        'market' => 'Marché',
+        'team' => 'Équipe',
+        'presentation' => 'Qualité de la présentation',
     ],
 
     'calendar_entry_kind' => [

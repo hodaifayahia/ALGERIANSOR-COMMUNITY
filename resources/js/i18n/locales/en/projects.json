@@ -1,0 +1,9 @@
+{
+    "title": "Social responsibility projects",
+    "intro": "Social projects proposed by students of the University of Ghardaïa and accepted by the programme committee after review.",
+    "empty": "No projects are showcased yet.",
+    "filter_label": "Filter by field",
+    "all": "All fields",
+    "team_size": "Team members: {count}",
+    "votes": "Support votes: {count}"
+}

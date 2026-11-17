@@ -18,8 +18,10 @@ use App\Providers\AdministrationServiceProvider;
 use App\Support\Announcements\AnnouncementEraser;
 use App\Support\Community\CommunityEraser;
 use App\Support\Events\EventEraser;
+use App\Support\Incubator\IncubatorEraser;
 use App\Support\Institutions\CurrentInstitution;
 use App\Support\Messaging\MessagingEraser;
+use App\Support\Projects\ProjectEraser;
 use App\Support\Volunteering\VolunteeringEraser;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
@@ -75,7 +77,7 @@ class ExportPersonalData
      * Everything is read for the member whatever the institution view (unscoped look-ups, limited to the member's own
      * records): the right of access covers the whole account, including entries tagged with no institution.
      *
-     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>, contact_messages: list<array<string, mixed>>, newsletter_subscriptions: list<array<string, mixed>>, testimonials: list<array<string, mixed>>, community: array<string, mixed>, messaging: array<string, mixed>, announcements: array<string, mixed>, events: array<string, mixed>, volunteering: array<string, mixed>}
+     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>, contact_messages: list<array<string, mixed>>, newsletter_subscriptions: list<array<string, mixed>>, testimonials: list<array<string, mixed>>, community: array<string, mixed>, messaging: array<string, mixed>, announcements: array<string, mixed>, events: array<string, mixed>, volunteering: array<string, mixed>, projects: array<string, mixed>, incubator: array<string, mixed>}
      */
     public function handle(User $user): array
     {
@@ -83,7 +85,7 @@ class ExportPersonalData
     }
 
     /**
-     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>, contact_messages: list<array<string, mixed>>, newsletter_subscriptions: list<array<string, mixed>>, testimonials: list<array<string, mixed>>, community: array<string, mixed>, messaging: array<string, mixed>, announcements: array<string, mixed>, events: array<string, mixed>, volunteering: array<string, mixed>}
+     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>, contact_messages: list<array<string, mixed>>, newsletter_subscriptions: list<array<string, mixed>>, testimonials: list<array<string, mixed>>, community: array<string, mixed>, messaging: array<string, mixed>, announcements: array<string, mixed>, events: array<string, mixed>, volunteering: array<string, mixed>, projects: array<string, mixed>, incubator: array<string, mixed>}
      */
     private function export(User $user): array
     {
@@ -119,6 +121,8 @@ class ExportPersonalData
             'announcements' => app(AnnouncementEraser::class)->exportMember($user),
             'events' => app(EventEraser::class)->exportMember($user),
             'volunteering' => app(VolunteeringEraser::class)->exportMember($user),
+            'projects' => app(ProjectEraser::class)->exportMember($user),
+            'incubator' => app(IncubatorEraser::class)->exportMember($user),
         ];
     }
 

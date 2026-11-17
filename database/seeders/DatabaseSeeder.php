@@ -33,6 +33,8 @@ class DatabaseSeeder extends Seeder
                 DemoAnnouncementSeeder::class,
                 DemoEventSeeder::class,
                 DemoVolunteeringSeeder::class,
+                DemoProjectSeeder::class,
+                DemoIncubatorSeeder::class,
             ]);
         }
 

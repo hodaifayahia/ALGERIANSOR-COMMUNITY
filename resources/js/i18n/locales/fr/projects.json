@@ -1,0 +1,9 @@
+{
+    "title": "Projets de responsabilité sociale",
+    "intro": "Des projets sociaux proposés par les étudiants de l’Université de Ghardaïa et retenus par le comité du programme après évaluation.",
+    "empty": "Aucun projet n’est présenté pour le moment.",
+    "filter_label": "Filtrer par domaine",
+    "all": "Tous les domaines",
+    "team_size": "Membres de l’équipe : {count}",
+    "votes": "Votes de soutien : {count}"
+}

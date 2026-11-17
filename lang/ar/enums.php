@@ -377,6 +377,7 @@ return [
         'community' => 'المجتمع',
         'events' => 'الفعاليات',
         'volunteering' => 'التطوع',
+        'projects' => 'المشاريع والاحتضان',
         'administration' => 'مهام الإدارة',
         'account' => 'الحساب والأمان',
     ],
@@ -439,6 +440,75 @@ return [
         'pending' => 'بانتظار الاعتماد',
         'approved' => 'معتمدة',
         'rejected' => 'مرفوضة',
+    ],
+
+    'project_status' => [
+        'draft' => 'مسودة',
+        'submitted' => 'مُرسَل',
+        'under_review' => 'قيد التقييم',
+        'needs_changes' => 'يحتاج إلى تعديلات',
+        'accepted' => 'مقبول',
+        'in_progress' => 'قيد الإنجاز',
+        'completed' => 'منجَز',
+        'rejected' => 'مرفوض',
+    ],
+
+    'project_category' => [
+        'environment' => 'البيئة',
+        'education' => 'التعليم',
+        'health' => 'الصحة',
+        'culture' => 'الثقافة والتراث',
+        'digital' => 'الرقمنة',
+        'solidarity' => 'التضامن الاجتماعي',
+        'csr_accounting' => 'محاسبة المسؤولية الاجتماعية',
+        'other' => 'أخرى',
+    ],
+
+    'project_member_role' => [
+        'lead' => 'قائد الفريق',
+        'member' => 'عضو',
+    ],
+
+    'review_criterion' => [
+        'relevance' => 'الملاءمة',
+        'feasibility' => 'قابلية التنفيذ',
+        'impact' => 'الأثر',
+        'innovation' => 'الابتكار',
+        'sustainability' => 'الاستدامة',
+    ],
+
+    'review_recommendation' => [
+        'accept' => 'القبول',
+        'revise' => 'المراجعة والتعديل',
+        'reject' => 'الرفض',
+    ],
+
+    'mfi_stage' => [
+        'idea' => 'الفكرة',
+        'validation' => 'التحقق',
+        'prototype' => 'النموذج الأولي',
+        'pitch' => 'العرض أمام لجنة التحكيم',
+        'launch' => 'الإطلاق',
+    ],
+
+    'stage_submission_status' => [
+        'pending' => 'بانتظار المراجعة',
+        'approved' => 'معتمدة',
+        'returned' => 'أُعيدت للتعديل',
+    ],
+
+    'pitch_day_status' => [
+        'draft' => 'مسودة',
+        'scoring' => 'التحكيم جارٍ',
+        'closed' => 'مُغلق',
+    ],
+
+    'pitch_criterion' => [
+        'problem' => 'وضوح المشكلة',
+        'solution' => 'الحل',
+        'market' => 'السوق',
+        'team' => 'الفريق',
+        'presentation' => 'جودة العرض',
     ],
 
     'calendar_entry_kind' => [

@@ -47,6 +47,7 @@ return [
         'moderate_post' => 'Modérer les publications et commentaires de la communauté',
         'view_manage_community_settings' => 'Paramètres de la communauté',
         'view_manage_messaging_settings' => 'Paramètres de la messagerie',
+        'view_manage_project_settings' => 'Paramètres des projets',
     ],
 
     /*

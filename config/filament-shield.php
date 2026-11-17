@@ -211,6 +211,10 @@ return [
             'App\\Filament\\Shared\\Resources\\Announcements\\AnnouncementResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
             'App\\Filament\\Shared\\Resources\\Events\\EventResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
             'App\\Filament\\Shared\\Resources\\Initiatives\\InitiativeResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            // Projects and incubator committee (Phase 7); members act through rule-based shared pages.
+            'App\\Filament\\Admin\\Resources\\Projects\\ProjectResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\MfiJourneys\\MfiJourneyResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\PitchDays\\PitchDayResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
         ],
         'exclude' => [
             //
@@ -261,6 +265,16 @@ return [
             'App\\Filament\\Shared\\Pages\\Volunteering\\Volunteering',
             'App\\Filament\\Shared\\Pages\\Volunteering\\ViewInitiative',
             'App\\Filament\\Shared\\Pages\\Calendar\\Calendar',
+            // Projects and incubator member pages (Phase 7): rule-based access (canAccess per panel + rules).
+            'App\\Filament\\Shared\\Pages\\Projects\\MyProjects',
+            'App\\Filament\\Shared\\Pages\\Projects\\ProjectWorkspace',
+            'App\\Filament\\Shared\\Pages\\Projects\\ProjectVoting',
+            'App\\Filament\\Shared\\Pages\\Projects\\ProjectReviews',
+            'App\\Filament\\Shared\\Pages\\Projects\\ReviewProject',
+            'App\\Filament\\Shared\\Pages\\Incubator\\MyJourney',
+            'App\\Filament\\Shared\\Pages\\Incubator\\Mentees',
+            'App\\Filament\\Shared\\Pages\\Incubator\\MenteeJourney',
+            'App\\Filament\\Shared\\Pages\\Incubator\\PitchJury',
         ],
     ],
 

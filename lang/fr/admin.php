@@ -286,6 +286,13 @@ return [
             'member_muted' => 'Membre mis en sourdine',
             'role_changed' => 'Rôle modifié',
             'ownership_transferred' => 'Responsabilité de l’espace transférée',
+            'status_changed' => 'Changement d’état',
+            'reviewers_assigned' => 'Évaluateurs assignés',
+            'voting_opened' => 'Vote ouvert',
+            'voting_closed' => 'Vote clôturé',
+            'stage_approved' => 'Étape validée',
+            'stage_returned' => 'Étape renvoyée pour modification',
+            'pitch_closed' => 'Journée de pitch clôturée et résultats publiés',
         ],
         'fields' => [
             'date' => 'Date',

@@ -47,6 +47,7 @@ return [
         'moderate_post' => 'الإشراف على منشورات المجتمع وتعليقاته',
         'view_manage_community_settings' => 'إعدادات المجتمع',
         'view_manage_messaging_settings' => 'إعدادات الرسائل',
+        'view_manage_project_settings' => 'إعدادات المشاريع',
     ],
 
     /*

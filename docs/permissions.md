@@ -248,6 +248,36 @@ Legend: ✅ granted · — not granted.
 | `ForceDelete:Initiative` | Permanently delete volunteering initiatives | ✅ | ✅ | — | — | — | — |
 | `DeleteAny:Initiative` | Bulk delete volunteering initiatives | ✅ | ✅ | — | — | — | — |
 
+### Projects (SRFP projects, MFI incubator, pitch days, project settings)
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Project` | List SRFP projects | ✅ | ✅ | — | — | — | — |
+| `View:Project` | View SRFP project details | ✅ | ✅ | — | — | — | — |
+| `Create:Project` | Create SRFP projects | ✅ | ✅ | — | — | — | — |
+| `Update:Project` | Edit SRFP projects | ✅ | ✅ | — | — | — | — |
+| `Delete:Project` | Delete SRFP projects | ✅ | ✅ | — | — | — | — |
+| `Restore:Project` | Restore deleted SRFP projects | ✅ | ✅ | — | — | — | — |
+| `ForceDelete:Project` | Permanently delete SRFP projects | ✅ | ✅ | — | — | — | — |
+| `DeleteAny:Project` | Bulk delete SRFP projects | ✅ | ✅ | — | — | — | — |
+| `ViewAny:MfiJourney` | List MFI incubator journeys | ✅ | ✅ | — | — | — | — |
+| `View:MfiJourney` | View MFI incubator journey details | ✅ | ✅ | — | — | — | — |
+| `Create:MfiJourney` | Create MFI incubator journeys | ✅ | ✅ | — | — | — | — |
+| `Update:MfiJourney` | Edit MFI incubator journeys | ✅ | ✅ | — | — | — | — |
+| `Delete:MfiJourney` | Delete MFI incubator journeys | ✅ | ✅ | — | — | — | — |
+| `Restore:MfiJourney` | Restore deleted MFI incubator journeys | ✅ | ✅ | — | — | — | — |
+| `ForceDelete:MfiJourney` | Permanently delete MFI incubator journeys | ✅ | ✅ | — | — | — | — |
+| `DeleteAny:MfiJourney` | Bulk delete MFI incubator journeys | ✅ | ✅ | — | — | — | — |
+| `ViewAny:PitchDay` | List pitch days | ✅ | ✅ | — | — | — | — |
+| `View:PitchDay` | View pitch day details | ✅ | ✅ | — | — | — | — |
+| `Create:PitchDay` | Create pitch days | ✅ | ✅ | — | — | — | — |
+| `Update:PitchDay` | Edit pitch days | ✅ | ✅ | — | — | — | — |
+| `Delete:PitchDay` | Delete pitch days | ✅ | ✅ | — | — | — | — |
+| `Restore:PitchDay` | Restore deleted pitch days | ✅ | ✅ | — | — | — | — |
+| `ForceDelete:PitchDay` | Permanently delete pitch days | ✅ | ✅ | — | — | — | — |
+| `DeleteAny:PitchDay` | Bulk delete pitch days | ✅ | ✅ | — | — | — | — |
+| `View:ManageProjectSettings` | Open the project settings page | ✅ | — | — | — | — | — |
+
 ### Settings pages
 
 | Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
@@ -310,8 +340,9 @@ Legend: ✅ granted · — not granted.
 - **APK releases** — only drafts can be deleted; publishing needs an uploaded APK (`AppReleasePolicy`).
 - **Messaging** — no permission: active administrators, teachers and students use it while the `messaging` module is on; partners have no messaging. The rules apply to starting a conversation or adding someone to a group (replying only needs active participation and no block): national administrators reach anyone, institution administrators anyone of their institution, teachers the teachers, students and administrators of their institution, students their institution's administrators, teachers they share a space, event or initiative with (or whose inbox is open) and, when the messaging settings allow it, students they share such a context with; a block in either direction stops it (`MessagingAccess`, `ConversationPolicy`, `MessagePolicy`).
 - **Announcements, events and initiatives** — teachers hold no permission: they write announcements only to the spaces they own or moderate, and manage only the events they organise and the initiatives they supervise; students and teachers register for events and volunteer through rule-based abilities (`AnnouncementPolicy`, `EventPolicy`, `InitiativePolicy`, `VolunteerHourPolicy`). National announcements (no institution) are written by national administrators only; institution administrators act on their institution only, and the messaging settings page is national-only.
+- **Projects and incubator** — students and teachers hold no permission: while the `projects` (SRFP) or `incubator` (MFI) module is on, student participants draft projects as team leads and edit them with their members while a draft or after changes are requested, teachers score the projects they are assigned to review, participants vote on showcased projects of their institution during an open window (never on their own team's project), students run their own incubator journey, the mentor they choose reviews their stages, and jurors score the entries of the pitch days they sit on (`ProjectPolicy`, `ProjectReviewPolicy`, `MfiJourneyPolicy`, `PitchDayPolicy`). Committee abilities (assigning reviewers, decisions, voting windows, stage reviews without a mentor, pitch days) need the `projects` permissions on the institution; the project settings page is national-only.
 - **Contact messages and newsletter** — both come from the public forms only (`create` is never allowed) and subscribers are never edited; exporting the mailing list needs `Export:NewsletterSubscriber` (`ContactMessagePolicy`, `NewsletterSubscriberPolicy`).
 - **Community** — members take part without any permission: active teachers and students (staff and alumni included) of an institution, while the `community` module is on, act according to their space membership and space role (owner, moderator, member) (`CommunityAccess`, `SpacePolicy`, `PostPolicy`, `CommentPolicy`); partners and administrators have no member pages. Only teachers create spaces from their panel, only teachers post reflections, and polls are for teachers or the space's owner and moderators; clubs are created in `/admin` only.
 - **Community** — spaces, posts, comments and reports belong to one institution: content of another institution, invite-only spaces for non-members, spaces a member is banned from, hidden content for anyone but its author and the space's moderators, and posts of deleted spaces or deleted authors answer 404. The community permissions act on the administrator's institution only (national administrators: every institution); the community settings page (banned words, automatic hide threshold) is national-only.
 
-_160 permissions, 6 roles._
+_185 permissions, 6 roles._

@@ -1,0 +1,16 @@
+{
+    "title": "My Future Investment",
+    "intro": "An incubation programme that takes students from an idea to the launch of their venture, with teacher mentors and pitch days in front of a jury.",
+    "stages_title": "The journey's stages",
+    "stages": {
+        "idea": "Shape the idea and fill in the Lean Canvas.",
+        "validation": "Validate the problem and the solution with potential customers.",
+        "prototype": "Build a prototype and test it in the field.",
+        "pitch": "Pitch the venture to a jury on a pitch day.",
+        "launch": "Launch the venture with the incubator's support."
+    },
+    "winners_title": "Pitch-day winners",
+    "rank": "Rank {rank}",
+    "social_enterprise": "Social enterprise",
+    "empty": "No pitch-day results have been published yet."
+}

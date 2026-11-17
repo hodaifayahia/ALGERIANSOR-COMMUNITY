@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke test of a built, seeded local install (Phases 1–6): starts `php artisan serve` and the Inertia SSR service in
+# Smoke test of a built, seeded local install (Phases 1–7): starts `php artisan serve` and the Inertia SSR service in
 # the background, checks the public site (server-rendered Arabic pages with their SEO head tags, the French and English
 # URLs and the language redirects, sitemap and robots, the "Become a partner" form) and the
 # sign-in of the demo accounts (administrators, members, partner, graduate) with curl (cookie jars + CSRF token), then
@@ -278,6 +278,32 @@ for path in events fr/events en/events; do
 done
 check "GET /en/events is English and left-to-right" 'grep -q "<html lang=\"en\" dir=\"ltr\">" "$WORK/public-events.html"'
 for resource in manage/announcements manage/events manage/initiatives settings/messaging; do
+    ADMIN_RESOURCE=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$ADMIN_JAR" -b "$ADMIN_JAR" "$BASE/admin/$resource")
+    check "GET /admin/$resource is behind the admin 2FA requirement ($ADMIN_RESOURCE)" '[ "$ADMIN_RESOURCE" = "302 $BASE/admin/security" ]'
+done
+
+echo "--- projects (Phase 7): SRFP projects, reviews and voting; MFI journey, mentees and pitch jury"
+for page in projects project-voting incubator; do
+    PAGE_CODE=$(curl -s -o "$WORK/student-$page.html" -w '%{http_code}' -c "$STUDENT_JAR" -b "$STUDENT_JAR" "$BASE/student/$page")
+    check "GET /student/$page returns 200" '[ "$PAGE_CODE" = "200" ]'
+done
+WORKSPACE_URL=$(grep -oE "/student/projects/[0-9a-f-]{36}" "$WORK/student-projects.html" | head -n 1)
+WORKSPACE_CODE=$(curl -s -o /dev/null -w '%{http_code}' -c "$STUDENT_JAR" -b "$STUDENT_JAR" "$BASE$WORKSPACE_URL")
+check "GET ${WORKSPACE_URL:-/student/projects/<uuid>} (a seeded project workspace) returns 200" '[ -n "$WORKSPACE_URL" ] && [ "$WORKSPACE_CODE" = "200" ]'
+for page in project-reviews project-voting mentees pitch-jury; do
+    PAGE_CODE=$(curl -s -o "$WORK/teacher-$page.html" -w '%{http_code}' -c "$TEACHER_JAR" -b "$TEACHER_JAR" "$BASE/teacher/$page")
+    check "GET /teacher/$page returns 200" '[ "$PAGE_CODE" = "200" ]'
+done
+MENTEE_URL=$(grep -oE "/teacher/mentees/[0-9a-f-]{36}" "$WORK/teacher-mentees.html" | head -n 1)
+MENTEE_CODE=$(curl -s -o /dev/null -w '%{http_code}' -c "$TEACHER_JAR" -b "$TEACHER_JAR" "$BASE$MENTEE_URL")
+check "GET ${MENTEE_URL:-/teacher/mentees/<uuid>} (a seeded mentee journey) returns 200" '[ -n "$MENTEE_URL" ] && [ "$MENTEE_CODE" = "200" ]'
+STUDENT_REVIEWS=$(curl -s -o /dev/null -w '%{http_code}' -c "$STUDENT_JAR" -b "$STUDENT_JAR" "$BASE/teacher/project-reviews")
+check "GET /teacher/project-reviews never opens to the student ($STUDENT_REVIEWS)" '[ "$STUDENT_REVIEWS" != "200" ]'
+for path in projects fr/projects en/projects incubator fr/incubator en/incubator; do
+    PUBLIC_CODE=$(curl -s -o "$WORK/public-module.html" -w '%{http_code}' "$BASE/$path")
+    check "GET /$path returns 200 with SSR markup" '[ "$PUBLIC_CODE" = "200" ] && ssr_rendered "$WORK/public-module.html"'
+done
+for resource in srfp-projects incubator-journeys pitch-days settings/projects; do
     ADMIN_RESOURCE=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$ADMIN_JAR" -b "$ADMIN_JAR" "$BASE/admin/$resource")
     check "GET /admin/$resource is behind the admin 2FA requirement ($ADMIN_RESOURCE)" '[ "$ADMIN_RESOURCE" = "302 $BASE/admin/security" ]'
 done

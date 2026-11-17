@@ -47,6 +47,7 @@ return [
         'moderate_post' => 'Moderate community posts and comments',
         'view_manage_community_settings' => 'Community settings',
         'view_manage_messaging_settings' => 'Messaging settings',
+        'view_manage_project_settings' => 'Project settings',
     ],
 
     /*

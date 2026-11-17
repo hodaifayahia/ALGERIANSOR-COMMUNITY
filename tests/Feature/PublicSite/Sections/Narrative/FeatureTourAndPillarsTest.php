@@ -17,7 +17,11 @@ beforeEach(function (): void {
 });
 
 it('presents every tab on the home page as coming soon while no module is available', function (): void {
-    config(['asr.public_site.module_routes.events' => null]);
+    config([
+        'asr.public_site.module_routes.events' => null,
+        'asr.public_site.module_routes.projects' => null,
+        'asr.public_site.module_routes.incubator' => null,
+    ]);
 
     $payload = NarrativeSections::present(NarrativeSections::section(SectionType::FeatureTour), Locale::Fr);
     $tabs = collect($payload->data['tabs']);

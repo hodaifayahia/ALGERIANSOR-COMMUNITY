@@ -52,7 +52,7 @@ it('uses the category defaults, keeps account e-mails locked and stores choices'
 
     expect($this->preferences->all($student))->toBe([
         'announcements' => true, 'community' => false, 'events' => true,
-        'volunteering' => true, 'administration' => true, 'account' => true,
+        'volunteering' => true, 'projects' => true, 'administration' => true, 'account' => true,
     ]);
 
     $this->preferences->set($student, NotificationCategory::Events, false);

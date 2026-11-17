@@ -15,6 +15,7 @@ return [
         'features' => 'Modules',
         'community' => 'Communauté',
         'messaging' => 'Messagerie',
+        'projects' => 'Projets et incubation',
     ],
 
     /*
@@ -50,6 +51,35 @@ return [
             'navigation' => 'Messagerie',
             'title' => 'Paramètres de la messagerie',
             'subheading' => 'La taille maximale des pièces jointes et la possibilité pour les étudiants d’écrire à leurs camarades. S’applique à tous les établissements.',
+        ],
+        'projects' => [
+            'navigation' => 'Projets',
+            'title' => 'Paramètres des projets',
+            'subheading' => 'La taille des équipes, les pondérations des critères d’évaluation, le vote sur les projets et la taille maximale des pièces jointes. S’applique à tous les établissements.',
+        ],
+    ],
+
+    'projects' => [
+        'sections' => [
+            'rubric' => 'Pondérations des critères d’évaluation',
+        ],
+        'fields' => [
+            'max_team_size' => [
+                'label' => 'Nombre maximal de membres par équipe',
+                'helper' => 'De 2 à 10 membres, chef d’équipe compris.',
+            ],
+            'rubric_weights' => [
+                'label' => 'Pondérations des critères',
+                'helper' => 'Poids de chaque critère, de 0 à 100. Un poids de 0 signifie que le critère n’est pas évalué.',
+            ],
+            'voting_enabled' => [
+                'label' => 'Activer le vote sur les projets',
+                'helper' => 'Le comité ouvre une période de vote sur les projets acceptés.',
+            ],
+            'attachment_max_kb' => [
+                'label' => 'Taille maximale d’une pièce jointe (Ko)',
+                'helper' => 'De 512 à 20480 Ko par fichier.',
+            ],
         ],
     ],
 

@@ -232,6 +232,37 @@ $groups = [
         'DeleteAny:Initiative',
     ],
 
+    // Projects (Phase 7, ADR P7-B): SRFP projects, MFI incubator journeys and pitch days (soft-deleted) for the
+    // committee, and the platform-level project settings page. Leads, members, reviewers, mentors and jurors act
+    // through rule-based abilities, never permissions.
+    'projects' => [
+        'ViewAny:Project',
+        'View:Project',
+        'Create:Project',
+        'Update:Project',
+        'Delete:Project',
+        'Restore:Project',
+        'ForceDelete:Project',
+        'DeleteAny:Project',
+        'ViewAny:MfiJourney',
+        'View:MfiJourney',
+        'Create:MfiJourney',
+        'Update:MfiJourney',
+        'Delete:MfiJourney',
+        'Restore:MfiJourney',
+        'ForceDelete:MfiJourney',
+        'DeleteAny:MfiJourney',
+        'ViewAny:PitchDay',
+        'View:PitchDay',
+        'Create:PitchDay',
+        'Update:PitchDay',
+        'Delete:PitchDay',
+        'Restore:PitchDay',
+        'ForceDelete:PitchDay',
+        'DeleteAny:PitchDay',
+        'View:ManageProjectSettings',
+    ],
+
     // Settings pages (App\Filament\Admin\Pages\Settings\*), Shield page permission format.
     // View:ManageHomepageSettings was removed in Phase 3 (the hero moved to the section builder, ADR P3-F);
     // RolesAndPermissionsSeeder deletes permissions that are no longer listed here.
@@ -330,6 +361,8 @@ return [
             // Announcements, events and initiatives of their institution (Phases 5-6), without the messaging settings.
             ...array_values(array_diff($groups['communication'], ['View:ManageMessagingSettings'])),
             ...$groups['activities'],
+            // Projects, incubator and pitch days of their institution (Phase 7), without the project settings.
+            ...array_values(array_diff($groups['projects'], ['View:ManageProjectSettings'])),
         ],
 
         // Phase 1: teachers and students only use their own profile, security, privacy and onboarding

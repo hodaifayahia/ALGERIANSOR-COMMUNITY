@@ -45,6 +45,24 @@ return [
         'my_initiatives' => 'مبادراتي',
         'initiative' => 'تفاصيل المبادرة',
         'calendar' => 'التقويم',
+        'my_projects' => 'مشاريعي',
+        'project_workspace' => 'مساحة المشروع',
+        'project_voting' => 'التصويت على المشاريع',
+        'project_reviews' => 'تقييم المشاريع',
+        'review_project' => 'تقييم مشروع',
+        'my_journey' => 'استثماري المستقبلي',
+        'mentees' => 'الطلبة الذين أرافقهم',
+        'mentee_journey' => 'مسار الطالب',
+        'pitch_jury' => 'لجان التحكيم',
+    ],
+
+    /*
+    | Navigation labels of the admin resources of Phase 7.
+    */
+    'resources' => [
+        'projects' => 'مشاريع SRFP',
+        'mfi_journeys' => 'مسارات الاحتضان',
+        'pitch_days' => 'أيام العرض والتحكيم',
     ],
 
 ];

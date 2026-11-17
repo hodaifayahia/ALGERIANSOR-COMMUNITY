@@ -7,10 +7,12 @@ use App\Http\Controllers\Community\CommunityFileController;
 use App\Http\Controllers\Events\AttendanceExportController;
 use App\Http\Controllers\Events\TicketCheckInController;
 use App\Http\Controllers\HomeRedirectController;
+use App\Http\Controllers\Incubator\IncubatorFileController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Messaging\MessageFileController;
 use App\Http\Controllers\PartnerApplicationController;
 use App\Http\Controllers\PendingAccountController;
+use App\Http\Controllers\Projects\ProjectFileController;
 use App\Http\Controllers\PublicSite\AppDownloadController;
 use App\Http\Controllers\PublicSite\ContactMessageController;
 use App\Http\Controllers\PublicSite\FactSheetController;
@@ -19,7 +21,9 @@ use App\Http\Controllers\PublicSite\NewsletterController;
 use App\Http\Controllers\PublicSite\OgImageController;
 use App\Http\Controllers\PublicSite\PreviewController;
 use App\Http\Controllers\PublicSite\PublicEventController;
+use App\Http\Controllers\PublicSite\PublicIncubatorController;
 use App\Http\Controllers\PublicSite\PublicPageController;
+use App\Http\Controllers\PublicSite\PublicProjectController;
 use App\Http\Controllers\PublicSite\RobotsController;
 use App\Http\Controllers\PublicSite\SitemapController;
 use App\Http\Controllers\PublicSite\TrackConversionController;
@@ -79,6 +83,15 @@ Route::middleware('institution.public')->group(function () use ($publicPages): v
         Route::get('/events', [PublicEventController::class, 'index'])
             ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
             ->name('events.index');
+
+        // Public projects showcase and incubator winners (Phase 7 contract §8.3, ADR P7-G).
+        Route::get('/projects', [PublicProjectController::class, 'index'])
+            ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
+            ->name('projects.index');
+
+        Route::get('/incubator', [PublicIncubatorController::class, 'index'])
+            ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
+            ->name('incubator.index');
 
         foreach (['privacy', 'terms', 'cookies'] as $legal) {
             Route::get('/'.$legal, [LegalPageController::class, $legal])
@@ -195,4 +208,15 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/events/{event}/attendance', AttendanceExportController::class)
         ->whereUuid('event')
         ->name('events.attendance');
+
+    // Projects and incubator (Phase 7 contract §8.3): private project attachments and stage evidence files.
+    Route::get('/projects/files/{media}', ProjectFileController::class)
+        ->middleware('throttle:project-files')
+        ->whereUuid('media')
+        ->name('projects.files.show');
+
+    Route::get('/incubator/files/{media}', IncubatorFileController::class)
+        ->middleware('throttle:incubator-files')
+        ->whereUuid('media')
+        ->name('incubator.files.show');
 });

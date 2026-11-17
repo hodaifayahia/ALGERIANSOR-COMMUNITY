@@ -121,8 +121,8 @@ return [
             'community' => null,
             'events' => 'events.index',
             'initiatives' => null,
-            'projects' => null,
-            'incubator' => null,
+            'projects' => 'projects.index',
+            'incubator' => 'incubator.index',
             'talents' => null,
             'academy' => null,
             'messaging' => null,
@@ -231,6 +231,38 @@ return [
     'volunteering' => [
         'max_hours_per_entry' => 12,
         'description_max' => 1000,
+    ],
+
+    // SRFP projects (Phase 7): attachments on the private disk, served by throttle:project-files. Votes:
+    // `projects:votes:{user id}`.
+    'projects' => [
+        'title_max' => 160,
+        'summary_max' => 500,
+        'text_max' => 5000,
+        'attachments_max_files' => 5,
+        'attachment_mimes' => ['pdf', 'docx', 'pptx', 'xlsx', 'jpeg', 'png', 'webp'],
+        'voting_max_days' => 30,
+        'public_limit' => 24,
+        'limits' => [
+            'votes_per_minute' => 30,
+            'downloads_per_minute' => 60,
+        ],
+    ],
+
+    // MFI incubator (Phase 7): evidence files on the private disk, served by throttle:incubator-files. Feedback:
+    // `incubator:feedback:{user id}`.
+    'incubator' => [
+        'canvas_block_max' => 2000,
+        'notes_max' => 5000,
+        'feedback_max' => 2000,
+        'evidence_max_files' => 3,
+        'evidence_max_kb' => 10240,
+        'evidence_mimes' => ['pdf', 'docx', 'pptx', 'jpeg', 'png', 'webp'],
+        'public_limit' => 24,
+        'limits' => [
+            'feedback_per_hour' => 30,
+            'downloads_per_minute' => 60,
+        ],
     ],
 
     // First-party conversion tracking (ADR P3-H): cookies are set only with analytics consent.

@@ -19,13 +19,18 @@ use App\Notifications\Community\MentionedInContent;
 use App\Notifications\Community\NewCommentOnPost;
 use App\Notifications\Community\NewReplyToComment;
 use App\Notifications\Community\SpaceInvitationReceived;
+use App\Notifications\Incubator\MentorChosen;
+use App\Notifications\Incubator\StageSubmitted;
+use App\Notifications\Projects\ProjectMemberAdded;
 use App\Notifications\Volunteering\VolunteerHoursSubmitted;
 use App\Notifications\Volunteering\VolunteerSignedUp;
 use App\Support\Announcements\AnnouncementEraser;
 use App\Support\Community\CommunityEraser;
 use App\Support\Events\EventEraser;
+use App\Support\Incubator\IncubatorEraser;
 use App\Support\Institutions\CurrentInstitution;
 use App\Support\Messaging\MessagingEraser;
+use App\Support\Projects\ProjectEraser;
 use App\Support\Volunteering\VolunteeringEraser;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
@@ -68,6 +73,10 @@ class PurgeDeletedAccount
         // Volunteering (Phases 5-6, ADR P56-M): sent to the supervisor about the volunteer (viewData.actor_uuid).
         VolunteerHoursSubmitted::class,
         VolunteerSignedUp::class,
+        // Projects and incubator (Phase 7, ADR P7-H): they carry `viewData.actor_uuid` of the member who acted.
+        ProjectMemberAdded::class,
+        StageSubmitted::class,
+        MentorChosen::class,
     ];
 
     /**
@@ -102,6 +111,11 @@ class PurgeDeletedAccount
         app(AnnouncementEraser::class)->eraseMember($user);
         app(EventEraser::class)->eraseMember($user);
         app(VolunteeringEraser::class)->eraseMember($user);
+
+        // Projects and incubator (Phase 7, ADR P7-H): team rows (lead promotion or project removal), votes, the
+        // journey and the pitch scores given. Reviews and feedback written stay, with a null author.
+        app(ProjectEraser::class)->eraseMember($user);
+        app(IncubatorEraser::class)->eraseMember($user);
 
         // Files cannot be rolled back: remove the photos (originals and conversions) and the testimonials' consent
         // documents before the database work.

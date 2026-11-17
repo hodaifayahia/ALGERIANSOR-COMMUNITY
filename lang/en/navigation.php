@@ -45,6 +45,24 @@ return [
         'my_initiatives' => 'My initiatives',
         'initiative' => 'Initiative details',
         'calendar' => 'Calendar',
+        'my_projects' => 'My projects',
+        'project_workspace' => 'Project workspace',
+        'project_voting' => 'Project voting',
+        'project_reviews' => 'Project reviews',
+        'review_project' => 'Review a project',
+        'my_journey' => 'My future investment',
+        'mentees' => 'My mentees',
+        'mentee_journey' => 'Mentee journey',
+        'pitch_jury' => 'Pitch juries',
+    ],
+
+    /*
+    | Navigation labels of the admin resources of Phase 7.
+    */
+    'resources' => [
+        'projects' => 'SRFP projects',
+        'mfi_journeys' => 'Incubation journeys',
+        'pitch_days' => 'Pitch days',
     ],
 
 ];

@@ -286,6 +286,13 @@ return [
             'member_muted' => 'كتم مشاركة عضو',
             'role_changed' => 'تغيير دور عضو',
             'ownership_transferred' => 'نقل مسؤولية الفضاء',
+            'status_changed' => 'تغيير الحالة',
+            'reviewers_assigned' => 'إسناد المُقيِّمين',
+            'voting_opened' => 'فتح التصويت',
+            'voting_closed' => 'إغلاق التصويت',
+            'stage_approved' => 'اعتماد مرحلة',
+            'stage_returned' => 'إعادة مرحلة للتعديل',
+            'pitch_closed' => 'إغلاق يوم العرض وإعلان النتائج',
         ],
         'fields' => [
             'date' => 'التاريخ',

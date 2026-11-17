@@ -1476,3 +1476,113 @@ Deviations from the Phases 5-6 contract reported by Core and the five tracks and
 - Phase 3 tests updated for the events module link; the stub-route test of core now covers only unknown files; the
   level case of `AnnouncementTargetingTest` pins the other students' levels (random factory levels made it flaky).
 - Cross-track journeys in `tests/Feature/Integration/Campus`; campus checks in `scripts/smoke-test.sh`.
+
+## ADR-096 — Projects pages and resources (P7-A)
+
+- **Status:** accepted · Phase 7
+- **Decision:** students, reviewers, mentors and jurors use shared pages `App\Filament\Shared\Pages\{Projects,Incubator}`;
+  the committee uses admin resources (SRFP projects, incubator journeys, pitch days). Teachers never get the resources.
+
+## ADR-097 — Rule-based member abilities (P7-B)
+
+- **Status:** accepted · Phase 7
+- **Decision:** leads, members, reviewers, mentors and jurors act through ownership and assignment rules in the
+  policies; only committee abilities are Shield permissions (group `projects`).
+
+## ADR-098 — Transitions in services only (P7-C)
+
+- **Status:** accepted · Phase 7
+- **Decision:** `ProjectStatus::canTransitionTo()` is the only transition table; every transition writes one
+  `status_changed` activity entry (`from`, `to`, `note`) and notifies the team except the actor.
+
+## ADR-099 — Resubmission reopens the reviews (P7-D)
+
+- **Status:** accepted · Phase 7
+- **Decision:** a resubmitted project with reviews goes straight back under review; the reviews return to drafts with
+  their scores kept and the reviewers get `ReviewAssigned` again. No multi-round history.
+
+## ADR-100 — One rubric scorer (P7-E)
+
+- **Status:** accepted · Phase 7
+- **Decision:** fixed criteria enums, integer scores 1–5; SRFP total weighted by `ProjectSettings::rubric_weights`
+  (weight 0 = not scored), pitch total = mean/5 × 100, two decimals, both in `RubricScorer`.
+
+## ADR-101 — Simple support voting (P7-F)
+
+- **Status:** accepted · Phase 7
+- **Decision:** one support vote per participant per showcased project of their institution (team excluded), inside a
+  committee-set window of at most 30 days that closes by time; counts hidden from non-committee until closed.
+
+## ADR-102 — Public projects and incubator pages (P7-G, Law 18-07)
+
+- **Status:** accepted · Phase 7
+- **Decision:** `/projects` and `/incubator` (module links `projects.index`, `incubator.index`) show no personal
+  names; a project is public only when showcased and its lead consents, a journey only when its student consents; files
+  stay on the private disk behind authorised routes. Both pages answer 404 while their feature flag is off.
+
+## ADR-103 — Erasure of projects data (P7-H)
+
+- **Status:** accepted · Phase 7
+- **Decision:** the purge removes team rows (the oldest remaining member becomes lead; a project left without members is
+  force-deleted with its files), votes, the journey with its canvases, submissions, feedback, entries and scores, and
+  the pitch scores the member gave; reviews and feedback they wrote stay with a null author. The export gains `projects`
+  and `incubator`.
+
+## ADR-104 — One notification category for projects (P7-I)
+
+- **Status:** accepted · Phase 7
+- **Decision:** `NotificationCategory::Projects` (e-mail on by default) covers SRFP and MFI notifications.
+
+## ADR-105 — Committee recipients (P7-J)
+
+- **Status:** accepted · Phase 7
+- **Decision:** `ProjectCommittee::for()` = active users with the permission in the institution, plus national
+  administrators only when the institution has none.
+
+## Phase 7 tracks and integration notes
+
+Deviations from the Phase 7 contract reported by Core and the two tracks and accepted by the Integrator (2026-11-17).
+One line each; the rationale is in the code docblocks and the tests.
+
+**Core**
+
+- `ProjectResource`'s slug is `srfp-projects` (`/admin/srfp-projects`), not `projects`, so it never collides with the
+  shared `MyProjects` page; `MfiJourneyResource` is `incubator-journeys`.
+- `ProjectUrls.php` carries a `use Filament\Resources\Resource;` import added by Pint; the docblock keeps the fully
+  qualified name.
+
+**p7-srfp**
+
+- `ProjectWorkflow::transition()` (`@internal`) is the single place for the lock, `canTransitionTo`, the activity entry
+  and the notifications; `ProjectService` reuses it for submit and withdraw (constructor injection).
+- `ProjectService::update()` with only `is_public` lets the lead give or withdraw public consent at any status;
+  non-leads' `is_public` is ignored in content updates and refused (403) when sent alone.
+- Status and voting-window changes are saved without model logging, followed by one explicit `status_changed` /
+  `voting_opened` / `voting_closed` entry (no duplicate `updated` entry).
+- `ProjectSubmitted` reaches the committee on every submission, including a resubmission that goes back under review.
+- A submitted review is final until a resubmission reopens it (`projects.errors.review_submitted`).
+- Submission requires problem, target community, solution and at least one cause; budget and duration stay optional.
+- In the workspace, review comments, the decision note and attachments are shown to team members only.
+- `PublicProjectController` answers 404 while the `projects` flag is off; props `projects` and `categories`.
+
+**p7-mfi**
+
+- Details, Lean Canvas and stage-submission forms on MyJourney open in header-action modals; the page shows the canvas
+  read-only.
+- Extra helpers `JourneyService::refusal()` (static) and `mentorCandidates()`; shared
+  `IncubatorNotificationTarget` and the `RunsIncubatorWrites` trait inside the track's folders.
+- `venture_name` is required (at most 120 characters) on start and on every details update.
+- A canvas save keeps the latest value of a block left out; the first canvas cannot be empty.
+- Review notes and juror comments are limited to 1,000 characters.
+- No `messages/*.ts` edit: the locale loaders pick up `incubator.json` automatically.
+- `DemoIncubatorSeeder` links the social-enterprise journey to an SRFP project only when its student is on a team.
+- Mentor and juror pickers list at most 300 candidates (static searchable options).
+
+**Integrator**
+
+- Public-site tests now expect the `events`, `projects` and `incubator` module links; the unused `placeholder` keys of
+  `projects` and `incubator` were dropped.
+- The SRFP infolist's transition history reads `App\Models\Activity` (institution-scoped), not the package model.
+- Cross-track journeys in `tests/Feature/Integration/Projects`; projects checks in `scripts/smoke-test.sh`.
+- The full Larastan run is killed for lack of memory in this WSL (5.7 GB with 20 workers); Phase 7 paths were analysed
+  separately and are clean.

@@ -19,6 +19,7 @@ enum NotificationCategory: string implements HasIcon, HasLabel
     case Community = 'community';
     case Events = 'events';
     case Volunteering = 'volunteering';
+    case Projects = 'projects';
     case Administration = 'administration';
     case Account = 'account';
 
@@ -53,6 +54,7 @@ enum NotificationCategory: string implements HasIcon, HasLabel
             self::Community => Heroicon::OutlinedUserGroup,
             self::Events => Heroicon::OutlinedCalendarDays,
             self::Volunteering => Heroicon::OutlinedHandRaised,
+            self::Projects => Heroicon::OutlinedLightBulb,
             self::Administration => Heroicon::OutlinedClipboardDocumentCheck,
             self::Account => Heroicon::OutlinedShieldCheck,
         };

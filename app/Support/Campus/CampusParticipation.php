@@ -14,7 +14,7 @@ use App\Settings\FeatureSettings;
 final class CampusParticipation
 {
     /**
-     * @param  string  $feature  FeatureSettings flag: announcements, events or initiatives
+     * @param  string  $feature  FeatureSettings flag: announcements, events, initiatives, projects or incubator
      */
     public static function isParticipant(User $user, string $feature): bool
     {
