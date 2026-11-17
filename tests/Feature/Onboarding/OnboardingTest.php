@@ -86,12 +86,9 @@ it('refuses causes that are not active', function (): void {
         ->and($student->causes()->count())->toBe(0);
 });
 
-it('previews the spaces from the chosen interests', function (): void {
+it('presents the spaces step to students', function (): void {
     $student = User::factory()->student()->notOnboarded()->create();
-    $cause = Cause::factory()->sdg(7)->create([
-        'name' => ['ar' => 'طاقة نظيفة وبأسعار معقولة', 'fr' => 'Énergie propre', 'en' => 'Affordable and Clean Energy'],
-        'short_name' => ['ar' => 'الطاقة النظيفة', 'fr' => 'Énergie propre', 'en' => 'Clean Energy'],
-    ]);
+    $cause = Cause::factory()->create();
     Filament::setCurrentPanel('student');
     $this->actingAs($student);
 
@@ -101,7 +98,7 @@ it('previews the spaces from the chosen interests', function (): void {
         ->assertHasNoFormErrors()
         ->assertWizardCurrentStep(3)
         ->assertSeeText(__('onboarding.steps.spaces.heading', [], 'ar'))
-        ->assertSeeText('الطاقة النظيفة')
+        ->assertSeeText(__('onboarding.steps.spaces.list.empty', [], 'ar'))
         ->assertDontSeeText(__('onboarding.steps.spaces.teacher.heading', [], 'ar'));
 });
 

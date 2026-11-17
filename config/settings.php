@@ -1,6 +1,7 @@
 <?php
 
 use App\Settings\BrandingSettings;
+use App\Settings\CommunitySettings;
 use App\Settings\CompanyProfileSettings;
 use App\Settings\FeatureSettings;
 use App\Settings\GeneralSettings;
@@ -30,6 +31,7 @@ return [
         FeatureSettings::class,
         CompanyProfileSettings::class,
         PublicSiteSettings::class,
+        CommunitySettings::class,
     ],
 
     /*

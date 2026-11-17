@@ -3,17 +3,18 @@
 namespace App\Filament\Shared\Pages;
 
 use App\Enums\Role;
+use App\Enums\SpaceAccess;
 use App\Filament\Shared\Pages\Auth\Concerns\InteractsWithProfileForm;
 use App\Filament\Shared\Pages\Auth\EditProfile;
 use App\Http\Middleware\EnsureTwoFactorIsConfigured;
-use App\Models\Cause;
+use App\Models\Space;
 use App\Models\User;
+use App\Support\Community\CommunityAccess;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Checkbox;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
-use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\View;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Components\Wizard\Step;
@@ -21,6 +22,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Facades\DB;
 use LogicException;
 
@@ -29,7 +31,7 @@ use LogicException;
  * `onboarded_at` is set). A focused four-step wizard in the simple layout:
  *
  * 1. profile photo (optional), 2. interests (1 to `asr.registration.max_causes` causes),
- * 3. an honest preview of the community spaces (Phase 3), 4. role-aware "first action" cards.
+ * 3. up to three open spaces of the member's institution, read-only (ADR P4-P), 4. role-aware "first action" cards.
  *
  * Finishing saves the photo and the causes, sets `onboarded_at` and opens the chosen destination.
  * Skipping also sets `onboarded_at` without saving anything else: the member chose to do it later, and
@@ -271,10 +273,24 @@ class Onboarding extends Page
             ->icon(Heroicon::OutlinedUserGroup)
             ->schema([
                 View::make('filament.shared.onboarding.spaces-step')
-                    ->viewData(fn (Get $get): array => [
-                        'selectedCauses' => $this->getSelectedCauseLabels((array) ($get('causes') ?? [])),
-                        'isTeacher' => $this->getMember()->isTeacher(),
-                    ]),
+                    ->viewData(function (): array {
+                        $member = $this->getMember();
+
+                        return [
+                            'spaces' => app(CommunityAccess::class)->canParticipate($member)
+                                ? Space::query()
+                                    ->visibleTo($member)
+                                    ->where('access', SpaceAccess::Open->value)
+                                    ->with('media')
+                                    ->withCount('activeMemberships')
+                                    ->orderByDesc('active_memberships_count')
+                                    ->ordered()
+                                    ->limit(3)
+                                    ->get()
+                                : new EloquentCollection,
+                            'isTeacher' => $member->isTeacher(),
+                        ];
+                    }),
             ]);
     }
 
@@ -294,27 +310,6 @@ class Onboarding extends Page
                     Privacy::consentComponents(),
                 ),
             ]);
-    }
-
-    /**
-     * Names and colours of the causes picked in step 2, for the spaces preview.
-     *
-     * @param  array<int|string>  $selectedIds
-     * @return list<array{label: string, color: string}>
-     */
-    protected function getSelectedCauseLabels(array $selectedIds): array
-    {
-        $selectedIds = array_map(strval(...), $selectedIds);
-
-        return $this->getSelectableCauses()
-            ->filter(fn (Cause $cause): bool => in_array((string) $cause->getKey(), $selectedIds, true))
-            ->map(function (Cause $cause): array {
-                $card = $this->toCauseCard($cause);
-
-                return ['label' => $card['label'], 'color' => $card['color']];
-            })
-            ->values()
-            ->all();
     }
 
     /**

@@ -112,6 +112,41 @@ return [
         'plural' => 'Conversion events',
     ],
 
+    'space' => [
+        'singular' => 'Space',
+        'plural' => 'Spaces and clubs',
+    ],
+
+    'space_member' => [
+        'singular' => 'Space member',
+        'plural' => 'Space members',
+    ],
+
+    'post' => [
+        'singular' => 'Post',
+        'plural' => 'Posts',
+    ],
+
+    'comment' => [
+        'singular' => 'Comment',
+        'plural' => 'Comments',
+    ],
+
+    'poll_option' => [
+        'singular' => 'Poll option',
+        'plural' => 'Poll options',
+    ],
+
+    'reaction' => [
+        'singular' => 'Reaction',
+        'plural' => 'Reactions',
+    ],
+
+    'content_report' => [
+        'singular' => 'Report',
+        'plural' => 'Reports',
+    ],
+
     /*
     | Shared field labels of the Phase 1 models (forms, tables, validation messages).
     */
@@ -270,6 +305,41 @@ return [
         'utm_source' => 'Campaign source',
         'utm_medium' => 'Campaign medium',
         'utm_campaign' => 'Campaign',
+        'space' => 'Space',
+        'space_kind' => 'Space type',
+        'space_access' => 'How to join',
+        'rules' => 'Space rules',
+        'cover' => 'Cover image',
+        'owner' => 'Space owner',
+        'space_role' => 'Role in the space',
+        'club_office' => 'Club office',
+        'invited_by' => 'Invited by',
+        'muted_until' => 'Muted until',
+        'joined_at' => 'Joined on',
+        'post' => 'Post',
+        'post_type' => 'Post type',
+        'body' => 'Text',
+        'link_url' => 'Link',
+        'attachments' => 'Attachments',
+        'poll_options' => 'Poll options',
+        'poll_allows_multiple' => 'Allow several choices',
+        'poll_closes_at' => 'Poll closes on',
+        'pinned_at' => 'Pinned on',
+        'comments_closed_at' => 'Comments closed on',
+        'hidden_at' => 'Hidden on',
+        'hidden_by' => 'Hidden by',
+        'edited_at' => 'Edited on',
+        'parent' => 'Original comment',
+        'best_answer_at' => 'Best answer chosen on',
+        'label' => 'Label',
+        'position' => 'Position',
+        'reaction_type' => 'Reaction type',
+        'reporter' => 'Reported by',
+        'reason' => 'Reason',
+        'details' => 'Details',
+        'resolved_by' => 'Resolved by',
+        'resolved_at' => 'Resolved on',
+        'resolution_note' => 'Resolution note',
     ],
 
 ];

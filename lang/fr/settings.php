@@ -13,6 +13,7 @@ return [
         'company_profile' => 'Profil de l’entreprise',
         'public_site' => 'Site public',
         'features' => 'Modules',
+        'community' => 'Communauté',
     ],
 
     /*
@@ -38,6 +39,11 @@ return [
             'navigation' => 'Modules',
             'title' => 'Activation des modules',
             'subheading' => 'Activez ou désactivez les modules de la plateforme. Un module désactivé disparaît des menus et des pages pour tout le monde ; ses données sont conservées.',
+        ],
+        'community' => [
+            'navigation' => 'Communauté',
+            'title' => 'Paramètres de la communauté',
+            'subheading' => 'Les listes d’expressions interdites dans les publications et les commentaires, et le nombre de signalements qui masque automatiquement un contenu en attendant sa vérification. S’applique à tous les établissements.',
         ],
     ],
 

@@ -32,6 +32,7 @@ class PermissionsMatrixCommand extends Command
         'activity' => 'Activity log',
         'website' => 'Public website content',
         'engagement' => 'Contact messages and newsletter',
+        'community' => 'Community (spaces, posts, reports)',
         'settings' => 'Settings pages',
         'reports' => 'Reports',
         'panels' => 'Panels',
@@ -59,6 +60,8 @@ class PermissionsMatrixCommand extends Command
         'Access' => 'Enter {subject}',
         'ViewConsent' => 'See and download the private consent documents of {subject}',
         'Export' => 'Export {subject}',
+        'Moderate' => 'Moderate (hide, unhide, remove, restore) {subject} and their comments',
+        'Resolve' => 'Resolve (dismiss or act on) {subject}',
     ];
 
     /**
@@ -74,6 +77,9 @@ class PermissionsMatrixCommand extends Command
         'FaqItem' => ['FAQ questions', 'FAQ question'],
         'NewsletterSubscriber' => ['newsletter subscribers (the mailing list)', 'newsletter subscriber'],
         'ConversionFunnel' => ['the conversion funnel report', 'the conversion funnel report'],
+        'Space' => ['community spaces and clubs', 'community space or club'],
+        'Post' => ['community posts', 'community post'],
+        'ContentReport' => ['community content reports', 'community content report'],
     ];
 
     /**
@@ -106,6 +112,8 @@ class PermissionsMatrixCommand extends Command
         '**Testimonials** — only pending or rejected testimonials with recorded consent that are not deleted can be approved (`TestimonialPolicy::approve`).',
         '**APK releases** — only drafts can be deleted; publishing needs an uploaded APK (`AppReleasePolicy`).',
         '**Contact messages and newsletter** — both come from the public forms only (`create` is never allowed) and subscribers are never edited; exporting the mailing list needs `Export:NewsletterSubscriber` (`ContactMessagePolicy`, `NewsletterSubscriberPolicy`).',
+        '**Community** — members take part without any permission: active teachers and students (staff and alumni included) of an institution, while the `community` module is on, act according to their space membership and space role (owner, moderator, member) (`CommunityAccess`, `SpacePolicy`, `PostPolicy`, `CommentPolicy`); partners and administrators have no member pages. Only teachers create spaces from their panel, only teachers post reflections, and polls are for teachers or the space\'s owner and moderators; clubs are created in `/admin` only.',
+        '**Community** — spaces, posts, comments and reports belong to one institution: content of another institution, invite-only spaces for non-members, spaces a member is banned from, hidden content for anyone but its author and the space\'s moderators, and posts of deleted spaces or deleted authors answer 404. The community permissions act on the administrator\'s institution only (national administrators: every institution); the community settings page (banned words, automatic hide threshold) is national-only.',
     ];
 
     /**

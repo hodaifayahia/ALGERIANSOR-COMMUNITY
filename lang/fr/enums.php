@@ -294,4 +294,77 @@ return [
         'split' => 'Test A/B entre deux versions',
     ],
 
+    'space_kind' => [
+        'community' => 'Espace',
+        'club' => 'Club',
+    ],
+
+    'space_access' => [
+        'open' => 'Ouvert',
+        'request' => 'Sur demande',
+        'invite' => 'Sur invitation uniquement',
+    ],
+
+    'space_role' => [
+        'owner' => 'Responsable de l’espace',
+        'moderator' => 'Coordinateur',
+        'member' => 'Membre',
+    ],
+
+    'space_member_status' => [
+        'pending' => 'En attente d’approbation',
+        'invited' => 'Invité',
+        'active' => 'Membre actif',
+        'banned' => 'Banni',
+    ],
+
+    'club_office' => [
+        'president' => 'Président',
+        'secretary' => 'Secrétaire général',
+        'treasurer' => 'Trésorier',
+    ],
+
+    'post_type' => [
+        'discussion' => 'Discussion',
+        'question' => 'Question',
+        'reflection' => 'Réflexion',
+        'resource' => 'Ressource',
+        'poll' => 'Sondage',
+    ],
+
+    'reaction_type' => [
+        'like' => 'J’aime',
+        'insightful' => 'Instructif',
+        'support' => 'Soutien',
+        'celebrate' => 'Bravo',
+    ],
+
+    'report_reason' => [
+        'spam' => 'Contenu indésirable ou publicitaire',
+        'harassment' => 'Harcèlement ou intimidation',
+        'hate' => 'Discours haineux',
+        'misinformation' => 'Information trompeuse',
+        'inappropriate' => 'Contenu inapproprié',
+        'other' => 'Autre motif',
+    ],
+
+    'report_status' => [
+        'open' => 'En attente d’examen',
+        'dismissed' => 'Classé sans suite',
+        'actioned' => 'Traité',
+    ],
+
+    'feed_tab' => [
+        'latest' => 'Les plus récents',
+        'popular' => 'Les plus actifs cette semaine',
+        'spaces' => 'Mes espaces',
+        'saved' => 'Enregistrés',
+    ],
+
+    'mute_duration' => [
+        '1d' => 'Un jour',
+        '7d' => 'Une semaine',
+        '30d' => 'Un mois',
+    ],
+
 ];

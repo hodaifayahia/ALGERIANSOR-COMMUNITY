@@ -6,7 +6,7 @@ return [
 
     'welcome' => [
         'heading' => 'Welcome to the platform',
-        'description' => 'Four quick steps to make the platform yours: your photo, the causes you care about, a preview of the spaces to come, then your first action.',
+        'description' => 'Four quick steps to make the platform yours: your photo, the causes you care about, the community spaces, then your first action.',
         'greeting' => 'Hi :name!',
         'duration' => 'It takes about two minutes, and you can change everything later.',
     ],
@@ -29,20 +29,17 @@ return [
         ],
         'spaces' => [
             'label' => 'Spaces',
-            'description' => 'A preview of what’s next',
-            'badge' => 'Coming soon',
-            'heading' => 'Spaces are on their way',
-            'text' => 'Spaces are small communities where students and teachers come together around a cause or a project: teacher reflections, discussions, questions and answers, and actions on the ground. They open in the next stage of the platform, and we will then suggest three of them to you.',
-            'suggestions' => [
-                'heading' => 'Our suggestions will start from your interests',
-                'text' => 'When spaces open, we will pick three spaces linked to the causes below and let you know.',
-                'interests_label' => 'The causes you chose',
-                'no_interests' => 'You have not chosen any cause yet. Go back to the previous step to tell us what you care about.',
-                'slot' => 'Suggested space :number — available when spaces open',
+            'description' => 'Discover the community',
+            'heading' => 'Spaces bring your institution’s community together',
+            'text' => 'Spaces are small communities where students and teachers come together around a cause or a project: teacher reflections, discussions, questions and answers, and polls. Clubs, run with the administration, are spaces too.',
+            'list' => [
+                'heading' => 'Open spaces in your institution',
+                'text' => 'You can join them from “Spaces and clubs” once the setup is finished.',
+                'empty' => 'There is no open space in your institution yet. Teachers will create them: you will find them in “Spaces and clubs”.',
             ],
             'teacher' => [
-                'heading' => 'As a teacher, you will create your own space',
-                'text' => 'You will be able to create a space for your students, publish your reflections, run polls and questions, and guide the initiatives you supervise.',
+                'heading' => 'As a teacher, you can create your own space',
+                'text' => 'Create a space for your students from “Spaces and clubs”, publish your reflections, run polls and questions, and appoint coordinators to help you.',
             ],
             'student' => [
                 'discuss' => 'Share ideas with your classmates and teachers.',

@@ -112,6 +112,41 @@ return [
         'plural' => 'أحداث التحويل',
     ],
 
+    'space' => [
+        'singular' => 'فضاء',
+        'plural' => 'الفضاءات والنوادي',
+    ],
+
+    'space_member' => [
+        'singular' => 'عضو في الفضاء',
+        'plural' => 'أعضاء الفضاء',
+    ],
+
+    'post' => [
+        'singular' => 'منشور',
+        'plural' => 'المنشورات',
+    ],
+
+    'comment' => [
+        'singular' => 'تعليق',
+        'plural' => 'التعليقات',
+    ],
+
+    'poll_option' => [
+        'singular' => 'خيار استطلاع',
+        'plural' => 'خيارات الاستطلاع',
+    ],
+
+    'reaction' => [
+        'singular' => 'تفاعل',
+        'plural' => 'التفاعلات',
+    ],
+
+    'content_report' => [
+        'singular' => 'بلاغ',
+        'plural' => 'البلاغات',
+    ],
+
     /*
     | Shared field labels of the Phase 1 models (forms, tables, validation messages).
     */
@@ -270,6 +305,41 @@ return [
         'utm_source' => 'مصدر الحملة',
         'utm_medium' => 'وسيط الحملة',
         'utm_campaign' => 'الحملة',
+        'space' => 'الفضاء',
+        'space_kind' => 'نوع الفضاء',
+        'space_access' => 'طريقة الانضمام',
+        'rules' => 'قواعد الفضاء',
+        'cover' => 'صورة الغلاف',
+        'owner' => 'مسؤول الفضاء',
+        'space_role' => 'الدور في الفضاء',
+        'club_office' => 'المنصب في النادي',
+        'invited_by' => 'صاحب الدعوة',
+        'muted_until' => 'كتم المشاركة حتى',
+        'joined_at' => 'تاريخ الانضمام',
+        'post' => 'المنشور',
+        'post_type' => 'نوع المنشور',
+        'body' => 'النص',
+        'link_url' => 'الرابط',
+        'attachments' => 'المرفقات',
+        'poll_options' => 'خيارات الاستطلاع',
+        'poll_allows_multiple' => 'السماح باختيار أكثر من خيار',
+        'poll_closes_at' => 'موعد إغلاق الاستطلاع',
+        'pinned_at' => 'تاريخ التثبيت',
+        'comments_closed_at' => 'تاريخ إغلاق التعليقات',
+        'hidden_at' => 'تاريخ الإخفاء',
+        'hidden_by' => 'أخفاه',
+        'edited_at' => 'تاريخ التعديل',
+        'parent' => 'التعليق الأصلي',
+        'best_answer_at' => 'تاريخ اختيار أفضل إجابة',
+        'label' => 'التسمية',
+        'position' => 'الترتيب',
+        'reaction_type' => 'نوع التفاعل',
+        'reporter' => 'صاحب البلاغ',
+        'reason' => 'سبب البلاغ',
+        'details' => 'التفاصيل',
+        'resolved_by' => 'عالجه',
+        'resolved_at' => 'تاريخ المعالجة',
+        'resolution_note' => 'ملاحظة المعالجة',
     ],
 
 ];

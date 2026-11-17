@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke test of a built, seeded local install (Phases 1–3): starts `php artisan serve` and the Inertia SSR service in
+# Smoke test of a built, seeded local install (Phases 1–4): starts `php artisan serve` and the Inertia SSR service in
 # the background, checks the public site (server-rendered Arabic pages with their SEO head tags, the French and English
 # URLs and the language redirects, sitemap and robots, the "Become a partner" form) and the
 # sign-in of the demo accounts (administrators, members, partner, graduate) with curl (cookie jars + CSRF token), then
@@ -223,6 +223,32 @@ ALUMNI_LOGIN=$(login alumni@univ-ghardaia.dz "$ALUMNI_JAR")
 check "POST /login redirects the graduate to /student ($ALUMNI_LOGIN)" '[ "$ALUMNI_LOGIN" = "302 $BASE/student" ]'
 ALUMNI_PANEL=$(curl -s -o /dev/null -w '%{http_code}' -c "$ALUMNI_JAR" -b "$ALUMNI_JAR" "$BASE/student")
 check "GET /student returns 200 for the graduate" '[ "$ALUMNI_PANEL" = "200" ]'
+
+echo "--- community (Phase 4): the 8 member pages and the admin resources"
+TEACHER_JAR="$WORK/teacher.jar"
+TEACHER_LOGIN=$(login teacher@univ-ghardaia.dz "$TEACHER_JAR")
+check "POST /login redirects the teacher to /teacher ($TEACHER_LOGIN)" '[ "$TEACHER_LOGIN" = "302 $BASE/teacher" ]'
+for panel in student teacher; do
+    JAR_VAR="$WORK/$panel.jar"
+    FEED=$(curl -s -o "$WORK/$panel-feed.html" -w '%{http_code}' -c "$JAR_VAR" -b "$JAR_VAR" "$BASE/$panel/community")
+    check "GET /$panel/community returns 200 with seeded posts" '[ "$FEED" = "200" ] && grep -qE "/$panel/community/posts/[0-9a-f-]{36}" "$WORK/$panel-feed.html"'
+    SPACES=$(curl -s -o "$WORK/$panel-spaces.html" -w '%{http_code}' -c "$JAR_VAR" -b "$JAR_VAR" "$BASE/$panel/community/spaces")
+    check "GET /$panel/community/spaces returns 200 with seeded spaces" '[ "$SPACES" = "200" ] && grep -qE "/$panel/community/spaces/[0-9a-f-]{36}" "$WORK/$panel-spaces.html"'
+    SPACE_URL=$(grep -oE "/$panel/community/spaces/[0-9a-f-]{36}" "$WORK/$panel-spaces.html" | head -n 1)
+    POST_URL=$(grep -oE "/$panel/community/posts/[0-9a-f-]{36}" "$WORK/$panel-feed.html" | head -n 1)
+    SPACE_CODE=$(curl -s -o "$WORK/$panel-space.html" -w '%{http_code}' -c "$JAR_VAR" -b "$JAR_VAR" "$BASE$SPACE_URL")
+    check "GET ${SPACE_URL:-/$panel/community/spaces/<uuid>} returns 200" '[ -n "$SPACE_URL" ] && [ "$SPACE_CODE" = "200" ]'
+    POST_CODE=$(curl -s -o "$WORK/$panel-post.html" -w '%{http_code}' -c "$JAR_VAR" -b "$JAR_VAR" "$BASE$POST_URL")
+    check "GET ${POST_URL:-/$panel/community/posts/<uuid>} returns 200 and renders no script from content" '[ -n "$POST_URL" ] && [ "$POST_CODE" = "200" ] && ! grep -q "<script>alert" "$WORK/$panel-post.html"'
+done
+MISSING_POST=$(curl -s -o /dev/null -w '%{http_code}' -c "$STUDENT_JAR" -b "$STUDENT_JAR" "$BASE/student/community/posts/00000000-0000-0000-0000-000000000000")
+check "GET an unknown post answers 404 ($MISSING_POST)" '[ "$MISSING_POST" = "404" ]'
+PARTNER_COMMUNITY=$(curl -s -o /dev/null -w '%{http_code}' -c "$PARTNER_JAR" -b "$PARTNER_JAR" "$BASE/student/community")
+check "GET /student/community never opens to the partner ($PARTNER_COMMUNITY)" '[ "$PARTNER_COMMUNITY" != "200" ]'
+for resource in spaces community-reports settings/community; do
+    ADMIN_RESOURCE=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$ADMIN_JAR" -b "$ADMIN_JAR" "$BASE/admin/$resource")
+    check "GET /admin/$resource is behind the admin 2FA requirement ($ADMIN_RESOURCE)" '[ "$ADMIN_RESOURCE" = "302 $BASE/admin/security" ]'
+done
 
 echo "--- pending teacher"
 PENDING_JAR="$WORK/pending.jar"

@@ -15,6 +15,7 @@ use App\Enums\Role;
 use App\Filament\Admin\Resources\AppReleases\AppReleaseResource;
 use App\Filament\Admin\Resources\Causes\CauseResource;
 use App\Filament\Admin\Resources\ContactMessages\ContactMessageResource;
+use App\Filament\Admin\Resources\ContentReports\ContentReportResource;
 use App\Filament\Admin\Resources\Departments\DepartmentResource;
 use App\Filament\Admin\Resources\Faculties\FacultyResource;
 use App\Filament\Admin\Resources\FaqItems\FaqItemResource;
@@ -24,6 +25,7 @@ use App\Filament\Admin\Resources\Organizations\OrganizationResource;
 use App\Filament\Admin\Resources\PartnerApplications\PartnerApplicationResource;
 use App\Filament\Admin\Resources\PublicPages\PublicPageResource;
 use App\Filament\Admin\Resources\Roles\RoleResource;
+use App\Filament\Admin\Resources\Spaces\SpaceResource;
 use App\Filament\Admin\Resources\Support\InstitutionFields;
 use App\Filament\Admin\Resources\TeamMembers\TeamMemberResource;
 use App\Filament\Admin\Resources\Testimonials\TestimonialResource;
@@ -31,7 +33,9 @@ use App\Filament\Admin\Resources\Users\UserResource;
 use App\Models\Activity;
 use App\Models\AppRelease;
 use App\Models\Cause;
+use App\Models\Comment;
 use App\Models\ContactMessage;
+use App\Models\ContentReport;
 use App\Models\Department;
 use App\Models\Faculty;
 use App\Models\FaqItem;
@@ -40,7 +44,9 @@ use App\Models\MediaMention;
 use App\Models\Organization;
 use App\Models\PageSection;
 use App\Models\PartnerApplication;
+use App\Models\Post;
 use App\Models\PublicPage;
+use App\Models\Space;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
 use App\Models\User;
@@ -86,6 +92,11 @@ final class ActivityPresenter
         MediaMention::class => ['label' => 'models.media_mention.singular', 'resource' => MediaMentionResource::class],
         AppRelease::class => ['label' => 'models.app_release.singular', 'resource' => AppReleaseResource::class],
         ContactMessage::class => ['label' => 'models.contact_message.singular', 'resource' => ContactMessageResource::class],
+        // Community (Phase 4): institution-scoped entries. Posts and comments are moderated from their space.
+        Space::class => ['label' => 'models.space.singular', 'resource' => SpaceResource::class],
+        Post::class => ['label' => 'models.post.singular', 'resource' => null],
+        Comment::class => ['label' => 'models.comment.singular', 'resource' => null],
+        ContentReport::class => ['label' => 'models.content_report.singular', 'resource' => ContentReportResource::class],
     ];
 
     /**
@@ -121,6 +132,18 @@ final class ActivityPresenter
         'consent_withdrawn',
         'reordered',
         'exported',
+        // Community (Phase 4): moderation of posts and comments, members of a space.
+        'hidden',
+        'unhidden',
+        'auto_hidden',
+        'removed',
+        'reports_dismissed',
+        'reports_actioned',
+        'member_banned',
+        'member_unbanned',
+        'member_muted',
+        'role_changed',
+        'ownership_transferred',
     ];
 
     /**
@@ -170,10 +193,10 @@ final class ActivityPresenter
     public static function eventColor(?string $event): string
     {
         return match ($event) {
-            'created', 'approved', 'reactivated', 'restored', 'permissions_granted', 'invitation_accepted', 'graduated' => 'success',
-            'updated', 'access_updated', 'invitation_sent', 'institution_changed', 'graduation_reverted', 'reordered' => 'info',
-            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn', 'consent_withdrawn' => 'danger',
-            'impersonation_started', 'impersonation_ended', 'contact_anonymised', 'expired', 'archived', 'exported' => 'warning',
+            'created', 'approved', 'reactivated', 'restored', 'permissions_granted', 'invitation_accepted', 'graduated', 'unhidden', 'member_unbanned' => 'success',
+            'updated', 'access_updated', 'invitation_sent', 'institution_changed', 'graduation_reverted', 'reordered', 'role_changed', 'ownership_transferred', 'reports_dismissed' => 'info',
+            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn', 'consent_withdrawn', 'removed', 'member_banned' => 'danger',
+            'impersonation_started', 'impersonation_ended', 'contact_anonymised', 'expired', 'archived', 'exported', 'hidden', 'auto_hidden', 'reports_actioned', 'member_muted' => 'warning',
             default => 'gray',
         };
     }
@@ -271,6 +294,7 @@ final class ActivityPresenter
             $subject instanceof PublicPage => $subject->key->getLabel(),
             $subject instanceof PageSection => $subject->type->getLabel(),
             $subject instanceof AppRelease => $subject->version_name,
+            $subject instanceof Space => $subject->name,
             // Other subjects (contact messages, testimonials, team members…) by number: no personal data in the log.
             $subject instanceof Model => '#'.$subject->getKey(),
             default => __('admin.activities.deleted_subject'),

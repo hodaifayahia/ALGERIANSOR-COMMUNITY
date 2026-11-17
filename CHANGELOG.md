@@ -8,7 +8,59 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
-Phase 3 — public site (Landing v2). Becomes `0.3.0` once the phase is accepted.
+Phase 4 — Community, essentials only (roadmap of 12 phases). Becomes `0.4.0` once the phase is accepted.
+
+### Added
+
+- Community for teachers and students in `/student` and `/teacher` (same URLs in both panels, ADR-066): the feed
+  «مجتمعي» (tabs latest, popular this week, my spaces, saved; type filter; "Load more"; a "new posts" indicator polled
+  every 60 seconds, ADR-071), the spaces and clubs directory (mine, discover, clubs, invitations; search; join, request,
+  cancel, accept, decline), the space page (posts, about, members) and the post page (full card, poll, reactions,
+  bookmark, copy link, comments).
+- Spaces of one institution with open, on-request and invite-only access; owner, moderators and members; join requests
+  with approval or rejection, invitations, leave; teachers create spaces. Clubs are spaces of kind club with officer
+  titles (president, secretary, treasurer), created by administrators (ADR-076).
+- Posts of five types: discussion, question with a best answer (ADR-075), reflection (teachers), resource (link and
+  private file attachments behind an authorised download route, ADR-077) and anonymous polls (single or multiple
+  choice, optional deadline, changeable vote, ADR-074); edit and delete own posts; pin (up to 3 per space) and
+  close/reopen comments for the space's owner and moderators.
+- Comments on two levels, reactions (like, insightful, support, celebrate) on posts and comments, @mentions without a
+  table (ADR-070), bookmarks.
+- Moderation: reports (one per member and item, rate-limited), automatic hiding after 3 open reports, inline hide,
+  unhide and remove for moderators, mute (1 day, 1 week, 1 month) and ban per space, an Arabic/French banned-word filter
+  that blocks the text without naming the word (ADR-072, ADR-073).
+- Admin → Community: the spaces resource (clubs, owner, members and posts relation managers), the reports queue (badge of
+  open reports; dismiss, hide, remove, ban the author from the space) and the community settings page (banned words,
+  automatic-hiding threshold).
+- Database notifications for mentions, comments, replies, best answers, join requests, approvals, invitations and
+  automatic hiding.
+- Permissions `ViewAny/View/Create/Update/Delete/Restore/ForceDelete/DeleteAny:Space`, `ViewAny/View/Resolve:ContentReport`,
+  `Moderate:Post`, `View:ManageCommunitySettings` (`docs/permissions.md` regenerated); members act by rules (membership
+  and space role), not permissions (ADR-068).
+- Arabic demo community (spaces, clubs, posts of every type, comments, reactions, a pending request, an invitation, an
+  open report and an automatically hidden post) in demo environments only.
+- Cross-module journeys (`tests/Feature/Integration/Community`) and community checks in `scripts/smoke-test.sh`.
+
+### Changed
+
+- Roadmap cut to 12 phases, essentials only, without AI (`docs/ROADMAP.md`).
+- Onboarding step 3 lists up to three real open spaces of the member's institution, read-only (ADR-081); the student and
+  teacher hubs link the spaces teaser to the directory and the teachers' reflections teaser to the feed.
+- Arabic wording «الفضاءات» replaces «المساحات» in onboarding and the hubs.
+
+### Security
+
+- Rich text is sanitised by a strict server-side allow-list on write and again on output; links get
+  `rel="nofollow ugc noopener noreferrer"`; plain-text excerpts drop script and style content (ADR-069).
+- Community content of another institution, invite-only spaces for non-members, banned members' spaces and hidden
+  content answer 404 (ADR-079); every page action re-resolves its target by UUID and authorises again.
+- The account purge erases the member's community content, reactions, votes, bookmarks, memberships and reports, and
+  the notifications that name the member; the personal-data export gains `community`; resolved reports are pruned after
+  180 days (ADR-080).
+
+## [0.3.0] - 2026-11-17
+
+Phase 3 — public site (Landing v2).
 
 ### Added
 
@@ -208,6 +260,7 @@ Phase 1 — Foundation.
 - Rate limits on sign-in, two-factor challenges, registration, password reset links and password confirmation.
 - Avatar originals kept on the private disk; only re-encoded WebP conversions are public (ADR-016).
 
-[Unreleased]: docs/architecture/phase-3-contract.md
+[Unreleased]: docs/architecture/phase-4-contract.md
+[0.3.0]: docs/architecture/phase-3-contract.md
 [0.2.0]: docs/architecture/phase-2-contract.md
 [0.1.0]: docs/architecture/phase-1-contract.md

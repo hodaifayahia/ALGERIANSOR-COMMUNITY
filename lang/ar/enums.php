@@ -294,4 +294,77 @@ return [
         'split' => 'اختبار مقارن بين نسختين',
     ],
 
+    'space_kind' => [
+        'community' => 'فضاء',
+        'club' => 'نادٍ',
+    ],
+
+    'space_access' => [
+        'open' => 'مفتوح',
+        'request' => 'بطلب انضمام',
+        'invite' => 'بدعوة فقط',
+    ],
+
+    'space_role' => [
+        'owner' => 'مسؤول الفضاء',
+        'moderator' => 'منسّق',
+        'member' => 'عضو',
+    ],
+
+    'space_member_status' => [
+        'pending' => 'بانتظار الموافقة',
+        'invited' => 'مدعوّ',
+        'active' => 'عضو نشط',
+        'banned' => 'محظور',
+    ],
+
+    'club_office' => [
+        'president' => 'الرئيس',
+        'secretary' => 'الكاتب العام',
+        'treasurer' => 'أمين المال',
+    ],
+
+    'post_type' => [
+        'discussion' => 'نقاش',
+        'question' => 'سؤال',
+        'reflection' => 'تأمّل',
+        'resource' => 'مورد',
+        'poll' => 'استطلاع',
+    ],
+
+    'reaction_type' => [
+        'like' => 'إعجاب',
+        'insightful' => 'مفيد',
+        'support' => 'دعم',
+        'celebrate' => 'تهنئة',
+    ],
+
+    'report_reason' => [
+        'spam' => 'محتوى مزعج أو إعلاني',
+        'harassment' => 'تحرّش أو تنمّر',
+        'hate' => 'خطاب كراهية',
+        'misinformation' => 'معلومات مضلّلة',
+        'inappropriate' => 'محتوى غير لائق',
+        'other' => 'سبب آخر',
+    ],
+
+    'report_status' => [
+        'open' => 'بانتظار المراجعة',
+        'dismissed' => 'رُفض دون إجراء',
+        'actioned' => 'عولج',
+    ],
+
+    'feed_tab' => [
+        'latest' => 'الأحدث',
+        'popular' => 'الأكثر تفاعلًا هذا الأسبوع',
+        'spaces' => 'فضاءاتي',
+        'saved' => 'المحفوظات',
+    ],
+
+    'mute_duration' => [
+        '1d' => 'يوم واحد',
+        '7d' => 'أسبوع واحد',
+        '30d' => 'شهر واحد',
+    ],
+
 ];

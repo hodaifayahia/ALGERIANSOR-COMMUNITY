@@ -29,6 +29,8 @@ return [
         'profile' => 'Profil',
         'security' => 'Sécurité',
         'privacy' => 'Confidentialité et données',
+        'community_feed' => 'Ma communauté',
+        'community_spaces' => 'Espaces et clubs',
         'onboarding' => 'Configurer votre compte',
     ],
 

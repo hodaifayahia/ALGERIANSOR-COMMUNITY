@@ -28,7 +28,7 @@ return [
     'completion' => [
         'heading' => 'Complétude de votre profil',
         'description' => 'Un profil complet nous aide à vous faire des suggestions adaptées et permet aux enseignants de vous inviter plus facilement aux initiatives.',
-        'teacher_description' => 'Un profil complet aide les étudiants à vous connaître et vous prépare à créer votre espace dès l’ouverture des espaces.',
+        'teacher_description' => 'Un profil complet aide les étudiants à vous connaître et leur facilite l’accès à vos espaces.',
         'short' => 'Profil complété',
         'count' => 'Étapes terminées : :done sur :total',
         'ring_label' => 'Taux de complétude du profil',
@@ -119,8 +119,9 @@ return [
             'description' => 'Ces rubriques sont en préparation et apparaîtront ici dès leur ouverture.',
             'items' => [
                 'spaces' => [
-                    'title' => 'Espaces',
+                    'title' => 'Espaces et clubs',
                     'description' => 'Rejoignez des communautés autour de vos centres d’intérêt et participez aux discussions et aux réflexions des enseignants.',
+                    'cta' => 'Parcourir les espaces',
                 ],
                 'events' => [
                     'title' => 'Événements',
@@ -143,10 +144,12 @@ return [
                 'spaces' => [
                     'title' => 'Mes espaces',
                     'description' => 'Créez un espace pour vos étudiants et animez-le à votre façon.',
+                    'cta' => 'Gérer mes espaces',
                 ],
                 'reflections' => [
                     'title' => 'Réflexions',
                     'description' => 'Publiez vos réflexions et partagez votre expérience avec vos étudiants.',
+                    'cta' => 'Voir les réflexions',
                 ],
                 'announcements' => [
                     'title' => 'Annonces',

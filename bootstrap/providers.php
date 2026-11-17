@@ -3,6 +3,7 @@
 use App\Providers\AdministrationServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\BrandingServiceProvider;
+use App\Providers\CommunityServiceProvider;
 use App\Providers\Filament\AdminPanelProvider;
 use App\Providers\Filament\PartnerPanelProvider;
 use App\Providers\Filament\StudentPanelProvider;
@@ -26,4 +27,5 @@ return [
     OnboardingServiceProvider::class,
     SettingsServiceProvider::class,
     PublicSiteServiceProvider::class,
+    CommunityServiceProvider::class,
 ];

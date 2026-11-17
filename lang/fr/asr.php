@@ -43,6 +43,9 @@ return [
         'approve_testimonial' => 'Approuver ou refuser les témoignages',
         'view_consent_testimonial' => 'Voir et télécharger les documents de consentement des témoignages',
         'export_newsletter_subscriber' => 'Exporter la liste des abonnés à la newsletter',
+        'resolve_content_report' => 'Traiter les signalements de la communauté',
+        'moderate_post' => 'Modérer les publications et commentaires de la communauté',
+        'view_manage_community_settings' => 'Paramètres de la communauté',
     ],
 
     /*

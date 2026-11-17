@@ -2,6 +2,7 @@
 
 use App\Enums\Locale;
 use App\Http\Controllers\AcceptInvitationController;
+use App\Http\Controllers\Community\CommunityFileController;
 use App\Http\Controllers\HomeRedirectController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PartnerApplicationController;
@@ -159,4 +160,10 @@ Route::middleware('auth')->group(function (): void {
         ->middleware('signed')
         ->where('page', '[a-z_]+')
         ->name('public.preview');
+
+    // Community post attachments (private disk), authorised per post (Phase 4 contract §8.2, ADR P4-L).
+    Route::get('/community/files/{media}', CommunityFileController::class)
+        ->middleware('throttle:community-files')
+        ->whereUuid('media')
+        ->name('community.files.show');
 });

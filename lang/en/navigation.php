@@ -30,6 +30,8 @@ return [
         'security' => 'Security',
         'privacy' => 'Privacy and data',
         'onboarding' => 'Set up your account',
+        'community_feed' => 'My community',
+        'community_spaces' => 'Spaces and clubs',
     ],
 
 ];

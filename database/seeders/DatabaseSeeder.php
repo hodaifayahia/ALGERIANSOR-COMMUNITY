@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
                 DemoUserSeeder::class,
                 DemoInstitutionSeeder::class,
                 DemoPartnerSeeder::class,
+                DemoCommunitySeeder::class,
             ]);
         }
 

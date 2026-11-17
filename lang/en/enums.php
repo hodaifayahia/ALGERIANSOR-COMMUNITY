@@ -294,4 +294,77 @@ return [
         'split' => 'A/B split between two versions',
     ],
 
+    'space_kind' => [
+        'community' => 'Space',
+        'club' => 'Club',
+    ],
+
+    'space_access' => [
+        'open' => 'Open',
+        'request' => 'On request',
+        'invite' => 'Invitation only',
+    ],
+
+    'space_role' => [
+        'owner' => 'Space owner',
+        'moderator' => 'Coordinator',
+        'member' => 'Member',
+    ],
+
+    'space_member_status' => [
+        'pending' => 'Awaiting approval',
+        'invited' => 'Invited',
+        'active' => 'Active member',
+        'banned' => 'Banned',
+    ],
+
+    'club_office' => [
+        'president' => 'President',
+        'secretary' => 'Secretary general',
+        'treasurer' => 'Treasurer',
+    ],
+
+    'post_type' => [
+        'discussion' => 'Discussion',
+        'question' => 'Question',
+        'reflection' => 'Reflection',
+        'resource' => 'Resource',
+        'poll' => 'Poll',
+    ],
+
+    'reaction_type' => [
+        'like' => 'Like',
+        'insightful' => 'Insightful',
+        'support' => 'Support',
+        'celebrate' => 'Celebrate',
+    ],
+
+    'report_reason' => [
+        'spam' => 'Spam or advertising',
+        'harassment' => 'Harassment or bullying',
+        'hate' => 'Hate speech',
+        'misinformation' => 'Misleading information',
+        'inappropriate' => 'Inappropriate content',
+        'other' => 'Other reason',
+    ],
+
+    'report_status' => [
+        'open' => 'Awaiting review',
+        'dismissed' => 'Dismissed',
+        'actioned' => 'Actioned',
+    ],
+
+    'feed_tab' => [
+        'latest' => 'Latest',
+        'popular' => 'Most active this week',
+        'spaces' => 'My spaces',
+        'saved' => 'Saved',
+    ],
+
+    'mute_duration' => [
+        '1d' => 'One day',
+        '7d' => 'One week',
+        '30d' => 'One month',
+    ],
+
 ];

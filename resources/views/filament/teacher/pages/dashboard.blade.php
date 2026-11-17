@@ -134,10 +134,16 @@
                         <x-asr.empty-state
                             :icon="$tool['icon']"
                             :color="$tool['color']"
-                            :badge="__('dashboard.teasers.badge')"
+                            :badge="filled($tool['url'] ?? null) ? null : __('dashboard.teasers.badge')"
                             :heading="__('dashboard.teasers.teacher.items.'.$tool['key'].'.title')"
                             :description="__('dashboard.teasers.teacher.items.'.$tool['key'].'.description')"
-                        />
+                        >
+                            @if (filled($tool['url'] ?? null))
+                                <x-filament::button tag="a" :href="$tool['url']" size="sm" color="gray">
+                                    {{ __('dashboard.teasers.teacher.items.'.$tool['key'].'.cta') }}
+                                </x-filament::button>
+                            @endif
+                        </x-asr.empty-state>
                     </li>
                 @endforeach
             </ul>

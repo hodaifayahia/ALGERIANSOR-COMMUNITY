@@ -6,7 +6,7 @@ return [
 
     'welcome' => [
         'heading' => 'Bienvenue sur la plateforme',
-        'description' => 'Quatre étapes rapides pour adapter la plateforme à vous : votre photo, les causes qui vous tiennent à cœur, un aperçu des espaces à venir, puis votre première action.',
+        'description' => 'Quatre étapes rapides pour adapter la plateforme à vous : votre photo, les causes qui vous tiennent à cœur, les espaces de la communauté, puis votre première action.',
         'greeting' => 'Bonjour :name !',
         'duration' => 'Comptez environ deux minutes ; tout reste modifiable ensuite.',
     ],
@@ -29,20 +29,17 @@ return [
         ],
         'spaces' => [
             'label' => 'Les espaces',
-            'description' => 'Un aperçu de la suite',
-            'badge' => 'Bientôt',
-            'heading' => 'Les espaces arrivent bientôt',
-            'text' => 'Les espaces sont de petites communautés où étudiants et enseignants se retrouvent autour d’une cause ou d’un projet : réflexions des enseignants, discussions, questions-réponses et actions de terrain. Ils ouvriront lors de la prochaine étape de la plateforme ; nous vous en suggérerons alors trois.',
-            'suggestions' => [
-                'heading' => 'Nos suggestions partiront de vos centres d’intérêt',
-                'text' => 'À l’ouverture des espaces, nous choisirons pour vous trois espaces liés aux causes ci-dessous et nous vous préviendrons.',
-                'interests_label' => 'Les causes que vous avez choisies',
-                'no_interests' => 'Vous n’avez encore choisi aucune cause. Revenez à l’étape précédente pour indiquer ce qui vous intéresse.',
-                'slot' => 'Espace suggéré n° :number — disponible à l’ouverture des espaces',
+            'description' => 'Découvrir la communauté',
+            'heading' => 'Les espaces rassemblent la communauté de votre établissement',
+            'text' => 'Les espaces sont de petites communautés où étudiants et enseignants se retrouvent autour d’une cause ou d’un projet : réflexions des enseignants, discussions, questions-réponses et sondages. Les clubs, animés avec l’administration, en font partie.',
+            'list' => [
+                'heading' => 'Des espaces ouverts dans votre établissement',
+                'text' => 'Vous pourrez les rejoindre depuis la rubrique « Espaces et clubs » une fois la configuration terminée.',
+                'empty' => 'Aucun espace ouvert dans votre établissement pour le moment. Les enseignants les créeront : vous les trouverez dans la rubrique « Espaces et clubs ».',
             ],
             'teacher' => [
-                'heading' => 'En tant qu’enseignant, vous créerez votre propre espace',
-                'text' => 'Vous pourrez créer un espace pour vos étudiants, y publier vos réflexions, lancer des sondages et des questions, et accompagner les initiatives que vous encadrez.',
+                'heading' => 'En tant qu’enseignant, vous pouvez créer votre propre espace',
+                'text' => 'Créez un espace pour vos étudiants depuis la rubrique « Espaces et clubs », publiez-y vos réflexions, lancez des sondages et des questions, et nommez des coordinateurs pour vous aider.',
             ],
             'student' => [
                 'discuss' => 'Échangez vos idées avec vos camarades et vos enseignants.',

@@ -4,6 +4,7 @@ use App\Console\Commands\PurgeDeletedAccountsCommand;
 use App\Console\Commands\PurgePartnerApplicationsCommand;
 use App\Console\Commands\PurgePublicDataCommand;
 use App\Jobs\RefreshPublicStats;
+use App\Models\ContentReport;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -36,6 +37,12 @@ Schedule::command(PurgePartnerApplicationsCommand::class)
 // Law 18-07 (Phase 3 contract §8.4): retention of newsletter, contact and conversion data.
 Schedule::command(PurgePublicDataCommand::class)
     ->dailyAt('03:30')
+    ->onOneServer()
+    ->withoutOverlapping();
+
+// Law 18-07 (Phase 4 contract §10, ADR P4-O): resolved community reports are pruned after their retention period.
+Schedule::command('model:prune', ['--model' => [ContentReport::class]])
+    ->dailyAt('03:45')
     ->onOneServer()
     ->withoutOverlapping();
 

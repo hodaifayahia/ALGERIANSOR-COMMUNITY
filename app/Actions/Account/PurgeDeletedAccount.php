@@ -11,6 +11,15 @@ use App\Models\PartnerApplication;
 use App\Models\Testimonial;
 use App\Models\User;
 use App\Notifications\Auth\NewTeacherAwaitingApproval;
+use App\Notifications\Community\BestAnswerChosen;
+use App\Notifications\Community\ContentAutoHidden;
+use App\Notifications\Community\MembershipApproved;
+use App\Notifications\Community\MembershipRequested;
+use App\Notifications\Community\MentionedInContent;
+use App\Notifications\Community\NewCommentOnPost;
+use App\Notifications\Community\NewReplyToComment;
+use App\Notifications\Community\SpaceInvitationReceived;
+use App\Support\Community\CommunityEraser;
 use App\Support\Institutions\CurrentInstitution;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
@@ -34,12 +43,22 @@ class PurgeDeletedAccount
     /**
      * Database notifications sent to other members about an account (the administrators' "awaiting
      * approval" entry). Their payload names the member and carries the account's public UUID (the link
-     * to the member's page and `viewData.member_uuid`), which is how the purge finds them.
+     * to the member's page and `viewData.member_uuid`), which is how the purge finds them. The community
+     * notifications (Phase 4) carry `viewData.actor_uuid` (ContentAutoHidden: the content author's UUID).
      *
-     * @var list<class-string>
+     * @var list<string>
      */
     private const array NOTIFICATIONS_ABOUT_THE_ACCOUNT = [
         NewTeacherAwaitingApproval::class,
+        // Community (Phase 4): they carry `viewData.actor_uuid` of the member who acted.
+        MentionedInContent::class,
+        NewCommentOnPost::class,
+        NewReplyToComment::class,
+        BestAnswerChosen::class,
+        MembershipRequested::class,
+        MembershipApproved::class,
+        SpaceInvitationReceived::class,
+        ContentAutoHidden::class,
     ];
 
     /**
@@ -62,6 +81,10 @@ class PurgeDeletedAccount
     private function purge(User $user): void
     {
         $testimonials = Testimonial::withTrashed()->where('user_id', $user->getKey())->get();
+
+        // Community content first (Phase 4, ADR P4-O): posts with their attachments, comments, reactions, votes,
+        // bookmarks, memberships and reports.
+        app(CommunityEraser::class)->eraseMember($user);
 
         // Files cannot be rolled back: remove the photos (originals and conversions) and the testimonials' consent
         // documents before the database work.

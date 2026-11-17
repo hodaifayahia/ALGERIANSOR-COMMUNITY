@@ -28,7 +28,7 @@ return [
     'completion' => [
         'heading' => 'Profile completion',
         'description' => 'A complete profile helps us suggest what suits you and makes it easier for teachers to invite you to initiatives.',
-        'teacher_description' => 'A complete profile helps students get to know you and gets you ready to create your space when spaces open.',
+        'teacher_description' => 'A complete profile helps students get to know you and makes it easier for them to join your spaces.',
         'short' => 'Profile complete',
         'count' => ':done of :total steps',
         'ring_label' => 'Profile completion rate',
@@ -119,8 +119,9 @@ return [
             'description' => 'These sections are being prepared and will appear here as soon as they open.',
             'items' => [
                 'spaces' => [
-                    'title' => 'Spaces',
+                    'title' => 'Spaces and clubs',
                     'description' => 'Join communities around your interests and take part in discussions and teacher reflections.',
+                    'cta' => 'Browse spaces',
                 ],
                 'events' => [
                     'title' => 'Events',
@@ -143,10 +144,12 @@ return [
                 'spaces' => [
                     'title' => 'My spaces',
                     'description' => 'Create a space for your students and run it your way.',
+                    'cta' => 'Manage my spaces',
                 ],
                 'reflections' => [
                     'title' => 'Reflections',
                     'description' => 'Publish your reflections and share your experience with your students.',
+                    'cta' => 'See reflections',
                 ],
                 'announcements' => [
                     'title' => 'Announcements',

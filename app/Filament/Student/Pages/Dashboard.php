@@ -6,6 +6,7 @@ use App\Actions\Account\BuildProfileChecklist;
 use App\Filament\Shared\Pages\Auth\EditProfile;
 use App\Filament\Shared\Pages\Privacy;
 use App\Filament\Shared\Pages\Security;
+use App\Filament\Student\Pages\Community\Spaces;
 use App\Filament\Student\Widgets\AlumniCard;
 use App\Http\Middleware\EnsureTwoFactorIsConfigured;
 use App\Models\Cause;
@@ -82,7 +83,7 @@ class Dashboard extends BaseDashboard
                 ->all(),
             'nextSteps' => $this->getNextSteps($member, $checklist['percentage']),
             'teasers' => [
-                ['key' => 'spaces', 'icon' => Heroicon::OutlinedUserGroup, 'color' => 'primary'],
+                ['key' => 'spaces', 'icon' => Heroicon::OutlinedUserGroup, 'color' => 'primary', 'url' => Spaces::canAccess() ? Spaces::getUrl() : null],
                 ['key' => 'events', 'icon' => Heroicon::OutlinedCalendarDays, 'color' => 'accent'],
                 ['key' => 'initiatives', 'icon' => Heroicon::OutlinedHandRaised, 'color' => 'secondary'],
                 ['key' => 'projects', 'icon' => Heroicon::OutlinedLightBulb, 'color' => 'primary'],

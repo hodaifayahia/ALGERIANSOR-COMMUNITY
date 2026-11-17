@@ -1,7 +1,7 @@
 {{--
-    Onboarding step 3: community spaces open in a later release, so this step explains honestly what is
-    coming and shows that the suggestions will follow the interests picked in step 2.
-    Data: $selectedCauses (list of {label, color}), $isTeacher (bool).
+    Onboarding step 3 (ADR P4-P): what spaces are, and up to three real open spaces of the member's institution,
+    read-only: members join them from Community after the wizard.
+    Data: $spaces (Collection of Space with media and active_memberships_count), $isTeacher (bool).
 --}}
 @php
     use Filament\Support\Enums\IconSize;
@@ -11,13 +11,6 @@
 <div class="flex flex-col gap-6">
     <div class="flex flex-col-reverse items-center gap-6 md:flex-row md:items-center">
         <div class="flex min-w-0 flex-1 flex-col gap-2">
-            <span
-                class="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent-100 px-3 py-1 text-xs font-semibold text-accent-900 dark:bg-accent-400/15 dark:text-accent-200"
-            >
-                <x-filament::icon :icon="Heroicon::OutlinedClock" :size="IconSize::Small" />
-                {{ __('onboarding.steps.spaces.badge') }}
-            </span>
-
             <h2 class="text-lg font-semibold text-gray-950 dark:text-white">
                 {{ __('onboarding.steps.spaces.heading') }}
             </h2>
@@ -51,56 +44,47 @@
     </div>
 
     <section
-        aria-labelledby="onboarding-spaces-suggestions"
-        class="flex flex-col gap-4 rounded-card border border-dashed border-gray-300 p-4 sm:p-5 dark:border-white/15"
+        aria-labelledby="onboarding-open-spaces"
+        class="flex flex-col gap-4 rounded-card border border-gray-200 p-4 sm:p-5 dark:border-white/10"
     >
         <div class="flex flex-col gap-1">
-            <h3 id="onboarding-spaces-suggestions" class="text-sm font-semibold text-gray-950 dark:text-white">
-                {{ __('onboarding.steps.spaces.suggestions.heading') }}
+            <h3 id="onboarding-open-spaces" class="text-sm font-semibold text-gray-950 dark:text-white">
+                {{ __('onboarding.steps.spaces.list.heading') }}
             </h3>
 
             <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400">
-                {{ __('onboarding.steps.spaces.suggestions.text') }}
+                {{ __('onboarding.steps.spaces.list.text') }}
             </p>
         </div>
 
-        @if (count($selectedCauses))
-            <ul role="list" class="flex flex-wrap gap-2" aria-label="{{ __('onboarding.steps.spaces.suggestions.interests_label') }}">
-                @foreach ($selectedCauses as $selectedCause)
-                    <li
-                        class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-sm text-gray-800 dark:border-white/10 dark:bg-white/5 dark:text-gray-100"
-                    >
+        @if ($spaces->isEmpty())
+            <p class="rounded-xl bg-gray-50 p-3 text-sm text-gray-600 dark:bg-white/5 dark:text-gray-300">
+                {{ __('onboarding.steps.spaces.list.empty') }}
+            </p>
+        @else
+            <ul role="list" class="grid gap-3 sm:grid-cols-3">
+                @foreach ($spaces as $space)
+                    <li class="flex items-start gap-3 rounded-xl bg-gray-50 p-3 dark:bg-white/5">
                         <span
-                            class="size-2.5 shrink-0 rounded-full"
-                            style="background-color: {{ $selectedCause['color'] }};"
+                            class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary-700 shadow-sm dark:bg-gray-900 dark:text-primary-300"
                             aria-hidden="true"
-                        ></span>
-                        {{ $selectedCause['label'] }}
+                        >
+                            <x-filament::icon :icon="$space->kind->getIcon()" :size="IconSize::Small" />
+                        </span>
+
+                        <span class="flex min-w-0 flex-col gap-0.5">
+                            <span class="truncate text-sm font-semibold text-gray-950 dark:text-white">{{ $space->name }}</span>
+                            <span class="text-xs text-gray-600 dark:text-gray-400">
+                                {{ __('community.common.members_count', ['count' => $space->active_memberships_count ?? 0]) }}
+                            </span>
+                            @if (filled($space->description))
+                                <span class="line-clamp-2 text-xs leading-snug text-gray-600 dark:text-gray-300">{{ $space->description }}</span>
+                            @endif
+                        </span>
                     </li>
                 @endforeach
             </ul>
-        @else
-            <p class="text-sm text-gray-600 dark:text-gray-300">
-                {{ __('onboarding.steps.spaces.suggestions.no_interests') }}
-            </p>
         @endif
-
-        <ol role="list" class="grid gap-3 sm:grid-cols-3">
-            @foreach ([1, 2, 3] as $slot)
-                <li class="flex items-center gap-3 rounded-xl bg-gray-50 p-3 dark:bg-white/5">
-                    <span
-                        class="flex size-9 shrink-0 items-center justify-center rounded-lg border border-dashed border-gray-300 text-sm font-semibold text-gray-600 dark:border-white/20 dark:text-gray-400"
-                        aria-hidden="true"
-                    >
-                        {{ $slot }}
-                    </span>
-
-                    <span class="text-xs leading-snug text-gray-600 dark:text-gray-300">
-                        {{ __('onboarding.steps.spaces.suggestions.slot', ['number' => $slot]) }}
-                    </span>
-                </li>
-            @endforeach
-        </ol>
     </section>
 
     @if ($isTeacher)

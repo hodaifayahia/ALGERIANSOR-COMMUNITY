@@ -163,10 +163,16 @@
                         <x-asr.empty-state
                             :icon="$teaser['icon']"
                             :color="$teaser['color']"
-                            :badge="__('dashboard.teasers.badge')"
+                            :badge="filled($teaser['url'] ?? null) ? null : __('dashboard.teasers.badge')"
                             :heading="__('dashboard.teasers.student.items.'.$teaser['key'].'.title')"
                             :description="__('dashboard.teasers.student.items.'.$teaser['key'].'.description')"
-                        />
+                        >
+                            @if (filled($teaser['url'] ?? null))
+                                <x-filament::button tag="a" :href="$teaser['url']" size="sm" color="gray">
+                                    {{ __('dashboard.teasers.student.items.'.$teaser['key'].'.cta') }}
+                                </x-filament::button>
+                            @endif
+                        </x-asr.empty-state>
                     </li>
                 @endforeach
             </ul>

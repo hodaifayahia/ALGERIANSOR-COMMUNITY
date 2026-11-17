@@ -29,6 +29,8 @@ return [
         'profile' => 'الملف الشخصي',
         'security' => 'الأمان',
         'privacy' => 'الخصوصية والبيانات',
+        'community_feed' => 'مجتمعي',
+        'community_spaces' => 'الفضاءات والنوادي',
         'onboarding' => 'إعداد حسابك',
     ],
 

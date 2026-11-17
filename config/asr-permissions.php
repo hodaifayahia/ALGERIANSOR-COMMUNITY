@@ -177,6 +177,25 @@ $groups = [
         'Export:NewsletterSubscriber',
     ],
 
+    // Community (Phase 4, ADR P4-C): administrative abilities only. Spaces are soft-deleted; Moderate:Post moderates
+    // posts and comments of any space of the administrator's institution; Resolve:ContentReport resolves the queue.
+    // Teachers and students act through rule-based member abilities (membership + space role), never permissions.
+    'community' => [
+        'ViewAny:Space',
+        'View:Space',
+        'Create:Space',
+        'Update:Space',
+        'Delete:Space',
+        'Restore:Space',
+        'ForceDelete:Space',
+        'DeleteAny:Space',
+        'ViewAny:ContentReport',
+        'View:ContentReport',
+        'Resolve:ContentReport',
+        'Moderate:Post',
+        'View:ManageCommunitySettings',
+    ],
+
     // Settings pages (App\Filament\Admin\Pages\Settings\*), Shield page permission format.
     // View:ManageHomepageSettings was removed in Phase 3 (the hero moved to the section builder, ADR P3-F);
     // RolesAndPermissionsSeeder deletes permissions that are no longer listed here.
@@ -270,6 +289,8 @@ return [
             'View:Organization',
             'ViewAny:Activity',
             'View:Activity',
+            // Community of their institution (Phase 4): everything but the platform-level settings page.
+            ...array_values(array_diff($groups['community'], ['View:ManageCommunitySettings'])),
         ],
 
         // Phase 1: teachers and students only use their own profile, security, privacy and onboarding

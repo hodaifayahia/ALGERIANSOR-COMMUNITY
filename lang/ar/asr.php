@@ -43,6 +43,9 @@ return [
         'approve_testimonial' => 'قبول الشهادات أو رفضها',
         'view_consent_testimonial' => 'الاطّلاع على وثائق موافقة أصحاب الشهادات وتنزيلها',
         'export_newsletter_subscriber' => 'تصدير قائمة المشتركين في النشرة الإخبارية',
+        'resolve_content_report' => 'معالجة بلاغات المجتمع',
+        'moderate_post' => 'الإشراف على منشورات المجتمع وتعليقاته',
+        'view_manage_community_settings' => 'إعدادات المجتمع',
     ],
 
     /*

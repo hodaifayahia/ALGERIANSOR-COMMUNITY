@@ -1113,3 +1113,189 @@ a test that fails without it.
 **Test approach**: there is no JavaScript component test runner (no Vitest, jsdom or `@vue/test-utils`; installs need
 approval), so Vue behaviour is guarded by Pest tests on the component sources; the consent sheet was also checked in
 headless Edge on a scratch copy.
+
+## ADR-066 — Community pages by inheritance (P4-A)
+
+- **Status:** accepted · Phase 4 (contract §8.1)
+- **Decision:** abstract pages in `App\Filament\Shared\Community\Pages` (not a discovered folder) with thin final
+  subclasses per panel in `App\Filament\{Student,Teacher}\Pages\Community`; the URLs are the same in both panels.
+
+## ADR-067 — Institution scope of community records (P4-B)
+
+- **Status:** accepted · Phase 4
+- **Decision:** `spaces`, `posts`, `comments` and `content_reports` carry `institution_id` + `BelongsToInstitution`;
+  `space_members`, `reactions`, `bookmarks`, `poll_options` and `poll_votes` have none and are reached through a scoped
+  parent. A post takes its space's institution, a comment its post's, a report its target's.
+
+## ADR-068 — Community participants and rule-based member abilities (P4-C)
+
+- **Status:** accepted · Phase 4
+- **Decision:** participants are active members with an institution whose primary role is teacher or student (staff and
+  alumni included) while `FeatureSettings::community` is on. Partners and administrators have no member UI;
+  administrators manage in `/admin`. Member abilities come from membership and space role, not permissions (the Phase 1
+  rule "teachers and students hold no permission" stays); admin abilities are Shield permissions.
+
+## ADR-069 — Rich text sanitised twice (P4-D)
+
+- **Status:** accepted · Phase 4 (contract §7)
+- **Decision:** Filament `RichEditor` HTML is re-sanitised server-side by our own strict `HtmlSanitizer` configuration
+  (not Filament's permissive one) on write and again on output (`safeBody()`); bodies render only through `safeBody()`.
+
+## ADR-070 — Mentions without a table (P4-E)
+
+- **Status:** accepted · Phase 4
+- **Decision:** mentions live in the sanitised HTML as `span[data-type=mention]`, normalised server-side (label rewritten
+  to the server's display name, unknown or invisible users unwrapped, capped); an edit notifies only newly added mentions.
+
+## ADR-071 — No WebSockets for the feed (P4-F)
+
+- **Status:** accepted · Phase 4
+- **Decision:** a `#[Renderless]` count of newer posts is polled every 60 s while the tab is visible; the list changes only
+  when the member clicks the indicator.
+
+## ADR-072 — Banned words block, never mask (P4-G)
+
+- **Status:** accepted · Phase 4
+- **Decision:** Arabic and French lists (settings) with normalisation (diacritics, tatweel, ى/ة, repeated letters), whole
+  words or phrases with optional Arabic proclitics; the text is refused and the error never names the word.
+
+## ADR-073 — Moderation workflow (P4-H)
+
+- **Status:** accepted · Phase 4 (contract §10)
+- **Decision:** content is hidden automatically at `auto_hide_threshold` (3) open reports; any hide or remove by a
+  moderator or administrator marks the target's open reports `actioned`; unhiding an automatic hide dismisses them;
+  every moderation event is audited on the Post/Comment or the Space.
+
+## ADR-074 — Anonymous polls (P4-I)
+
+- **Status:** accepted · Phase 4
+- **Decision:** every poll is anonymous; a vote can be changed (not withdrawn) until the poll closes; results show after
+  voting, to the author and moderators, and to everyone once closed.
+
+## ADR-075 — Best answer as a timestamp (P4-J)
+
+- **Status:** accepted · Phase 4
+- **Decision:** `comments.best_answer_at` marks the best answer (one per question, top-level comments only); no circular
+  foreign key from posts to comments.
+
+## ADR-076 — Clubs are spaces (P4-K)
+
+- **Status:** accepted · Phase 4 (`master-prompt-2.md` §3.5, essentials only)
+- **Decision:** a club is a space of kind `club`; offices (president, secretary, treasurer) are titles unique per club,
+  powers come from the space role; clubs are created in `/admin` only. No annual report.
+
+## ADR-077 — Community files (P4-L)
+
+- **Status:** accepted · Phase 4
+- **Decision:** post attachments live on the private `local` disk and are served only by the authorised, throttled route
+  `community.files.show` (404 unless the member can view the post, `nosniff`); space covers follow the Phase 3 image rule
+  (private original, public re-encoded conversions).
+
+## ADR-078 — Who may publish which post type (P4-M)
+
+- **Status:** accepted · Phase 4
+- **Decision:** reflections are for teachers; polls for teachers or the space's owner and moderators; the other types for
+  any active, unmuted member.
+
+## ADR-079 — Invisible means 404 (P4-N)
+
+- **Status:** accepted · Phase 4
+- **Decision:** other institutions, invite-only spaces for non-members, spaces where the member is banned, hidden content
+  for anyone but its author and the moderators, and posts of trashed spaces or soft-deleted authors all answer 404.
+
+## ADR-080 — Community and personal data (P4-O, Law 18-07)
+
+- **Status:** accepted · Phase 4 (contract §11)
+- **Decision:** the account purge erases the member's community content (posts with files, comments, reactions, votes,
+  bookmarks, memberships, reports by and about them); the personal-data export gains `community`; resolved reports are
+  pruned after 180 days (`model:prune`, daily 03:45); community notifications carry `viewData.actor_uuid`, so the purge
+  removes those that name the member (for `ContentAutoHidden`, which has no human actor, the content author's UUID).
+
+## ADR-081 — Onboarding step 3 lists real spaces (P4-P)
+
+- **Status:** accepted · Phase 4; amends ADR-033
+- **Decision:** the step lists up to 3 real open spaces of the member's institution, read-only ("join them from Community
+  after the wizard"); spaces are not linked to causes, so the step no longer previews the chosen causes.
+
+## Phase 4 tracks and integration notes
+
+Deviations from the Phase 4 contract reported by Core and the five tracks and accepted by the Integrator (2026-11-17).
+One line each; the rationale is in the code docblocks and the tests.
+
+**Roadmap**: `docs/ROADMAP.md` is replaced by the owner's 12-phase, essentials-only roadmap (AI and extras dropped).
+The CHANGELOG closes Phase 3 as `0.3.0` and opens Phase 4 under Unreleased.
+
+**Core**
+
+- A post's author relation goes through the institution scope: if a member later moves institution, their old posts
+  lose their author in the member view and answer 404 (same rule as soft-deleted authors).
+- Plain-text excerpts (`ContentSanitizer::toPlainText`) drop the content of `script`, `style`, `template` and
+  `noscript` elements (integrator fix after p4-admin's report; the HTML sanitiser already dropped it).
+
+**p4-spaces**
+
+- `SpaceMembership::leave()` also withdraws the caller's own pending request (the "cancel request" action).
+- `createSpace` authorises only on the member path (no `institution_id`: `can('create')`, kind forced to community,
+  institution taken from the owner); with `institution_id` it trusts the admin resource's authorisation and only checks
+  that the owner takes part in that institution's community.
+- `transferOwnership` requires `Update:Space` (administrators), so a space owner cannot transfer from member panels.
+- Nobody acts on their own row or on the owner; coordinators can be muted, banned or removed only by the owner or an
+  administrator; `addMember` refuses banned rows (unban first) and the Owner role; a Moderator role needs
+  `manageModerators`.
+- Business refusals use `spaces.errors.*` keys through `CommunityException`.
+- Onboarding step 3 no longer shows the chosen causes; Arabic «الفضاءات» replaces «المساحات»; one Phase 1 onboarding test
+  was renamed accordingly.
+- The members tab lists the first 60 active members and a count of the rest (no pagination).
+
+**p4-posts**
+
+- Edit and delete are an `EditAction` and a plain `Action` inside the card's dropdown; type and space cannot change on
+  edit. Filament saves attachment changes when the edit form validates, before `PostService::update` (guarded by the
+  action's `update` authorisation and the upload rules).
+- Once a poll has a vote, its options and single/multiple setting stay unchanged without an error (the form disables
+  them).
+- Pinning a hidden post is refused; an empty vote is refused (a vote can change, not be withdrawn).
+- Refusals use `posts.errors.*`; extra public helpers (`FeedQuery::visibleTo`, `HasPostStream::hasMorePosts/
+  resetPostStream`, `InteractsWithPostCards::afterPostDeleted`, `PostForm` static helpers).
+- Administrators (`Moderate:Post`) get no rows from `FeedQuery` although `PostPolicy::view` lets them view: they moderate
+  in `/admin`.
+- Service `ValidationException`s from the content pipeline become a danger notification in the composer.
+
+**p4-comments**
+
+- Deleting a top-level comment soft-deletes its replies; a deleted best answer loses `best_answer_at`.
+- `NewReplyToComment` goes to the author of the comment actually replied to, even when the reply attaches to the
+  top-level comment.
+- `markBestAnswer` refuses hidden or trashed comments; choosing the current best answer again does nothing.
+- An empty comment after sanitising is refused (`comments.errors.empty`).
+- The comment menu calls the moderation actions directly and draws its own hidden badge, notice and reaction buttons
+  (the partials' variables were not in the contract). Comments are not paginated.
+
+**p4-moderation**
+
+- Resolving reports authorises the target's `hide` ability (owner/moderators, or `Moderate:Post` in the institution);
+  the admin queue also requires `resolve` on the report.
+- `ModerationService::remove` authorises `hide`, so authors cannot use the moderation path (they delete through the
+  post and comment services).
+- In the queue, "Dismiss" on an automatically hidden item also unhides it; "Ban author" bans through
+  `SpaceMembership::ban` then hides the item, which actions its reports.
+- `ContentAutoHidden` carries the content author's UUID as `viewData.actor_uuid`; it is in the purge list.
+- The prune runs `dailyAt('03:45')->onOneServer()->withoutOverlapping()` like the other retention tasks.
+- `InteractsWithModeration::moderationArguments(Post|Comment)` is public (used by the comment partial).
+
+**p4-admin**
+
+- Helper `Spaces/Support/SpaceParticipants` (participant search, label, rule, owner lookup), always filtered on the
+  space's or form's institution.
+- The institution select is disabled on edit (a space never moves between institutions); turning a club into a
+  community space clears its offices.
+- The posts relation manager shows trashed posts by default; approve/reject of pending requests stays on the member space
+  page (an administrator can still add a requester directly).
+- The demo seeder uses `teacher@`, `student@`, the first 4 demo teachers and 40 demo students of the primary
+  institution, skips with a warning without `DemoUserSeeder`, and seeds 37 comments.
+
+**Integrator**
+
+- The teachers' "Reflections" hub teaser now links to the feed filtered on reflections.
+- Cross-track journeys in `tests/Feature/Integration/Community`; community checks in `scripts/smoke-test.sh` (the admin
+  resources are checked behind the administrators' 2FA requirement; their behaviour is covered by Pest).

@@ -205,6 +205,8 @@ return [
             'App\\Filament\\Admin\\Resources\\AppReleases\\AppReleaseResource' => ['viewAny', 'view', 'create', 'update', 'delete'],
             'App\\Filament\\Admin\\Resources\\ContactMessages\\ContactMessageResource' => ['viewAny', 'view', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny', 'restoreAny', 'forceDeleteAny'],
             'App\\Filament\\Admin\\Resources\\NewsletterSubscribers\\NewsletterSubscriberResource' => ['viewAny', 'view', 'delete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\Spaces\\SpaceResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\ContentReports\\ContentReportResource' => ['viewAny', 'view'],
         ],
         'exclude' => [
             //
@@ -235,6 +237,15 @@ return [
             'App\\Filament\\Shared\\Pages\\Privacy',
             'App\\Filament\\Shared\\Pages\\Onboarding',
             'App\\Filament\\Shared\\Pages\\Auth\\EditProfile',
+            // Community member pages (Phase 4): rule-based access (CommunityAccess::canParticipate), no permission.
+            'App\\Filament\\Student\\Pages\\Community\\Feed',
+            'App\\Filament\\Student\\Pages\\Community\\Spaces',
+            'App\\Filament\\Student\\Pages\\Community\\ViewSpace',
+            'App\\Filament\\Student\\Pages\\Community\\ViewPost',
+            'App\\Filament\\Teacher\\Pages\\Community\\Feed',
+            'App\\Filament\\Teacher\\Pages\\Community\\Spaces',
+            'App\\Filament\\Teacher\\Pages\\Community\\ViewSpace',
+            'App\\Filament\\Teacher\\Pages\\Community\\ViewPost',
         ],
     ],
 
@@ -292,6 +303,8 @@ return [
         'Approve:Testimonial' => 'Approve or reject testimonials',
         'ViewConsent:Testimonial' => 'See and download testimonial consent documents',
         'Export:NewsletterSubscriber' => 'Export the newsletter mailing list',
+        'Resolve:ContentReport' => 'Resolve community reports',
+        'Moderate:Post' => 'Moderate community posts and comments',
     ],
 
     /*

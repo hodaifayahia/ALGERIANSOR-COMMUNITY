@@ -43,6 +43,9 @@ return [
         'approve_testimonial' => 'Approve or reject testimonials',
         'view_consent_testimonial' => 'See and download testimonial consent documents',
         'export_newsletter_subscriber' => 'Export the newsletter mailing list',
+        'resolve_content_report' => 'Resolve community reports',
+        'moderate_post' => 'Moderate community posts and comments',
+        'view_manage_community_settings' => 'Community settings',
     ],
 
     /*

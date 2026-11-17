@@ -13,6 +13,7 @@ return [
         'company_profile' => 'Company profile',
         'public_site' => 'Public site',
         'features' => 'Modules',
+        'community' => 'Community',
     ],
 
     /*
@@ -38,6 +39,11 @@ return [
             'navigation' => 'Modules',
             'title' => 'Platform modules',
             'subheading' => 'Turn the platform’s modules on or off. A module that is off disappears from menus and pages for everyone; its data is kept.',
+        ],
+        'community' => [
+            'navigation' => 'Community',
+            'title' => 'Community settings',
+            'subheading' => 'The lists of expressions banned from posts and comments, and the number of reports that hides content automatically until it is reviewed. Applies to every institution.',
         ],
     ],
 

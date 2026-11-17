@@ -15,6 +15,7 @@ use App\Models\User;
 use App\Notifications\Admin\TeacherAccountApproved;
 use App\Notifications\Admin\TeacherAccountRejected;
 use App\Providers\AdministrationServiceProvider;
+use App\Support\Community\CommunityEraser;
 use App\Support\Institutions\CurrentInstitution;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
@@ -70,7 +71,7 @@ class ExportPersonalData
      * Everything is read for the member whatever the institution view (unscoped look-ups, limited to the member's own
      * records): the right of access covers the whole account, including entries tagged with no institution.
      *
-     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>, contact_messages: list<array<string, mixed>>, newsletter_subscriptions: list<array<string, mixed>>, testimonials: list<array<string, mixed>>}
+     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>, contact_messages: list<array<string, mixed>>, newsletter_subscriptions: list<array<string, mixed>>, testimonials: list<array<string, mixed>>, community: array<string, mixed>}
      */
     public function handle(User $user): array
     {
@@ -78,7 +79,7 @@ class ExportPersonalData
     }
 
     /**
-     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>, contact_messages: list<array<string, mixed>>, newsletter_subscriptions: list<array<string, mixed>>, testimonials: list<array<string, mixed>>}
+     * @return array{meta: array<string, mixed>, account: array<string, mixed>, institution: array<string, mixed>|null, profile: array<string, mixed>|null, causes: list<array<string, mixed>>, roles: list<string>, organizations: list<array<string, mixed>>, partner_application: array<string, mixed>|null, consents: array<string, mixed>, activity: list<array<string, mixed>>, notifications: list<array<string, mixed>>, contact_messages: list<array<string, mixed>>, newsletter_subscriptions: list<array<string, mixed>>, testimonials: list<array<string, mixed>>, community: array<string, mixed>}
      */
     private function export(User $user): array
     {
@@ -109,6 +110,7 @@ class ExportPersonalData
             'contact_messages' => $this->contactMessages($user),
             'newsletter_subscriptions' => $this->newsletterSubscriptions($user),
             'testimonials' => $this->testimonials($user),
+            'community' => app(CommunityEraser::class)->exportMember($user),
         ];
     }
 

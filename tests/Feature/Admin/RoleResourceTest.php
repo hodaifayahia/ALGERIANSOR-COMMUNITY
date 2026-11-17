@@ -90,6 +90,8 @@ it('lists the settings pages and the custom permissions', function (): void {
             'Approve:Testimonial',
             'ViewConsent:Testimonial',
             'Export:NewsletterSubscriber',
+            'Resolve:ContentReport',
+            'Moderate:Post',
         ]);
 });
 

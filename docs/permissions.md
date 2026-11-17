@@ -195,6 +195,24 @@ Legend: ✅ granted · — not granted.
 | `DeleteAny:NewsletterSubscriber` | Bulk delete newsletter subscribers (the mailing list) | ✅ | — | — | — | — | — |
 | `Export:NewsletterSubscriber` | Export newsletter subscribers (the mailing list) | ✅ | — | — | — | — | — |
 
+### Community (spaces, posts, reports)
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Space` | List community spaces and clubs | ✅ | ✅ | — | — | — | — |
+| `View:Space` | View community space or club details | ✅ | ✅ | — | — | — | — |
+| `Create:Space` | Create community spaces and clubs | ✅ | ✅ | — | — | — | — |
+| `Update:Space` | Edit community spaces and clubs | ✅ | ✅ | — | — | — | — |
+| `Delete:Space` | Delete community spaces and clubs | ✅ | ✅ | — | — | — | — |
+| `Restore:Space` | Restore deleted community spaces and clubs | ✅ | ✅ | — | — | — | — |
+| `ForceDelete:Space` | Permanently delete community spaces and clubs | ✅ | ✅ | — | — | — | — |
+| `DeleteAny:Space` | Bulk delete community spaces and clubs | ✅ | ✅ | — | — | — | — |
+| `ViewAny:ContentReport` | List community content reports | ✅ | ✅ | — | — | — | — |
+| `View:ContentReport` | View community content report details | ✅ | ✅ | — | — | — | — |
+| `Resolve:ContentReport` | Resolve (dismiss or act on) community content reports | ✅ | ✅ | — | — | — | — |
+| `Moderate:Post` | Moderate (hide, unhide, remove, restore) community posts and their comments | ✅ | ✅ | — | — | — | — |
+| `View:ManageCommunitySettings` | Open the community settings page | ✅ | — | — | — | — | — |
+
 ### Settings pages
 
 | Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
@@ -256,5 +274,7 @@ Legend: ✅ granted · — not granted.
 - **Testimonials** — only pending or rejected testimonials with recorded consent that are not deleted can be approved (`TestimonialPolicy::approve`).
 - **APK releases** — only drafts can be deleted; publishing needs an uploaded APK (`AppReleasePolicy`).
 - **Contact messages and newsletter** — both come from the public forms only (`create` is never allowed) and subscribers are never edited; exporting the mailing list needs `Export:NewsletterSubscriber` (`ContactMessagePolicy`, `NewsletterSubscriberPolicy`).
+- **Community** — members take part without any permission: active teachers and students (staff and alumni included) of an institution, while the `community` module is on, act according to their space membership and space role (owner, moderator, member) (`CommunityAccess`, `SpacePolicy`, `PostPolicy`, `CommentPolicy`); partners and administrators have no member pages. Only teachers create spaces from their panel, only teachers post reflections, and polls are for teachers or the space's owner and moderators; clubs are created in `/admin` only.
+- **Community** — spaces, posts, comments and reports belong to one institution: content of another institution, invite-only spaces for non-members, spaces a member is banned from, hidden content for anyone but its author and the space's moderators, and posts of deleted spaces or deleted authors answer 404. The community permissions act on the administrator's institution only (national administrators: every institution); the community settings page (banned words, automatic hide threshold) is national-only.
 
-_122 permissions, 6 roles._
+_135 permissions, 6 roles._

@@ -112,6 +112,41 @@ return [
         'plural' => 'Événements de conversion',
     ],
 
+    'space' => [
+        'singular' => 'Espace',
+        'plural' => 'Espaces et clubs',
+    ],
+
+    'space_member' => [
+        'singular' => 'Membre de l’espace',
+        'plural' => 'Membres de l’espace',
+    ],
+
+    'post' => [
+        'singular' => 'Publication',
+        'plural' => 'Publications',
+    ],
+
+    'comment' => [
+        'singular' => 'Commentaire',
+        'plural' => 'Commentaires',
+    ],
+
+    'poll_option' => [
+        'singular' => 'Option de sondage',
+        'plural' => 'Options de sondage',
+    ],
+
+    'reaction' => [
+        'singular' => 'Réaction',
+        'plural' => 'Réactions',
+    ],
+
+    'content_report' => [
+        'singular' => 'Signalement',
+        'plural' => 'Signalements',
+    ],
+
     /*
     | Shared field labels of the Phase 1 models (forms, tables, validation messages).
     */
@@ -270,6 +305,41 @@ return [
         'utm_source' => 'Source de la campagne',
         'utm_medium' => 'Support de la campagne',
         'utm_campaign' => 'Campagne',
+        'space' => 'Espace',
+        'space_kind' => 'Type d’espace',
+        'space_access' => 'Mode d’adhésion',
+        'rules' => 'Règles de l’espace',
+        'cover' => 'Image de couverture',
+        'owner' => 'Responsable de l’espace',
+        'space_role' => 'Rôle dans l’espace',
+        'club_office' => 'Fonction au club',
+        'invited_by' => 'Invité par',
+        'muted_until' => 'Mis en sourdine jusqu’au',
+        'joined_at' => 'Date d’adhésion',
+        'post' => 'Publication',
+        'post_type' => 'Type de publication',
+        'body' => 'Texte',
+        'link_url' => 'Lien',
+        'attachments' => 'Pièces jointes',
+        'poll_options' => 'Options du sondage',
+        'poll_allows_multiple' => 'Autoriser plusieurs choix',
+        'poll_closes_at' => 'Clôture du sondage',
+        'pinned_at' => 'Épinglé le',
+        'comments_closed_at' => 'Commentaires fermés le',
+        'hidden_at' => 'Masqué le',
+        'hidden_by' => 'Masqué par',
+        'edited_at' => 'Modifié le',
+        'parent' => 'Commentaire d’origine',
+        'best_answer_at' => 'Meilleure réponse choisie le',
+        'label' => 'Libellé',
+        'position' => 'Position',
+        'reaction_type' => 'Type de réaction',
+        'reporter' => 'Auteur du signalement',
+        'reason' => 'Motif du signalement',
+        'details' => 'Précisions',
+        'resolved_by' => 'Traité par',
+        'resolved_at' => 'Traité le',
+        'resolution_note' => 'Note de traitement',
     ],
 
 ];

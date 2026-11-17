@@ -3,10 +3,13 @@
 namespace App\Filament\Teacher\Pages;
 
 use App\Actions\Account\BuildProfileChecklist;
+use App\Enums\PostType;
 use App\Enums\Role;
 use App\Filament\Shared\Pages\Auth\EditProfile;
 use App\Filament\Shared\Pages\Privacy;
 use App\Filament\Shared\Pages\Security;
+use App\Filament\Teacher\Pages\Community\Feed;
+use App\Filament\Teacher\Pages\Community\Spaces;
 use App\Http\Middleware\EnsureTwoFactorIsConfigured;
 use App\Models\User;
 use Filament\Facades\Filament;
@@ -80,8 +83,8 @@ class Dashboard extends BaseDashboard
             'memberSince' => $member->created_at?->isoFormat('MMMM YYYY'),
             'nextSteps' => $this->getNextSteps($member, $checklist['percentage']),
             'tools' => [
-                ['key' => 'spaces', 'icon' => Heroicon::OutlinedUserGroup, 'color' => 'primary'],
-                ['key' => 'reflections', 'icon' => Heroicon::OutlinedPencilSquare, 'color' => 'secondary'],
+                ['key' => 'spaces', 'icon' => Heroicon::OutlinedUserGroup, 'color' => 'primary', 'url' => Spaces::canAccess() ? Spaces::getUrl() : null],
+                ['key' => 'reflections', 'icon' => Heroicon::OutlinedPencilSquare, 'color' => 'secondary', 'url' => Feed::canAccess() ? Feed::getUrl(['type' => PostType::Reflection->value]) : null],
                 ['key' => 'announcements', 'icon' => Heroicon::OutlinedMegaphone, 'color' => 'accent'],
                 ['key' => 'events', 'icon' => Heroicon::OutlinedCalendarDays, 'color' => 'primary'],
                 ['key' => 'hours', 'icon' => Heroicon::OutlinedClipboardDocumentCheck, 'color' => 'secondary'],

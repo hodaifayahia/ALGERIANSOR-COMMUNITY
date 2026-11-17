@@ -150,6 +150,42 @@ return [
         'platform_logs' => ['settings', 'website', 'newsletter', 'engagement'],
     ],
 
+    /*
+     * Community (Phase 4 contract §3). Text limits count plain characters (tags excluded). `attachment_mimes` are
+     * file extensions (validation `mimes:`); Post::attachmentMimeTypes() maps them to MIME types.
+     */
+    'community' => [
+        'per_page' => 15,
+        'max_per_page' => 150,
+        'new_posts_poll_seconds' => 60,
+        'pinned_per_space' => 3,
+        'title_max' => 160,
+        'post_body_max' => 20000,
+        'comment_body_max' => 3000,
+        'space_description_max' => 1000,
+        'space_rules_max' => 3000,
+        'poll_options_min' => 2,
+        'poll_options_max' => 10,
+        'poll_option_max' => 200,
+        'poll_max_days' => 90,
+        'mentions_max' => 10,
+        'attachments_max_files' => 5,
+        'attachment_max_kb' => 10240,
+        'attachment_mimes' => ['pdf', 'docx', 'pptx', 'xlsx', 'odt', 'jpeg', 'png', 'webp'],
+        'cover_max_kb' => 4096,
+        'popular_window_days' => 7,
+        'report_retention_days' => 180,
+        // Per member: CommunityRateLimits::hit() (`community:{bucket}:{user id}`) and throttle:community-files.
+        'limits' => [
+            'posts_per_hour' => 10,
+            'comments_per_hour' => 60,
+            'reports_per_hour' => 20,
+            'reactions_per_minute' => 60,
+            'invitations_per_hour' => 50,
+            'downloads_per_minute' => 60,
+        ],
+    ],
+
     // First-party conversion tracking (ADR P3-H): cookies are set only with analytics consent.
     'tracking' => [
         'consent_cookie' => 'asr_consent',
