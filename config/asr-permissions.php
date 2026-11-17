@@ -334,9 +334,12 @@ $groups = [
         'View:ManagePublicSiteSettings',
     ],
 
-    // Reports (Phase 3): the anonymous conversion funnel (counts only).
+    // Reports (Phase 3): the anonymous conversion funnel (counts only). Phase 9: the admin dashboard insights widgets
+    // and the Reports page (exports of the institution view).
     'reports' => [
         'View:ConversionFunnel',
+        'View:Insights',
+        'View:Reports',
     ],
 
     // Panel access.
@@ -376,7 +379,7 @@ return [
 
         // Administrators of one institution (ADR-042): members, academic structure and audit trail of their
         // institution only (policies + scope). No settings, roles or partner-application permission, and none of
-        // the Phase 3 `website`, `engagement` and `reports` groups nor the company profile / public site settings
+        // the Phase 3 `website`, `engagement` and `reports` groups (except the Phase 9 insights and Reports pages) nor the company profile / public site settings
         // pages: public content, contact messages and subscribers are platform-level (ADR P3-L).
         'institution_admin' => [
             'ViewAny:User',
@@ -437,6 +440,9 @@ return [
             'View:Certificate',
             'Create:Certificate',
             'Revoke:Certificate',
+            // Phase 9: the insights widgets and the Reports page, for their institution only (current view scope).
+            'View:Insights',
+            'View:Reports',
         ],
 
         // Phase 1: teachers and students only use their own profile, security, privacy and onboarding

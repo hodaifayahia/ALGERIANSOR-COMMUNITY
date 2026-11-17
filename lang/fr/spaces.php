@@ -227,6 +227,7 @@ return [
         ],
         'empty' => 'Aucun membre pour le moment.',
         'more' => 'Autres membres non affichés : :count',
+        'load_more' => 'Afficher plus de membres',
     ],
 
     'notifications' => [

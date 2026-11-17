@@ -56,6 +56,8 @@ return [
         'pitch_jury' => 'Jurys de pitch',
         'my_talent_profile' => 'Mon profil de talents',
         'talent_directory' => 'Annuaire des talents',
+        'search' => 'Recherche',
+        'reports' => 'Rapports et exports',
         'talent_profile' => 'Profil de talents',
         'my_certificates' => 'Mes certificats',
         'my_achievements' => 'Mes réussites',

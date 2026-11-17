@@ -397,6 +397,10 @@ return [
         'columns' => [
             'uuid' => 'المعرّف العام',
             'subject_uuid' => 'المعرّف العام للسجل المعني',
+            'event' => 'الفعالية',
+            'initiative' => 'المبادرة',
+            'registered_at' => 'تاريخ التسجيل',
+            'revoked' => 'مُلغاة',
         ],
         'records' => [
             'users' => 'الأعضاء',

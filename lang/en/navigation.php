@@ -56,6 +56,8 @@ return [
         'pitch_jury' => 'Pitch juries',
         'my_talent_profile' => 'My talent profile',
         'talent_directory' => 'Talent directory',
+        'search' => 'Search',
+        'reports' => 'Reports and exports',
         'talent_profile' => 'Talent profile',
         'my_certificates' => 'My certificates',
         'my_achievements' => 'My achievements',

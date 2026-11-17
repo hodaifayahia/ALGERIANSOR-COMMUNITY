@@ -34,20 +34,20 @@ class AnnouncementsTable
                     ->searchable()
                     ->limit(60)
                     ->wrap(),
-                TextColumn::make('priority')
+                TextColumn::make('priority')->visibleFrom('md')
                     ->label(__('models.attributes.priority'))
                     ->badge(),
-                TextColumn::make('audience')
+                TextColumn::make('audience')->visibleFrom('md')
                     ->label(__('models.attributes.audience'))
                     ->badge()
                     ->color('gray'),
                 InstitutionFields::column('announcements.admin.national'),
-                TextColumn::make('publish_at')
+                TextColumn::make('publish_at')->visibleFrom('md')
                     ->label(__('models.attributes.publish_at'))
                     ->dateTime()
                     ->placeholder(__('announcements.admin.columns.immediately'))
                     ->sortable(),
-                TextColumn::make('expires_at')
+                TextColumn::make('expires_at')->visibleFrom('md')
                     ->label(__('models.attributes.expires_at'))
                     ->dateTime()
                     ->placeholder(__('admin.common.not_set'))
@@ -63,7 +63,7 @@ class AnnouncementsTable
                         default => 'gray',
                     })
                     ->badge(),
-                TextColumn::make('acknowledged')
+                TextColumn::make('acknowledged')->visibleFrom('md')
                     ->label(__('announcements.admin.columns.acknowledged'))
                     ->state(fn (Announcement $record): ?string => $record->requires_acknowledgement
                         ? __('announcements.admin.columns.acknowledged_of', [

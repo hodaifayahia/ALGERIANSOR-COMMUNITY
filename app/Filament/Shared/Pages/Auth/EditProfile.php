@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Models\UserProfile;
 use App\Rules\AlgerianPhoneNumber;
 use App\Rules\ProfileFields;
+use App\Support\Api\ApiTokenIssuer;
 use App\Support\Institutions\ScopedRules;
 use Closure;
 use Filament\Auth\Pages\EditProfile as BaseEditProfile;
@@ -417,7 +418,13 @@ class EditProfile extends BaseEditProfile
         $previousLocale = $record->locale;
 
         $record->fill(Arr::only($data, ['name_ar', 'name', 'locale', 'password']));
+        $passwordChanged = $record->isDirty('password');
         $record->save();
+
+        if ($passwordChanged) {
+            // A new password signs every mobile device out too (ADR P9-G).
+            app(ApiTokenIssuer::class)->revokeAll($record);
+        }
 
         if ($this->hasInstitution()) {
             $this->saveProfile($record, $data);

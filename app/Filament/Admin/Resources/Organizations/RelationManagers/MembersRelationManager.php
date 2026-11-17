@@ -50,7 +50,7 @@ class MembersRelationManager extends RelationManager
                     ->label(__('models.attributes.display_name'))
                     ->state(fn (User $record): string => $record->display_name)
                     ->weight(FontWeight::Medium),
-                TextColumn::make('email')
+                TextColumn::make('email')->visibleFrom('md')
                     ->label(__('models.attributes.email'))
                     ->copyable()
                     ->extraAttributes(['dir' => 'ltr']),
@@ -61,7 +61,7 @@ class MembersRelationManager extends RelationManager
                 TextColumn::make('status')
                     ->label(__('models.attributes.status'))
                     ->badge(),
-                TextColumn::make('last_login_at')
+                TextColumn::make('last_login_at')->visibleFrom('md')
                     ->label(__('models.attributes.last_login_at'))
                     ->since()
                     ->isoDateTimeTooltip()

@@ -40,6 +40,8 @@ return [
         'view_manage_company_profile_settings' => 'Company profile',
         'view_manage_public_site_settings' => 'Public site settings',
         'view_conversion_funnel' => 'Conversion funnel report',
+        'view_insights' => 'Admin dashboard insights',
+        'view_reports' => 'Reports and exports',
         'approve_testimonial' => 'Approve or reject testimonials',
         'view_consent_testimonial' => 'See and download testimonial consent documents',
         'export_newsletter_subscriber' => 'Export the newsletter mailing list',

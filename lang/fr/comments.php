@@ -12,6 +12,8 @@ return [
     'reactions_label' => 'Réactions',
     'best_answer' => 'Meilleure réponse',
     'hidden_badge' => 'Masqué',
+    'load_more' => 'Afficher les commentaires plus anciens',
+    'earlier' => 'Commentaires plus anciens non affichés : :count',
     'hidden_notice' => 'Ce commentaire est masqué pour les autres membres en attendant l’examen des coordinateurs de l’espace.',
 
     'composer' => [

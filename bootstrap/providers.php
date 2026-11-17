@@ -15,6 +15,7 @@ use App\Providers\OnboardingServiceProvider;
 use App\Providers\OutreachServiceProvider;
 use App\Providers\ProjectsServiceProvider;
 use App\Providers\PublicSiteServiceProvider;
+use App\Providers\QualityServiceProvider;
 use App\Providers\SettingsServiceProvider;
 
 return [
@@ -34,4 +35,5 @@ return [
     CampusServiceProvider::class,
     ProjectsServiceProvider::class,
     OutreachServiceProvider::class,
+    QualityServiceProvider::class,
 ];

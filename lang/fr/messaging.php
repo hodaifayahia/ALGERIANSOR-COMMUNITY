@@ -8,6 +8,11 @@ return [
     'unknown_member' => 'Membre inconnu',
     'badge_tooltip' => 'Conversations avec des messages non lus',
 
+    'indicator' => [
+        'label' => 'Messages',
+        'unread' => '{0} Aucun nouveau message|{1} 1 conversation avec des messages non lus|[2,*] :count conversations avec des messages non lus',
+    ],
+
     'list' => [
         'heading' => 'Conversations',
         'search' => 'Rechercher une conversation',

@@ -13,7 +13,7 @@
                     <x-filament::badge :color="$submission->status->getColor()">{{ $submission->status->getLabel() }}</x-filament::badge>
                     <span class="text-xs text-gray-500 dark:text-gray-400">{{ $submission->created_at?->isoFormat('LLL') }}</span>
                 </div>
-                <p class="text-sm text-gray-950 dark:text-white">{!! nl2br(e($submission->notes)) !!}</p>
+                <p class="text-sm break-words text-gray-950 dark:text-white">{!! nl2br(e($submission->notes)) !!}</p>
 
                 @if ($submission->media->isNotEmpty())
                     <ul role="list" class="flex flex-wrap gap-2">

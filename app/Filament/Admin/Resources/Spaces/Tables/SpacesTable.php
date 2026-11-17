@@ -49,28 +49,28 @@ class SpacesTable
                     ->searchable()
                     ->sortable()
                     ->wrap(),
-                TextColumn::make('kind')
+                TextColumn::make('kind')->visibleFrom('md')
                     ->label(__('models.attributes.space_kind'))
                     ->badge(),
                 TextColumn::make('access')
                     ->label(__('models.attributes.space_access'))
                     ->badge(),
                 InstitutionFields::column(),
-                TextColumn::make('owner')
+                TextColumn::make('owner')->visibleFrom('md')
                     ->label(__('models.attributes.owner'))
                     ->state(fn (Space $record): ?string => $record->memberships->first()?->user?->display_name)
                     ->placeholder(__('community-admin.table.no_owner')),
-                TextColumn::make('active_memberships_count')
+                TextColumn::make('active_memberships_count')->visibleFrom('md')
                     ->label(__('models.attributes.members_count'))
                     ->numeric()
                     ->sortable()
                     ->alignCenter(),
-                TextColumn::make('posts_count')
+                TextColumn::make('posts_count')->visibleFrom('md')
                     ->label(__('community-admin.table.posts'))
                     ->numeric()
                     ->sortable()
                     ->alignCenter(),
-                TextColumn::make('created_at')
+                TextColumn::make('created_at')->visibleFrom('md')
                     ->label(__('models.attributes.created_at'))
                     ->date()
                     ->sortable(),

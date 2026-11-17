@@ -37,7 +37,11 @@ use App\Http\Controllers\Talents\TalentFileController;
 use App\Http\Controllers\WithdrawPartnerApplicationController;
 use App\Http\Middleware\AddRobotsTag;
 use App\Support\PublicSite\LocalizedRoutes;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /*
 |--------------------------------------------------------------------------
@@ -165,8 +169,18 @@ Route::middleware('institution.public')->group(function () use ($publicPages): v
         ->middleware('throttle:tracking')
         ->name('tracking.store');
 
-    Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
-    Route::get('/robots.txt', RobotsController::class)->name('robots');
+    // Cacheable by browsers and proxies (Phase 9 contract §7.4): no session, so no cookie on these responses.
+    Route::middleware('cache.headers:public;max_age=3600;etag')
+        ->withoutMiddleware([
+            AddQueuedCookiesToResponse::class,
+            StartSession::class,
+            ShareErrorsFromSession::class,
+            PreventRequestForgery::class,
+        ])
+        ->group(function (): void {
+            Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+            Route::get('/robots.txt', RobotsController::class)->name('robots');
+        });
 
     Route::get('/og/{locale}/{page}.png', OgImageController::class)
         ->whereIn('locale', Locale::values())
@@ -230,10 +244,12 @@ Route::middleware('auth')->group(function (): void {
         ->name('announcements.files.show');
 
     Route::get('/events/check-in/{code}', TicketCheckInController::class)
+        ->middleware('throttle:120,1')
         ->where('code', '[A-Za-z0-9]{32}')
         ->name('events.check-in');
 
     Route::get('/events/{event}/attendance', AttendanceExportController::class)
+        ->middleware('throttle:10,1')
         ->whereUuid('event')
         ->name('events.attendance');
 
@@ -260,6 +276,7 @@ Route::middleware('auth')->group(function (): void {
         ->name('agreements.files.show');
 
     Route::get('/certificates/{certificate}/print', CertificatePrintController::class)
+        ->middleware('throttle:30,1')
         ->whereUuid('certificate')
         ->name('certificates.print');
 });

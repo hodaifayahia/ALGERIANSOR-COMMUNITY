@@ -49,6 +49,17 @@ class RoleResource extends ShieldRoleResource
         return is_string($name) ? static::getRoleLabel($name) : parent::getRecordTitle($record);
     }
 
+    /**
+     * The topbar search matches roles like the table does: the stored name or the label in the member's language
+     * (Phase 9 contract §6.1).
+     *
+     * @param  Builder<Model>  $query
+     */
+    protected static function applyGlobalSearchAttributeConstraints(Builder $query, string $search): void
+    {
+        static::searchRoleNames($query, $search);
+    }
+
     public static function getPages(): array
     {
         return [

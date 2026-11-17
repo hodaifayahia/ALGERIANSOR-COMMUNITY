@@ -64,6 +64,16 @@ abstract class PostPage extends Page
     public ?array $commentData = [];
 
     /**
+     * Upper bound of the shown top-level comments, whatever the client sends (Phase 9 contract §7.6.1).
+     */
+    public const int COMMENTS_MAX = 500;
+
+    /**
+     * Newest top-level comments shown (0 = the configured page size); clamped by commentsLimit().
+     */
+    public int $commentsLimit = 0;
+
+    /**
      * The post of this request (resolved once per request, never part of the Livewire state).
      */
     protected ?Post $resolvedPost = null;
@@ -273,17 +283,43 @@ abstract class PostPage extends Page
         $replies = $comments->filter(fn (Comment $comment): bool => $comment->isReply())->groupBy('parent_id');
         $topLevel = $comments
             ->reject(fn (Comment $comment): bool => $comment->isReply())
-            ->each(fn (Comment $comment) => $comment->setRelation('replies', $replies->get($comment->getKey(), new Collection)->values()));
+            ->reject(fn (Comment $comment): bool => $bestAnswer !== null && $comment->is($bestAnswer))
+            ->values();
+        $limit = $this->commentsLimit();
+        $shown = $topLevel->slice(max(0, $topLevel->count() - $limit))
+            ->each(fn (Comment $comment) => $comment->setRelation('replies', $replies->get($comment->getKey(), new Collection)->values()))
+            ->values();
+        $bestAnswer?->setRelation('replies', $replies->get($bestAnswer->getKey(), new Collection)->values());
 
         return [
             'post' => $this->cardPost($post, $member),
             'bestAnswer' => $bestAnswer,
-            'comments' => $topLevel->reject(fn (Comment $comment): bool => $bestAnswer !== null && $comment->is($bestAnswer))->values(),
+            'comments' => $shown,
+            'earlierCount' => $topLevel->count() - $shown->count(),
+            'canLoadMore' => $limit < self::COMMENTS_MAX,
             'commentsCount' => $comments->count(),
             'canComment' => $member->can('comment', $post),
             'composerNotice' => $this->composerNotice($post, $member),
             'reactionTypes' => ReactionType::cases(),
         ];
+    }
+
+    public function loadMoreComments(): void
+    {
+        $this->commentsLimit = min($this->commentsLimit() + $this->commentsPageSize(), self::COMMENTS_MAX);
+    }
+
+    /**
+     * The number of newest top-level comments shown, clamped to [page size, COMMENTS_MAX].
+     */
+    public function commentsLimit(): int
+    {
+        return min(max($this->commentsLimit, $this->commentsPageSize()), self::COMMENTS_MAX);
+    }
+
+    protected function commentsPageSize(): int
+    {
+        return min(max(1, (int) config('asr.community.comments_per_page', 20)), self::COMMENTS_MAX);
     }
 
     /**

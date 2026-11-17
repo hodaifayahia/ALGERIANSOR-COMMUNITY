@@ -589,4 +589,21 @@ return [
         'initiative_session' => 'حصة تطوعية',
     ],
 
+    'device_platform' => [
+        'android' => 'أندرويد',
+        'ios' => 'آيفون (iOS)',
+        'web' => 'متصفح الويب',
+    ],
+
+    'search_type' => [
+        'spaces' => 'الفضاءات والنوادي',
+        'posts' => 'المنشورات',
+        'events' => 'الفعاليات',
+        'initiatives' => 'المبادرات التطوعية',
+        'projects' => 'المشاريع',
+        'news' => 'الأخبار',
+        'talents' => 'المواهب',
+        'announcements' => 'الإعلانات',
+    ],
+
 ];

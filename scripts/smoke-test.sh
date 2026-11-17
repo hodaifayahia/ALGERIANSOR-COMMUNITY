@@ -337,6 +337,19 @@ for resource in agreements news newsletter-issues badges point-entries issued-ce
     check "GET /admin/$resource is behind the admin 2FA requirement ($ADMIN_RESOURCE)" '[ "$ADMIN_RESOURCE" = "302 $BASE/admin/security" ]'
 done
 
+echo "--- quality (Phase 9): search, reports, security headers and the mobile API"
+for panel in student teacher partner; do
+    JAR_VAR="$(printf '%s' "$panel" | tr '[:lower:]' '[:upper:]')_JAR"
+    SEARCH_CODE=$(curl -s -o /dev/null -D "$WORK/$panel-search.headers" -w '%{http_code}' -c "${!JAR_VAR}" -b "${!JAR_VAR}" "$BASE/$panel/search?q=ASR")
+    check "GET /$panel/search?q=ASR returns 200 with a content security policy" '[ "$SEARCH_CODE" = "200" ] && grep -qi "^content-security-policy: default-src '"'"'self'"'"'" "$WORK/$panel-search.headers"'
+done
+ADMIN_RESOURCE=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$ADMIN_JAR" -b "$ADMIN_JAR" "$BASE/admin/reports")
+check "GET /admin/reports is behind the admin 2FA requirement ($ADMIN_RESOURCE)" '[ "$ADMIN_RESOURCE" = "302 $BASE/admin/security" ]'
+API_GUEST=$(curl -s -o /dev/null -D "$WORK/api-me.headers" -w '%{http_code}' -H 'Accept: application/json' "$BASE/api/v1/me")
+check "GET /api/v1/me without a token answers 401 with the security headers ($API_GUEST)" '[ "$API_GUEST" = "401" ] && grep -qi "^x-content-type-options: nosniff" "$WORK/api-me.headers"'
+API_LOGIN=$(curl -s -o /dev/null -w '%{http_code}' -H 'Accept: application/json' -H 'Content-Type: application/json' -d '{"email":"nobody@example.org","password":"wrong","device_name":"smoke"}' "$BASE/api/v1/tokens")
+check "POST /api/v1/tokens with wrong credentials answers 422 ($API_LOGIN)" '[ "$API_LOGIN" = "422" ]'
+
 echo "--- pending teacher"
 PENDING_JAR="$WORK/pending.jar"
 PENDING_LOGIN=$(login pending.teacher@univ-ghardaia.dz "$PENDING_JAR")

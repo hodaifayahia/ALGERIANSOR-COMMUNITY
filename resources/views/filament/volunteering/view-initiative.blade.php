@@ -25,7 +25,7 @@
                     </div>
 
                     @if (filled($initiative->description))
-                        <div class="prose prose-sm max-w-none dark:prose-invert">{!! $initiative->safeDescription() !!}</div>
+                        <div class="prose prose-sm max-w-none break-words dark:prose-invert">{!! $initiative->safeDescription() !!}</div>
                     @endif
                 </div>
             </x-filament::section>

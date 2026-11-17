@@ -32,10 +32,10 @@ class PitchDaysTable
                 TextColumn::make('status')
                     ->label(__('models.attributes.pitch_day_status'))
                     ->badge(),
-                TextColumn::make('jurors_count')
+                TextColumn::make('jurors_count')->visibleFrom('md')
                     ->label(__('incubator.fields.jurors_count'))
                     ->numeric(),
-                TextColumn::make('entries_count')
+                TextColumn::make('entries_count')->visibleFrom('md')
                     ->label(__('incubator.fields.entries_count'))
                     ->numeric(),
                 InstitutionFields::column(),

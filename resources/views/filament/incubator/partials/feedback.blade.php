@@ -12,7 +12,7 @@
                         <x-filament::badge color="gray" size="sm">{{ __('incubator.canvas.version', ['version' => $item->canvas->version]) }}</x-filament::badge>
                     @endif
                 </div>
-                <p class="text-sm text-gray-950 dark:text-white">{!! nl2br(e($item->body)) !!}</p>
+                <p class="text-sm break-words text-gray-950 dark:text-white">{!! nl2br(e($item->body)) !!}</p>
             </li>
         @endforeach
     </ul>

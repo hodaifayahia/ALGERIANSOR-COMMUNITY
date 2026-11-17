@@ -40,6 +40,8 @@ return [
         'view_manage_company_profile_settings' => 'Profil de l’entreprise',
         'view_manage_public_site_settings' => 'Réglages du site public',
         'view_conversion_funnel' => 'Rapport du parcours de conversion',
+        'view_insights' => 'Indicateurs du tableau de bord d’administration',
+        'view_reports' => 'Rapports et exports',
         'approve_testimonial' => 'Approuver ou refuser les témoignages',
         'view_consent_testimonial' => 'Voir et télécharger les documents de consentement des témoignages',
         'export_newsletter_subscriber' => 'Exporter la liste des abonnés à la newsletter',

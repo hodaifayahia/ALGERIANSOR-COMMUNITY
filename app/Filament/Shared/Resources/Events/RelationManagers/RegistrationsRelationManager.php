@@ -78,7 +78,7 @@ class RegistrationsRelationManager extends RelationManager
                 TextColumn::make('status')
                     ->label(__('models.attributes.registration_status'))
                     ->badge(),
-                TextColumn::make('created_at')
+                TextColumn::make('created_at')->visibleFrom('md')
                     ->label(__('events.registrations.registered_at'))
                     ->dateTime('Y-m-d H:i'),
                 TextColumn::make('checked_in_at')

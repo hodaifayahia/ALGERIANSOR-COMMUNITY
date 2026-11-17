@@ -35,7 +35,8 @@ function phase3Permissions(): array
     return [
         ...$groups['website'],
         ...$groups['engagement'],
-        ...$groups['reports'],
+        // The Phase 9 insights and Reports permissions joined the `reports` group later (institution-scoped).
+        ...array_diff($groups['reports'], ['View:Insights', 'View:Reports']),
         'View:ManageCompanyProfileSettings',
         'View:ManagePublicSiteSettings',
     ];
@@ -53,7 +54,7 @@ test('the website, engagement and reports groups list the contract permissions',
             'ViewAny:NewsletterSubscriber', 'View:NewsletterSubscriber', 'Delete:NewsletterSubscriber', 'DeleteAny:NewsletterSubscriber',
             'Export:NewsletterSubscriber',
         ])
-        ->and($groups['reports'])->toBe(['View:ConversionFunnel'])
+        ->and($groups['reports'])->toBe(['View:ConversionFunnel', 'View:Insights', 'View:Reports'])
         ->and($groups['settings'])->toContain('View:ManageCompanyProfileSettings', 'View:ManagePublicSiteSettings')
         ->and($groups['settings'])->not->toContain('View:ManageHomepageSettings');
 });

@@ -148,6 +148,8 @@ class PurgeDeletedAccount
                 ->where('subject_id', $userId)
                 ->delete();
 
+            // API devices (Phase 9) first, then every access token (the FKs would cascade too).
+            $user->devices()->delete();
             $user->tokens()->delete();
             $user->notifications()->delete();
             $this->deleteNotificationsAboutTheAccount($user);

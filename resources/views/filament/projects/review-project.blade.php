@@ -37,7 +37,7 @@
                             @if (filled($value))
                                 <div>
                                     <dt class="font-medium text-gray-950 dark:text-white">{{ __('models.attributes.'.$column) }}</dt>
-                                    <dd class="text-gray-700 dark:text-gray-300">{!! nl2br(e($value)) !!}</dd>
+                                    <dd class="break-words text-gray-700 dark:text-gray-300">{!! nl2br(e($value)) !!}</dd>
                                 </div>
                             @endif
                         @endforeach

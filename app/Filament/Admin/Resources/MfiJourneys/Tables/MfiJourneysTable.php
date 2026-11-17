@@ -38,13 +38,13 @@ class MfiJourneysTable
                 TextColumn::make('stage')
                     ->label(__('models.attributes.stage'))
                     ->badge(),
-                TextColumn::make('mentor.display_name')
+                TextColumn::make('mentor.display_name')->visibleFrom('md')
                     ->label(__('models.attributes.mentor'))
                     ->placeholder(__('admin.common.not_set')),
-                IconColumn::make('pending_submission_exists')
+                IconColumn::make('pending_submission_exists')->visibleFrom('md')
                     ->label(__('incubator.fields.pending_submission'))
                     ->boolean(),
-                IconColumn::make('is_social_enterprise')
+                IconColumn::make('is_social_enterprise')->visibleFrom('md')
                     ->label(__('models.attributes.is_social_enterprise'))
                     ->boolean(),
                 InstitutionFields::column(),

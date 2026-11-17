@@ -40,6 +40,8 @@ return [
         'view_manage_company_profile_settings' => 'ملف الشركة',
         'view_manage_public_site_settings' => 'إعدادات الموقع العام',
         'view_conversion_funnel' => 'تقرير مسار التحويل',
+        'view_insights' => 'مؤشرات لوحة الإدارة',
+        'view_reports' => 'التقارير والتصدير',
         'approve_testimonial' => 'قبول الشهادات أو رفضها',
         'view_consent_testimonial' => 'الاطّلاع على وثائق موافقة أصحاب الشهادات وتنزيلها',
         'export_newsletter_subscriber' => 'تصدير قائمة المشتركين في النشرة الإخبارية',

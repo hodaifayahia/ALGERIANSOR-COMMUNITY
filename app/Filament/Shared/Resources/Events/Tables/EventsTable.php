@@ -48,7 +48,7 @@ class EventsTable
                     ->weight(FontWeight::Medium)
                     ->searchable()
                     ->wrap(),
-                TextColumn::make('type')
+                TextColumn::make('type')->visibleFrom('md')
                     ->label(__('models.attributes.event_type'))
                     ->badge()
                     ->toggleable(),
@@ -56,24 +56,24 @@ class EventsTable
                     ->label(__('models.attributes.starts_at'))
                     ->dateTime('Y-m-d H:i')
                     ->sortable(),
-                IconColumn::make('format')
+                IconColumn::make('format')->visibleFrom('md')
                     ->label(__('models.attributes.event_format'))
                     ->tooltip(fn (Event $record): string => (string) $record->format->getLabel()),
                 TextColumn::make('status')
                     ->label(__('models.attributes.event_status'))
                     ->badge(),
-                TextColumn::make('registered_count')
+                TextColumn::make('registered_count')->visibleFrom('md')
                     ->label(__('events.table.seats'))
                     ->state(fn (Event $record): string => $record->capacity === null
                         ? (string) $record->registeredCount()
                         : $record->registeredCount().' / '.$record->capacity)
                     ->alignCenter(),
-                TextColumn::make('waitlisted_count')
+                TextColumn::make('waitlisted_count')->visibleFrom('md')
                     ->label(__('events.table.waitlist'))
                     ->numeric()
                     ->alignCenter()
                     ->toggleable(),
-                IconColumn::make('is_public')
+                IconColumn::make('is_public')->visibleFrom('md')
                     ->label(__('events.table.public'))
                     ->boolean()
                     ->toggleable(isToggledHiddenByDefault: true),

@@ -59,10 +59,10 @@ class EntriesRelationManager extends RelationManager
                 TextColumn::make('journey.stage')
                     ->label(__('models.attributes.stage'))
                     ->badge(),
-                TextColumn::make('scores_count')
+                TextColumn::make('scores_count')->visibleFrom('md')
                     ->label(__('incubator.fields.scores_count'))
                     ->numeric(),
-                TextColumn::make('average_score')
+                TextColumn::make('average_score')->visibleFrom('md')
                     ->label(__('models.attributes.average_score'))
                     ->placeholder('—'),
                 TextColumn::make('rank')

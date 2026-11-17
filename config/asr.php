@@ -18,6 +18,55 @@ return [
          * Administrators must confirm two-factor authentication before using the admin panel.
          */
         'admin_two_factor_required' => (bool) env('ASR_ADMIN_2FA_REQUIRED', true),
+
+        /*
+         * Content-Security-Policy of every web and API response (Phase 9 contract §7.1, ADR P9-F): first-party only.
+         * Scripts need 'unsafe-inline' and 'unsafe-eval' for Livewire, Alpine and Filament (documented trade-off).
+         * In the local environment SecurityHeaders adds the Vite dev server origin read from public/hot.
+         */
+        'csp' => [
+            'default-src' => "'self'",
+            'script-src' => "'self' 'unsafe-inline' 'unsafe-eval'",
+            'style-src' => "'self' 'unsafe-inline'",
+            'img-src' => "'self' data: blob:",
+            'font-src' => "'self' data:",
+            'connect-src' => "'self'",
+            'media-src' => "'self' blob:",
+            'object-src' => "'none'",
+            'base-uri' => "'self'",
+            'form-action' => "'self'",
+            'frame-ancestors' => "'self'",
+        ],
+
+        // Strict-Transport-Security, sent only in production over HTTPS.
+        'hsts_max_age' => 31536000,
+    ],
+
+    // Database search of the panels (Phase 9 contract §6.1, ADR P9-A): plain LIKE on whitelisted columns.
+    'search' => [
+        'min_length' => 2,
+        'max_length' => 100,
+        'preview_size' => 5,
+        'per_page' => 20,
+        'topbar_limit' => 3,
+    ],
+
+    // Admin dashboard insights (Phase 9 contract §6.2, ADR P9-D), cached per institution view.
+    'insights' => [
+        'cache_ttl' => 600,
+        'sparkline_months' => 6,
+        'trend_months' => 12,
+    ],
+
+    // Minimal mobile API /api/v1 (Phase 9 contract §8.3, ADR P9-G/H).
+    'api' => [
+        'token_ttl_days' => 90,
+        'per_minute' => 60,
+        'login_per_minute' => 5,
+        'login_per_minute_per_ip' => 20,
+        'devices_max' => 10,
+        'notifications_per_page' => 20,
+        'notifications_max_per_page' => 50,
     ],
 
     'privacy' => [
@@ -157,6 +206,8 @@ return [
     'community' => [
         'per_page' => 15,
         'max_per_page' => 150,
+        // Top-level comments shown per "load more" step on a post (Phase 9 contract §7.6), clamped to 500.
+        'comments_per_page' => 20,
         'new_posts_poll_seconds' => 60,
         'pinned_per_space' => 3,
         'title_max' => 160,

@@ -33,17 +33,17 @@ class CausesTable
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->with('institution')->withCount('users'))
             ->defaultSort(fn (Builder $query): Builder => $query->orderBy('sort_order')->orderBy('id'))
             ->columns([
-                ColorColumn::make('color')
+                ColorColumn::make('color')->visibleFrom('md')
                     ->label(__('models.attributes.color'))
                     ->tooltip(fn (Cause $record): string => $record->color)
                     ->copyable()
                     ->copyMessage(__('admin.common.copied')),
-                IconColumn::make('icon')
+                IconColumn::make('icon')->visibleFrom('md')
                     ->label(__('models.attributes.icon'))
                     ->icon(fn (Cause $record): Heroicon => $record->heroicon() ?? Heroicon::OutlinedQuestionMarkCircle)
                     ->color(fn (Cause $record): string => $record->heroicon() !== null ? 'primary' : 'gray')
                     ->alignCenter(),
-                TextColumn::make('sdg_number')
+                TextColumn::make('sdg_number')->visibleFrom('md')
                     ->label(__('admin.causes.fields.sdg'))
                     ->formatStateUsing(fn (?int $state): ?string => $state !== null ? __('admin.causes.fields.sdg_badge', ['number' => $state]) : null)
                     ->badge()
@@ -55,14 +55,14 @@ class CausesTable
                     ->description(fn (Cause $record): ?string => filled($record->short_name) ? $record->short_name : null)
                     ->searchable(query: fn (Builder $query, string $search): Builder => TranslatableSearch::apply($query, ['name', 'short_name'], $search))
                     ->wrap(),
-                TextColumn::make('scope')
+                TextColumn::make('scope')->visibleFrom('md')
                     ->label(__('models.attributes.institution'))
                     ->state(fn (Cause $record): string => $record->isShared()
                         ? __('admin.causes.fields.shared')
                         : ($record->institution->name ?? __('admin.common.not_set')))
                     ->badge()
                     ->color(fn (Cause $record): string => $record->isShared() ? 'gray' : 'primary'),
-                TextColumn::make('users_count')
+                TextColumn::make('users_count')->visibleFrom('md')
                     ->label(__('models.attributes.members_count'))
                     ->numeric()
                     ->sortable()

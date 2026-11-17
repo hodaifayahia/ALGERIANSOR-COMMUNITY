@@ -354,6 +354,8 @@ Legend: ✅ granted · — not granted.
 | Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
 |---|---|---|---|---|---|---|---|
 | `View:ConversionFunnel` | View the conversion funnel report details | ✅ | — | — | — | — | ✅ |
+| `View:Insights` | View the admin dashboard insights (KPIs and trends) details | ✅ | ✅ | — | — | — | — |
+| `View:Reports` | View the Reports page (exports of the institution) details | ✅ | ✅ | — | — | — | — |
 
 ### Panels
 
@@ -393,7 +395,7 @@ Legend: ✅ granted · — not granted.
 - **Roles** — the system roles `admin`, `institution_admin`, `teacher`, `student`, `partner` and `media_cell` cannot be deleted or renamed (`RolePolicy::delete`, `AppServiceProvider::protectSystemRoles()`), and roles are never deleted in bulk (`RolePolicy::deleteAny`); the `admin` role cannot be edited, it always holds every permission (`RolePolicy::update`).
 - **Activity log** — read-only: nobody can create, edit or delete entries (`ActivityPolicy`); institution administrators see only the entries of their institution, and entries without an institution (platform-level) are national-only.
 - **Bulk actions** on institution-scoped resources authorise each record (`authorizeIndividualRecords()`), except exports, which are scoped by query.
-- **Public website** — public pages, sections, site images, FAQ, testimonials, team, media mentions, APK releases, contact messages and newsletter subscribers are platform-level (no institution): access is purely by permission, institution administrators and partners hold none of the `website`, `engagement` and `reports` permissions nor the company profile and public site settings pages, and their activity entries are national-only (`PlatformLevel`).
+- **Public website** — public pages, sections, site images, FAQ, testimonials, team, media mentions, APK releases, contact messages and newsletter subscribers are platform-level (no institution): access is purely by permission, institution administrators and partners hold none of the `website`, `engagement` and `reports` permissions (except the Phase 9 `View:Insights` and `View:Reports` of institution administrators, whose numbers and exports cover their institution only) nor the company profile and public site settings pages, and their activity entries are national-only (`PlatformLevel`).
 - **Public website** — the media cell edits the public content but holds no APK release permission, cannot permanently delete testimonials, cannot see testimonial consent documents (`ViewConsent:Testimonial`) and holds no contact message or newsletter subscriber permission (Law 18-07, minimal access).
 - **Public pages** — pages are seeded per page key and never created or deleted; the hero section is never moved, hidden or deleted, and a type that is not repeatable appears at most once per page (`PublicPagePolicy`, `PageSectionPolicy`).
 - **Testimonials** — only pending or rejected testimonials with recorded consent that are not deleted can be approved (`TestimonialPolicy::approve`).
@@ -409,4 +411,4 @@ Legend: ✅ granted · — not granted.
 - **Community** — members take part without any permission: active teachers and students (staff and alumni included) of an institution, while the `community` module is on, act according to their space membership and space role (owner, moderator, member) (`CommunityAccess`, `SpacePolicy`, `PostPolicy`, `CommentPolicy`); partners and administrators have no member pages. Only teachers create spaces from their panel, only teachers post reflections, and polls are for teachers or the space's owner and moderators; clubs are created in `/admin` only.
 - **Community** — spaces, posts, comments and reports belong to one institution: content of another institution, invite-only spaces for non-members, spaces a member is banned from, hidden content for anyone but its author and the space's moderators, and posts of deleted spaces or deleted authors answer 404. The community permissions act on the administrator's institution only (national administrators: every institution); the community settings page (banned words, automatic hide threshold) is national-only.
 
-_225 permissions, 6 roles._
+_227 permissions, 6 roles._

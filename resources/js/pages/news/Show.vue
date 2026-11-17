@@ -102,7 +102,7 @@ const direction = (lang: LocaleCode | null): 'rtl' | 'ltr' | undefined =>
 
             <!-- eslint-disable vue/no-v-html -- sanitized server-side (ContentSanitizer, ADR P8-F) -->
             <div
-                class="flex flex-col gap-4 text-lg leading-relaxed text-ink-700 dark:text-ink-200 [&_a]:font-semibold [&_a]:text-primary-700 [&_a]:underline [&_a]:underline-offset-4 dark:[&_a]:text-primary-300 [&_blockquote]:border-s-4 [&_blockquote]:border-sand-200 [&_blockquote]:ps-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink-900 dark:[&_h2]:text-sand-50 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-ink-900 dark:[&_h3]:text-sand-50 [&_li]:ms-6 [&_ol]:list-decimal [&_strong]:text-ink-900 dark:[&_strong]:text-sand-50 [&_ul]:list-disc"
+                class="flex flex-col gap-4 text-lg leading-relaxed break-words text-ink-700 dark:text-ink-200 [&_a]:font-semibold [&_a]:text-primary-700 [&_a]:underline [&_a]:underline-offset-4 dark:[&_a]:text-primary-300 [&_blockquote]:border-s-4 [&_blockquote]:border-sand-200 [&_blockquote]:ps-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink-900 dark:[&_h2]:text-sand-50 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-ink-900 dark:[&_h3]:text-sand-50 [&_li]:ms-6 [&_ol]:list-decimal [&_strong]:text-ink-900 dark:[&_strong]:text-sand-50 [&_ul]:list-disc"
                 :lang="article.body_lang ?? undefined"
                 :dir="direction(article.body_lang)"
                 v-html="article.body"

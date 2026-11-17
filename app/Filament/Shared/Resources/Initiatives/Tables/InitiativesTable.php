@@ -40,25 +40,25 @@ class InitiativesTable
                 TextColumn::make('status')
                     ->label(__('models.attributes.initiative_status'))
                     ->badge(),
-                TextColumn::make('starts_on')
+                TextColumn::make('starts_on')->visibleFrom('md')
                     ->label(__('models.attributes.starts_on'))
                     ->date()
                     ->sortable(),
-                TextColumn::make('ends_on')
+                TextColumn::make('ends_on')->visibleFrom('md')
                     ->label(__('models.attributes.ends_on'))
                     ->date()
                     ->placeholder('—')
                     ->toggleable(),
-                TextColumn::make('active_volunteers_count')
+                TextColumn::make('active_volunteers_count')->visibleFrom('md')
                     ->label(__('volunteering.resource.columns.volunteers'))
                     ->formatStateUsing(fn (int $state, Initiative $record): string => $record->slots === null
                         ? (string) $state
                         : $state.' / '.$record->slots),
-                TextColumn::make('pending_hours_count')
+                TextColumn::make('pending_hours_count')->visibleFrom('md')
                     ->label(__('volunteering.resource.columns.pending_hours'))
                     ->badge()
                     ->color(fn (int $state): string => $state > 0 ? 'warning' : 'gray'),
-                TextColumn::make('supervisor.display_name')
+                TextColumn::make('supervisor.display_name')->visibleFrom('md')
                     ->label(__('models.attributes.supervisor'))
                     ->placeholder('—')
                     ->visible(fn (): bool => Filament::getCurrentPanel()?->getId() === 'admin')

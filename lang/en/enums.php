@@ -589,4 +589,21 @@ return [
         'initiative_session' => 'Volunteering session',
     ],
 
+    'device_platform' => [
+        'android' => 'Android',
+        'ios' => 'iPhone (iOS)',
+        'web' => 'Web browser',
+    ],
+
+    'search_type' => [
+        'spaces' => 'Spaces and clubs',
+        'posts' => 'Posts',
+        'events' => 'Events',
+        'initiatives' => 'Volunteering initiatives',
+        'projects' => 'Projects',
+        'news' => 'News',
+        'talents' => 'Talents',
+        'announcements' => 'Announcements',
+    ],
+
 ];

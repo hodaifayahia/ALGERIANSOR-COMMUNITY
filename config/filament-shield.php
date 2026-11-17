@@ -290,6 +290,8 @@ return [
             'App\\Filament\\Shared\\Pages\\Recognition\\MyAchievements',
             'App\\Filament\\Shared\\Pages\\Recognition\\LeaderboardPage',
             'App\\Filament\\Partner\\Pages\\MyAgreements',
+            // Phase 9: the search page (rule-based: the member's available search types).
+            'App\\Filament\\Shared\\Pages\\Search\\GlobalSearchPage',
         ],
     ],
 
@@ -329,6 +331,9 @@ return [
             'App\\Filament\\Shared\\Widgets\\UpcomingEvents',
             'App\\Filament\\Shared\\Widgets\\VolunteerHoursStat',
             'App\\Filament\\Shared\\Widgets\\RecognitionSummary',
+            // Phase 9 insights widgets: visible with the custom View:Insights permission.
+            'App\\Filament\\Admin\\Widgets\\InsightsOverview',
+            'App\\Filament\\Admin\\Widgets\\InsightsTrendsChart',
         ],
     ],
 
@@ -359,6 +364,7 @@ return [
         'Send:NewsletterIssue' => 'Send newsletter issues',
         'Award:Badge' => 'Award and revoke badges manually',
         'Revoke:Certificate' => 'Revoke certificates',
+        'View:Insights' => 'View the admin dashboard insights',
     ],
 
     /*

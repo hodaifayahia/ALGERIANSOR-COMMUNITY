@@ -78,7 +78,7 @@
 
             @if (filled($event->description))
                 <x-filament::section :heading="__('models.attributes.description')">
-                    <div class="prose prose-sm max-w-none dark:prose-invert">{!! $event->safeDescription() !!}</div>
+                    <div class="prose prose-sm max-w-none break-words dark:prose-invert">{!! $event->safeDescription() !!}</div>
                 </x-filament::section>
             @endif
         </div>

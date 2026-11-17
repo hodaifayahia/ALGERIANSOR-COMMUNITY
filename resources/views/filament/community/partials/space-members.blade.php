@@ -94,9 +94,16 @@
             </ul>
 
             @if ($total > $groups['active']->count())
-                <p class="pt-3 text-xs text-gray-500 dark:text-gray-400">
-                    {{ __('spaces.members.more', ['count' => $total - $groups['active']->count()]) }}
-                </p>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3">
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                        {{ __('spaces.members.more', ['count' => $total - $groups['active']->count()]) }}
+                    </p>
+                    @if ($groups['active']->count() < \App\Filament\Shared\Community\Pages\SpacePage::MEMBERS_MAX)
+                        <x-filament::button color="gray" size="sm" wire:click="loadMoreMembers" wire:target="loadMoreMembers" data-test="members-load-more">
+                            {{ __('spaces.members.load_more') }}
+                        </x-filament::button>
+                    @endif
+                </div>
             @endif
         @endif
     </x-filament::section>

@@ -3,13 +3,16 @@
 namespace App\Filament\Concerns;
 
 use App\Filament\Shared\Pages\Auth\EditProfile;
+use App\Filament\Shared\Pages\Messaging\Messages;
 use App\Filament\Shared\Pages\Notifications\NotificationCenter;
 use App\Filament\Shared\Pages\Notifications\NotificationSettings;
 use App\Filament\Shared\Pages\Privacy;
 use App\Filament\Shared\Pages\Security;
+use App\Filament\Support\AsrGlobalSearchProvider;
 use App\Http\Middleware\AddRobotsTag;
 use App\Http\Middleware\EnsureUserCanAccessPanel;
 use App\Http\Middleware\ResolveCurrentInstitution;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
@@ -18,12 +21,14 @@ use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Str;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
@@ -86,10 +91,13 @@ trait ConfiguresAsrPanel
             ])
             ->databaseNotifications()
             ->databaseNotificationsPollingInterval('30s')
+            ->globalSearch(AsrGlobalSearchProvider::class)
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
+            ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): string => Messages::canAccess() ? Blade::render('@livewire(\App\Livewire\MessagesIndicator::class)') : '')
             ->middleware([
                 // Outermost, so the guest redirects of the auth middleware are noindex too (Phase 3 §4.2).
                 AddRobotsTag::class,
+                SecurityHeaders::class,
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,

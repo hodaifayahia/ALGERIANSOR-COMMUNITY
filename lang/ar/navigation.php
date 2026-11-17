@@ -56,6 +56,8 @@ return [
         'pitch_jury' => 'لجان التحكيم',
         'my_talent_profile' => 'ملفي المهاري',
         'talent_directory' => 'دليل المواهب',
+        'search' => 'البحث',
+        'reports' => 'التقارير والتصدير',
         'talent_profile' => 'الملف المهاري',
         'my_certificates' => 'شهاداتي',
         'my_achievements' => 'إنجازاتي',

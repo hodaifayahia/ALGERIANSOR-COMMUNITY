@@ -97,6 +97,7 @@ it('lists the settings pages and the custom permissions', function (): void {
             'Send:NewsletterIssue',
             'Award:Badge',
             'Revoke:Certificate',
+            'View:Insights',
         ]);
 });
 

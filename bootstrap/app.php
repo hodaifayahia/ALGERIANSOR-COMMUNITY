@@ -6,6 +6,7 @@ use App\Http\Middleware\EnsureUserCanAccessPanel;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RedirectToPreferredLocale;
 use App\Http\Middleware\ResolveCurrentInstitution;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\ServePublicPagesPlatformWide;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\UseRouteLocale;
@@ -32,8 +33,12 @@ return Application::configure(basePath: dirname(__DIR__))
             AddLinkHeadersForPreloadedAssets::class,
         ]);
 
+        // Security headers on API responses too (Phase 9 contract §7.1); the panels add it to their own stack.
+        // Prepended so the 401/302/429 responses of route middleware (auth, throttle) carry them as well.
+        $middleware->api(prepend: [SecurityHeaders::class]);
+
         // Outermost, so redirects of route middleware (auth, signed) are noindex too (Phase 3 contract §4.2).
-        $middleware->web(prepend: [AddRobotsTag::class]);
+        $middleware->web(prepend: [AddRobotsTag::class, SecurityHeaders::class]);
 
         // `institution`: future API route groups, placed after auth:sanctum. `institution.public`: every public
         // page runs unrestricted, whatever the visitor's auth state (ADR-041, D20). `public.locale` and

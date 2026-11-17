@@ -52,10 +52,10 @@ class SubmissionsRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('stage')->label(__('models.attributes.stage'))->badge(),
                 TextColumn::make('status')->label(__('models.attributes.submission_status'))->badge(),
-                TextColumn::make('notes')->label(__('models.attributes.notes'))->limit(80)->wrap(),
-                TextColumn::make('created_at')->label(__('models.attributes.submitted_at'))->dateTime(),
-                TextColumn::make('reviewer.display_name')->label(__('models.attributes.reviewer'))->placeholder('—'),
-                TextColumn::make('review_note')->label(__('models.attributes.review_note'))->limit(60)->placeholder('—'),
+                TextColumn::make('notes')->visibleFrom('md')->label(__('models.attributes.notes'))->limit(80)->wrap(),
+                TextColumn::make('created_at')->visibleFrom('md')->label(__('models.attributes.submitted_at'))->dateTime(),
+                TextColumn::make('reviewer.display_name')->visibleFrom('md')->label(__('models.attributes.reviewer'))->placeholder('—'),
+                TextColumn::make('review_note')->visibleFrom('md')->label(__('models.attributes.review_note'))->limit(60)->placeholder('—'),
             ])
             ->recordActions([
                 Action::make('details')

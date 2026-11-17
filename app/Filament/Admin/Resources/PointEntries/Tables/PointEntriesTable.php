@@ -39,7 +39,7 @@ class PointEntriesTable
                     ->label(__('models.attributes.source'))
                     ->badge()
                     ->color(fn (PointEntry $record): string => $record->source === PointSource::Manual ? 'warning' : 'gray'),
-                TextColumn::make('subject')
+                TextColumn::make('subject')->visibleFrom('md')
                     ->label(__('models.attributes.subject'))
                     ->state(fn (PointEntry $record): string => MyAchievements::describe($record))
                     ->description(fn (PointEntry $record): ?string => $record->awarder?->display_name)
@@ -50,7 +50,7 @@ class PointEntriesTable
                     ->numeric()
                     ->color(fn (PointEntry $record): string => $record->points >= 0 ? 'success' : 'danger')
                     ->alignCenter(),
-                TextColumn::make('created_at')
+                TextColumn::make('created_at')->visibleFrom('md')
                     ->label(__('models.attributes.created_at'))
                     ->dateTime()
                     ->sortable(),

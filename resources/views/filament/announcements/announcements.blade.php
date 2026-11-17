@@ -119,7 +119,7 @@
                                 @endif
                             </div>
 
-                            <div class="prose prose-sm max-w-none dark:prose-invert">
+                            <div class="prose prose-sm max-w-none break-words dark:prose-invert">
                                 {!! $selected->safeBody() !!}
                             </div>
 

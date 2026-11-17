@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Collection;
@@ -45,7 +46,7 @@ final class ConversationQuery
             })
             ->selectSub($this->unreadMessages(DB::table('messages as um'), $userId)->selectRaw('count(*)'), 'unread_count')
             ->with([
-                'latestMessage' => fn (HasOne $relation) => $relation->withoutGlobalScope(InstitutionScope::class)->withTrashed(),
+                'latestMessage' => fn (HasOne $relation) => $this->latestVisibleMessage($relation, $userId),
                 'users' => fn (BelongsToMany $relation) => $relation->wherePivotNull('left_at'),
                 'participants',
             ])
@@ -136,6 +137,29 @@ final class ConversationQuery
     public function forgetUnread(User $user): void
     {
         request()->attributes->remove(self::MEMO_ATTRIBUTE.'.'.$user->getKey());
+    }
+
+    /**
+     * Inbox preview (Phase 9 contract §7.6.5): the latest message the member still sees. The `latestOfMany` aggregate
+     * runs in its own sub-query, so the "deleted for me" exclusion is added there (one eager query, constant count).
+     *
+     * @param  HasOne<Message, Conversation>  $relation
+     * @return HasOne<Message, Conversation>
+     */
+    private function latestVisibleMessage(HasOne $relation, int $userId): HasOne
+    {
+        $relation->withoutGlobalScope(InstitutionScope::class)->withTrashed();
+
+        $relation->getOneOfManySubQuery()
+            ?->withoutGlobalScopes([InstitutionScope::class, SoftDeletingScope::class])
+            ->whereNotExists(function (QueryBuilder $deletions) use ($userId): void {
+                $deletions->selectRaw('1')
+                    ->from('message_deletions')
+                    ->whereColumn('message_deletions.message_id', 'messages.id')
+                    ->where('message_deletions.user_id', $userId);
+            });
+
+        return $relation;
     }
 
     /**

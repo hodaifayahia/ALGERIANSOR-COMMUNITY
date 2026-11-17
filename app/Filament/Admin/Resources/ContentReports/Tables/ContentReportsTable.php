@@ -44,7 +44,7 @@ class ContentReportsTable
                     ->description(fn (ContentReport $record): ?string => self::authorName($record))
                     ->limit(90)
                     ->wrap(),
-                TextColumn::make('space')
+                TextColumn::make('space')->visibleFrom('md')
                     ->label(__('models.attributes.space'))
                     ->state(fn (ContentReport $record): ?string => self::spaceName($record))
                     ->placeholder(__('moderation.admin.fields.none'))
@@ -54,12 +54,12 @@ class ContentReportsTable
                     ->label(__('models.attributes.reason'))
                     ->badge()
                     ->color('gray'),
-                TextColumn::make('reporter')
+                TextColumn::make('reporter')->visibleFrom('md')
                     ->label(__('models.attributes.reporter'))
                     ->state(fn (ContentReport $record): ?string => $record->reporter?->display_name)
                     ->placeholder(__('community.common.deleted_member'))
                     ->toggleable(),
-                TextColumn::make('target_open_reports')
+                TextColumn::make('target_open_reports')->visibleFrom('md')
                     ->label(__('moderation.admin.fields.open_reports'))
                     ->numeric()
                     ->badge()
@@ -67,7 +67,7 @@ class ContentReportsTable
                 TextColumn::make('status')
                     ->label(__('moderation.admin.fields.status'))
                     ->badge(),
-                TextColumn::make('created_at')
+                TextColumn::make('created_at')->visibleFrom('md')
                     ->label(__('moderation.admin.fields.reported_at'))
                     ->since()
                     ->isoDateTimeTooltip()

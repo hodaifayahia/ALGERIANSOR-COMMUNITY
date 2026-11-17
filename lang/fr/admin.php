@@ -397,6 +397,10 @@ return [
         'columns' => [
             'uuid' => 'Identifiant public',
             'subject_uuid' => 'Identifiant public de l’élément concerné',
+            'event' => 'Événement',
+            'initiative' => 'Initiative',
+            'registered_at' => 'Date d’inscription',
+            'revoked' => 'Révoqué',
         ],
         'records' => [
             'users' => 'membres',

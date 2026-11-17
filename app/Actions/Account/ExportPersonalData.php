@@ -7,6 +7,7 @@ use App\Http\Middleware\EnsureTwoFactorIsConfigured;
 use App\Models\Activity;
 use App\Models\Cause;
 use App\Models\ContactMessage;
+use App\Models\Device;
 use App\Models\NewsletterSubscriber;
 use App\Models\Organization;
 use App\Models\PartnerApplication;
@@ -32,6 +33,7 @@ use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use Laravel\Sanctum\PersonalAccessToken;
 
 /**
  * "Download my data" (Law 18-07, right of access): everything the platform stores about a member, as
@@ -41,7 +43,7 @@ use Illuminate\Support\Str;
  * account) and the notifications the member received.
  *
  * Never exported: the password hash, remember-me token, two-factor secret and recovery codes, API
- * tokens, internal ids, and other members' data. Entries the member made on someone else's record only
+ * token hashes and device push tokens (only their names and dates), internal ids, and other members' data. Entries the member made on someone else's record only
  * say what happened and when (no changed values, no reason); who changed or approved the member's own
  * account is reduced to `you`, `another_member` or `system` (an entry written by an administrator signed
  * in as the member counts as `another_member`). Only the notifications about the member's
@@ -129,7 +131,45 @@ class ExportPersonalData
             'talents' => app(TalentEraser::class)->export($user),
             'recognition' => app(RecognitionEraser::class)->export($user),
             'certificates' => app(CertificateEraser::class)->export($user),
+            'devices' => $this->devices($user),
+            'api_tokens' => $this->apiTokens($user),
         ];
+    }
+
+    /**
+     * Devices registered through the mobile API (Phase 9 contract §10): never the push token itself.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function devices(User $user): array
+    {
+        return $user->devices()->oldest('id')->get()
+            ->map(fn (Device $device): array => [
+                'platform' => $device->platform->value,
+                'name' => $device->name,
+                'created_at' => $this->date($device->created_at),
+                'last_seen_at' => $this->date($device->last_seen_at),
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Mobile API access tokens (Phase 9 contract §10): their name and dates, never the token hash or abilities.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function apiTokens(User $user): array
+    {
+        return $user->tokens()->oldest('id')->get()
+            ->map(fn (PersonalAccessToken $token): array => [
+                'name' => $token->name,
+                'created_at' => $this->date($token->created_at),
+                'last_used_at' => $this->date($token->last_used_at),
+                'expires_at' => $this->date($token->expires_at),
+            ])
+            ->values()
+            ->all();
     }
 
     /**

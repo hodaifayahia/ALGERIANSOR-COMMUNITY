@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Outreach\Support;
 
+use App\Enums\HoursStatus;
 use App\Enums\Locale;
 use App\Models\Agreement;
 use App\Models\Event;
@@ -182,22 +183,23 @@ final class OutreachWorld
         $this->privateProfile[$key] = TalentProfile::factory()->forUser($this->privateStudent[$key])->private()->create();
 
         $this->event[$key] = Event::factory()->forInstitution($institution)->organisedBy($this->teacher[$key])->published()->past()->create();
-        EventRegistration::factory()->checkedIn()->create([
+        // Older data that earned no points: checked in / approved quietly, bypassing P9-I's award on create.
+        EventRegistration::factory()->create([
             'event_id' => $this->event[$key]->getKey(),
             'user_id' => $this->owner[$key]->getKey(),
-        ]);
+        ])->forceFill(['checked_in_at' => now()])->saveQuietly();
 
         $this->initiative[$key] = Initiative::factory()->forInstitution($institution)->supervisedBy($this->teacher[$key])->open()->create();
         InitiativeVolunteer::factory()->create([
             'initiative_id' => $this->initiative[$key]->getKey(),
             'user_id' => $this->owner[$key]->getKey(),
         ]);
-        VolunteerHour::factory()->approved()->create([
+        VolunteerHour::factory()->create([
             'institution_id' => $institution->getKey(),
             'initiative_id' => $this->initiative[$key]->getKey(),
             'user_id' => $this->owner[$key]->getKey(),
             'reviewed_by' => $this->teacher[$key]->getKey(),
-        ]);
+        ])->forceFill(['status' => HoursStatus::Approved, 'reviewed_at' => now()])->saveQuietly();
 
         $this->project[$key] = Project::factory()->forInstitution($institution)->withTeam($this->owner[$key])->accepted()->create();
     }

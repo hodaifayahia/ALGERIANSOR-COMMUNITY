@@ -28,25 +28,25 @@ class NewsletterIssuesTable
                     ->weight(FontWeight::Medium)
                     ->searchable()
                     ->wrap(),
-                TextColumn::make('locale')
+                TextColumn::make('locale')->visibleFrom('md')
                     ->label(__('models.attributes.locale'))
                     ->badge(),
                 TextColumn::make('status')
                     ->label(__('models.attributes.newsletter_issue_status'))
                     ->badge(),
-                TextColumn::make('recipients_count')
+                TextColumn::make('recipients_count')->visibleFrom('md')
                     ->label(__('models.attributes.recipients_count'))
                     ->numeric()
                     ->alignCenter(),
-                TextColumn::make('sent_count')
+                TextColumn::make('sent_count')->visibleFrom('md')
                     ->label(__('models.attributes.sent_count'))
                     ->numeric()
                     ->alignCenter(),
-                TextColumn::make('failed_count')
+                TextColumn::make('failed_count')->visibleFrom('md')
                     ->label(__('models.attributes.failed_count'))
                     ->numeric()
                     ->alignCenter(),
-                TextColumn::make('finished_at')
+                TextColumn::make('finished_at')->visibleFrom('md')
                     ->label(__('models.attributes.finished_at'))
                     ->dateTime()
                     ->placeholder('—')

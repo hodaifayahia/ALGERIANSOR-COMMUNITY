@@ -8,6 +8,11 @@ return [
     'unknown_member' => 'Unknown member',
     'badge_tooltip' => 'Conversations with unread messages',
 
+    'indicator' => [
+        'label' => 'Messages',
+        'unread' => '{0} No new messages|{1} 1 conversation with unread messages|[2,*] :count conversations with unread messages',
+    ],
+
     'list' => [
         'heading' => 'Conversations',
         'search' => 'Search conversations',

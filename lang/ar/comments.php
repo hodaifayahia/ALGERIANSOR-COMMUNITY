@@ -12,6 +12,8 @@ return [
     'reactions_label' => 'التفاعلات',
     'best_answer' => 'أفضل إجابة',
     'hidden_badge' => 'مخفي',
+    'load_more' => 'عرض تعليقات أقدم',
+    'earlier' => 'تعليقات أقدم غير معروضة: :count',
     'hidden_notice' => 'هذا التعليق مخفي عن بقية الأعضاء إلى أن يراجعه منسّقو الفضاء.',
 
     'composer' => [

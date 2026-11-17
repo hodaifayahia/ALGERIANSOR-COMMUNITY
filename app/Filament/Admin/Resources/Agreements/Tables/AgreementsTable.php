@@ -48,7 +48,7 @@ class AgreementsTable
                     ->label(__('agreements.fields.organization'))
                     ->placeholder('—')
                     ->wrap(),
-                TextColumn::make('type')
+                TextColumn::make('type')->visibleFrom('md')
                     ->label(__('agreements.fields.type'))
                     ->badge()
                     ->placeholder('—'),
@@ -56,25 +56,25 @@ class AgreementsTable
                     ->label(__('agreements.fields.status'))
                     ->badge()
                     ->sortable(),
-                TextColumn::make('start_date')
+                TextColumn::make('start_date')->visibleFrom('md')
                     ->label(__('agreements.fields.start_date'))
                     ->isoDate('LL')
                     ->placeholder('—')
                     ->sortable(),
-                TextColumn::make('end_date')
+                TextColumn::make('end_date')->visibleFrom('md')
                     ->label(__('agreements.fields.end_date'))
                     ->isoDate('LL')
                     ->placeholder('—')
                     ->color(fn (Agreement $record): ?string => $record->isExpired() ? 'danger' : null)
                     ->sortable(),
-                IconColumn::make('is_primary')
+                IconColumn::make('is_primary')->visibleFrom('md')
                     ->label(__('agreements.fields.is_primary'))
                     ->boolean()
                     ->trueIcon(Heroicon::Star)
                     ->falseIcon(Heroicon::OutlinedMinus)
                     ->falseColor('gray')
                     ->alignCenter(),
-                IconColumn::make('has_document')
+                IconColumn::make('has_document')->visibleFrom('md')
                     ->label(__('agreements.fields.document'))
                     ->state(fn (Agreement $record): bool => $record->hasDocument())
                     ->boolean()

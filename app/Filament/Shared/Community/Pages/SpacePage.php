@@ -56,9 +56,14 @@ abstract class SpacePage extends Page
     public const array TABS = ['posts', 'about', 'members'];
 
     /**
-     * Active members listed on the members tab.
+     * Active members listed on the members tab per "load more" step (Phase 9 contract §7.6.2).
      */
     public const int MEMBERS_LIMIT = 60;
+
+    /**
+     * Upper bound of the members list, whatever the client sends.
+     */
+    public const int MEMBERS_MAX = 1000;
 
     protected static ?string $slug = 'community/spaces/{space}';
 
@@ -74,6 +79,11 @@ abstract class SpacePage extends Page
 
     #[Url(except: '')]
     public string $type = '';
+
+    /**
+     * Active members shown on the members tab (clamped by membersLimit()).
+     */
+    public int $membersLimit = self::MEMBERS_LIMIT;
 
     private ?Space $resolvedSpace = null;
 
@@ -162,6 +172,19 @@ abstract class SpacePage extends Page
         return app(CommunityAccess::class)->membership($this->getMember(), $this->getSpace());
     }
 
+    public function loadMoreMembers(): void
+    {
+        $this->membersLimit = min($this->membersLimit() + self::MEMBERS_LIMIT, self::MEMBERS_MAX);
+    }
+
+    /**
+     * The members-tab page size, clamped to [MEMBERS_LIMIT, MEMBERS_MAX] (the public property comes from the client).
+     */
+    public function membersLimit(): int
+    {
+        return min(max($this->membersLimit, self::MEMBERS_LIMIT), self::MEMBERS_MAX);
+    }
+
     public function canManageMembers(): bool
     {
         return $this->getMember()->can('manageMembers', $this->getSpace());
@@ -195,7 +218,7 @@ abstract class SpacePage extends Page
         $active = $this->tab === 'members'
             ? $base()->active()->orderByRaw('case role when ? then 0 when ? then 1 else 2 end', [SpaceRole::Owner->value, SpaceRole::Moderator->value])
                 ->orderBy('joined_at')
-                ->limit(self::MEMBERS_LIMIT)
+                ->limit($this->membersLimit())
                 ->get()
             : new Collection;
 

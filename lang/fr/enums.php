@@ -589,4 +589,21 @@ return [
         'initiative_session' => 'Séance de bénévolat',
     ],
 
+    'device_platform' => [
+        'android' => 'Android',
+        'ios' => 'iPhone (iOS)',
+        'web' => 'Navigateur web',
+    ],
+
+    'search_type' => [
+        'spaces' => 'Espaces et clubs',
+        'posts' => 'Publications',
+        'events' => 'Événements',
+        'initiatives' => 'Initiatives bénévoles',
+        'projects' => 'Projets',
+        'news' => 'Actualités',
+        'talents' => 'Talents',
+        'announcements' => 'Annonces',
+    ],
+
 ];

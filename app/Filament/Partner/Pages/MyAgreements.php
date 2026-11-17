@@ -79,26 +79,26 @@ class MyAgreements extends Page implements HasTable
                     ->label(__('agreements.fields.title'))
                     ->weight('medium')
                     ->wrap(),
-                TextColumn::make('type')
+                TextColumn::make('type')->visibleFrom('md')
                     ->label(__('agreements.fields.type'))
                     ->badge()
                     ->placeholder('—'),
                 TextColumn::make('status')
                     ->label(__('agreements.fields.status'))
                     ->badge(),
-                TextColumn::make('start_date')
+                TextColumn::make('start_date')->visibleFrom('md')
                     ->label(__('agreements.fields.start_date'))
                     ->isoDate('LL')
                     ->placeholder('—'),
-                TextColumn::make('end_date')
+                TextColumn::make('end_date')->visibleFrom('md')
                     ->label(__('agreements.fields.end_date'))
                     ->isoDate('LL')
                     ->placeholder('—'),
-                TextColumn::make('reference')
+                TextColumn::make('reference')->visibleFrom('md')
                     ->label(__('agreements.fields.reference'))
                     ->placeholder('—')
                     ->toggleable(),
-                IconColumn::make('has_document')
+                IconColumn::make('has_document')->visibleFrom('md')
                     ->label(__('agreements.fields.document'))
                     ->state(fn (Agreement $record): bool => $record->hasDocument())
                     ->boolean()

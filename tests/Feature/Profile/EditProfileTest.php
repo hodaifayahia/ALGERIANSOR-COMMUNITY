@@ -409,6 +409,31 @@ it('changes the password when the current password is given', function (): void 
     expect(Hash::check('Nouveau-Mot2Passe', (string) $student->refresh()->getAuthPassword()))->toBeTrue();
 });
 
+it('signs every mobile device out when the password changes, and only then', function (): void {
+    $student = createUser(Role::Student);
+    $student->createToken('Pixel', ['mobile'], now()->addDay());
+    Filament::setCurrentPanel('student');
+    $this->actingAs($student);
+
+    Livewire::test(EditProfile::class)
+        ->fillForm(['name' => 'Amina Benali'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($student->tokens()->count())->toBe(1);
+
+    Livewire::test(EditProfile::class)
+        ->fillForm([
+            'password' => 'Nouveau-Mot2Passe',
+            'passwordConfirmation' => 'Nouveau-Mot2Passe',
+            'currentPassword' => 'password',
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($student->tokens()->count())->toBe(0);
+});
+
 it('refuses passwords that break the password rules', function (string $password): void {
     $student = createUser(Role::Student);
     Filament::setCurrentPanel('student');

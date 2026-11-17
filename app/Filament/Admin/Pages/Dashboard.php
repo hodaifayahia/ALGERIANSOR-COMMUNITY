@@ -3,6 +3,8 @@
 namespace App\Filament\Admin\Pages;
 
 use App\Filament\Admin\Widgets\ContentToFillWidget;
+use App\Filament\Admin\Widgets\InsightsOverview;
+use App\Filament\Admin\Widgets\InsightsTrendsChart;
 use App\Filament\Admin\Widgets\InstitutionsOverview;
 use App\Filament\Admin\Widgets\MembersByFacultyChart;
 use App\Filament\Admin\Widgets\MembersOverview;
@@ -14,7 +16,8 @@ use Filament\Pages\Dashboard as BaseDashboard;
 use Filament\Widgets\Widget;
 
 /**
- * Admin panel home. Administrators see the membership KPIs, the pending approvals and the charts;
+ * Admin panel home. Administrators see the membership KPIs, the activity insights (View:Insights), the pending
+ * approvals and the charts;
  * other members of the panel (media and communication cell) see a welcome card. Each widget decides
  * through its own canView().
  */
@@ -39,10 +42,12 @@ class Dashboard extends BaseDashboard
             WelcomeCard::class,
             InstitutionsOverview::class,
             MembersOverview::class,
+            InsightsOverview::class,
             PendingApprovals::class,
             PendingPartnerApplications::class,
             RegistrationsChart::class,
             MembersByFacultyChart::class,
+            InsightsTrendsChart::class,
             ContentToFillWidget::class,
         ];
     }

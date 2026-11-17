@@ -8,6 +8,34 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+Phase 9 — quality pass: search, admin insights and exports, mobile-friendliness, security and performance hardening,
+minimal API, essentials only. Becomes `0.9.0` once the phase is accepted. Decisions ADR-117 to ADR-124
+(`docs/architecture/phase-9-contract.md`).
+
+### Added (Phase 9)
+
+- Database search in the four panels: a Search page (spaces, posts, events, initiatives, projects, news, talents,
+  announcements) showing only what each module already shows the member, and the admin topbar search (ADR-117,
+  ADR-118).
+- Admin dashboard insights (KPIs with sparklines and monthly trends for the current institution view) and a Reports
+  page with five queued XLSX/CSV exports: members, attendance, volunteer hours, projects, certificates (ADR-119,
+  ADR-120).
+- Minimal mobile API `/api/v1`: token sign-in with two-factor support, logout, current member, device registration
+  for future push messages, notifications list and "mark read" (ADR-122, ADR-123; `docs/api.md`).
+- Security headers (CSP, frame, content-type, referrer, permissions, COOP, HSTS in production) on web, panel and API
+  responses (ADR-121).
+
+### Changed (Phase 9)
+
+- Mobile: tables scroll horizontally and hide secondary columns on small screens, comments load the newest first with
+  "load more", a messages indicator in the panel top bar, inbox previews ignore messages deleted for everyone.
+- Points are awarded for registrations created already checked in and hours created already approved (ADR-124,
+  amends ADR-114).
+- A password reset or a password change on the profile page signs every mobile device out.
+- Secure session cookies by default in production; cache headers on sitemap.xml and robots.txt; throttles on check-in,
+  attendance and certificate print; search and performance indexes.
+- `chillerlan/php-qrcode` is a direct dependency (ADR-095 amended).
+
 Phase 8 — talents, partners and agreements, news and newsletter, recognition (points, badges, certificates), essentials
 only. Becomes `0.8.0` once the phase is accepted. Decisions ADR-106 to ADR-116 (`docs/architecture/phase-8-contract.md`).
 

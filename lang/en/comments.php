@@ -12,6 +12,8 @@ return [
     'reactions_label' => 'Reactions',
     'best_answer' => 'Best answer',
     'hidden_badge' => 'Hidden',
+    'load_more' => 'Show earlier comments',
+    'earlier' => 'Earlier comments not shown: :count',
     'hidden_notice' => 'This comment is hidden from other members until the space coordinators review it.',
 
     'composer' => [

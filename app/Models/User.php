@@ -85,6 +85,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read Collection<int, PointEntry> $pointEntries
  * @property-read Collection<int, Badge> $badges
  * @property-read Collection<int, Certificate> $certificates
+ * @property-read Collection<int, Device> $devices
  */
 #[Fillable([
     'institution_id',
@@ -277,6 +278,16 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     public function certificates(): HasMany
     {
         return $this->hasMany(Certificate::class);
+    }
+
+    /**
+     * Devices registered through the mobile API (Phase 9, ADR P9-H).
+     *
+     * @return HasMany<Device, $this>
+     */
+    public function devices(): HasMany
+    {
+        return $this->hasMany(Device::class);
     }
 
     /**

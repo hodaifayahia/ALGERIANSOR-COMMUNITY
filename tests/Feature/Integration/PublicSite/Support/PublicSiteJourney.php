@@ -158,7 +158,8 @@ final class PublicSiteJourney
         return array_values(array_merge(
             $groups['website'],
             $groups['engagement'],
-            $groups['reports'],
+            // The Phase 9 insights and Reports permissions joined the `reports` group later (institution-scoped).
+            array_diff($groups['reports'], ['View:Insights', 'View:Reports']),
             ['View:ManageCompanyProfileSettings', 'View:ManagePublicSiteSettings'],
         ));
     }

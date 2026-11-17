@@ -57,7 +57,7 @@
                 :icon-color="$status === ProjectStatus::Rejected ? 'danger' : 'primary'"
                 :heading="__('projects.workspace.decision', ['status' => $status->getLabel()])"
             >
-                <p class="text-sm text-gray-700 dark:text-gray-300">{!! nl2br(e($project->decision_note)) !!}</p>
+                <p class="text-sm break-words text-gray-700 dark:text-gray-300">{!! nl2br(e($project->decision_note)) !!}</p>
             </x-asr.card>
         @endif
 
@@ -89,7 +89,7 @@
                                         @endif
                                     </div>
                                     @if (filled($review->public_comment))
-                                        <p class="text-sm text-gray-700 dark:text-gray-300">{!! nl2br(e($review->public_comment)) !!}</p>
+                                        <p class="text-sm break-words text-gray-700 dark:text-gray-300">{!! nl2br(e($review->public_comment)) !!}</p>
                                     @endif
                                 </li>
                             @endforeach

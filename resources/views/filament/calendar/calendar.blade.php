@@ -14,7 +14,7 @@
 <x-filament-panels::page>
     <div class="flex flex-col gap-4">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <x-filament::icon-button
                     :icon="Heroicon::OutlinedChevronLeft"
                     class="rtl:-scale-x-100"
@@ -22,7 +22,7 @@
                     wire:click="previousMonth"
                     :label="__('calendar.previous')"
                 />
-                <h2 class="min-w-40 text-center text-lg font-semibold text-gray-950 dark:text-white" aria-live="polite">
+                <h2 class="min-w-0 flex-1 text-center sm:min-w-40 sm:flex-none text-lg font-semibold text-gray-950 dark:text-white" aria-live="polite">
                     {{ $this->monthLabel() }}
                 </h2>
                 <x-filament::icon-button
@@ -105,7 +105,7 @@
                             <div
                                 wire:key="cell-{{ $day['date']->toDateString() }}"
                                 @class([
-                                    'flex min-h-20 flex-col gap-1 p-1 text-start sm:min-h-28 sm:p-2',
+                                    'flex min-h-20 min-w-0 flex-col gap-1 p-1 text-start sm:min-h-28 sm:p-2',
                                     'bg-gray-50 dark:bg-white/5' => ! $day['inMonth'],
                                 ])
                             >

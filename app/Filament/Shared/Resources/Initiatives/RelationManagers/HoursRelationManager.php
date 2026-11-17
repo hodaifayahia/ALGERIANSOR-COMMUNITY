@@ -66,18 +66,18 @@ class HoursRelationManager extends InitiativeRelationManager
                 TextColumn::make('hours')
                     ->label(__('models.attributes.hours'))
                     ->numeric(2),
-                TextColumn::make('session.title')
+                TextColumn::make('session.title')->visibleFrom('md')
                     ->label(__('models.attributes.session'))
                     ->placeholder('—')
                     ->toggleable(),
-                TextColumn::make('description')
+                TextColumn::make('description')->visibleFrom('md')
                     ->label(__('models.attributes.description'))
                     ->limit(80)
                     ->wrap(),
                 TextColumn::make('status')
                     ->label(__('models.attributes.hours_status'))
                     ->badge(),
-                TextColumn::make('review_note')
+                TextColumn::make('review_note')->visibleFrom('md')
                     ->label(__('models.attributes.review_note'))
                     ->placeholder('—')
                     ->limit(60)

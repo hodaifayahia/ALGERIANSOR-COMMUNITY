@@ -397,6 +397,10 @@ return [
         'columns' => [
             'uuid' => 'Public identifier',
             'subject_uuid' => 'Public identifier of the record',
+            'event' => 'Event',
+            'initiative' => 'Initiative',
+            'registered_at' => 'Registered at',
+            'revoked' => 'Revoked',
         ],
         'records' => [
             'users' => 'members',

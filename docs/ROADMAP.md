@@ -16,7 +16,7 @@ Mobile approach (decided for speed, ADR in Phase 10): the Android app is a Capac
 | 6 | Events & volunteering | Events with registration, capacity, attendance (QR check-in); initiatives with volunteer sign-up and hours approval; one calendar |
 | 7 | Projects | SRFP: submit, review with a rubric, decision, simple voting; MFI: idea → validation → prototype → pitch stages with Lean Canvas |
 | 8 | Talents, partners, news, recognition | Talent profiles; partner organisations + agreements; news posts; newsletter sending; points + badges; certificates (printable, QR) with a public /verify page |
-| 9 | Quality pass | Database search, admin dashboards + exports, mobile-friendliness of every panel page, security and performance hardening, fix all critical/high issues, minimal API (tokens, devices, notifications) |
+| 9 | Quality pass ✅ | Database search, admin dashboards + exports, mobile-friendliness of every panel page, security and performance hardening, fix all critical/high issues, minimal API (tokens, devices, notifications) |
 | 10 | Android app | Capacitor shell over the responsive platform: login, all modules, native push, deep links, uploads, offline screen; debug APK, then signed APK + AAB; /app page download |
 | 11 | User manuals | Help centre pages in the app (ar/fr/en), one guide per role (student, teacher, admin, partner), PDF quick-start sheets |
 | 12 | Final release | Full regression, deploy checklist, v1.0.0 release notes, final report |

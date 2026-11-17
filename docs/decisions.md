@@ -1412,6 +1412,8 @@ The CHANGELOG closes Phase 3 as `0.3.0` and opens Phase 4 under Unreleased.
   `App\Support\Events\EventTicketQr` is the only class that uses it, so it can be swapped. Phase 9 must either require it
   explicitly in `composer.json` (with the owner's approval) or replace it, because a `composer update` of the package
   that pulls it in could remove it.
+- **Amended (Phase 9, contract §7.7):** `chillerlan/php-qrcode` is now a direct dependency (`^5.0.5` in
+  `composer.json`); the lock is unchanged at 5.0.5 (`DependencyPinTest`). The flag is resolved.
 
 ## Phases 5-6 tracks and integration notes
 
@@ -1656,6 +1658,9 @@ One line each; the rationale is in the code docblocks and the tests.
   auto-revoked; manual award and revoke with a reason (logged). The default catalogue is seeded by key in every
   environment. The leaderboard ranks students per institution (all time or this month); members with a private
   profile are counted but shown anonymously.
+- **Amended (Phase 9, ADR-124):** a registration created already checked in, or an hours entry created already
+  approved, now earns its points on `created` too (same ledger call and unique key), so the Phase 8 limit "automatic
+  awards fire on `updated` only" is lifted.
 
 ## ADR-115 — Certificates and /verify (P8-K)
 
@@ -1738,3 +1743,144 @@ Deviations from the Phase 8 contract reported by Core and the four tracks and ac
   `helpers.agreement_responsible_persons`, `parties`) removed and the agreement section text updated. The
   `fields.agreement_*` labels stay (the manifest still lists those fields).
 - Cross-track journeys in `tests/Feature/Integration/Outreach`; outreach checks in `scripts/smoke-test.sh`.
+
+## ADR-117 — Search matching (P9-A)
+
+- **Status:** accepted · Phase 9
+- **Decision:** a term is trimmed, its inner whitespace collapsed, and must be 2 to 100 characters
+  (`asr.search.min_length`/`max_length`), else no query runs. Matching is `LIKE '%term%'` with `%`, `_` and `\`
+  escaped, through `SearchTerm::apply()` on whitelisted, qualified columns; user input only travels in bindings. The
+  `escape` literal is driver-specific (`SearchTerm::escapeLiteral()`: SQLite has no default escape character).
+- **Limits:** case folding follows the collation (SQLite: ASCII only); no Arabic diacritics or hamza folding;
+  translatable JSON columns (news) are matched on the raw JSON, so terms containing `"` or `\` may miss; LIKE also
+  matches inside HTML tags of rich-text bodies; MySQL with `NO_BACKSLASH_ESCAPES` would reject the escape clause.
+
+## ADR-118 — Search visibility and panels (P9-B, P9-C)
+
+- **Status:** accepted · Phase 9
+- **Decision:** each source returns exactly what its module already shows the viewer (institution scope plus the
+  module rule, copied from the policy); every hit passes `Gate::allows('view')`, tested per type and role. Students
+  and teachers search what they take part in, the admin panel what the member may list (each type also needs the
+  permission of the page its link opens, so a link never answers 403), partners talents and news only. A type whose
+  feature flag is off is unavailable; the Search page opens only when at least one type is available.
+- **Consequence:** Filament renders the topbar field only when a resource of the panel is globally searchable, so
+  the student, teacher and partner panels show no topbar field; the Search page in their navigation covers them.
+
+## ADR-119 — Insights scope (P9-D)
+
+- **Status:** accepted · Phase 9
+- **Decision:** the dashboard KPIs and trends follow the current institution view, cached per view, metric and hour
+  for `asr.insights.cache_ttl` (600 s). Monthly buckets are computed in PHP (no driver-specific date functions).
+  Buckets: members and new members by `created_at` of active users, posts by `created_at`, events held by `ends_at`
+  (status not cancelled, so an ended draft also counts), check-ins by `checked_in_at`, approved hours by `worked_on`,
+  active projects by `created_at`, certificates by `issued_at`; windows end now. Widgets need `View:Insights`.
+
+## ADR-120 — Reports and exports (P9-E, P9-E2)
+
+- **Status:** accepted · Phase 9
+- **Decision:** a Reports page (`/admin/reports`, `View:Reports`) offers five queued Filament exports (members,
+  attendance, volunteer hours, projects, certificates) in XLSX and CSV, each also gated by `viewAny` of its model,
+  scoped by the hidden institution Context (ADR-041), with formula-injection prevention and no phone, e-mail
+  (except members) or review notes. `EventRegistration` and `VolunteerHour` `viewAny` is true for everyone, so
+  `View:Reports` is the effective gate for those two.
+
+## ADR-121 — Security headers and hardening (P9-F)
+
+- **Status:** accepted · Phase 9
+- **Decision:** `SecurityHeaders` is prepended to the `web` and `api` groups (and in every panel stack), so the
+  401/302/429 responses of route middleware carry the headers too. CSP comes from `asr.security.csp` (`'self'` only;
+  `'unsafe-inline' 'unsafe-eval'` for scripts is the documented Livewire/Alpine trade-off); HSTS only in production
+  over HTTPS; headers already set by a response are kept. Secure session cookies default to on in production.
+  Sitemap and robots get cache headers and drop the session middleware; check-in, attendance and certificate print
+  are throttled.
+
+## ADR-122 — Mobile API authentication (P9-G)
+
+- **Status:** accepted · Phase 9
+- **Decision:** `/api/v1` uses Sanctum personal access tokens (ability `mobile`, 90-day expiry, name = device).
+  Sign-in refuses inactive accounts and requires a TOTP or recovery code when 2FA is confirmed; it is throttled by
+  `api-tokens`. A password reset and a password change on the profile page revoke every token; logout revokes the
+  current token and its devices. Errors render as JSON. Contract: `docs/api.md`.
+
+## ADR-123 — Devices (P9-H)
+
+- **Status:** accepted · Phase 9
+- **Decision:** one row per FCM token, re-bound to the caller and the current token when registered again, at most
+  10 per member (least recently seen dropped). The token is never returned by the API nor exported; another
+  member's device answers 404. No push sending yet.
+
+## ADR-124 — Points on create (P9-I, amends ADR-114)
+
+- **Status:** accepted · Phase 9
+- **Decision:** `EventRegistrationObserver` and `VolunteerHourObserver` also award on `created` when the row is
+  already checked in or approved (same idempotent ledger key, after commit).
+
+## Phase 9 tracks and integration notes
+
+Deviations from the Phase 9 contract reported by Core and the four tracks and accepted by the Integrator
+(2026-11-17). One line each; the rationale is in the code docblocks and the tests.
+
+**Core**
+
+- Shield config: the search page and the two insights widgets are excluded from generated permissions (rule-based /
+  custom `View:Insights`); `View:Insights` and `View:Reports` joined the `reports` group with their labels.
+- Three older tests follow the larger `reports` group: `RoleResourceTest`, `RoleMatrixTest` and the
+  `PublicSiteJourney` support (both new permissions are institution-scoped).
+- The LIKE escape literal is chosen per driver (ADR-117).
+
+**p9-search**
+
+- News outside /admin returns published posts linking to the public `news.show` page (`NewsPostPolicy::view` is
+  admin-only), so tests check publication there instead of the Gate.
+- Student project visibility copies `ProjectPolicy::view` (team, reviewer, or showcased with voting started) rather
+  than the §6.1 wording; teacher project hits open `ReviewProject`.
+- /admin link targets: posts → their space's edit page, initiatives → `InitiativeResource` edit, announcements → view,
+  events → `ViewEvent`; each type also needs that page's permission (`Update:Space`, `Update:Initiative`,
+  `Update:NewsPost`, `View:Announcement`; events and talents also `isAdministrator()`).
+- Sources extend a new abstract `PanelSource::forPanel()`; `GlobalSearch` gained `top()` and `isAvailable()`; the
+  interface is unchanged. Topbar result details are keyed (`search.type`) for Filament's `array<string, string>`.
+- Extra keys in `search.php`: `label`, `all`, `types`, `type`, `idle`.
+- Known: /admin announcements include drafts and expired ones (as the resource lists them);
+  `RoleResource::searchRoleNames` still passes `%`/`_` unescaped (bindings only, harmless).
+
+**p9-insights**
+
+- Stats for events held, attendance and volunteer hours link to the Reports page (no admin event/initiative
+  resource); the others link to their resource only when `canAccess()` allows it.
+- Teachers, students and partners opening `/admin/reports` get the panel-access 302 to their own panel; the media cell
+  gets 403.
+- Known: a certificate without a title in the export language shows the fallback-locale title; dashboard numbers lag
+  up to about 10 minutes (cache).
+
+**p9-mobile**
+
+- Comment "load more" limits rendering, not the query (constant query count; actions still resolve by UUID). Known: a
+  notification link to a comment beyond the newest 20 lands without that comment rendered until "load more".
+- The messages indicator hook checks `Messages::canAccess()` instead of a list of panel ids.
+- `ConversationQuery`: the latest-message subquery now also drops `InstitutionScope` and `SoftDeletingScope`,
+  matching the outer query. Known: the inbox preview ignores `cleared_before_id`, as before.
+- 360 px audit notes: tables sit in horizontal scrollers and wide tables (6+ columns) hide secondary columns below
+  `md`; three inline icon actions (about 120 px) stay inline instead of a group (§7.5 asks for more than 2); the
+  space members actions wrap (`flex-wrap`); the 7xl (MyJourney) and 4xl modals only cap their width, so they fit;
+  `ResponsiveMarkupTest` checks these rules heuristically (scroller within 8 lines, one responsive modifier per wide
+  table).
+
+**p9-security**
+
+- The contract's `UpdateUserPassword` does not exist; the profile page (`EditProfile::handleRecordUpdate`) revokes the
+  tokens on a password change (integrator, tested).
+- Cache headers only on sitemap.xml and robots.txt (`/og/*` is a redirect, which `SetCacheHeaders` ignores).
+- Throttles on check-in, attendance and print use inline limits (`throttle:120,1`, `10,1`, `30,1`).
+- The token login looks up `User::withTrashed()` without the institution scope (runs before the institution is
+  resolved); deleted accounts get "inactive", not the credentials message.
+- Query-count tests cover events, volunteering, talents, community feed, space page and notifications (panel and API).
+- Findings — fixed by the integrator: headers missing on route-middleware responses (MEDIUM, ADR-121); password
+  change not revoking tokens (HIGH, ADR-122); `DELETE /api/v1/devices/{unknown}` revealing the model class (LOW, the
+  route now answers a plain 404). Logged: CSP `'unsafe-inline' 'unsafe-eval'` for scripts (LOW); `/og/*` without
+  Cache-Control (LOW); API 2FA attempts limited only by `api-tokens` (INFO, equivalent to the web limiter).
+
+**Integrator**
+
+- `OutreachWorld` checks in and approves its "older" rows quietly (`saveQuietly`), keeping the Phase 8 fixture's
+  empty ledger under ADR-124.
+- Cross-track journeys in `tests/Feature/Integration/Quality`; quality checks in `scripts/smoke-test.sh`.
