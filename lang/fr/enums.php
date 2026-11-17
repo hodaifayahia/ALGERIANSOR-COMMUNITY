@@ -378,6 +378,7 @@ return [
         'events' => 'Événements',
         'volunteering' => 'Bénévolat',
         'projects' => 'Projets et incubation',
+        'recognition' => 'Reconnaissance et certificats',
         'administration' => 'Tâches d’administration',
         'account' => 'Compte et sécurité',
     ],
@@ -509,6 +510,77 @@ return [
         'market' => 'Marché',
         'team' => 'Équipe',
         'presentation' => 'Qualité de la présentation',
+    ],
+
+    'talent_visibility' => [
+        'private' => 'Moi seulement',
+        'institution' => 'Membres de mon établissement',
+        'partners' => 'Mon établissement et les partenaires',
+        'public' => 'Public',
+    ],
+
+    'talent_category' => [
+        'programming' => 'Programmation',
+        'design' => 'Design',
+        'media' => 'Médias et photographie',
+        'writing' => 'Écriture et rédaction',
+        'languages' => 'Langues et traduction',
+        'arts' => 'Arts',
+        'sports' => 'Sport',
+        'entrepreneurship' => 'Entrepreneuriat',
+        'research' => 'Recherche scientifique',
+        'community_service' => 'Action communautaire',
+        'other' => 'Autres domaines',
+    ],
+
+    'news_category' => [
+        'announcement' => 'Annonce',
+        'event_recap' => 'Retour sur un événement',
+        'partnership' => 'Partenariat',
+        'achievement' => 'Réussite',
+        'press' => 'Dans la presse',
+        'other' => 'Autre',
+    ],
+
+    'newsletter_issue_status' => [
+        'draft' => 'Brouillon',
+        'sending' => 'Envoi en cours',
+        'sent' => 'Envoyée',
+        'failed' => 'Échec de l’envoi',
+    ],
+
+    'point_source' => [
+        'event_attended' => 'Présence à un événement',
+        'volunteer_hours' => 'Heures de bénévolat validées',
+        'project_accepted' => 'Projet accepté',
+        'best_answer' => 'Meilleure réponse',
+        'manual' => 'Ajustement manuel',
+    ],
+
+    'badge_metric' => [
+        'total_points' => 'Total des points',
+        'events_attended' => 'Événements suivis',
+        'volunteer_hours' => 'Heures de bénévolat',
+        'projects_accepted' => 'Projets acceptés',
+        'best_answers' => 'Meilleures réponses',
+    ],
+
+    'certificate_type' => [
+        'event_attendance' => 'Présence à un événement',
+        'volunteer_hours' => 'Heures de bénévolat',
+        'project_accepted' => 'Projet accepté',
+        'manual' => 'Certificat de reconnaissance',
+    ],
+
+    'certificate_status' => [
+        'valid' => 'Valide',
+        'revoked' => 'Révoqué',
+        'not_found' => 'Introuvable',
+    ],
+
+    'leaderboard_period' => [
+        'all' => 'Depuis le début',
+        'month' => 'Ce mois-ci',
     ],
 
     'calendar_entry_kind' => [

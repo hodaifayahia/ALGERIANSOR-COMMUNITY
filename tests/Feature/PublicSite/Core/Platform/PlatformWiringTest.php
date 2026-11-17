@@ -2,8 +2,8 @@
 
 use App\Jobs\RefreshPublicStats;
 use App\Listeners\PublicSite\RecordPartnerApplicationConversion;
+use App\Support\Partners\RegistryAgreementSource;
 use App\Support\PublicSite\Agreements\AgreementSource;
-use App\Support\PublicSite\Agreements\SettingsAgreementSource;
 use App\Support\PublicSite\Featured\FeaturedContent;
 use App\Support\PublicSite\Featured\FeaturedContentProvider;
 use App\Support\PublicSite\Seo\PageSeoBuilder;
@@ -29,7 +29,7 @@ it('binds every extension point to its Phase 3 implementation', function (string
     [PublicStats::class, CachedPublicStats::class],
     [ConversionRecorder::class, DatabaseConversionRecorder::class],
     [HeroVariantResolver::class, SettingsHeroVariantResolver::class],
-    [AgreementSource::class, SettingsAgreementSource::class],
+    [AgreementSource::class, RegistryAgreementSource::class],
 ]);
 
 it('keeps featured-content providers registered at boot and asks them first', function (): void {

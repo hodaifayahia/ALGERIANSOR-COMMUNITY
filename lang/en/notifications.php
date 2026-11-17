@@ -7,6 +7,7 @@ return [
         'events' => 'Registration confirmations, waiting list, reminders and cancellations of events.',
         'volunteering' => 'New volunteers, submitted and approved volunteer hours.',
         'projects' => 'Your projects, their reviews and committee decisions, your incubation journey, mentor feedback and pitch day results.',
+        'recognition' => 'The badges you earn and the certificates issued to you.',
         'administration' => 'Accounts awaiting approval, partnership applications and contact messages.',
         'account' => 'Account and security messages; their email cannot be turned off.',
     ],

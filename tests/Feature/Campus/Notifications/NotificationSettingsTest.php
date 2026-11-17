@@ -39,7 +39,7 @@ it('starts from the category defaults and saves the member choices', function ()
     Livewire::test(NotificationSettings::class)
         ->assertSet('data.mail', [
             'announcements' => true, 'community' => false, 'events' => true,
-            'volunteering' => true, 'projects' => true, 'administration' => true, 'account' => true,
+            'volunteering' => true, 'projects' => true, 'recognition' => true, 'administration' => true, 'account' => true,
         ])
         ->assertFormFieldDisabled('mail.account')
         ->assertFormFieldEnabled('mail.community')

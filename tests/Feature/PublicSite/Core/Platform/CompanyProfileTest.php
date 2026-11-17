@@ -6,6 +6,7 @@ use App\Models\Faculty;
 use App\Models\Institution;
 use App\Settings\CompanyProfileSettings;
 use App\Settings\GeneralSettings;
+use App\Support\Partners\AgreementRegistry;
 use App\Support\PublicSite\Agreements\AgreementSource;
 use App\Support\PublicSite\CompanyProfile;
 use App\Support\PublicSite\CompanyProfileManifest;
@@ -92,12 +93,12 @@ it('describes the maps_to targets and the additional fields', function (): void 
         ->and(CompanyProfileManifest::field('agreement.signed_at')?->required)->toBe('when_signed');
 });
 
-it('names where the deferred agreement document is edited and labels the media mentions', function (): void {
+it('names where the agreement document is edited and labels the media mentions', function (): void {
     $document = CompanyProfileManifest::field('agreement.document');
     $mentions = CompanyProfileManifest::field('media_mentions');
 
-    expect($document?->adminLocation)->toBe('Phase 9 (agreements registry)')
-        ->and($document?->target())->toBeNull()
+    expect($document?->adminLocation)->toBe('Partnerships → Agreements → ASR agreement')
+        ->and($document?->target())->toBe('agreement_document')
         ->and($mentions?->label)->toBe(['ar' => 'الظهور الإعلامي', 'fr' => 'Mentions dans les médias', 'en' => 'Media mentions'])
         ->and($mentions?->label)->toBe([
             'ar' => __('models.media_mention.plural', [], 'ar'),
@@ -108,6 +109,7 @@ it('names where the deferred agreement document is edited and labels the media m
 
 it('reads the agreement through AgreementSource with the placeholder rule', function (): void {
     config(['asr.public_site.placeholder_environments' => []]);
+    $primary = app(AgreementRegistry::class)->ensurePrimaryFromManifest();
 
     $source = app(AgreementSource::class);
     $agreement = $source->current('en');
@@ -120,7 +122,7 @@ it('reads the agreement through AgreementSource with the placeholder rule', func
         ->and($source->requiredFields())->toMatchArray(['agreement.title' => true, 'agreement.signed_at' => 'when_signed'])
         ->and($source->rawValue('agreement.objectives')['en'] ?? null)->toStartWith('[TO FILL');
 
-    CompanyProfileSettings::fake(['agreement_title' => ['ar' => '[TO FILL: x]', 'fr' => null, 'en' => null]]);
+    $primary?->replaceTranslations('title', ['ar' => '[TO FILL: x]'])->save();
     expect(app(AgreementSource::class)->current('en'))->toBeNull();
 });
 

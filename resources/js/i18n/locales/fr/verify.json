@@ -1,0 +1,14 @@
+{
+    "title": "Vérifier un certificat",
+    "intro": "Saisissez le code imprimé sur le certificat pour vérifier son authenticité.",
+    "code_label": "Code du certificat",
+    "code_placeholder": "ASR-XXXX-XXXX",
+    "submit": "Vérifier",
+    "holder": "Titulaire",
+    "certificate_title": "Intitulé du certificat",
+    "statuses": {
+        "valid": "Ce certificat est valide.",
+        "revoked": "Ce certificat a été révoqué.",
+        "not_found": "Aucun certificat ne correspond à ce code."
+    }
+}

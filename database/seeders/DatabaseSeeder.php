@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
             InstitutionSeeder::class,
             FacultySeeder::class,
             CauseSeeder::class,
+            // Default badge catalogue (Phase 8, ADR P8-I), in every environment.
+            BadgeSeeder::class,
         ]);
 
         if (app()->environment(DemoUserSeeder::ENVIRONMENTS)) {
@@ -35,6 +37,11 @@ class DatabaseSeeder extends Seeder
                 DemoVolunteeringSeeder::class,
                 DemoProjectSeeder::class,
                 DemoIncubatorSeeder::class,
+                DemoTalentSeeder::class,
+                DemoAgreementSeeder::class,
+                DemoNewsSeeder::class,
+                DemoRecognitionSeeder::class,
+                DemoCertificateSeeder::class,
             ]);
         }
 

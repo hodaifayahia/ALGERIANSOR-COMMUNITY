@@ -48,6 +48,11 @@ return [
         'view_manage_community_settings' => 'Community settings',
         'view_manage_messaging_settings' => 'Messaging settings',
         'view_manage_project_settings' => 'Project settings',
+        'view_any_talent_profile' => 'Browse the talent directory',
+        'update_talent_profile' => 'Hide or show talent profiles',
+        'send_newsletter_issue' => 'Send newsletter issues',
+        'award_badge' => 'Award and revoke badges manually',
+        'revoke_certificate' => 'Revoke certificates',
     ],
 
     /*

@@ -99,7 +99,6 @@ return [
         'notes' => [
             'company_profile' => 'Les textes de cette section proviennent de la page du profil de l’entreprise (Site public → Profil de l’entreprise).',
             'concept' => 'Les paragraphes de cette section sont le concept du programme saisi sur la page du profil de l’entreprise.',
-            'agreement' => 'Le résumé de l’accord se modifie sur la page du profil de l’entreprise (Accord). Un lien facultatif peut être ajouté en dessous.',
             'app_releases' => 'Les versions se gèrent dans Site public → Versions de l’application : cette section affiche celles qui sont publiées.',
             'brand_assets' => 'Les logos se téléversent dans Paramètres → Paramètres généraux. Le logo de l’université est seulement affiché, une fois téléversé sur sa fiche d’établissement.',
             'brand_colors' => 'Les couleurs se modifient sur la page du profil de l’entreprise (Presse) et suivent les couleurs de la marque.',
@@ -164,7 +163,7 @@ return [
             ],
             'agreement' => [
                 'heading' => 'Accord',
-                'description' => 'Le résumé de l’accord de coopération avec l’Université de Ghardaïa. Les informations de signature s’affichent lorsque son statut est signé ou en vigueur.',
+                'description' => 'L’accord de coopération avec l’Université de Ghardaïa est l’accord principal du registre des accords.',
             ],
             'contact' => [
                 'heading' => 'Contact et vidéos',
@@ -248,7 +247,6 @@ return [
             'university_lead_faculty_id' => 'Facultés de l’Université de Ghardaïa.',
             'markdown' => 'Markdown limité : paragraphes, **gras**, *italique*, listes et liens. Le HTML est supprimé.',
             'timeline_date' => 'Une année (2026), un mois (2026-11) ou une date complète (2026-11-18).',
-            'agreement_responsible_persons' => 'Réservé aux administrateurs : jamais affiché publiquement.',
         ],
         'university' => [
             'heading' => 'Université de Ghardaïa',
@@ -259,10 +257,6 @@ return [
             'heading' => 'Coordonnées et réseaux sociaux',
             'text' => 'L’adresse e-mail de contact, le téléphone, l’adresse postale et les liens des réseaux sociaux se modifient dans les paramètres généraux.',
             'action' => 'Ouvrir les paramètres généraux',
-        ],
-        'parties' => [
-            'university' => 'Université de Ghardaïa',
-            'algeriansor' => 'ALGERIANSOR COMMUNITY',
         ],
     ],
 

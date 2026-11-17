@@ -22,9 +22,9 @@ Mobile approach (decided for speed, ADR in Phase 10): the Android app is a Capac
 | 12 | Final release | Full regression, deploy checklist, v1.0.0 release notes, final report |
 
 ## Obligations carried over from Phase 3 (into Phase 8)
-- Newsletter sending: every newsletter carries the subscriber's signed `unsubscribeUrl()` in its body plus the `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers (RFC 8058), as the Phase 3 confirmation e-mail does.
-- Rebind `AgreementSource` to the agreements registry (its first record) and move the `agreement_*` company-profile settings into it with a settings migration (ADR-062).
-- Register the `FeaturedContent` slot `news_social.news` and the module nav entries as each module ships (Community in Phase 4, events in Phase 6, and so on).
+- [x] Newsletter sending: every newsletter carries the subscriber's signed `unsubscribeUrl()` in its body plus the `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers (RFC 8058), as the Phase 3 confirmation e-mail does. Done in Phase 8 (ADR-112).
+- [x] Rebind `AgreementSource` to the agreements registry and move the `agreement_*` company-profile settings into it with a settings migration (ADR-062). Done in Phase 8: the registry's primary agreement, not its first record (ADR-109, ADR-110).
+- [x] Register the `FeaturedContent` slot `news_social.news` and the module nav entries as each module ships (Community in Phase 4, events in Phase 6, and so on). Done: `news_social.news` and the talents and news module entries in Phase 8.
 
 ## Dropped (can be added after release)
 AI features; ASR Academy (courses); service-learning; forms & surveys builder; opportunities marketplace; mentorship; challenges & hackathons; Open Badges / verifiable credentials; live audio/video rooms; trust levels, reputation, quizzes, scheduling calendar, space analytics; lite mode / PWA; Meilisearch; the full benchmark audit (AUDIT/BENCHMARK/GAP_PLAN); VitePress docs site; automated screenshots.

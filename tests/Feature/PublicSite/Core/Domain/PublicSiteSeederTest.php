@@ -202,7 +202,6 @@ test('company profile placeholders come from the manifest and the lead faculty i
     expect(Placeholder::contains($settings->company_legal_form))->toBeTrue()
         ->and(Placeholder::contains($settings->company_mission))->toBeTrue()
         ->and($settings->company_founding_year)->toBeNull()
-        ->and($settings->agreement_status)->toBe('proposed')
         ->and($settings->university_lead_faculty_id)->toBeNull();
 
     $this->seed(FacultySeeder::class);

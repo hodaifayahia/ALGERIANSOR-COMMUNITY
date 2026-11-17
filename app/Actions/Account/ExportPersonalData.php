@@ -16,12 +16,15 @@ use App\Notifications\Admin\TeacherAccountApproved;
 use App\Notifications\Admin\TeacherAccountRejected;
 use App\Providers\AdministrationServiceProvider;
 use App\Support\Announcements\AnnouncementEraser;
+use App\Support\Certificates\CertificateEraser;
 use App\Support\Community\CommunityEraser;
 use App\Support\Events\EventEraser;
 use App\Support\Incubator\IncubatorEraser;
 use App\Support\Institutions\CurrentInstitution;
 use App\Support\Messaging\MessagingEraser;
 use App\Support\Projects\ProjectEraser;
+use App\Support\Recognition\RecognitionEraser;
+use App\Support\Talents\TalentEraser;
 use App\Support\Volunteering\VolunteeringEraser;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
@@ -123,6 +126,9 @@ class ExportPersonalData
             'volunteering' => app(VolunteeringEraser::class)->exportMember($user),
             'projects' => app(ProjectEraser::class)->exportMember($user),
             'incubator' => app(IncubatorEraser::class)->exportMember($user),
+            'talents' => app(TalentEraser::class)->export($user),
+            'recognition' => app(RecognitionEraser::class)->export($user),
+            'certificates' => app(CertificateEraser::class)->export($user),
         ];
     }
 

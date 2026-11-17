@@ -7,6 +7,7 @@ return [
         'events' => 'Confirmation d’inscription, liste d’attente, rappels et annulations d’événements.',
         'volunteering' => 'Nouveaux bénévoles, heures soumises et validées.',
         'projects' => 'Vos projets, leurs évaluations et les décisions du comité, votre parcours d’incubation, les retours du mentor et les résultats des journées de pitch.',
+        'recognition' => 'Les badges que vous obtenez et les certificats qui vous sont délivrés.',
         'administration' => 'Comptes en attente de validation, demandes de partenariat et messages de contact.',
         'account' => 'Messages relatifs au compte et à la sécurité ; leur e-mail ne peut pas être désactivé.',
     ],

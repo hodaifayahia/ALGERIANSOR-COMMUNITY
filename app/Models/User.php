@@ -27,6 +27,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -80,6 +81,10 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read UserProfile|null $profile
  * @property-read User|null $approver
  * @property-read Collection<int, Organization> $organizations
+ * @property-read TalentProfile|null $talentProfile
+ * @property-read Collection<int, PointEntry> $pointEntries
+ * @property-read Collection<int, Badge> $badges
+ * @property-read Collection<int, Certificate> $certificates
  */
 #[Fillable([
     'institution_id',
@@ -230,6 +235,48 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
     public function organizations(): BelongsToMany
     {
         return $this->belongsToMany(Organization::class)->withPivot('role')->withTimestamps();
+    }
+
+    /**
+     * The member's talent profile (Phase 8, one per student).
+     *
+     * @return HasOne<TalentProfile, $this>
+     */
+    public function talentProfile(): HasOne
+    {
+        return $this->hasOne(TalentProfile::class);
+    }
+
+    /**
+     * Points ledger rows of the member (Phase 8, ADR P8-H).
+     *
+     * @return HasMany<PointEntry, $this>
+     */
+    public function pointEntries(): HasMany
+    {
+        return $this->hasMany(PointEntry::class);
+    }
+
+    /**
+     * Badges held by the member (Phase 8, ADR P8-I); the pivot is UserBadge.
+     *
+     * @return BelongsToMany<Badge, $this, UserBadge>
+     */
+    public function badges(): BelongsToMany
+    {
+        return $this->belongsToMany(Badge::class, 'badge_user')
+            ->using(UserBadge::class)
+            ->withPivot(['id', 'awarded_at', 'awarded_by', 'reason']);
+    }
+
+    /**
+     * Certificates issued to the member (Phase 8, ADR P8-K).
+     *
+     * @return HasMany<Certificate, $this>
+     */
+    public function certificates(): HasMany
+    {
+        return $this->hasMany(Certificate::class);
     }
 
     /**

@@ -48,6 +48,11 @@ return [
         'view_manage_community_settings' => 'Paramètres de la communauté',
         'view_manage_messaging_settings' => 'Paramètres de la messagerie',
         'view_manage_project_settings' => 'Paramètres des projets',
+        'view_any_talent_profile' => 'Parcourir l’annuaire des talents',
+        'update_talent_profile' => 'Masquer ou afficher les profils de talents',
+        'send_newsletter_issue' => 'Envoyer les newsletters',
+        'award_badge' => 'Attribuer et retirer des badges manuellement',
+        'revoke_certificate' => 'Révoquer des certificats',
     ],
 
     /*

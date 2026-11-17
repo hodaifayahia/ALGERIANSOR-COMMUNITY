@@ -54,6 +54,13 @@ return [
         'mentees' => 'My mentees',
         'mentee_journey' => 'Mentee journey',
         'pitch_jury' => 'Pitch juries',
+        'my_talent_profile' => 'My talent profile',
+        'talent_directory' => 'Talent directory',
+        'talent_profile' => 'Talent profile',
+        'my_certificates' => 'My certificates',
+        'my_achievements' => 'My achievements',
+        'leaderboard' => 'Leaderboard',
+        'my_agreements' => 'Our agreements',
     ],
 
     /*
@@ -63,6 +70,12 @@ return [
         'projects' => 'SRFP projects',
         'mfi_journeys' => 'Incubation journeys',
         'pitch_days' => 'Pitch days',
+        'agreements' => 'Agreements',
+        'news_posts' => 'News',
+        'newsletter_issues' => 'Newsletter issues',
+        'badges' => 'Badges',
+        'point_entries' => 'Points ledger',
+        'certificates' => 'Certificates',
     ],
 
 ];

@@ -99,7 +99,6 @@ return [
         'notes' => [
             'company_profile' => 'The texts shown in this section come from the company profile page (Website → Company profile).',
             'concept' => 'The paragraphs of this section are the programme concept of the company profile page.',
-            'agreement' => 'The agreement summary is edited on the company profile page (Agreement). An optional link can be added below it.',
             'app_releases' => 'Releases are managed in Website → App releases: this section shows the published ones.',
             'brand_assets' => 'The logos are uploaded in Settings → General settings. The university’s logo is shown for display only, once uploaded on its institution record.',
             'brand_colors' => 'The colours are edited on the company profile page (Press) and follow the brand colours of the branding settings.',
@@ -164,7 +163,7 @@ return [
             ],
             'agreement' => [
                 'heading' => 'Agreement',
-                'description' => 'The summary of the cooperation agreement with the University of Ghardaïa. Signing details are shown once its status is signed or in force.',
+                'description' => 'The cooperation agreement with the University of Ghardaïa is the primary agreement of the agreements registry.',
             ],
             'contact' => [
                 'heading' => 'Contact and videos',
@@ -248,7 +247,6 @@ return [
             'university_lead_faculty_id' => 'Faculties of the University of Ghardaïa.',
             'markdown' => 'Limited Markdown: paragraphs, **bold**, *italics*, lists and links. HTML is removed.',
             'timeline_date' => 'A year (2026), a month (2026-11) or a full date (2026-11-18).',
-            'agreement_responsible_persons' => 'For administrators only: never shown publicly.',
         ],
         'university' => [
             'heading' => 'University of Ghardaïa',
@@ -259,10 +257,6 @@ return [
             'heading' => 'Contact details and social links',
             'text' => 'The contact e-mail, phone number, postal address and social links are edited in the general settings.',
             'action' => 'Open the general settings',
-        ],
-        'parties' => [
-            'university' => 'University of Ghardaïa',
-            'algeriansor' => 'ALGERIANSOR COMMUNITY',
         ],
     ],
 

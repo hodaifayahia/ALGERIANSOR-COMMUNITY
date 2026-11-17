@@ -8,9 +8,12 @@ use App\Enums\Role;
 use App\Enums\SectionType;
 use App\Filament\Admin\Resources\Activities\Support\ActivityPresenter;
 use App\Models\Activity;
+use App\Models\Agreement;
 use App\Models\Announcement;
 use App\Models\AppRelease;
+use App\Models\Badge;
 use App\Models\Cause;
+use App\Models\Certificate;
 use App\Models\Comment;
 use App\Models\ContactMessage;
 use App\Models\ContentReport;
@@ -22,6 +25,8 @@ use App\Models\Initiative;
 use App\Models\Institution;
 use App\Models\MediaMention;
 use App\Models\MfiJourney;
+use App\Models\NewsletterIssue;
+use App\Models\NewsPost;
 use App\Models\Organization;
 use App\Models\PageSection;
 use App\Models\PartnerApplication;
@@ -55,7 +60,8 @@ it('labels every event of the audit trail in every language', function (Locale $
         'hidden', 'unhidden', 'auto_hidden', 'removed', 'reports_dismissed', 'reports_actioned', 'member_banned',
         'member_unbanned', 'member_muted', 'role_changed', 'ownership_transferred', 'hours_approved', 'hours_rejected',
         'status_changed', 'reviewers_assigned', 'voting_opened', 'voting_closed', 'stage_approved', 'stage_returned',
-        'pitch_closed',
+        'pitch_closed', 'newsletter_sent', 'certificate_issued_bulk', 'certificate_revoked', 'badge_awarded',
+        'badge_revoked', 'points_adjusted', 'agreement_primary_set', 'talent_hidden',
     );
 })->with(Locale::cases());
 
@@ -89,6 +95,11 @@ it('labels and links every audited subject type', function (): void {
         'models.project.singular' => Project::factory()->create(),
         'models.mfi_journey.singular' => MfiJourney::factory()->create(),
         'models.pitch_day.singular' => PitchDay::factory()->create(),
+        'models.agreement.singular' => Agreement::factory()->create(),
+        'models.news_post.singular' => NewsPost::factory()->create(),
+        'models.newsletter_issue.singular' => NewsletterIssue::factory()->create(),
+        'models.certificate.singular' => Certificate::factory()->create(),
+        'models.badge.singular' => Badge::factory()->create(),
     ];
 
     expect(array_values(array_map(fn (array $type): string => $type['label'], ActivityPresenter::SUBJECT_TYPES)))

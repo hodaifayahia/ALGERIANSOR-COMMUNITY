@@ -12,6 +12,7 @@ use App\Providers\Filament\TeacherPanelProvider;
 use App\Providers\FortifyServiceProvider;
 use App\Providers\InstitutionServiceProvider;
 use App\Providers\OnboardingServiceProvider;
+use App\Providers\OutreachServiceProvider;
 use App\Providers\ProjectsServiceProvider;
 use App\Providers\PublicSiteServiceProvider;
 use App\Providers\SettingsServiceProvider;
@@ -32,4 +33,5 @@ return [
     CommunityServiceProvider::class,
     CampusServiceProvider::class,
     ProjectsServiceProvider::class,
+    OutreachServiceProvider::class,
 ];

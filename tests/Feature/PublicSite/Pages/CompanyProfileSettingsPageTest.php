@@ -53,7 +53,6 @@ it('saves the company facts, a repeater and the typed fields, and logs the chang
             'featured_video_url' => 'https://youtu.be/dQw4w9WgXcQ',
             'contact_map_latitude' => '32.4909',
             'contact_map_longitude' => '3.6735',
-            'agreement_status' => 'under_negotiation',
             'company_values' => [
                 ['icon' => 'sprout', 'title' => ['ar' => 'التضامن', 'fr' => '', 'en' => null], 'description' => ['ar' => 'نعمل معًا.', 'fr' => null, 'en' => null]],
             ],
@@ -68,7 +67,6 @@ it('saves the company facts, a repeater and the typed fields, and logs the chang
         ->and($settings->company_website)->toBe('https://algeriansor.example')
         ->and($settings->featured_video_url)->toBe('https://youtu.be/dQw4w9WgXcQ')
         ->and($settings->contact_map_latitude)->toBe(32.4909)
-        ->and($settings->agreement_status)->toBe('under_negotiation')
         ->and($settings->company_values)->toBe([
             ['icon' => 'sprout', 'title' => ['ar' => 'التضامن', 'fr' => null, 'en' => null], 'description' => ['ar' => 'نعمل معًا.', 'fr' => null, 'en' => null]],
         ]);
@@ -141,7 +139,7 @@ it('gives every list of the page visible Move up / Move down buttons (WCAG 2.5.7
     }
 
     expect(collect(array_keys($repeaters))->contains(fn (string $path): bool => str_ends_with($path, 'company_timeline')))->toBeTrue()
-        ->and(count($repeaters))->toBeGreaterThan(5)
+        ->and(count($repeaters))->toBeGreaterThanOrEqual(5)
         ->and(array_keys(array_filter($repeaters, fn (bool $withButtons): bool => ! $withButtons)))->toBe([]);
 });
 
@@ -153,7 +151,7 @@ it('marks the fields still holding a placeholder as to fill', function (): void 
     expect($page->needsInput('company_mission'))->toBeTrue()
         ->and($page->needsInput('company_founding_year'))->toBeTrue()
         ->and($page->needsInput('programme_concept'))->toBeFalse()
-        ->and($page->needsInput('agreement_signed_at'))->toBeFalse();
+        ->and($page->needsInput('agreement_title'))->toBeFalse();
 });
 
 it('shows the to fill badges of the values just saved in the response of the save', function (): void {

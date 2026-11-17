@@ -5,6 +5,7 @@ use App\Enums\SectionType;
 use App\Models\Faculty;
 use App\Models\Institution;
 use App\Settings\CompanyProfileSettings;
+use App\Support\Partners\AgreementRegistry;
 use Database\Seeders\PublicSiteSeeder;
 use Tests\Feature\PublicSite\Sections\Narrative\Support\NarrativeSections;
 
@@ -82,10 +83,10 @@ it('presents the partnership parties with the lead faculty and university of the
 });
 
 it('shows the agreement status from AgreementSource with a localized link', function (): void {
-    CompanyProfileSettings::fake([
-        'agreement_title' => ['ar' => 'اتفاقية التعاون', 'fr' => 'Accord de coopération', 'en' => 'Cooperation agreement'],
-        'agreement_status' => 'signed',
-        'agreement_signed_at' => '2026-10-01',
+    app(AgreementRegistry::class)->primary()?->update([
+        'title' => ['ar' => 'اتفاقية التعاون', 'fr' => 'Accord de coopération', 'en' => 'Cooperation agreement'],
+        'status' => 'signed',
+        'signed_at' => '2026-10-01',
     ]);
 
     $section = NarrativeSections::section(SectionType::Partnership);
@@ -99,10 +100,10 @@ it('shows the agreement status from AgreementSource with a localized link', func
 });
 
 it('never shows a signing date on the badge of an agreement that is not signed yet', function (string $status): void {
-    CompanyProfileSettings::fake([
-        'agreement_title' => ['ar' => 'اتفاقية التعاون', 'fr' => 'Accord de coopération', 'en' => 'Cooperation agreement'],
-        'agreement_status' => $status,
-        'agreement_signed_at' => '2026-10-01',
+    app(AgreementRegistry::class)->primary()?->update([
+        'title' => ['ar' => 'اتفاقية التعاون', 'fr' => 'Accord de coopération', 'en' => 'Cooperation agreement'],
+        'status' => $status,
+        'signed_at' => '2026-10-01',
     ]);
 
     $agreement = NarrativeSections::present(NarrativeSections::section(SectionType::Partnership), Locale::En)->data['agreement'];
@@ -111,7 +112,7 @@ it('never shows a signing date on the badge of an agreement that is not signed y
 })->with(['proposed', 'under_negotiation']);
 
 it('hides the agreement badge while the agreement title is an unfilled placeholder in production', function (): void {
-    CompanyProfileSettings::fake(['agreement_title' => ['ar' => '[TO FILL: title]', 'fr' => '[TO FILL: titre]', 'en' => null]]);
+    app(AgreementRegistry::class)->primary()?->replaceTranslations('title', ['ar' => '[TO FILL: title]', 'fr' => '[TO FILL: titre]'])->save();
     NarrativeSections::stripPlaceholders();
 
     expect(NarrativeSections::present(NarrativeSections::section(SectionType::Partnership))->data['agreement'])->toBeNull();

@@ -36,6 +36,10 @@ class PermissionsMatrixCommand extends Command
         'communication' => 'Communication (announcements, messaging settings)',
         'activities' => 'Activities (events, volunteering initiatives)',
         'projects' => 'Projects (SRFP projects, MFI incubator, pitch days, project settings)',
+        'talents' => 'Talents (directory, hiding profiles)',
+        'partnerships' => 'Partnerships (agreements registry)',
+        'news' => 'News and newsletter issues',
+        'recognition' => 'Recognition (badges, points ledger, certificates)',
         'settings' => 'Settings pages',
         'reports' => 'Reports',
         'panels' => 'Panels',
@@ -65,6 +69,9 @@ class PermissionsMatrixCommand extends Command
         'Export' => 'Export {subject}',
         'Moderate' => 'Moderate (hide, unhide, remove, restore) {subject} and their comments',
         'Resolve' => 'Resolve (dismiss or act on) {subject}',
+        'Send' => 'Send {subject} (test and real send)',
+        'Award' => 'Award and revoke {subject} manually',
+        'Revoke' => 'Revoke {subject}',
     ];
 
     /**
@@ -89,6 +96,13 @@ class PermissionsMatrixCommand extends Command
         'Project' => ['SRFP projects', 'SRFP project'],
         'MfiJourney' => ['MFI incubator journeys', 'MFI incubator journey'],
         'PitchDay' => ['pitch days', 'pitch day'],
+        'TalentProfile' => ['talent profiles', 'talent profile'],
+        'Agreement' => ['partnership agreements', 'partnership agreement'],
+        'NewsPost' => ['news articles', 'news article'],
+        'NewsletterIssue' => ['newsletter issues', 'newsletter issue'],
+        'Badge' => ['badges', 'badge'],
+        'PointEntry' => ['points ledger entries', 'points ledger entry'],
+        'Certificate' => ['certificates', 'certificate'],
     ];
 
     /**
@@ -123,6 +137,10 @@ class PermissionsMatrixCommand extends Command
         '**Messaging** — no permission: active administrators, teachers and students use it while the `messaging` module is on; partners have no messaging. The rules apply to starting a conversation or adding someone to a group (replying only needs active participation and no block): national administrators reach anyone, institution administrators anyone of their institution, teachers the teachers, students and administrators of their institution, students their institution\'s administrators, teachers they share a space, event or initiative with (or whose inbox is open) and, when the messaging settings allow it, students they share such a context with; a block in either direction stops it (`MessagingAccess`, `ConversationPolicy`, `MessagePolicy`).',
         '**Announcements, events and initiatives** — teachers hold no permission: they write announcements only to the spaces they own or moderate, and manage only the events they organise and the initiatives they supervise; students and teachers register for events and volunteer through rule-based abilities (`AnnouncementPolicy`, `EventPolicy`, `InitiativePolicy`, `VolunteerHourPolicy`). National announcements (no institution) are written by national administrators only; institution administrators act on their institution only, and the messaging settings page is national-only.',
         '**Projects and incubator** — students and teachers hold no permission: while the `projects` (SRFP) or `incubator` (MFI) module is on, student participants draft projects as team leads and edit them with their members while a draft or after changes are requested, teachers score the projects they are assigned to review, participants vote on showcased projects of their institution during an open window (never on their own team\'s project), students run their own incubator journey, the mentor they choose reviews their stages, and jurors score the entries of the pitch days they sit on (`ProjectPolicy`, `ProjectReviewPolicy`, `MfiJourneyPolicy`, `PitchDayPolicy`). Committee abilities (assigning reviewers, decisions, voting windows, stage reviews without a mentor, pitch days) need the `projects` permissions on the institution; the project settings page is national-only.',
+        '**Talents** — students hold no permission: while the `talents` module is on, student participants own one talent profile and choose who sees it (only them, their institution, their institution and partners, or the public `/talents` page with consent); participants and partners read the directory within those levels, hidden profiles are visible only to their owner and to holders of `Update:TalentProfile` on the institution (`TalentProfilePolicy`, `TalentProfile::visibleTo()`).',
+        '**Agreements** — the registry is platform-level; institution administrators only view agreements linked to their institution, partners read their own organisation\'s agreements and signed copies while the `agreements` module is on (never the responsible persons), and one agreement is the ASR agreement shown on the public site (`AgreementPolicy`).',
+        '**News and newsletter** — news articles are platform-level and edited by administrators and the media cell (no permanent deletion for the media cell); newsletter issues are administrators-only (Law 18-07), edited and deleted while drafts and sent once to the confirmed subscribers of their locale (`NewsPostPolicy`, `NewsletterIssuePolicy`).',
+        '**Recognition** — members hold no permission: they read their own points, badges and certificates; the points ledger is append-only (manual adjustments with a reason, no edits or deletions), badges are awarded and revoked manually for members of the administrator\'s institution while the `gamification` module is on, and certificates are issued and revoked on the institution, never edited (`PointEntryPolicy`, `BadgePolicy`, `CertificatePolicy`).',
         '**Contact messages and newsletter** — both come from the public forms only (`create` is never allowed) and subscribers are never edited; exporting the mailing list needs `Export:NewsletterSubscriber` (`ContactMessagePolicy`, `NewsletterSubscriberPolicy`).',
         '**Community** — members take part without any permission: active teachers and students (staff and alumni included) of an institution, while the `community` module is on, act according to their space membership and space role (owner, moderator, member) (`CommunityAccess`, `SpacePolicy`, `PostPolicy`, `CommentPolicy`); partners and administrators have no member pages. Only teachers create spaces from their panel, only teachers post reflections, and polls are for teachers or the space\'s owner and moderators; clubs are created in `/admin` only.',
         '**Community** — spaces, posts, comments and reports belong to one institution: content of another institution, invite-only spaces for non-members, spaces a member is banned from, hidden content for anyone but its author and the space\'s moderators, and posts of deleted spaces or deleted authors answer 404. The community permissions act on the administrator\'s institution only (national administrators: every institution); the community settings page (banned words, automatic hide threshold) is national-only.',

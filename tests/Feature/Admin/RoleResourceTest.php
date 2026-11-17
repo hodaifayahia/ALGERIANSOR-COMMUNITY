@@ -92,6 +92,11 @@ it('lists the settings pages and the custom permissions', function (): void {
             'Export:NewsletterSubscriber',
             'Resolve:ContentReport',
             'Moderate:Post',
+            'ViewAny:TalentProfile',
+            'Update:TalentProfile',
+            'Send:NewsletterIssue',
+            'Award:Badge',
+            'Revoke:Certificate',
         ]);
 });
 

@@ -9,6 +9,7 @@ use App\Models\AppRelease;
 use App\Settings\BrandingSettings;
 use App\Settings\CompanyProfileSettings;
 use App\Settings\PublicSiteSettings;
+use App\Support\Partners\AgreementRegistry;
 use App\Support\PublicSite\Sections\SectionRegistry;
 use Illuminate\Http\UploadedFile;
 use Tests\Feature\PublicSite\Pages\Support\PagesFixtures;
@@ -125,9 +126,8 @@ it('reads the agreement through AgreementSource and shows signing details only o
     $section = PagesFixtures::section(PublicPageKey::About, SectionType::Agreement);
     $section->update(['content' => [...($section->content ?? []), 'link_label' => ['ar' => 'اقرأ المزيد'], 'link_href' => 'javascript:alert(1)']]);
 
-    $settings = app(CompanyProfileSettings::class);
-    $settings->agreement_signed_at = '2026-10-01';
-    $settings->save();
+    $agreement = app(AgreementRegistry::class)->primary();
+    $agreement?->update(['signed_at' => '2026-10-01']);
 
     $proposed = PagesFixtures::present($section, Locale::Fr);
 
@@ -138,8 +138,7 @@ it('reads the agreement through AgreementSource and shows signing details only o
         ->and($proposed?->data['link_href'])->toBeNull()
         ->and($proposed?->data['link_label'])->toBeNull();
 
-    $settings->agreement_status = AgreementStatus::Signed->value;
-    $settings->save();
+    $agreement?->update(['status' => AgreementStatus::Signed]);
 
     $signed = PagesFixtures::present($section, Locale::Fr);
 

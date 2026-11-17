@@ -48,6 +48,11 @@ return [
         'view_manage_community_settings' => 'إعدادات المجتمع',
         'view_manage_messaging_settings' => 'إعدادات الرسائل',
         'view_manage_project_settings' => 'إعدادات المشاريع',
+        'view_any_talent_profile' => 'تصفّح دليل المواهب',
+        'update_talent_profile' => 'إخفاء الملفات المهارية أو إظهارها',
+        'send_newsletter_issue' => 'إرسال رسائل النشرة',
+        'award_badge' => 'منح الشارات وسحبها يدويًا',
+        'revoke_certificate' => 'إلغاء الشهادات',
     ],
 
     /*

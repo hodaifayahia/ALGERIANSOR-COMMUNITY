@@ -21,6 +21,8 @@ it('presents every tab on the home page as coming soon while no module is availa
         'asr.public_site.module_routes.events' => null,
         'asr.public_site.module_routes.projects' => null,
         'asr.public_site.module_routes.incubator' => null,
+        'asr.public_site.module_routes.talents' => null,
+        'asr.public_site.module_routes.news' => null,
     ]);
 
     $payload = NarrativeSections::present(NarrativeSections::section(SectionType::FeatureTour), Locale::Fr);

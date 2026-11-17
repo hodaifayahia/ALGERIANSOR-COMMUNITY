@@ -79,6 +79,8 @@ it('receives no module link while every module is off', function (): void {
         'asr.public_site.module_routes.events' => null,
         'asr.public_site.module_routes.projects' => null,
         'asr.public_site.module_routes.incubator' => null,
+        'asr.public_site.module_routes.talents' => null,
+        'asr.public_site.module_routes.news' => null,
     ]);
 
     $this->get('/')
@@ -92,6 +94,8 @@ it('receives module links in the language of the page', function (): void {
                 ['key' => 'events', 'url' => url("/{$locale}/events")],
                 ['key' => 'projects', 'url' => url("/{$locale}/projects")],
                 ['key' => 'incubator', 'url' => url("/{$locale}/incubator")],
+                ['key' => 'talents', 'url' => url("/{$locale}/talents")],
+                ['key' => 'news', 'url' => url("/{$locale}/news")],
             ]));
     }
 });

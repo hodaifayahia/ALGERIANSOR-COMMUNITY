@@ -34,16 +34,16 @@ section would publish one or a field required for production is empty.
 | `company.website` | Company website | موقع الشركة | to_fill | Footer, Story and timeline, Official descriptions | no | url | Website → Company profile → Company |
 | `team.company_members → team_members.community` | ALGERIANSOR COMMUNITY team | فريق ALGERIANSOR COMMUNITY | to_fill | Team | yes | repeater | Website → Team |
 | `team.university_coordinators → team_members.university` | University of Ghardaïa coordinators | منسقو جامعة غرداية | to_fill | Team | yes | repeater | Website → Team |
-| `agreement.status` | Agreement status | حالة الاتفاقية | confirm | Partnership, Partnership agreement | yes | enum | Website → Company profile → Agreement |
-| `agreement.type` | Agreement type | نوع الاتفاقية | to_fill | Partnership agreement | no | enum | Website → Company profile → Agreement |
-| `agreement.objectives` | Agreement objectives | أهداف الاتفاقية | to_fill | Partnership agreement | yes | textarea | Website → Company profile → Agreement |
-| `agreement.reference_number` | Agreement reference | مرجع الاتفاقية | to_fill | Partnership agreement | no | text | Website → Company profile → Agreement |
-| `agreement.signed_at` | Signing date | تاريخ التوقيع | to_fill | Partnership, Partnership agreement | when signed | date | Website → Company profile → Agreement |
-| `agreement.start_date` | Start date | تاريخ السريان | to_fill | Partnership, Partnership agreement | when signed | date | Website → Company profile → Agreement |
-| `agreement.end_date` | End date | تاريخ الانتهاء | to_fill | Partnership agreement | no | date | Website → Company profile → Agreement |
-| `agreement.signatories` | Signatories | الموقِّعون | to_fill | Partnership agreement | when signed | repeater | Website → Company profile → Agreement |
-| `agreement.responsible_persons` | Persons responsible for follow-up | المسؤولون عن المتابعة | to_fill | — | no | text | Website → Company profile → Agreement |
-| `agreement.document` | Agreement document (PDF) | نص الاتفاقية (PDF) | to_fill | — | no | file | Phase 9 (agreements registry) |
+| `agreement.status` | Agreement status | حالة الاتفاقية | confirm | Partnership, Partnership agreement | yes | enum | Partnerships → Agreements → ASR agreement |
+| `agreement.type` | Agreement type | نوع الاتفاقية | to_fill | Partnership agreement | no | enum | Partnerships → Agreements → ASR agreement |
+| `agreement.objectives` | Agreement objectives | أهداف الاتفاقية | to_fill | Partnership agreement | yes | textarea | Partnerships → Agreements → ASR agreement |
+| `agreement.reference_number` | Agreement reference | مرجع الاتفاقية | to_fill | Partnership agreement | no | text | Partnerships → Agreements → ASR agreement |
+| `agreement.signed_at` | Signing date | تاريخ التوقيع | to_fill | Partnership, Partnership agreement | when signed | date | Partnerships → Agreements → ASR agreement |
+| `agreement.start_date` | Start date | تاريخ السريان | to_fill | Partnership, Partnership agreement | when signed | date | Partnerships → Agreements → ASR agreement |
+| `agreement.end_date` | End date | تاريخ الانتهاء | to_fill | Partnership agreement | no | date | Partnerships → Agreements → ASR agreement |
+| `agreement.signatories` | Signatories | الموقِّعون | to_fill | Partnership agreement | when signed | repeater | Partnerships → Agreements → ASR agreement |
+| `agreement.responsible_persons` | Persons responsible for follow-up | المسؤولون عن المتابعة | to_fill | — | no | text | Partnerships → Agreements → ASR agreement |
+| `agreement.document` | Agreement document (PDF) | نص الاتفاقية (PDF) | to_fill | — | no | file | Partnerships → Agreements → ASR agreement |
 | `contact.email → general.contact_email` | Contact email | البريد الإلكتروني للتواصل | to_fill | Footer, Contact details, Fact sheet | yes | email | Settings → General settings |
 | `contact.phone → general.contact_phone` | Phone | رقم الهاتف | to_fill | Footer, Contact details | no | phone | Settings → General settings |
 | `contact.address → general.address` | Address | العنوان | to_fill | Footer, Contact details | yes | textarea | Settings → General settings |

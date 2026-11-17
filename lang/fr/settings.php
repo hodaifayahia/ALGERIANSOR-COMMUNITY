@@ -325,7 +325,7 @@ return [
             ],
             'agreements' => [
                 'label' => 'Conventions de coopération',
-                'description' => 'Registre des conventions, engagements des parties et rappels de renouvellement.',
+                'description' => 'Registre des conventions, engagements des parties et exemplaires signés, consultables par les partenaires concernés.',
             ],
             'partners' => [
                 'label' => 'Partenaires stratégiques',

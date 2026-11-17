@@ -6,11 +6,13 @@ use App\Enums\LegalPageKey;
 use App\Enums\Locale;
 use App\Enums\PublicPageKey;
 use App\Http\Controllers\Controller;
+use App\Models\NewsPost;
 use App\Models\PageSection;
 use App\Models\PublicPage;
 use App\Support\Institutions\CurrentInstitution;
 use App\Support\PublicSite\ContentVersion;
 use App\Support\PublicSite\LocalizedUrl;
+use App\Support\PublicSite\Modules;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
@@ -76,13 +78,35 @@ class SitemapController extends Controller
             ];
         }
 
+        // News (Phase 8, ADR P8-F): the index and every published article while the module is on.
+        if (Modules::available('news')) {
+            $articles = NewsPost::query()->published()->orderByDesc('published_at')->orderByDesc('id')->get(['id', 'slug', 'published_at', 'updated_at']);
+
+            $entries[] = [
+                'route' => 'news.index',
+                'lastmod' => $this->date($articles->first()?->published_at),
+                'changefreq' => 'daily',
+                'priority' => '0.6',
+            ];
+
+            foreach ($articles as $article) {
+                $entries[] = [
+                    'route' => 'news.show',
+                    'params' => ['slug' => $article->slug],
+                    'lastmod' => $this->date($article->updated_at ?? $article->published_at),
+                    'changefreq' => 'monthly',
+                    'priority' => '0.5',
+                ];
+            }
+        }
+
         $lines = [
             '<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
         ];
 
         foreach ($entries as $entry) {
-            $alternates = LocalizedUrl::alternates($entry['route']);
+            $alternates = LocalizedUrl::alternates($entry['route'], $entry['params'] ?? []);
 
             foreach (Locale::cases() as $locale) {
                 $lines[] = '  <url>';

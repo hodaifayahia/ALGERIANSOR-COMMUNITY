@@ -378,6 +378,7 @@ return [
         'events' => 'Events',
         'volunteering' => 'Volunteering',
         'projects' => 'Projects and incubation',
+        'recognition' => 'Recognition and certificates',
         'administration' => 'Administration tasks',
         'account' => 'Account and security',
     ],
@@ -509,6 +510,77 @@ return [
         'market' => 'Market',
         'team' => 'Team',
         'presentation' => 'Presentation quality',
+    ],
+
+    'talent_visibility' => [
+        'private' => 'Only me',
+        'institution' => 'Members of my institution',
+        'partners' => 'My institution and partners',
+        'public' => 'Public',
+    ],
+
+    'talent_category' => [
+        'programming' => 'Programming',
+        'design' => 'Design',
+        'media' => 'Media and photography',
+        'writing' => 'Writing and editing',
+        'languages' => 'Languages and translation',
+        'arts' => 'Arts',
+        'sports' => 'Sports',
+        'entrepreneurship' => 'Entrepreneurship',
+        'research' => 'Research',
+        'community_service' => 'Community service',
+        'other' => 'Other fields',
+    ],
+
+    'news_category' => [
+        'announcement' => 'Announcement',
+        'event_recap' => 'Event recap',
+        'partnership' => 'Partnership',
+        'achievement' => 'Achievement',
+        'press' => 'In the press',
+        'other' => 'Other',
+    ],
+
+    'newsletter_issue_status' => [
+        'draft' => 'Draft',
+        'sending' => 'Sending',
+        'sent' => 'Sent',
+        'failed' => 'Sending failed',
+    ],
+
+    'point_source' => [
+        'event_attended' => 'Event attended',
+        'volunteer_hours' => 'Approved volunteer hours',
+        'project_accepted' => 'Accepted project',
+        'best_answer' => 'Best answer',
+        'manual' => 'Manual adjustment',
+    ],
+
+    'badge_metric' => [
+        'total_points' => 'Total points',
+        'events_attended' => 'Events attended',
+        'volunteer_hours' => 'Volunteer hours',
+        'projects_accepted' => 'Accepted projects',
+        'best_answers' => 'Best answers',
+    ],
+
+    'certificate_type' => [
+        'event_attendance' => 'Event attendance',
+        'volunteer_hours' => 'Volunteer hours',
+        'project_accepted' => 'Accepted project',
+        'manual' => 'Certificate of recognition',
+    ],
+
+    'certificate_status' => [
+        'valid' => 'Valid',
+        'revoked' => 'Revoked',
+        'not_found' => 'Not found',
+    ],
+
+    'leaderboard_period' => [
+        'all' => 'All time',
+        'month' => 'This month',
     ],
 
     'calendar_entry_kind' => [

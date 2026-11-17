@@ -325,7 +325,7 @@ return [
             ],
             'agreements' => [
                 'label' => 'Cooperation agreements',
-                'description' => 'The register of agreements, each party’s commitments and renewal reminders.',
+                'description' => 'The register of agreements, each party’s commitments and signed copies, visible to the partners concerned.',
             ],
             'partners' => [
                 'label' => 'Strategic partners',

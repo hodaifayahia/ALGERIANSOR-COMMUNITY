@@ -263,6 +263,65 @@ $groups = [
         'View:ManageProjectSettings',
     ],
 
+    // Talents (Phase 8, ADR P8-B/P8-C): the directory for administrators and hiding profiles. Students own their
+    // profile and members read the directory through rule-based abilities.
+    'talents' => [
+        'ViewAny:TalentProfile',
+        'Update:TalentProfile',
+    ],
+
+    // Agreements registry (Phase 8, ADR P8-D), platform-level and soft-deleted. Partners read their own
+    // organisation's agreements through rules.
+    'partnerships' => [
+        'ViewAny:Agreement',
+        'View:Agreement',
+        'Create:Agreement',
+        'Update:Agreement',
+        'Delete:Agreement',
+        'Restore:Agreement',
+        'ForceDelete:Agreement',
+        'DeleteAny:Agreement',
+    ],
+
+    // News (soft-deleted) and newsletter issues (Phase 8, ADR P8-F/P8-G), platform-level.
+    'news' => [
+        'ViewAny:NewsPost',
+        'View:NewsPost',
+        'Create:NewsPost',
+        'Update:NewsPost',
+        'Delete:NewsPost',
+        'Restore:NewsPost',
+        'ForceDelete:NewsPost',
+        'DeleteAny:NewsPost',
+        'ViewAny:NewsletterIssue',
+        'View:NewsletterIssue',
+        'Create:NewsletterIssue',
+        'Update:NewsletterIssue',
+        'Delete:NewsletterIssue',
+        'Send:NewsletterIssue',
+    ],
+
+    // Recognition (Phase 8, ADR P8-H/I/K): the badge catalogue (soft-deleted) and manual awards, the points ledger
+    // (append-only, manual adjustments) and certificates (issue, revoke). Members read their own through rules.
+    'recognition' => [
+        'ViewAny:Badge',
+        'View:Badge',
+        'Create:Badge',
+        'Update:Badge',
+        'Delete:Badge',
+        'Restore:Badge',
+        'ForceDelete:Badge',
+        'DeleteAny:Badge',
+        'Award:Badge',
+        'ViewAny:PointEntry',
+        'View:PointEntry',
+        'Create:PointEntry',
+        'ViewAny:Certificate',
+        'View:Certificate',
+        'Create:Certificate',
+        'Revoke:Certificate',
+    ],
+
     // Settings pages (App\Filament\Admin\Pages\Settings\*), Shield page permission format.
     // View:ManageHomepageSettings was removed in Phase 3 (the hero moved to the section builder, ADR P3-F);
     // RolesAndPermissionsSeeder deletes permissions that are no longer listed here.
@@ -363,6 +422,21 @@ return [
             ...$groups['activities'],
             // Projects, incubator and pitch days of their institution (Phase 7), without the project settings.
             ...array_values(array_diff($groups['projects'], ['View:ManageProjectSettings'])),
+            // Phase 8: talents of their institution, agreements linked to it (read-only), badge awards, the points
+            // ledger and certificates of their institution. No news or newsletter (platform-level).
+            ...$groups['talents'],
+            'ViewAny:Agreement',
+            'View:Agreement',
+            'ViewAny:Badge',
+            'View:Badge',
+            'Award:Badge',
+            'ViewAny:PointEntry',
+            'View:PointEntry',
+            'Create:PointEntry',
+            'ViewAny:Certificate',
+            'View:Certificate',
+            'Create:Certificate',
+            'Revoke:Certificate',
         ],
 
         // Phase 1: teachers and students only use their own profile, security, privacy and onboarding
@@ -395,6 +469,14 @@ return [
             ])),
             'View:ManageCompanyProfileSettings',
             'View:ConversionFunnel',
+            // News (Phase 8): everything but permanent deletion; never the newsletter (Law 18-07).
+            'ViewAny:NewsPost',
+            'View:NewsPost',
+            'Create:NewsPost',
+            'Update:NewsPost',
+            'Delete:NewsPost',
+            'Restore:NewsPost',
+            'DeleteAny:NewsPost',
         ],
 
     ],

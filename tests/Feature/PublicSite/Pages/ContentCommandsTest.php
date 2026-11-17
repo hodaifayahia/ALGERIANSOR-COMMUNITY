@@ -8,6 +8,7 @@ use App\Enums\SectionType;
 use App\Models\PageSection;
 use App\Settings\CompanyProfileSettings;
 use App\Settings\GeneralSettings;
+use App\Support\Partners\AgreementRegistry;
 use App\Support\PublicSite\CompanyProfile;
 use App\Support\PublicSite\CompanyProfileManifest;
 use App\Support\PublicSite\Placeholder;
@@ -67,6 +68,18 @@ function fillPublishedContent(): void
 
     $settings->company_founding_year = 2020;
     $settings->save();
+
+    // The ASR agreement lives in the registry (ADR P8-E): the primary agreement seeded by PublicSiteSeeder.
+    $agreement = app(AgreementRegistry::class)->primary();
+    $agreement?->forceFill([
+        'title' => $fill($agreement->getTranslations('title')),
+        'objectives' => $fill($agreement->getTranslations('objectives')),
+        'reference' => $fill($agreement->reference),
+        'responsible_persons' => $fill($agreement->responsible_persons),
+        'parties' => $fill($agreement->parties),
+        'commitments' => $fill($agreement->commitments),
+        'signatories' => $fill($agreement->signatories),
+    ])->save();
 
     $general = app(GeneralSettings::class);
     $general->contact_email = 'contact@asr.example';
@@ -132,38 +145,36 @@ it('fails when a required fact is empty while a section showing it is visible', 
 
 it('requires the signing date through AgreementSource once the agreement is signed', function (): void {
     fillPublishedContent();
-    $settings = app(CompanyProfileSettings::class);
-    $settings->agreement_status = AgreementStatus::Signed->value;
-    $settings->agreement_signatories = [['party' => 'university', 'name' => 'Signataire', 'title' => ['ar' => 'رئيس الجامعة']]];
-    $settings->agreement_start_date = '2026-10-02';
-    $settings->agreement_signed_at = null;
-    $settings->save();
+    $agreement = app(AgreementRegistry::class)->primary();
+    $agreement?->update([
+        'status' => AgreementStatus::Signed,
+        'signatories' => [['party' => 'university', 'name' => 'Signataire', 'title' => ['ar' => 'رئيس الجامعة']]],
+        'start_date' => '2026-10-02',
+        'signed_at' => null,
+    ]);
 
     $findings = collect(ContentCheckCommand::audit());
 
     expect($findings->firstWhere('field', 'agreement.signed_at'))->toMatchArray(['status' => ContentCheckCommand::MISSING_REQUIRED, 'blocking' => true]);
     $this->artisan('asr:content-check', ['--fail' => true])->assertExitCode(1);
 
-    $settings->agreement_signed_at = '2026-10-01';
-    $settings->save();
+    $agreement?->update(['signed_at' => '2026-10-01']);
 
     $this->artisan('asr:content-check', ['--fail' => true])->assertExitCode(0);
 });
 
 it('keeps the seeded signatory placeholders hidden until the agreement is signed, then blocks them', function (): void {
     fillPublishedContent();
-    $settings = app(CompanyProfileSettings::class);
-    $settings->agreement_signatories = CompanyProfileManifest::defaults()['agreement_signatories'];
-    $settings->save();
+    $agreement = app(AgreementRegistry::class)->primary();
+    $agreement?->update(['signatories' => CompanyProfileManifest::defaults()['agreement_signatories']]);
 
-    expect($settings->agreement_status)->toBe(AgreementStatus::Proposed->value)
-        ->and(Placeholder::contains($settings->agreement_signatories))->toBeTrue()
+    expect($agreement?->status)->toBe(AgreementStatus::Proposed)
+        ->and(Placeholder::contains($agreement?->signatories))->toBeTrue()
         ->and(collect(ContentCheckCommand::audit())->firstWhere('field', 'agreement.signatories'))
         ->toMatchArray(['status' => ContentCheckCommand::HIDDEN, 'blocking' => false]);
     $this->artisan('asr:content-check', ['--fail' => true])->assertExitCode(0);
 
-    $settings->agreement_status = AgreementStatus::Signed->value;
-    $settings->save();
+    $agreement?->update(['status' => AgreementStatus::Signed, 'signed_at' => '2026-10-01', 'start_date' => '2026-10-02']);
 
     expect(collect(ContentCheckCommand::audit())->firstWhere('field', 'agreement.signatories'))
         ->toMatchArray(['status' => ContentCheckCommand::PLACEHOLDER, 'blocking' => true]);

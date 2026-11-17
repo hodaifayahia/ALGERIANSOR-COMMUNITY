@@ -1,0 +1,17 @@
+{
+    "title": "News",
+    "intro": "The latest news of Algerian Social Responsibility and its activities at the University of Ghardaïa.",
+    "empty": "No news has been published yet.",
+    "empty_category": "There is no news in this category yet.",
+    "filter_label": "Filter by category",
+    "all_categories": "All categories",
+    "featured": "Featured",
+    "published_on": "Published on {date}",
+    "read_more": "Read the article",
+    "related": "Related news",
+    "back": "Back to news",
+    "pagination": "News pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page_of": "Page {current} of {last}"
+}

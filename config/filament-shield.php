@@ -215,6 +215,13 @@ return [
             'App\\Filament\\Admin\\Resources\\Projects\\ProjectResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
             'App\\Filament\\Admin\\Resources\\MfiJourneys\\MfiJourneyResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
             'App\\Filament\\Admin\\Resources\\PitchDays\\PitchDayResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            // Phase 8: agreements, news and newsletter (platform-level), badges, the points ledger and certificates.
+            'App\\Filament\\Admin\\Resources\\Agreements\\AgreementResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\News\\NewsPostResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\Newsletter\\NewsletterIssueResource' => ['viewAny', 'view', 'create', 'update', 'delete'],
+            'App\\Filament\\Admin\\Resources\\Badges\\BadgeResource' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny'],
+            'App\\Filament\\Admin\\Resources\\PointEntries\\PointEntryResource' => ['viewAny', 'view', 'create'],
+            'App\\Filament\\Admin\\Resources\\Certificates\\CertificateResource' => ['viewAny', 'view', 'create'],
         ],
         'exclude' => [
             //
@@ -275,6 +282,14 @@ return [
             'App\\Filament\\Shared\\Pages\\Incubator\\Mentees',
             'App\\Filament\\Shared\\Pages\\Incubator\\MenteeJourney',
             'App\\Filament\\Shared\\Pages\\Incubator\\PitchJury',
+            // Phase 8 member pages: rule-based access (canAccess per panel + rules).
+            'App\\Filament\\Shared\\Pages\\Talents\\MyTalentProfile',
+            'App\\Filament\\Shared\\Pages\\Talents\\TalentDirectory',
+            'App\\Filament\\Shared\\Pages\\Talents\\TalentProfileView',
+            'App\\Filament\\Shared\\Pages\\Certificates\\MyCertificates',
+            'App\\Filament\\Shared\\Pages\\Recognition\\MyAchievements',
+            'App\\Filament\\Shared\\Pages\\Recognition\\LeaderboardPage',
+            'App\\Filament\\Partner\\Pages\\MyAgreements',
         ],
     ],
 
@@ -313,6 +328,7 @@ return [
             'App\\Filament\\Shared\\Widgets\\ActiveAnnouncements',
             'App\\Filament\\Shared\\Widgets\\UpcomingEvents',
             'App\\Filament\\Shared\\Widgets\\VolunteerHoursStat',
+            'App\\Filament\\Shared\\Widgets\\RecognitionSummary',
         ],
     ],
 
@@ -338,6 +354,11 @@ return [
         'Export:NewsletterSubscriber' => 'Export the newsletter mailing list',
         'Resolve:ContentReport' => 'Resolve community reports',
         'Moderate:Post' => 'Moderate community posts and comments',
+        'ViewAny:TalentProfile' => 'Browse the talent directory',
+        'Update:TalentProfile' => 'Hide or show talent profiles',
+        'Send:NewsletterIssue' => 'Send newsletter issues',
+        'Award:Badge' => 'Award and revoke badges manually',
+        'Revoke:Certificate' => 'Revoke certificates',
     ],
 
     /*

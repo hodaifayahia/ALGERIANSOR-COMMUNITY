@@ -20,6 +20,7 @@ use App\Models\SiteImage;
 use App\Models\TeamMember;
 use App\Settings\CompanyProfileSettings;
 use App\Support\Institutions\CurrentInstitution;
+use App\Support\Partners\AgreementRegistry;
 use App\Support\PublicSite\CompanyProfileManifest;
 use App\Support\PublicSite\SiteImageCatalog;
 use Database\Seeders\Support\SeedData;
@@ -30,7 +31,8 @@ use Spatie\Activitylog\Support\ActivityLogStatus;
 /**
  * Essential public-site rows (Phase 3 contract §12), in every environment. Idempotent and never overwrites admin
  * edits: pages are created only when missing, default sections only for pages without sections, site images per
- * missing catalogue key, FAQ items and team placeholders only while their tables are empty.
+ * missing catalogue key, FAQ items and team placeholders only while their tables are empty, the ASR agreement (the
+ * registry's primary agreement, from the manifest) only while the registry has none (ADR P8-E).
  *
  * Copy comes from the owner-approved content files (database/data/landing/*.json); company facts stay CMS fields
  * seeded with `[TO FILL: …]` placeholders (owner decision 0.3.7). Demo showcase data is never inserted (ADR P3-D).
@@ -80,6 +82,8 @@ class PublicSiteSeeder extends Seeder
                     $this->seedSiteImages();
                     $this->seedFaq();
                     $this->seedTeamPlaceholders();
+                    // The ASR agreement (ADR P8-E): the registry's primary agreement, from the manifest when missing.
+                    app(AgreementRegistry::class)->ensurePrimaryFromManifest();
                 });
 
                 $this->fillLeadFaculty();

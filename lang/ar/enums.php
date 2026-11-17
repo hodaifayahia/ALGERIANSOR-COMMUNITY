@@ -378,6 +378,7 @@ return [
         'events' => 'الفعاليات',
         'volunteering' => 'التطوع',
         'projects' => 'المشاريع والاحتضان',
+        'recognition' => 'التقدير والشهادات',
         'administration' => 'مهام الإدارة',
         'account' => 'الحساب والأمان',
     ],
@@ -509,6 +510,77 @@ return [
         'market' => 'السوق',
         'team' => 'الفريق',
         'presentation' => 'جودة العرض',
+    ],
+
+    'talent_visibility' => [
+        'private' => 'أنا فقط',
+        'institution' => 'أعضاء مؤسستي',
+        'partners' => 'مؤسستي والشركاء',
+        'public' => 'للعموم',
+    ],
+
+    'talent_category' => [
+        'programming' => 'البرمجة',
+        'design' => 'التصميم',
+        'media' => 'الإعلام والتصوير',
+        'writing' => 'الكتابة والتحرير',
+        'languages' => 'اللغات والترجمة',
+        'arts' => 'الفنون',
+        'sports' => 'الرياضة',
+        'entrepreneurship' => 'ريادة الأعمال',
+        'research' => 'البحث العلمي',
+        'community_service' => 'العمل المجتمعي',
+        'other' => 'مجالات أخرى',
+    ],
+
+    'news_category' => [
+        'announcement' => 'إعلان',
+        'event_recap' => 'حصاد فعالية',
+        'partnership' => 'شراكة',
+        'achievement' => 'إنجاز',
+        'press' => 'في الصحافة',
+        'other' => 'أخرى',
+    ],
+
+    'newsletter_issue_status' => [
+        'draft' => 'مسودة',
+        'sending' => 'قيد الإرسال',
+        'sent' => 'أُرسلت',
+        'failed' => 'فشل الإرسال',
+    ],
+
+    'point_source' => [
+        'event_attended' => 'حضور فعالية',
+        'volunteer_hours' => 'ساعات تطوع معتمدة',
+        'project_accepted' => 'مشروع مقبول',
+        'best_answer' => 'أفضل إجابة',
+        'manual' => 'تعديل يدوي',
+    ],
+
+    'badge_metric' => [
+        'total_points' => 'مجموع النقاط',
+        'events_attended' => 'الفعاليات المحضورة',
+        'volunteer_hours' => 'ساعات التطوع',
+        'projects_accepted' => 'المشاريع المقبولة',
+        'best_answers' => 'أفضل الإجابات',
+    ],
+
+    'certificate_type' => [
+        'event_attendance' => 'حضور فعالية',
+        'volunteer_hours' => 'ساعات تطوع',
+        'project_accepted' => 'مشروع مقبول',
+        'manual' => 'شهادة تقدير',
+    ],
+
+    'certificate_status' => [
+        'valid' => 'صالحة',
+        'revoked' => 'ملغاة',
+        'not_found' => 'غير موجودة',
+    ],
+
+    'leaderboard_period' => [
+        'all' => 'كل الأوقات',
+        'month' => 'هذا الشهر',
     ],
 
     'calendar_entry_kind' => [

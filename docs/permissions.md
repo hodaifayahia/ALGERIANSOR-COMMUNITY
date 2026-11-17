@@ -278,6 +278,66 @@ Legend: ✅ granted · — not granted.
 | `DeleteAny:PitchDay` | Bulk delete pitch days | ✅ | ✅ | — | — | — | — |
 | `View:ManageProjectSettings` | Open the project settings page | ✅ | — | — | — | — | — |
 
+### Talents (directory, hiding profiles)
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:TalentProfile` | List talent profiles | ✅ | ✅ | — | — | — | — |
+| `Update:TalentProfile` | Edit talent profiles | ✅ | ✅ | — | — | — | — |
+
+### Partnerships (agreements registry)
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Agreement` | List partnership agreements | ✅ | ✅ | — | — | — | — |
+| `View:Agreement` | View partnership agreement details | ✅ | ✅ | — | — | — | — |
+| `Create:Agreement` | Create partnership agreements | ✅ | — | — | — | — | — |
+| `Update:Agreement` | Edit partnership agreements | ✅ | — | — | — | — | — |
+| `Delete:Agreement` | Delete partnership agreements | ✅ | — | — | — | — | — |
+| `Restore:Agreement` | Restore deleted partnership agreements | ✅ | — | — | — | — | — |
+| `ForceDelete:Agreement` | Permanently delete partnership agreements | ✅ | — | — | — | — | — |
+| `DeleteAny:Agreement` | Bulk delete partnership agreements | ✅ | — | — | — | — | — |
+
+### News and newsletter issues
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:NewsPost` | List news articles | ✅ | — | — | — | — | ✅ |
+| `View:NewsPost` | View news article details | ✅ | — | — | — | — | ✅ |
+| `Create:NewsPost` | Create news articles | ✅ | — | — | — | — | ✅ |
+| `Update:NewsPost` | Edit news articles | ✅ | — | — | — | — | ✅ |
+| `Delete:NewsPost` | Delete news articles | ✅ | — | — | — | — | ✅ |
+| `Restore:NewsPost` | Restore deleted news articles | ✅ | — | — | — | — | ✅ |
+| `ForceDelete:NewsPost` | Permanently delete news articles | ✅ | — | — | — | — | — |
+| `DeleteAny:NewsPost` | Bulk delete news articles | ✅ | — | — | — | — | ✅ |
+| `ViewAny:NewsletterIssue` | List newsletter issues | ✅ | — | — | — | — | — |
+| `View:NewsletterIssue` | View newsletter issue details | ✅ | — | — | — | — | — |
+| `Create:NewsletterIssue` | Create newsletter issues | ✅ | — | — | — | — | — |
+| `Update:NewsletterIssue` | Edit newsletter issues | ✅ | — | — | — | — | — |
+| `Delete:NewsletterIssue` | Delete newsletter issues | ✅ | — | — | — | — | — |
+| `Send:NewsletterIssue` | Send newsletter issues (test and real send) | ✅ | — | — | — | — | — |
+
+### Recognition (badges, points ledger, certificates)
+
+| Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
+|---|---|---|---|---|---|---|---|
+| `ViewAny:Badge` | List badges | ✅ | ✅ | — | — | — | — |
+| `View:Badge` | View badge details | ✅ | ✅ | — | — | — | — |
+| `Create:Badge` | Create badges | ✅ | — | — | — | — | — |
+| `Update:Badge` | Edit badges | ✅ | — | — | — | — | — |
+| `Delete:Badge` | Delete badges | ✅ | — | — | — | — | — |
+| `Restore:Badge` | Restore deleted badges | ✅ | — | — | — | — | — |
+| `ForceDelete:Badge` | Permanently delete badges | ✅ | — | — | — | — | — |
+| `DeleteAny:Badge` | Bulk delete badges | ✅ | — | — | — | — | — |
+| `Award:Badge` | Award and revoke badges manually | ✅ | ✅ | — | — | — | — |
+| `ViewAny:PointEntry` | List points ledger entries | ✅ | ✅ | — | — | — | — |
+| `View:PointEntry` | View points ledger entry details | ✅ | ✅ | — | — | — | — |
+| `Create:PointEntry` | Create points ledger entries | ✅ | ✅ | — | — | — | — |
+| `ViewAny:Certificate` | List certificates | ✅ | ✅ | — | — | — | — |
+| `View:Certificate` | View certificate details | ✅ | ✅ | — | — | — | — |
+| `Create:Certificate` | Create certificates | ✅ | ✅ | — | — | — | — |
+| `Revoke:Certificate` | Revoke certificates | ✅ | ✅ | — | — | — | — |
+
 ### Settings pages
 
 | Permission | Meaning | `admin` | `institution_admin` | `teacher` | `student` | `partner` | `media_cell` |
@@ -341,8 +401,12 @@ Legend: ✅ granted · — not granted.
 - **Messaging** — no permission: active administrators, teachers and students use it while the `messaging` module is on; partners have no messaging. The rules apply to starting a conversation or adding someone to a group (replying only needs active participation and no block): national administrators reach anyone, institution administrators anyone of their institution, teachers the teachers, students and administrators of their institution, students their institution's administrators, teachers they share a space, event or initiative with (or whose inbox is open) and, when the messaging settings allow it, students they share such a context with; a block in either direction stops it (`MessagingAccess`, `ConversationPolicy`, `MessagePolicy`).
 - **Announcements, events and initiatives** — teachers hold no permission: they write announcements only to the spaces they own or moderate, and manage only the events they organise and the initiatives they supervise; students and teachers register for events and volunteer through rule-based abilities (`AnnouncementPolicy`, `EventPolicy`, `InitiativePolicy`, `VolunteerHourPolicy`). National announcements (no institution) are written by national administrators only; institution administrators act on their institution only, and the messaging settings page is national-only.
 - **Projects and incubator** — students and teachers hold no permission: while the `projects` (SRFP) or `incubator` (MFI) module is on, student participants draft projects as team leads and edit them with their members while a draft or after changes are requested, teachers score the projects they are assigned to review, participants vote on showcased projects of their institution during an open window (never on their own team's project), students run their own incubator journey, the mentor they choose reviews their stages, and jurors score the entries of the pitch days they sit on (`ProjectPolicy`, `ProjectReviewPolicy`, `MfiJourneyPolicy`, `PitchDayPolicy`). Committee abilities (assigning reviewers, decisions, voting windows, stage reviews without a mentor, pitch days) need the `projects` permissions on the institution; the project settings page is national-only.
+- **Talents** — students hold no permission: while the `talents` module is on, student participants own one talent profile and choose who sees it (only them, their institution, their institution and partners, or the public `/talents` page with consent); participants and partners read the directory within those levels, hidden profiles are visible only to their owner and to holders of `Update:TalentProfile` on the institution (`TalentProfilePolicy`, `TalentProfile::visibleTo()`).
+- **Agreements** — the registry is platform-level; institution administrators only view agreements linked to their institution, partners read their own organisation's agreements and signed copies while the `agreements` module is on (never the responsible persons), and one agreement is the ASR agreement shown on the public site (`AgreementPolicy`).
+- **News and newsletter** — news articles are platform-level and edited by administrators and the media cell (no permanent deletion for the media cell); newsletter issues are administrators-only (Law 18-07), edited and deleted while drafts and sent once to the confirmed subscribers of their locale (`NewsPostPolicy`, `NewsletterIssuePolicy`).
+- **Recognition** — members hold no permission: they read their own points, badges and certificates; the points ledger is append-only (manual adjustments with a reason, no edits or deletions), badges are awarded and revoked manually for members of the administrator's institution while the `gamification` module is on, and certificates are issued and revoked on the institution, never edited (`PointEntryPolicy`, `BadgePolicy`, `CertificatePolicy`).
 - **Contact messages and newsletter** — both come from the public forms only (`create` is never allowed) and subscribers are never edited; exporting the mailing list needs `Export:NewsletterSubscriber` (`ContactMessagePolicy`, `NewsletterSubscriberPolicy`).
 - **Community** — members take part without any permission: active teachers and students (staff and alumni included) of an institution, while the `community` module is on, act according to their space membership and space role (owner, moderator, member) (`CommunityAccess`, `SpacePolicy`, `PostPolicy`, `CommentPolicy`); partners and administrators have no member pages. Only teachers create spaces from their panel, only teachers post reflections, and polls are for teachers or the space's owner and moderators; clubs are created in `/admin` only.
 - **Community** — spaces, posts, comments and reports belong to one institution: content of another institution, invite-only spaces for non-members, spaces a member is banned from, hidden content for anyone but its author and the space's moderators, and posts of deleted spaces or deleted authors answer 404. The community permissions act on the administrator's institution only (national administrators: every institution); the community settings page (banned words, automatic hide threshold) is national-only.
 
-_185 permissions, 6 roles._
+_225 permissions, 6 roles._

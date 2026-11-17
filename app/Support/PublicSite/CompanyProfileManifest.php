@@ -21,8 +21,8 @@ final class CompanyProfileManifest
 
     /**
      * Manifest path => CompanyProfileSettings property, or an external target (`general.*` for GeneralSettings,
-     * `institution.primary.*` for the Phase 2 primary institution). Agreement paths map to the `agreement_*`
-     * properties, which only AgreementSource reads (P3-O).
+     * `institution.primary.*` for the Phase 2 primary institution). Agreement paths map to `agreement_*` keys of the
+     * registry's primary agreement (AgreementRegistry::PROFILE_COLUMNS), which only AgreementSource reads (P3-O, P8-D).
      *
      * @var array<string, string>
      */
@@ -66,6 +66,7 @@ final class CompanyProfileManifest
         'agreement.end_date' => 'agreement_end_date',
         'agreement.signatories' => 'agreement_signatories',
         'agreement.responsible_persons' => 'agreement_responsible_persons',
+        'agreement.document' => 'agreement_document',
         'contact.email' => 'general.contact_email',
         'contact.phone' => 'general.contact_phone',
         'contact.address' => 'general.address',
@@ -97,16 +98,6 @@ final class CompanyProfileManifest
         'team.university_coordinators' => 'team_members.university',
         'press_kit.team_photos' => 'section.press_photos',
         'media_mentions' => 'media_mentions',
-    ];
-
-    /**
-     * Manifest fields with no store before a later phase: where they will be edited (contract §2.6). They have no
-     * target, so `asr:content-check` never evaluates them.
-     *
-     * @var array<string, string>
-     */
-    private const array DEFERRED_LOCATIONS = [
-        'agreement.document' => 'Phase 9 (agreements registry)',
     ];
 
     /**
@@ -169,6 +160,7 @@ final class CompanyProfileManifest
         'agreement_end_date' => ['agreement'],
         'agreement_signatories' => ['agreement'],
         'agreement_responsible_persons' => [],
+        'agreement_document' => [],
         'contact_map_latitude' => ['contact_details', 'footer'],
         'contact_map_longitude' => ['contact_details', 'footer'],
         'contact_office_hours' => ['contact_details'],
@@ -340,15 +332,17 @@ final class CompanyProfileManifest
             label: self::label($node, $path),
             placeholder: self::placeholder($node, $value),
             usage: self::usage($target ?? $mapsTo),
-            adminLocation: self::DEFERRED_LOCATIONS[$path] ?? self::adminLocation($target ?? $mapsTo),
+            adminLocation: self::adminLocation($target ?? $mapsTo),
             value: $value,
         );
     }
 
     /**
-     * Defaults of every CompanyProfileSettings property (rule P3-E), shared by the settings migration and
-     * CompanyProfileSettings::defaults(). `university_lead_faculty_id` is null here: the settings migration looks up
-     * the faculty whose code is leadFacultyCode() (unscoped, primary institution).
+     * Defaults of every company-profile value (rule P3-E), shared by the Phase 3 settings migration and
+     * CompanyProfileSettings::defaults(). The `agreement_*` keys are no longer settings (ADR P8-E): they seed the
+     * registry's primary agreement (AgreementRegistry::ensurePrimaryFromManifest()) and remain here for the Phase 3
+     * migration. `university_lead_faculty_id` is null here: the settings migration looks up the faculty whose code is
+     * leadFacultyCode() (unscoped, primary institution).
      *
      * @return array<string, mixed>
      */
@@ -479,7 +473,7 @@ final class CompanyProfileManifest
             str_starts_with($target, 'university_') => 'Website → Company profile → University',
             in_array($target, ['company_values', 'company_founding_story', 'company_full_story', 'company_timeline', 'company_awards'], true) => 'Website → Company profile → Values & story',
             str_starts_with($target, 'company_') => 'Website → Company profile → Company',
-            str_starts_with($target, 'agreement_') => 'Website → Company profile → Agreement',
+            str_starts_with($target, 'agreement_') => 'Partnerships → Agreements → ASR agreement',
             str_starts_with($target, 'contact_'), in_array($target, ['featured_video_url', 'explainer_video_url'], true) => 'Website → Company profile → Contact extras',
             str_starts_with($target, 'press_'), $target === 'brand_colors' => 'Website → Company profile → Press',
             str_starts_with($target, 'privacy_') => 'Website → Company profile → Privacy',

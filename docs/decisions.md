@@ -857,6 +857,9 @@ contract are marked; the contract lines concerned are annotated.
   `App\Support\PublicSite\Agreements\AgreementSource`, bound to `SettingsAgreementSource` (the `agreement_*`
   company-profile settings). Phase 9 rebinds it to the first record of the agreements registry and moves the values with
   a settings migration (recorded in `docs/ROADMAP.md`).
+- **Amended (Phase 8, ADR-109):** rebound in Phase 8 to `RegistryAgreementSource`, which reads the agreement flagged
+  `is_primary` (the ASR agreement), not the first record, so adding or deleting partner agreements never changes the
+  public page. `SettingsAgreementSource` and the `agreement_*` settings are gone (ADR-110).
 
 ## ADR-063 — One documented upload ceiling (P3-P)
 
@@ -1586,3 +1589,152 @@ One line each; the rationale is in the code docblocks and the tests.
 - Cross-track journeys in `tests/Feature/Integration/Projects`; projects checks in `scripts/smoke-test.sh`.
 - The full Larastan run is killed for lack of memory in this WSL (5.7 GB with 20 workers); Phase 7 paths were analysed
   separately and are clean.
+
+## ADR-106 — Platform level vs institution in Phase 8 (P8-A)
+
+- **Status:** accepted · Phase 8
+- **Decision:** agreements, news posts, newsletter issues and badges are platform-level (`PlatformLevel`, never
+  scoped); talent profiles, point entries and certificates belong to the holder's institution (`BelongsToInstitution`).
+  `Agreement.institution_id` is a plain "linked institution" link, not a scope.
+
+## ADR-107 — Talent visibility (P8-B)
+
+- **Status:** accepted · Phase 8
+- **Decision:** `private` (owner only) < `institution` (default; active members of the institution and national
+  admins) < `partners` (+ partner users) < `public` (+ the public `/talents` page, consent checkbox required).
+  `TalentProfile::visibleTo()` is the only directory query; hidden profiles stay visible to the owner and to holders of
+  `Update:TalentProfile`. The public page shows no contact data, files or links (Law 18-07).
+
+## ADR-108 — Rule-based outreach abilities (P8-C)
+
+- **Status:** accepted · Phase 8
+- **Decision:** as ADR-097: students own their profile, members read the directory, partners read their own
+  organisation's agreements, holders read their own points, badges and certificates through policy rules; only
+  administrative abilities are Shield permissions (groups `talents`, `partnerships`, `news`, `recognition`).
+
+## ADR-109 — The ASR agreement is the primary agreement (P8-D, amends ADR-062)
+
+- **Status:** accepted · Phase 8
+- **Decision:** `AgreementSource` is bound to `RegistryAgreementSource`, which reads the agreement with
+  `is_primary = true` (oldest when several); `AgreementRegistry::markPrimary()` keeps exactly one. Same
+  `AgreementSummary`, placeholder rule, `requiredFields()` and `rawValue()` as before. `Agreement` is a versioned
+  public model, so its changes refresh the cached public pages.
+
+## ADR-110 — Agreement settings moved into the registry (P8-E)
+
+- **Status:** accepted · Phase 8
+- **Decision:** settings migration `2026_11_22_800090` copies edited `company_profile.agreement_*` values into one
+  primary agreement, then deletes the properties; `down()` is a no-op. Untouched manifest defaults are not copied: on a
+  fresh install `PublicSiteSeeder` writes the manifest agreement through `AgreementRegistry::ensurePrimaryFromManifest()`
+  (same rule as migration `2026_11_18_300200`, which only changes untouched values).
+
+## ADR-111 — News slugs and locales (P8-F)
+
+- **Status:** accepted · Phase 8
+- **Decision:** one ASCII slug per article (editable, unique including trashed, default from the French then English
+  title, else `news-<8 uuid chars>`); every article shows in every locale with Arabic fallback and `lang="ar"`;
+  bodies are sanitized per locale on save and again on output. Published = `published_at <= now()` and not trashed.
+
+## ADR-112 — Newsletter sending (P8-G)
+
+- **Status:** accepted · Phase 8
+- **Decision:** one issue = one locale, sent once to the confirmed subscribers of that locale in chunked batch jobs
+  (`allowFailures`, one try per chunk); each mail carries the signed unsubscribe link plus `List-Unsubscribe` and
+  `List-Unsubscribe-Post` (RFC 8058). Only counts are stored (Law 18-07); 3 sends per hour per actor.
+
+## ADR-113 — Points ledger (P8-H)
+
+- **Status:** accepted · Phase 8
+- **Decision:** append-only ledger, one automatic row per (user, source, subject), values from
+  `asr.recognition.points`; written by observers after commit, reversed when the check-in is cleared, the hours
+  un-approved or the best answer unset (an accepted project is never reversed); manual adjustments with a reason.
+
+## ADR-114 — Badges and leaderboard (P8-I, P8-J)
+
+- **Status:** accepted · Phase 8
+- **Decision:** a badge rule is (metric, threshold), evaluated after each ledger write, awarded once, never
+  auto-revoked; manual award and revoke with a reason (logged). The default catalogue is seeded by key in every
+  environment. The leaderboard ranks students per institution (all time or this month); members with a private
+  profile are counted but shown anonymously.
+
+## ADR-115 — Certificates and /verify (P8-K)
+
+- **Status:** accepted · Phase 8
+- **Decision:** codes `ASR-XXXX-XXXX` (Crockford base32); holder name and title snapshotted at issue; bulk issuance
+  idempotent among non-revoked certificates; printable HTML page (A4 landscape, QR to `/verify/{code}`, no PDF
+  library). `/verify` is `noindex`, throttled and shows only status, holder name and title; revoked stays verifiable
+  as revoked; the account purge deletes the holder's certificates (verify → not found).
+
+## ADR-116 — Recognition notifications (P8-L)
+
+- **Status:** accepted · Phase 8
+- **Decision:** new category `recognition` (mail on by default) for `BadgeEarned` and `CertificateIssued` only; no
+  notification for points, news or agreements.
+
+## Phase 8 tracks and integration notes
+
+Deviations from the Phase 8 contract reported by Core and the four tracks and accepted by the Integrator
+(2026-11-17). One line each; the rationale is in the code docblocks and the tests.
+
+**Core**
+
+- `CertificateResource`'s slug is `issued-certificates` (`/admin/issued-certificates`), so it never collides with the
+  shared `MyCertificates` page (`certificates`).
+- Extra Shield custom permissions with their own labels: `Send:NewsletterIssue`, `Award:Badge`, `Revoke:Certificate`,
+  plus the `ViewAny:TalentProfile` / `Update:TalentProfile` pair for the directory and hiding.
+- `InstitutionCoverageTest` exempts `PlatformLevel` models (they must not use `BelongsToInstitution`; `Agreement`'s
+  `institution_id` is a plain link).
+
+**p8-talents**
+
+- Bulk issuance only certifies active members of the subject's institution (a certificate lives in its holder's
+  institution, P8-A); refusals throw `RecognitionException` (`certificates.errors.*`, incl. `other_institution` and
+  `project_not_showcased`).
+- No "send a message" link on `TalentProfileView` (no route starts a conversation with a given user).
+- Public `/talents` cards also leave out portfolio links (they may carry contact handles).
+- Text search also matches the JSON-escaped form of the term on `skills` (Arabic skills on SQLite); LIKE wildcards are
+  stripped from the term.
+- The print page uses a local/system font stack only (standalone, no Vite, no third-party requests).
+- `CertificateVerifyController` and `verify/Show` take an extra `formUrl` prop (the localized `/verify` URL).
+
+**p8-partners**
+
+- P8-E untouched-defaults rule (ADR-110); `CompanyProfileManifest::defaults()` keeps the `agreement_*` keys for the
+  Phase 3 migration, `CompanyProfileSettings::defaults()` filters them out.
+- Signatory `name` stays a plain string (Phase 3 data shape); `title` is translatable.
+- The manifest field `agreement.document` maps to the primary agreement's file, location "Partnerships → Agreements".
+- Small edits outside the ownership list: `PlatformWiringTest`, the `AgreementSource` docblock, `docs/CONTENT_TO_FILL.md`
+  (regenerated); `CompanyProfileSettingsPageTest` and `PublicSiteSeederTest` follow the removed agreement settings.
+
+**p8-news**
+
+- `PublicNews::card()` returns one card; extra helpers `related()`, `article()`, `excerpts()`, `image()`,
+  `localized()`; `NewsSeo` takes `PageSeoBuilder`, `JsonLd`, `OgImageRenderer` and `PublicNews`.
+- `PublicNewsController` answers 404 while the `news` flag is off; prop `indexUrl` on `news/Show`.
+- `NewsService` also has `publish()`, `unpublish()`, `slugTaken()`; `NewsletterSender` also has `saveDraft()`,
+  `recipientCount()`, `finish()` and logs `newsletter_sent`; refusals throw `NewsException` (`newsletter.errors.*`).
+- The send rate limit wraps the whole dispatch, so a refused send does not use one of the 3 hourly sends.
+- `SendNewsletterChunk` has `$tries = 1`; skipped subscribers count as neither sent nor failed.
+- Demo: 8 articles in total (6 published, 2 featured, 1 scheduled, 1 draft).
+- A scheduled article reaching its date refreshes the cached home page and sitemap only when their TTL expires.
+
+**p8-recognition**
+
+- Volunteer-hours entries use the `VolunteerHour` entry as subject (one entry per approved entry, reversed exactly).
+- `BadgeAwarder::evaluate(User $user, bool $notify = true)`: the demo seeder awards without notifications.
+- `PointsLedger` never evaluates badges itself; the observers and the adjust action do.
+- Badge activities (`badge_awarded`, `badge_revoked`) use the member as subject and are purged with the account.
+- Ties share a rank (1, 2, 2, 4); `rankOf()` is null for teachers and members without a positive total.
+- Automatic awards fire on `updated` only; rows created already checked in or approved earn nothing until a later
+  transition or `DemoRecognitionSeeder`.
+
+**Integrator**
+
+- `CommentService::clearBestAnswer()` saves each comment instead of a mass update, so the best-answer points are
+  reversed when a best answer is cleared.
+- `NewsPost` and `Agreement` added to `PublicSiteServiceProvider::VERSIONED_MODELS` (deleting/restoring an article,
+  changing a cover or the primary agreement refreshes the cached public pages).
+- `SitemapRobotsTest` counts the news index; unused `pages.company_profile` agreement keys (`notes.agreement`,
+  `helpers.agreement_responsible_persons`, `parties`) removed and the agreement section text updated. The
+  `fields.agreement_*` labels stay (the manifest still lists those fields).
+- Cross-track journeys in `tests/Feature/Integration/Outreach`; outreach checks in `scripts/smoke-test.sh`.

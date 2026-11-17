@@ -12,7 +12,7 @@ use App\Support\PublicSite\Sections\SectionPresenter;
 
 /**
  * `agreement` (/about): the summary of the cooperation agreement with the University of Ghardaïa, read only through
- * AgreementSource (ADR P3-O; Phase 9 rebinds it to the agreements registry). Signing details are shown only for a
+ * AgreementSource (ADR P3-O; the registry's primary agreement since Phase 8, ADR P8-D). Signing details are shown only for a
  * signed or active agreement. Returns null when the agreement has no filled title.
  *
  * Payload `data`: array{link_label: string|null, link_href: string|null, agreement: array{title: string, status: string,

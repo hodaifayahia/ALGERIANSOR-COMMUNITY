@@ -25,12 +25,15 @@ use App\Notifications\Projects\ProjectMemberAdded;
 use App\Notifications\Volunteering\VolunteerHoursSubmitted;
 use App\Notifications\Volunteering\VolunteerSignedUp;
 use App\Support\Announcements\AnnouncementEraser;
+use App\Support\Certificates\CertificateEraser;
 use App\Support\Community\CommunityEraser;
 use App\Support\Events\EventEraser;
 use App\Support\Incubator\IncubatorEraser;
 use App\Support\Institutions\CurrentInstitution;
 use App\Support\Messaging\MessagingEraser;
 use App\Support\Projects\ProjectEraser;
+use App\Support\Recognition\RecognitionEraser;
+use App\Support\Talents\TalentEraser;
 use App\Support\Volunteering\VolunteeringEraser;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
@@ -99,6 +102,13 @@ class PurgeDeletedAccount
     private function purge(User $user): void
     {
         $testimonials = Testimonial::withTrashed()->where('user_id', $user->getKey())->get();
+
+        // Outreach (Phase 8 contract §10) first, before the campus erasers trigger the points observers: the talent
+        // profile with its files, the points ledger and held badges, and the certificates (verification then answers
+        // "not found"). Authored agreements, news and newsletter issues stay, with a null author.
+        app(TalentEraser::class)->erase($user);
+        app(RecognitionEraser::class)->erase($user);
+        app(CertificateEraser::class)->erase($user);
 
         // Community content first (Phase 4, ADR P4-O): posts with their attachments, comments, reactions, votes,
         // bookmarks, memberships and reports.

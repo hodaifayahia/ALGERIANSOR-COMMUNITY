@@ -32,6 +32,8 @@ it('shares the site chrome with the shape of the contract', function (): void {
                     ['key' => 'events', 'url' => url('/events')],
                     ['key' => 'projects', 'url' => url('/projects')],
                     ['key' => 'incubator', 'url' => url('/incubator')],
+                    ['key' => 'talents', 'url' => url('/talents')],
+                    ['key' => 'news', 'url' => url('/news')],
                 ])
                 ->where('urls.home', url('/'))
                 ->where('urls.about', url('/about'))

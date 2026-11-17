@@ -2,6 +2,7 @@
 
 use App\Models\Activity;
 use App\Models\Concerns\BelongsToInstitution;
+use App\Models\Contracts\PlatformLevel;
 use App\Models\Faculty;
 use App\Models\Institution;
 use App\Models\Scopes\InstitutionScope;
@@ -48,6 +49,15 @@ it('scopes every model whose table has an institution column, and only those', f
         if (in_array($class, [Institution::class, Activity::class], true)) {
             if (! array_key_exists(InstitutionScope::class, $model->getGlobalScopes())) {
                 $problems[] = "{$class} must add InstitutionScope directly.";
+            }
+
+            continue;
+        }
+
+        // Platform-level models are never scoped; their institution_id is a plain link (Agreement, ADR P8-A).
+        if ($model instanceof PlatformLevel) {
+            if ($usesTrait) {
+                $problems[] = "{$class} is platform-level but uses BelongsToInstitution.";
             }
 
             continue;

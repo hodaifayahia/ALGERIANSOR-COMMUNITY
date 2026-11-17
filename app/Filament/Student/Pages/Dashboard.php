@@ -7,6 +7,7 @@ use App\Filament\Shared\Pages\Auth\EditProfile;
 use App\Filament\Shared\Pages\Privacy;
 use App\Filament\Shared\Pages\Security;
 use App\Filament\Shared\Widgets\ActiveAnnouncements;
+use App\Filament\Shared\Widgets\RecognitionSummary;
 use App\Filament\Shared\Widgets\UpcomingEvents;
 use App\Filament\Shared\Widgets\VolunteerHoursStat;
 use App\Filament\Student\Pages\Community\Spaces;
@@ -59,6 +60,7 @@ class Dashboard extends BaseDashboard
             ActiveAnnouncements::class,
             UpcomingEvents::class,
             VolunteerHoursStat::class,
+            RecognitionSummary::class,
         ];
     }
 

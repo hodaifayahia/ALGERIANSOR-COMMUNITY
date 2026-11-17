@@ -6,13 +6,13 @@ use App\Support\PublicSite\CompanyProfileManifest;
 
 /**
  * Company profile of the public site (group `company_profile`, Phase 3 contract §2.6): the programme, ALGERIANSOR
- * COMMUNITY facts, the ASR agreement summary, contact extras and press texts. Every fact is an editable CMS field
+ * COMMUNITY facts, contact extras and press texts. Every fact is an editable CMS field
  * seeded from the owner-approved manifest with `[TO FILL: …]` placeholders (owner decision 0.3.7, rule P3-E): never
  * type a company fact in code.
  *
  * Translatable values are `{ar, fr, en}` arrays. The university's name, website and logo are NOT stored here: they live
- * on the Phase 2 primary institution (CompanyProfile::university()). The `agreement_*` properties are read only through
- * AgreementSource (ADR P3-O); Phase 9 moves them to the agreements registry.
+ * on the Phase 2 primary institution (CompanyProfile::university()). The ASR agreement lives in the agreements registry (its
+ * primary agreement, read only through AgreementSource; ADR P3-O, P8-D/P8-E).
  */
 class CompanyProfileSettings extends AsrSettings
 {
@@ -84,41 +84,6 @@ class CompanyProfileSettings extends AsrSettings
 
     public ?string $company_website;
 
-    /** @var array<string, string> */
-    public array $agreement_title;
-
-    /** AgreementStatus value. */
-    public ?string $agreement_status;
-
-    /** AgreementType value. */
-    public ?string $agreement_type;
-
-    /** @phpstan-var list<array<string, mixed>> */
-    public array $agreement_parties;
-
-    /** @phpstan-var list<array<string, mixed>> */
-    public array $agreement_commitments;
-
-    /** @var array<string, string> */
-    public array $agreement_objectives;
-
-    public ?string $agreement_reference;
-
-    /** Y-m-d */
-    public ?string $agreement_signed_at;
-
-    /** Y-m-d */
-    public ?string $agreement_start_date;
-
-    /** Y-m-d */
-    public ?string $agreement_end_date;
-
-    /** @phpstan-var list<array<string, mixed>> */
-    public array $agreement_signatories;
-
-    /** Admin only, never shown publicly. */
-    public ?string $agreement_responsible_persons;
-
     public ?float $contact_map_latitude;
 
     public ?float $contact_map_longitude;
@@ -155,12 +120,17 @@ class CompanyProfileSettings extends AsrSettings
     }
 
     /**
-     * The manifest defaults (rule P3-E), shared with the settings migration.
+     * The manifest defaults (rule P3-E), shared with the settings migration, without the `agreement_*` keys (moved to
+     * the agreements registry, ADR P8-E).
      *
      * @return array<string, mixed>
      */
     public static function defaults(): array
     {
-        return CompanyProfileManifest::defaults();
+        return array_filter(
+            CompanyProfileManifest::defaults(),
+            fn (string $property): bool => ! str_starts_with($property, 'agreement_'),
+            ARRAY_FILTER_USE_KEY,
+        );
     }
 }

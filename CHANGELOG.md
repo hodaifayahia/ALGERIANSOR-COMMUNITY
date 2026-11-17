@@ -8,6 +8,37 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+Phase 8 — talents, partners and agreements, news and newsletter, recognition (points, badges, certificates), essentials
+only. Becomes `0.8.0` once the phase is accepted. Decisions ADR-106 to ADR-116 (`docs/architecture/phase-8-contract.md`).
+
+### Added (Phase 8)
+
+- Talent profiles in `/student` (headline, bio, categories, skills, links, private portfolio files, "open to
+  opportunities") with four visibility levels and explicit consent for the public level (ADR-107); a searchable talent
+  directory in the student, teacher, admin and partner panels; public `/talents` page without contact data or files.
+- Agreements registry (Admin → Partnerships → Agreements): type, status, dates, objectives, parties, commitments,
+  signatories, private signed PDF, partner organisation, linked institution; one primary agreement = the ASR agreement
+  shown on the public site (ADR-109). Partners see their organisation's agreements and download the signed copy.
+- News (Admin → Website → News, also for the media cell): translatable articles with cover, category, slug, schedule
+  and featured flag; public `/news` and `/news/{slug}` pages with SEO metadata and `NewsArticle` JSON-LD; latest news
+  in the home page's news section and the sitemap (ADR-111).
+- Newsletter sending (Admin → Newsletter issues): one locale per issue, test send, queued chunks to confirmed
+  subscribers with the unsubscribe link and RFC 8058 headers, send log with counts only (ADR-112).
+- Recognition (flag `gamification`): points for event check-ins, approved volunteer hours, accepted projects and best
+  answers, manual adjustments; badges with threshold rules and manual awards; "My achievements" and leaderboard pages,
+  dashboard widget (ADR-113, ADR-114).
+- Certificates: bulk issuance for an event, an initiative or a showcased project, manual certificates, revocation;
+  printable A4 page with a QR code; public `/verify/{code}` page (noindex, throttled) showing status, holder and title
+  only (ADR-115).
+- Notification category "Recognition" for earned badges and issued certificates (ADR-116); Phase 8 data in the
+  personal-data export and the account purge; Arabic demo talents, agreements, news, points and certificates.
+
+### Changed (Phase 8)
+
+- The ASR agreement moved from the company-profile settings into the agreements registry by a settings migration;
+  `AgreementSource` reads the primary agreement (ADR-062 amended, ADR-110).
+- Clearing a best answer in the community now reverses its points.
+
 Phase 7 — projects: SRFP (future projects) and MFI (My Future Investment), essentials only. Becomes `0.7.0` once the
 phase is accepted. Decisions ADR-096 to ADR-105 (`docs/architecture/phase-7-contract.md`).
 

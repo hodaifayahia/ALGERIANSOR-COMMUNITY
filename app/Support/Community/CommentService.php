@@ -176,10 +176,12 @@ final class CommentService
     {
         Gate::forUser($actor)->authorize('chooseBestAnswer', $post);
 
+        // Saved one by one (not a mass update) so the recognition observer reverses the best-answer points.
         Comment::withoutInstitutionScope()
             ->where('post_id', $post->getKey())
             ->whereNotNull('best_answer_at')
-            ->update(['best_answer_at' => null]);
+            ->get()
+            ->each(fn (Comment $comment): bool => $comment->forceFill(['best_answer_at' => null])->save());
     }
 
     /**

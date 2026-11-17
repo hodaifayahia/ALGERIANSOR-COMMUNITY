@@ -308,6 +308,35 @@ for resource in srfp-projects incubator-journeys pitch-days settings/projects; d
     check "GET /admin/$resource is behind the admin 2FA requirement ($ADMIN_RESOURCE)" '[ "$ADMIN_RESOURCE" = "302 $BASE/admin/security" ]'
 done
 
+echo "--- outreach (Phase 8): talents, certificates, recognition, agreements, news and /verify"
+for page in talent-profile talents certificates achievements leaderboard; do
+    PAGE_CODE=$(curl -s -o "$WORK/student-$page.html" -w '%{http_code}' -c "$STUDENT_JAR" -b "$STUDENT_JAR" "$BASE/student/$page")
+    check "GET /student/$page returns 200" '[ "$PAGE_CODE" = "200" ]'
+done
+for page in talents certificates achievements leaderboard; do
+    PAGE_CODE=$(curl -s -o /dev/null -w '%{http_code}' -c "$TEACHER_JAR" -b "$TEACHER_JAR" "$BASE/teacher/$page")
+    check "GET /teacher/$page returns 200" '[ "$PAGE_CODE" = "200" ]'
+done
+for page in talents agreements; do
+    PAGE_CODE=$(curl -s -o /dev/null -w '%{http_code}' -c "$PARTNER_JAR" -b "$PARTNER_JAR" "$BASE/partner/$page")
+    check "GET /partner/$page returns 200" '[ "$PAGE_CODE" = "200" ]'
+done
+PRINT_URL=$(grep -oE "/certificates/[0-9a-f-]{36}/print" "$WORK/student-certificates.html" | head -n 1)
+PRINT_CODE=$(curl -s -o "$WORK/print.html" -D "$WORK/print.headers" -w '%{http_code}' -c "$STUDENT_JAR" -b "$STUDENT_JAR" "$BASE$PRINT_URL")
+check "GET ${PRINT_URL:-/certificates/<uuid>/print} (a seeded certificate) returns 200 with noindex" '[ -n "$PRINT_URL" ] && [ "$PRINT_CODE" = "200" ] && grep -qi "^x-robots-tag: noindex" "$WORK/print.headers"'
+GUEST_PRINT=$(curl -s -o /dev/null -w '%{http_code}' "$BASE${PRINT_URL:-/certificates/00000000-0000-0000-0000-000000000000/print}")
+check "GET the print page as a guest never returns 200 ($GUEST_PRINT)" '[ "$GUEST_PRINT" != "200" ]'
+for path in talents fr/talents en/talents news fr/news en/news news/launch-of-the-asr-platform verify fr/verify en/verify; do
+    PUBLIC_CODE=$(curl -s -o "$WORK/public-module.html" -w '%{http_code}' "$BASE/$path")
+    check "GET /$path returns 200 with SSR markup" '[ "$PUBLIC_CODE" = "200" ] && ssr_rendered "$WORK/public-module.html"'
+done
+VERIFY_HEADERS=$(curl -s -o /dev/null -D - "$BASE/verify/ASR-0000-0000")
+check "GET /verify/{code} answers 200 with X-Robots-Tag: noindex" 'printf "%s" "$VERIFY_HEADERS" | grep -q " 200" && printf "%s" "$VERIFY_HEADERS" | grep -qi "^x-robots-tag: noindex"'
+for resource in agreements news newsletter-issues badges point-entries issued-certificates; do
+    ADMIN_RESOURCE=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$ADMIN_JAR" -b "$ADMIN_JAR" "$BASE/admin/$resource")
+    check "GET /admin/$resource is behind the admin 2FA requirement ($ADMIN_RESOURCE)" '[ "$ADMIN_RESOURCE" = "302 $BASE/admin/security" ]'
+done
+
 echo "--- pending teacher"
 PENDING_JAR="$WORK/pending.jar"
 PENDING_LOGIN=$(login pending.teacher@univ-ghardaia.dz "$PENDING_JAR")

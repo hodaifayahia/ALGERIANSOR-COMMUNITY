@@ -6,8 +6,8 @@ use App\Enums\LegalPageKey;
 use App\Enums\Locale;
 use App\Enums\PublicPageKey;
 use App\Listeners\PublicSite\RecordPartnerApplicationConversion;
+use App\Support\Partners\RegistryAgreementSource;
 use App\Support\PublicSite\Agreements\AgreementSource;
-use App\Support\PublicSite\Agreements\SettingsAgreementSource;
 use App\Support\PublicSite\ContentVersion;
 use App\Support\PublicSite\Featured\FeaturedContent;
 use App\Support\PublicSite\PublicPageBuilder;
@@ -63,6 +63,8 @@ class PublicSiteServiceProvider extends ServiceProvider
         'App\\Models\\Organization',
         'App\\Models\\Institution',
         'App\\Models\\Faculty',
+        'App\\Models\\NewsPost',
+        'App\\Models\\Agreement',
     ];
 
     /**
@@ -78,7 +80,7 @@ class PublicSiteServiceProvider extends ServiceProvider
         $this->app->scoped(PublicStats::class, CachedPublicStats::class);
         $this->app->bind(ConversionRecorder::class, DatabaseConversionRecorder::class);
         $this->app->bind(HeroVariantResolver::class, SettingsHeroVariantResolver::class);
-        $this->app->scoped(AgreementSource::class, SettingsAgreementSource::class);
+        $this->app->scoped(AgreementSource::class, RegistryAgreementSource::class);
         // Registrations happen once at boot (later modules' providers), so the registry is a singleton.
         $this->app->singleton(FeaturedContent::class);
         $this->app->scoped(ShowcaseRepository::class);

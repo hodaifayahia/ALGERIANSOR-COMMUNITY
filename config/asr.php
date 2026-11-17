@@ -123,12 +123,12 @@ return [
             'initiatives' => null,
             'projects' => 'projects.index',
             'incubator' => 'incubator.index',
-            'talents' => null,
+            'talents' => 'talents.index',
             'academy' => null,
             'messaging' => null,
             'gamification' => null,
             'partners' => null,
-            'news' => null,
+            'news' => 'news.index',
             'agreements' => null,
             'announcements' => null,
         ],
@@ -263,6 +263,69 @@ return [
             'feedback_per_hour' => 30,
             'downloads_per_minute' => 60,
         ],
+    ],
+
+    // Talent profiles (Phase 8, ADR P8-B): portfolio files on the private disk, served by throttle:talent-files.
+    'talents' => [
+        'headline_max' => 120,
+        'bio_max' => 2000,
+        'skills_max' => 15,
+        'skill_max' => 40,
+        'links_max' => 5,
+        'link_label_max' => 60,
+        'link_url_max' => 255,
+        'portfolio_max_files' => 5,
+        'portfolio_max_kb' => 5120,
+        'portfolio_mimes' => ['pdf', 'jpeg', 'png', 'webp'],
+        'per_page' => 12,
+        'public_limit' => 48,
+        'limits' => [
+            'downloads_per_minute' => 60,
+        ],
+    ],
+
+    // Agreements registry (Phase 8, ADR P8-D): signed PDFs on the private disk, served by throttle:agreement-files.
+    'agreements' => [
+        'agreement_document_max_kb' => 10240,
+        'limits' => [
+            'downloads_per_minute' => 60,
+        ],
+    ],
+
+    // News (Phase 8, ADR P8-F): platform-level public articles.
+    'news' => [
+        'title_max' => 200,
+        'excerpt_max' => 500,
+        'slug_max' => 160,
+        'body_max' => 50000,
+        'per_page' => 12,
+        'related' => 3,
+    ],
+
+    // Newsletter sending (Phase 8, ADR P8-G): chunked Bus batch, `newsletter-send:{user id}` (3 per hour).
+    'newsletter' => [
+        'subject_max' => 200,
+        'body_max' => 100000,
+        'chunk_size' => 100,
+        'sends_per_hour' => 3,
+    ],
+
+    // Recognition (Phase 8, ADR P8-H/I/J): points per source (volunteer_hours = per approved hour; 0 = not awarded).
+    'recognition' => [
+        'points' => [
+            'event_attended' => 10,
+            'volunteer_hours' => 5,
+            'project_accepted' => 50,
+            'best_answer' => 15,
+        ],
+        'leaderboard_size' => 20,
+        'reason_max' => 255,
+    ],
+
+    // Certificates (Phase 8, ADR P8-K): public verification throttled per IP by `certificate-verify`.
+    'certificates' => [
+        'verify_per_minute' => 30,
+        'revocation_reason_max' => 255,
     ],
 
     // First-party conversion tracking (ADR P3-H): cookies are set only with analytics consent.

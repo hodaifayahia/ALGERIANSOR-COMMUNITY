@@ -77,6 +77,8 @@ test('the media cell holds the website group except releases, permanent deletion
         ...array_values(array_diff(config('asr-permissions.groups.website'), $excluded)),
         'View:ManageCompanyProfileSettings',
         'View:ConversionFunnel',
+        // Phase 8: news articles without permanent deletion, never the newsletter.
+        ...array_values(array_diff(config('asr-permissions.groups.news'), ['ForceDelete:NewsPost', 'ViewAny:NewsletterIssue', 'View:NewsletterIssue', 'Create:NewsletterIssue', 'Update:NewsletterIssue', 'Delete:NewsletterIssue', 'Send:NewsletterIssue'])),
     ])
         ->and(array_intersect($mediaCell, config('asr-permissions.groups.engagement')))->toBe([])
         ->and($mediaCell)->not->toContain('View:ManagePublicSiteSettings');

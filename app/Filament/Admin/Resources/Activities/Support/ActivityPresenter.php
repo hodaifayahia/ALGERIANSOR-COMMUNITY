@@ -12,8 +12,11 @@ use App\Enums\PartnershipInterest;
 use App\Enums\PartnerTier;
 use App\Enums\ProfileVisibility;
 use App\Enums\Role;
+use App\Filament\Admin\Resources\Agreements\AgreementResource;
 use App\Filament\Admin\Resources\AppReleases\AppReleaseResource;
+use App\Filament\Admin\Resources\Badges\BadgeResource;
 use App\Filament\Admin\Resources\Causes\CauseResource;
+use App\Filament\Admin\Resources\Certificates\CertificateResource;
 use App\Filament\Admin\Resources\ContactMessages\ContactMessageResource;
 use App\Filament\Admin\Resources\ContentReports\ContentReportResource;
 use App\Filament\Admin\Resources\Departments\DepartmentResource;
@@ -22,6 +25,8 @@ use App\Filament\Admin\Resources\FaqItems\FaqItemResource;
 use App\Filament\Admin\Resources\Institutions\InstitutionResource;
 use App\Filament\Admin\Resources\MediaMentions\MediaMentionResource;
 use App\Filament\Admin\Resources\MfiJourneys\MfiJourneyResource;
+use App\Filament\Admin\Resources\News\NewsPostResource;
+use App\Filament\Admin\Resources\Newsletter\NewsletterIssueResource;
 use App\Filament\Admin\Resources\Organizations\OrganizationResource;
 use App\Filament\Admin\Resources\PartnerApplications\PartnerApplicationResource;
 use App\Filament\Admin\Resources\PitchDays\PitchDayResource;
@@ -37,9 +42,12 @@ use App\Filament\Shared\Resources\Announcements\AnnouncementResource;
 use App\Filament\Shared\Resources\Events\EventResource;
 use App\Filament\Shared\Resources\Initiatives\InitiativeResource;
 use App\Models\Activity;
+use App\Models\Agreement;
 use App\Models\Announcement;
 use App\Models\AppRelease;
+use App\Models\Badge;
 use App\Models\Cause;
+use App\Models\Certificate;
 use App\Models\Comment;
 use App\Models\ContactMessage;
 use App\Models\ContentReport;
@@ -51,6 +59,8 @@ use App\Models\Initiative;
 use App\Models\Institution;
 use App\Models\MediaMention;
 use App\Models\MfiJourney;
+use App\Models\NewsletterIssue;
+use App\Models\NewsPost;
 use App\Models\Organization;
 use App\Models\PageSection;
 use App\Models\PartnerApplication;
@@ -117,6 +127,13 @@ final class ActivityPresenter
         Project::class => ['label' => 'models.project.singular', 'resource' => ProjectResource::class],
         MfiJourney::class => ['label' => 'models.mfi_journey.singular', 'resource' => MfiJourneyResource::class],
         PitchDay::class => ['label' => 'models.pitch_day.singular', 'resource' => PitchDayResource::class],
+        // Outreach (Phase 8): agreements, news, newsletter issues and badges are platform-level; certificates are
+        // institution-scoped.
+        Agreement::class => ['label' => 'models.agreement.singular', 'resource' => AgreementResource::class],
+        NewsPost::class => ['label' => 'models.news_post.singular', 'resource' => NewsPostResource::class],
+        NewsletterIssue::class => ['label' => 'models.newsletter_issue.singular', 'resource' => NewsletterIssueResource::class],
+        Certificate::class => ['label' => 'models.certificate.singular', 'resource' => CertificateResource::class],
+        Badge::class => ['label' => 'models.badge.singular', 'resource' => BadgeResource::class],
     ];
 
     /**
@@ -175,6 +192,16 @@ final class ActivityPresenter
         'stage_approved',
         'stage_returned',
         'pitch_closed',
+        // Outreach (Phase 8): manual entries (bulk certificates on the event, initiative or project; points and
+        // badges on the member).
+        'newsletter_sent',
+        'certificate_issued_bulk',
+        'certificate_revoked',
+        'badge_awarded',
+        'badge_revoked',
+        'points_adjusted',
+        'agreement_primary_set',
+        'talent_hidden',
     ];
 
     /**
@@ -224,10 +251,10 @@ final class ActivityPresenter
     public static function eventColor(?string $event): string
     {
         return match ($event) {
-            'created', 'approved', 'reactivated', 'restored', 'permissions_granted', 'invitation_accepted', 'graduated', 'unhidden', 'member_unbanned', 'hours_approved', 'stage_approved', 'pitch_closed' => 'success',
-            'updated', 'access_updated', 'invitation_sent', 'institution_changed', 'graduation_reverted', 'reordered', 'role_changed', 'ownership_transferred', 'reports_dismissed', 'status_changed', 'reviewers_assigned', 'voting_opened', 'voting_closed' => 'info',
-            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn', 'consent_withdrawn', 'removed', 'member_banned', 'hours_rejected', 'stage_returned' => 'danger',
-            'impersonation_started', 'impersonation_ended', 'contact_anonymised', 'expired', 'archived', 'exported', 'hidden', 'auto_hidden', 'reports_actioned', 'member_muted' => 'warning',
+            'created', 'approved', 'reactivated', 'restored', 'permissions_granted', 'invitation_accepted', 'graduated', 'unhidden', 'member_unbanned', 'hours_approved', 'stage_approved', 'pitch_closed', 'newsletter_sent', 'certificate_issued_bulk', 'badge_awarded' => 'success',
+            'updated', 'access_updated', 'invitation_sent', 'institution_changed', 'graduation_reverted', 'reordered', 'role_changed', 'ownership_transferred', 'reports_dismissed', 'status_changed', 'reviewers_assigned', 'voting_opened', 'voting_closed', 'points_adjusted', 'agreement_primary_set' => 'info',
+            'deleted', 'rejected', 'suspended', 'permissions_revoked', 'withdrawn', 'consent_withdrawn', 'removed', 'member_banned', 'hours_rejected', 'stage_returned', 'certificate_revoked', 'badge_revoked' => 'danger',
+            'impersonation_started', 'impersonation_ended', 'contact_anonymised', 'expired', 'archived', 'exported', 'hidden', 'auto_hidden', 'reports_actioned', 'member_muted', 'talent_hidden' => 'warning',
             default => 'gray',
         };
     }
@@ -329,6 +356,10 @@ final class ActivityPresenter
             $subject instanceof Announcement, $subject instanceof Event, $subject instanceof Initiative,
             $subject instanceof Project, $subject instanceof PitchDay => $subject->title,
             $subject instanceof MfiJourney => $subject->venture_name ?? $subject->student->display_name ?? '#'.$subject->getKey(),
+            $subject instanceof Agreement, $subject instanceof NewsPost => (string) $subject->getTranslation('title', app()->getLocale()),
+            $subject instanceof Badge => (string) $subject->getTranslation('name', app()->getLocale()),
+            $subject instanceof NewsletterIssue => $subject->subject,
+            $subject instanceof Certificate => $subject->code,
             // Other subjects (contact messages, testimonials, team members…) by number: no personal data in the log.
             $subject instanceof Model => '#'.$subject->getKey(),
             default => __('admin.activities.deleted_subject'),

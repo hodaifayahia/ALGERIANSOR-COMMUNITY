@@ -54,6 +54,13 @@ return [
         'mentees' => 'الطلبة الذين أرافقهم',
         'mentee_journey' => 'مسار الطالب',
         'pitch_jury' => 'لجان التحكيم',
+        'my_talent_profile' => 'ملفي المهاري',
+        'talent_directory' => 'دليل المواهب',
+        'talent_profile' => 'الملف المهاري',
+        'my_certificates' => 'شهاداتي',
+        'my_achievements' => 'إنجازاتي',
+        'leaderboard' => 'لوحة الصدارة',
+        'my_agreements' => 'اتفاقياتنا',
     ],
 
     /*
@@ -63,6 +70,12 @@ return [
         'projects' => 'مشاريع SRFP',
         'mfi_journeys' => 'مسارات الاحتضان',
         'pitch_days' => 'أيام العرض والتحكيم',
+        'agreements' => 'الاتفاقيات',
+        'news_posts' => 'الأخبار',
+        'newsletter_issues' => 'رسائل النشرة',
+        'badges' => 'الشارات',
+        'point_entries' => 'سجل النقاط',
+        'certificates' => 'الشهادات',
     ],
 
 ];

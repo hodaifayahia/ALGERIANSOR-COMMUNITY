@@ -1,0 +1,17 @@
+{
+    "title": "Actualités",
+    "intro": "Les dernières nouvelles de la responsabilité sociale algérienne et de ses activités à l’Université de Ghardaïa.",
+    "empty": "Aucune actualité publiée pour le moment.",
+    "empty_category": "Aucune actualité dans cette catégorie pour le moment.",
+    "filter_label": "Filtrer par catégorie",
+    "all_categories": "Toutes les catégories",
+    "featured": "À la une",
+    "published_on": "Publié le {date}",
+    "read_more": "Lire l’article",
+    "related": "Actualités liées",
+    "back": "Retour aux actualités",
+    "pagination": "Navigation entre les pages d’actualités",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page_of": "Page {current} sur {last}"
+}

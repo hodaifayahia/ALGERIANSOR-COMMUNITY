@@ -1,0 +1,14 @@
+{
+    "title": "Verify a certificate",
+    "intro": "Enter the code printed on the certificate to check that it is genuine.",
+    "code_label": "Certificate code",
+    "code_placeholder": "ASR-XXXX-XXXX",
+    "submit": "Verify",
+    "holder": "Holder",
+    "certificate_title": "Certificate title",
+    "statuses": {
+        "valid": "This certificate is valid.",
+        "revoked": "This certificate has been revoked.",
+        "not_found": "No certificate matches this code."
+    }
+}

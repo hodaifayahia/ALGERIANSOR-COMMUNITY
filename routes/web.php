@@ -3,6 +3,7 @@
 use App\Enums\Locale;
 use App\Http\Controllers\AcceptInvitationController;
 use App\Http\Controllers\Announcements\AnnouncementFileController;
+use App\Http\Controllers\Certificates\CertificatePrintController;
 use App\Http\Controllers\Community\CommunityFileController;
 use App\Http\Controllers\Events\AttendanceExportController;
 use App\Http\Controllers\Events\TicketCheckInController;
@@ -11,9 +12,11 @@ use App\Http\Controllers\Incubator\IncubatorFileController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Messaging\MessageFileController;
 use App\Http\Controllers\PartnerApplicationController;
+use App\Http\Controllers\Partners\AgreementFileController;
 use App\Http\Controllers\PendingAccountController;
 use App\Http\Controllers\Projects\ProjectFileController;
 use App\Http\Controllers\PublicSite\AppDownloadController;
+use App\Http\Controllers\PublicSite\CertificateVerifyController;
 use App\Http\Controllers\PublicSite\ContactMessageController;
 use App\Http\Controllers\PublicSite\FactSheetController;
 use App\Http\Controllers\PublicSite\LegalPageController;
@@ -22,12 +25,15 @@ use App\Http\Controllers\PublicSite\OgImageController;
 use App\Http\Controllers\PublicSite\PreviewController;
 use App\Http\Controllers\PublicSite\PublicEventController;
 use App\Http\Controllers\PublicSite\PublicIncubatorController;
+use App\Http\Controllers\PublicSite\PublicNewsController;
 use App\Http\Controllers\PublicSite\PublicPageController;
 use App\Http\Controllers\PublicSite\PublicProjectController;
+use App\Http\Controllers\PublicSite\PublicTalentController;
 use App\Http\Controllers\PublicSite\RobotsController;
 use App\Http\Controllers\PublicSite\SitemapController;
 use App\Http\Controllers\PublicSite\TrackConversionController;
 use App\Http\Controllers\SwitchInstitutionController;
+use App\Http\Controllers\Talents\TalentFileController;
 use App\Http\Controllers\WithdrawPartnerApplicationController;
 use App\Http\Middleware\AddRobotsTag;
 use App\Support\PublicSite\LocalizedRoutes;
@@ -92,6 +98,28 @@ Route::middleware('institution.public')->group(function () use ($publicPages): v
         Route::get('/incubator', [PublicIncubatorController::class, 'index'])
             ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
             ->name('incubator.index');
+
+        // Outreach (Phase 8 contract §8.3): public talents, news and certificate verification (noindex, throttled).
+        Route::get('/talents', [PublicTalentController::class, 'index'])
+            ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
+            ->name('talents.index');
+
+        Route::get('/news', [PublicNewsController::class, 'index'])
+            ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
+            ->name('news.index');
+
+        Route::get('/news/{slug}', [PublicNewsController::class, 'show'])
+            ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
+            ->defaults(AddRobotsTag::INDEXABLE_DEFAULT, true)
+            ->name('news.show');
+
+        Route::get('/verify', [CertificateVerifyController::class, 'form'])
+            ->name('certificates.verify.form');
+
+        Route::get('/verify/{code}', [CertificateVerifyController::class, 'show'])
+            ->where('code', '[A-Za-z0-9\- ]{1,32}')
+            ->middleware('throttle:certificate-verify')
+            ->name('certificates.verify');
 
         foreach (['privacy', 'terms', 'cookies'] as $legal) {
             Route::get('/'.$legal, [LegalPageController::class, $legal])
@@ -219,4 +247,19 @@ Route::middleware('auth')->group(function (): void {
         ->middleware('throttle:incubator-files')
         ->whereUuid('media')
         ->name('incubator.files.show');
+
+    // Outreach (Phase 8 contract §8.3): talent portfolio files, signed agreement copies and the printable certificate.
+    Route::get('/talents/files/{media}', TalentFileController::class)
+        ->middleware('throttle:talent-files')
+        ->whereUuid('media')
+        ->name('talents.files.show');
+
+    Route::get('/agreements/files/{media}', AgreementFileController::class)
+        ->middleware('throttle:agreement-files')
+        ->whereUuid('media')
+        ->name('agreements.files.show');
+
+    Route::get('/certificates/{certificate}/print', CertificatePrintController::class)
+        ->whereUuid('certificate')
+        ->name('certificates.print');
 });

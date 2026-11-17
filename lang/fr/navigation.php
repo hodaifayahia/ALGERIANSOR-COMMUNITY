@@ -54,6 +54,13 @@ return [
         'mentees' => 'Mes étudiants accompagnés',
         'mentee_journey' => 'Parcours de l’étudiant',
         'pitch_jury' => 'Jurys de pitch',
+        'my_talent_profile' => 'Mon profil de talents',
+        'talent_directory' => 'Annuaire des talents',
+        'talent_profile' => 'Profil de talents',
+        'my_certificates' => 'Mes certificats',
+        'my_achievements' => 'Mes réussites',
+        'leaderboard' => 'Classement',
+        'my_agreements' => 'Nos conventions',
     ],
 
     /*
@@ -63,6 +70,12 @@ return [
         'projects' => 'Projets SRFP',
         'mfi_journeys' => 'Parcours d’incubation',
         'pitch_days' => 'Journées de pitch',
+        'agreements' => 'Conventions',
+        'news_posts' => 'Actualités',
+        'newsletter_issues' => 'Envois de la newsletter',
+        'badges' => 'Badges',
+        'point_entries' => 'Journal des points',
+        'certificates' => 'Certificats',
     ],
 
 ];

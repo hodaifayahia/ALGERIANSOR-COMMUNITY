@@ -4,7 +4,7 @@ namespace App\Support\PublicSite\Agreements;
 
 /**
  * The only way presenters, JSON-LD and the content check read the ASR agreement (contract P3-O). Bound to
- * SettingsAgreementSource in Phase 3; Phase 9 rebinds it to the first record of the agreements registry.
+ * RegistryAgreementSource since Phase 8 (the registry's primary agreement, ADR P8-D).
  */
 interface AgreementSource
 {
