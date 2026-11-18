@@ -7,7 +7,7 @@ rule 2: no behaviour change without approval). Fix order: Blocker → Critical �
 | ID | Title | Severity | Area | Role | Platform | Status | Fix commit | Regression test |
 |---|---|---|---|---|---|---|---|---|
 | QA-001 | npm audit: `picomatch` ReDoS (GHSA-fc5q-39xc-vjpf) in build tools | Minor | Dependencies | – | build | Blocked (no patched release) | – | `composer qa -- npm-audit` |
-| QA-002 | 8 migrations cannot be rolled back cleanly (tables / settings left behind, re-migrate fails) | Minor | Database | – | ops | Fixed | phase 2 commit | `tests/Feature/Core/MigrationRollbackTest.php` + `scripts/qa/build-check.sh` |
+| QA-002 | 8 migrations cannot be rolled back cleanly (tables / settings left behind, re-migrate fails) | Minor | Database | – | ops | Verified (MySQL round trip: 79 steps down, migrate again OK) | 6b1007c | `tests/Feature/Core/MigrationRollbackTest.php` + `scripts/qa/build-check.sh` |
 | QA-003 | News cover originals stored on the public disk with their EXIF/GPS metadata | Major | Privacy | admin, media cell | web | Open | – | to write (phase 8) |
 | QA-004 | API v1 ignores `Accept-Language` although docs/api.md promises localised messages | Minor | API | all | API | Open | – | to write (phase 8) |
 | QA-005 | API tokens carry the `mobile` ability but no route checks it | Minor | Security | all | API | Open | – | to write (phase 8) |
