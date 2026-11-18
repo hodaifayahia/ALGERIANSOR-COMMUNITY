@@ -14,7 +14,8 @@ DEBS="$TC/qa/downloads/php-debs"
 mkdir -p "$ROOT" "$DEBS"
 
 PACKAGES=(php8.5-cli php8.5-common php8.5-opcache php8.5-readline php8.5-pcov php8.5-sqlite3 php8.5-mysql php8.5-mbstring
-    php8.5-intl php8.5-xml php8.5-gd php8.5-zip php8.5-bcmath php8.5-curl php8.5-imagick php8.5-gmp)
+    php8.5-intl php8.5-xml php8.5-gd php8.5-zip php8.5-bcmath php8.5-curl php8.5-imagick php8.5-gmp
+    libmagickcore-7.q16-10-extra)
 
 # Every package and dependency not already installed on the system.
 mapfile -t needed < <(

@@ -6,4 +6,13 @@ ROOT="${ASR_TOOLCHAIN:-$HOME/.local/share/asr-toolchain}/qa/php"
 export LD_LIBRARY_PATH="$ROOT/usr/lib/x86_64-linux-gnu:$ROOT/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export PHPRC="$ROOT/php.ini"
 export PHP_INI_SCAN_DIR=""
+# ImageMagick looks for its coders (Pango for the Open Graph images) and configuration in system paths: point it at
+# the unpacked copy.
+for magick in "$ROOT"/usr/lib/x86_64-linux-gnu/ImageMagick-*; do
+    export MAGICK_CODER_MODULE_PATH="$magick/modules-Q16/coders"
+    export MAGICK_CODER_FILTER_PATH="$magick/modules-Q16/filters"
+    export MAGICK_CONFIGURE_PATH="$magick/config-Q16:$(ls -d "$ROOT"/etc/ImageMagick-* 2>/dev/null | head -1)"
+done
+# Composer exports PHP_BINARY (the toolchain PHP, without pcov) and paratest starts its workers with it.
+export PHP_BINARY="$ROOT/usr/bin/php8.5"
 exec "$ROOT/usr/bin/php8.5" "$@"
