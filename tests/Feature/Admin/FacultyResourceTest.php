@@ -39,7 +39,7 @@ it('creates a faculty with its Arabic, French and English names', function (): v
 
     $faculty = Faculty::query()->where('code', 'FSNV')->sole();
 
-    expect($faculty->getTranslations('name'))->toBe([
+    expect($faculty->getTranslations('name'))->toEqual([
         'ar' => 'كلية علوم الطبيعة والحياة',
         'fr' => 'Faculté des sciences de la nature et de la vie',
         'en' => 'Faculty of Natural and Life Sciences',
@@ -73,7 +73,7 @@ it('updates the translations of a faculty and keeps its slug', function (): void
         ->call('save')
         ->assertHasNoFormErrors();
 
-    expect($faculty->refresh()->getTranslations('name'))->toBe(['ar' => 'كلية الحقوق', 'fr' => 'Faculté de droit', 'en' => 'Faculty of Law'])
+    expect($faculty->refresh()->getTranslations('name'))->toEqual(['ar' => 'كلية الحقوق', 'fr' => 'Faculté de droit', 'en' => 'Faculty of Law'])
         ->and($faculty->slug)->toBe($slug);
 });
 
@@ -149,7 +149,7 @@ it('lists and creates departments from the faculty page', function (): void {
     $created = Department::query()->where('code', 'FSNV-01')->sole();
 
     expect($created->faculty_id)->toBe($faculty->id)
-        ->and($created->getTranslations('name'))->toBe(['ar' => 'قسم البيولوجيا', 'fr' => 'Département de biologie', 'en' => 'Department of Biology']);
+        ->and($created->getTranslations('name'))->toEqual(['ar' => 'قسم البيولوجيا', 'fr' => 'Département de biologie', 'en' => 'Department of Biology']);
 });
 
 it('keeps the departments tab read-only on the view page', function (): void {

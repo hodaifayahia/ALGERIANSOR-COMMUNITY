@@ -86,7 +86,7 @@ describe('national administrator', function (): void {
 
         $institution = Institution::query()->where('code', 'UGAMMA')->sole();
 
-        expect($institution->getTranslations('name'))->toBe(['ar' => 'جامعة غاما', 'fr' => 'Université Gamma', 'en' => 'Gamma University'])
+        expect($institution->getTranslations('name'))->toEqual(['ar' => 'جامعة غاما', 'fr' => 'Université Gamma', 'en' => 'Gamma University'])
             ->and($institution->getTranslations('short_name'))->toBe(['ar' => 'غاما'])
             ->and($institution->slug)->toBe('universite-gamma')
             ->and($institution->email_domains)->toBe(['univ-gamma.dz', 'etu.univ-gamma.dz'])

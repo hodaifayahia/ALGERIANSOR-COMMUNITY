@@ -39,7 +39,7 @@ it('audits the roles an administrator creates, renames and deletes', function ()
     $role->update(['name' => 'editors']);
     $role->delete();
 
-    expect(roleAuditEntries($role))->toBe([
+    expect(roleAuditEntries($role))->toEqual([
         ['created', ['attributes' => ['name' => 'editor']]],
         ['updated', ['attributes' => ['name' => 'editors'], 'old' => ['name' => 'editor']]],
         ['deleted', ['old' => ['name' => 'editors']]],

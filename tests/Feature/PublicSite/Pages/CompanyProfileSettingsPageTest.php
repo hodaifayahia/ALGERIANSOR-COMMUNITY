@@ -62,12 +62,12 @@ it('saves the company facts, a repeater and the typed fields, and logs the chang
 
     $settings = app(CompanyProfileSettings::class)->refresh();
 
-    expect($settings->company_mission)->toBe(['ar' => 'رسالتنا', 'fr' => 'Notre mission', 'en' => null])
+    expect($settings->company_mission)->toEqual(['ar' => 'رسالتنا', 'fr' => 'Notre mission', 'en' => null])
         ->and($settings->company_founding_year)->toBe(2021)
         ->and($settings->company_website)->toBe('https://algeriansor.example')
         ->and($settings->featured_video_url)->toBe('https://youtu.be/dQw4w9WgXcQ')
         ->and($settings->contact_map_latitude)->toBe(32.4909)
-        ->and($settings->company_values)->toBe([
+        ->and($settings->company_values)->toEqual([
             ['icon' => 'sprout', 'title' => ['ar' => 'التضامن', 'fr' => null, 'en' => null], 'description' => ['ar' => 'نعمل معًا.', 'fr' => null, 'en' => null]],
         ]);
 

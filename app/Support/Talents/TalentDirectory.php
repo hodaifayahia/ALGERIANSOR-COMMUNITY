@@ -33,8 +33,8 @@ final class TalentDirectory
 
             $query->where(function (Builder $search) use ($like, $encoded): void {
                 $search->where('talent_profiles.headline', 'like', $like)
-                    ->orWhere('talent_profiles.skills', 'like', $like)
-                    ->orWhere('talent_profiles.skills', 'like', $encoded)
+                    ->orWhereRaw('lower(talent_profiles.skills) like ?', [mb_strtolower($like)])
+                    ->orWhereRaw('lower(talent_profiles.skills) like ?', [mb_strtolower($encoded)])
                     ->orWhereHas('user', fn (Builder $user): Builder => $user
                         ->where('name', 'like', $like)
                         ->orWhere('name_ar', 'like', $like));

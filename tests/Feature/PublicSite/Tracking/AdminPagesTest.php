@@ -151,7 +151,7 @@ it('saves the public site settings', function (): void {
 
     $settings = app(PublicSiteSettings::class)->refresh();
 
-    expect($settings->default_meta_description)->toBe(['ar' => 'وصف جديد للموقع', 'fr' => 'Nouvelle description', 'en' => null])
+    expect($settings->default_meta_description)->toEqual(['ar' => 'وصف جديد للموقع', 'fr' => 'Nouvelle description', 'en' => null])
         ->and($settings->indexable)->toBeFalse()
         ->and($settings->analytics_enabled)->toBeFalse()
         ->and($settings->hero_experiment_mode)->toBe('split')

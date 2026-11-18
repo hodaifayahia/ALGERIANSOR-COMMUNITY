@@ -54,7 +54,8 @@ cp .env.hostinger.example .env.hostinger      # the platform's production settin
   `APP_DIR` and `PUBLIC_HTML` are relative to your home folder, e.g. `domains/example.com/asr` and
   `domains/example.com/public_html`.
 - In **`.env.hostinger`** fill in every `[FILL]` value: `APP_URL`, the database (`DB_DATABASE`, `DB_USERNAME`,
-  `DB_PASSWORD`) and the mailbox (`MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`).
+  `DB_PASSWORD`) and the mailbox (`MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`). Keep
+  `DB_CONNECTION=mysql`: it works with both MySQL and the MariaDB that Hostinger may run.
 
 Both files are git-ignored: never commit or share them.
 
@@ -127,8 +128,8 @@ To change a production setting, edit `~/<APP_DIR>/shared/.env` on the server (hP
   by the cron job once a minute, so e-mails and notifications can take up to a minute to go out.
 - **Server-side rendering is off** (`INERTIA_SSR_ENABLED=false`): pages render in the browser. Everything works; only
   first-load speed for search engines is slightly lower.
-- **MariaDB.** Hostinger shared hosting runs MariaDB, not MySQL 8. The automated tests run on SQLite and have
-  never run on MariaDB or MySQL. Do a first deployment on a **test subdomain** (with `ASR_SEO_INDEXABLE=false`),
+- **Database.** Migrations and the full test suite are tested on MySQL 8.4. Hostinger may run MariaDB, which the
+  `mysql` driver supports. Do a first deployment on a **test subdomain** (with `ASR_SEO_INDEXABLE=false`),
   click through every panel, then deploy to the real domain.
 - Demo accounts and demo content are **never** created in production.
 

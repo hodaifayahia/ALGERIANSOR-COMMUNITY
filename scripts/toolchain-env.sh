@@ -16,3 +16,15 @@ if [ -d "$ASR_TOOLCHAIN/bin" ]; then
     esac
     export PHP_INI_SCAN_DIR="$ASR_TOOLCHAIN/bin"
 fi
+
+# User-space MySQL 8.4 client/server (scripts/mysql-start.sh) and the libraries it needs.
+if [ -d "$ASR_TOOLCHAIN/mysql/bin" ]; then
+    case ":$PATH:" in
+        *":$ASR_TOOLCHAIN/mysql/bin:"*) ;;
+        *) export PATH="$PATH:$ASR_TOOLCHAIN/mysql/bin" ;;
+    esac
+    case ":${LD_LIBRARY_PATH:-}:" in
+        *":$ASR_TOOLCHAIN/mysql-libs:"*) ;;
+        *) export LD_LIBRARY_PATH="$ASR_TOOLCHAIN/mysql-libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ;;
+    esac
+fi

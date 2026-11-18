@@ -59,7 +59,7 @@ it('creates an organisation with its translations, contact details and social li
 
     $organization = Organization::query()->sole();
 
-    expect($organization->getTranslations('name'))->toBe([
+    expect($organization->getTranslations('name'))->toEqual([
         'ar' => 'جمعية الواحة الخضراء',
         'fr' => 'Association Oasis Verte',
         'en' => 'Green Oasis Association',

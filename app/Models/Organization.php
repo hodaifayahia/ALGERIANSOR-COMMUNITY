@@ -7,6 +7,7 @@ use App\Enums\OrganizationMemberRole;
 use App\Enums\OrganizationType;
 use App\Enums\PartnerTier;
 use App\Models\Concerns\HasPublicUuid;
+use App\Models\Concerns\LogsTranslatableActivity;
 use App\Models\Scopes\InstitutionScope;
 use Database\Factories\OrganizationFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -19,7 +20,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
@@ -74,7 +74,7 @@ use Spatie\Translatable\HasTranslations;
 class Organization extends Model implements HasMedia
 {
     /** @use HasFactory<OrganizationFactory> */
-    use HasFactory, HasPublicUuid, HasSlug, HasTranslations, InteractsWithMedia, LogsActivity, SoftDeletes {
+    use HasFactory, HasPublicUuid, HasSlug, HasTranslations, InteractsWithMedia, LogsTranslatableActivity, SoftDeletes {
         HasSlug::resolveRouteBindingQuery insteadof HasPublicUuid;
         HasPublicUuid::resolveRouteBindingQuery as protected resolveUuidRouteBindingQuery;
     }

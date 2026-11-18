@@ -34,7 +34,7 @@ it('creates a cause with its colour, SDG number, icon and translations', functio
         ->color->toBe('#26BDE2')
         ->icon->toBe('OutlinedBeaker')
         ->slug->toBe('clean-water-and-sanitation')
-        ->and($cause->getTranslations('name'))->toBe([
+        ->and($cause->getTranslations('name'))->toEqual([
             'ar' => 'المياه النظيفة والنظافة الصحية',
             'fr' => 'Eau propre et assainissement',
             'en' => 'Clean water and sanitation',

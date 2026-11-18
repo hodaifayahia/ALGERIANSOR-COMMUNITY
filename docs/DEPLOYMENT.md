@@ -13,7 +13,8 @@ The public-site specifics (content check, Open Graph images, upload limits, gzip
 - [ ] PHP 8.5 with `bcmath`, `ctype`, `curl`, `dom`, `fileinfo`, `gd` or `imagick` (with the Pango delegate for Open
       Graph images), `intl`, `mbstring`, `openssl`, `pdo_mysql`, `redis`, `zip`; OPcache on.
 - [ ] `upload_max_filesize = 110M`, `post_max_size = 110M`; nginx `client_max_body_size 110m;`.
-- [ ] MySQL 8 database with `utf8mb4` / `utf8mb4_unicode_ci` and a dedicated user.
+- [ ] MySQL 8 database with `utf8mb4` / `utf8mb4_unicode_ci` and a dedicated user (tested on MySQL 8.4; MariaDB,
+      e.g. on Hostinger, works with the same `mysql` driver).
 - [ ] Redis for cache, sessions and queues.
 - [ ] HTTPS certificate (e.g. Let's Encrypt) and HTTP → HTTPS redirect; nginx document root `public/`, gzip for CSS,
       JS, JSON, SVG and XML.
@@ -101,7 +102,6 @@ Further administrators are created from Admin → Users. Hostinger: see `deploy.
 ## 8. After go-live
 
 - [ ] Smoke test: home page in ar/fr/en, sign-in, each panel, `/help`, `/verify/<code>`, `/.well-known/assetlinks.json`.
-- [ ] Run the full test suite once against MySQL 8 (CI MySQL job) — it has never run there.
 - [ ] Watch `storage/logs` and failed jobs (`php artisan queue:failed`).
 
 ## 9. Android app

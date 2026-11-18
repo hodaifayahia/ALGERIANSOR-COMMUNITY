@@ -78,7 +78,7 @@ describe('approve', function (): void {
             ->and($application->reviewed_at)->not->toBeNull()
             ->and($application->organization_id)->toBe($organization->id)
             ->and($application->user_id)->toBe($partner->id)
-            ->and($organization->getTranslations('name'))->toBe([
+            ->and($organization->getTranslations('name'))->toEqual([
                 'ar' => 'تعاونية واحة النخيل',
                 'fr' => 'Coopérative Oasis des Palmiers',
                 'en' => 'Palm Oasis Cooperative',

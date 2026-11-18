@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\Locale;
 use App\Models\Concerns\BelongsToInstitution;
 use App\Models\Concerns\HasPublicUuid;
+use App\Models\Concerns\LogsTranslatableActivity;
 use Database\Factories\DepartmentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -17,7 +18,6 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
-use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
@@ -45,7 +45,7 @@ use Spatie\Translatable\HasTranslations;
 class Department extends Model
 {
     /** @use HasFactory<DepartmentFactory> */
-    use BelongsToInstitution, HasFactory, HasPublicUuid, HasSlug, HasTranslations, LogsActivity {
+    use BelongsToInstitution, HasFactory, HasPublicUuid, HasSlug, HasTranslations, LogsTranslatableActivity {
         HasSlug::resolveRouteBindingQuery insteadof HasPublicUuid;
         HasPublicUuid::resolveRouteBindingQuery as protected resolveUuidRouteBindingQuery;
     }

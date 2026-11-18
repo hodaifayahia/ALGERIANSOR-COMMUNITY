@@ -61,7 +61,7 @@ it('seeds the project settings with the contract defaults', function (): void {
     $settings = app(ProjectSettings::class);
 
     expect($settings->max_team_size)->toBe(6)
-        ->and($settings->rubric_weights)->toBe(['relevance' => 20, 'feasibility' => 20, 'impact' => 25, 'innovation' => 15, 'sustainability' => 20])
+        ->and($settings->rubric_weights)->toEqual(['relevance' => 20, 'feasibility' => 20, 'impact' => 25, 'innovation' => 15, 'sustainability' => 20])
         ->and($settings->voting_enabled)->toBeTrue()
         ->and($settings->attachment_max_kb)->toBe(10240)
         ->and(config('asr.projects.voting_max_days'))->toBe(30)

@@ -70,6 +70,13 @@
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
         ],
+        "test:mysql": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv DB_CONNECTION=mysql",
+            "@putenv DB_DATABASE=asr_testing",
+            "@php artisan config:clear --ansi @no_additional_args",
+            "@php artisan test --parallel --processes=4"
+        ],
         "lint": "@php vendor/bin/pint --test",
         "format": "@php vendor/bin/pint",
         "analyse": [
@@ -106,6 +113,7 @@
         "setup": "First install: dependencies, .env, app key, migrations and the front-end build.",
         "dev": "Runs php artisan dev: the PHP server, a queue listener, Pail log tailing and the Vite dev server.",
         "test": "Clears the cached configuration, then runs the Pest suite (extra arguments go to Pest).",
+        "test:mysql": "Runs the Pest suite against the local MySQL database asr_testing (4 parallel processes; start MySQL with scripts/mysql-start.sh).",
         "lint": "Checks the PHP code style with Pint without changing files.",
         "format": "Fixes the PHP code style with Pint.",
         "analyse": "Runs Larastan/PHPStan with phpstan.neon (level 6).",

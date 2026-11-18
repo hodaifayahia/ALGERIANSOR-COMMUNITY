@@ -1997,3 +1997,21 @@ Deviations from the Phase 9 contract reported by Core and the four tracks and ac
   section (app id, host, keystore DN, SHA-256, Firebase, support contact) instead of a hand edit, so `--check` holds.
 - Cross-track journeys in `tests/Feature/Integration/{Mobile,Help}`; help, print, App Links and native-device checks
   in `scripts/smoke-test.sh`.
+
+## ADR-132 — MySQL 8.4 for development and tests; SQLite stays the fast default of phpunit.xml
+
+- **Status:** accepted · post-v1.0.0
+- **Context:** production is MySQL (Hostinger may run MariaDB), but migrations and the Pest suite had only run on
+  SQLite.
+- **Decision:** a user-space MySQL 8.4 LTS (official generic minimal tarball, MD5-checked, in
+  `~/.local/share/asr-toolchain/mysql`; missing libaio/libnuma/libncurses from Ubuntu `.deb`s via `apt-get download`)
+  is started with `scripts/mysql-start.sh` / stopped with `scripts/mysql-stop.sh` (127.0.0.1:3306, utf8mb4_unicode_ci,
+  databases `asr` and `asr_testing`, user `asr` allowed on `asr_testing%` for parallel runs). `.env.example` and the
+  local `.env` default to MySQL; SQLite still works. `phpunit.xml` keeps in-memory SQLite (no server needed; 286 s vs
+  446 s for the 5334 tests with 4 processes); `composer test:mysql` runs the full suite on `asr_testing` with 4 parallel processes, like the CI MySQL job.
+  The Hostinger template uses `DB_CONNECTION=mysql` (the driver supports MariaDB).
+- **MySQL fixes:** JSON columns do not keep object key order, so tests compare translation/settings arrays with
+  `toEqual` (order-insensitive) instead of `toBe`; MySQL compares JSON text case-sensitively, so the talent search
+  lowercases `skills` and the term; MySQL returns JSON in a normalized form, so logged raw translation values are
+  canonicalized (`App\Models\Concerns\LogsTranslatableActivity`, sorted keys) and unchanged translations no longer
+  appear in "updated" activity entries.

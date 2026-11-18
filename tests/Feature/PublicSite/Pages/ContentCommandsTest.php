@@ -186,7 +186,7 @@ it('replaces the untouched Phase 1 address with the to-fill placeholder, which t
 
     // A fresh install stores the manifest placeholder, like GeneralSettings::defaults().
     expect(Placeholder::contains($placeholder))->toBeTrue()
-        ->and(app(GeneralSettings::class)->address)->toBe($placeholder)
+        ->and(app(GeneralSettings::class)->address)->toEqual($placeholder)
         ->and(GeneralSettings::defaults()['address'])->toBe($placeholder);
 
     // A database migrated before still holds the Phase 1 address (here with the locales in another order).
@@ -198,7 +198,7 @@ it('replaces the untouched Phase 1 address with the to-fill placeholder, which t
     addressToFillMigration()->up();
     app()->forgetScopedInstances();
 
-    expect(app(GeneralSettings::class)->address)->toBe($placeholder)
+    expect(app(GeneralSettings::class)->address)->toEqual($placeholder)
         ->and(array_values(array_filter(ContentCheckCommand::audit(), fn (array $finding): bool => str_contains($finding['field'], 'address'))))->toBe([[
             'location' => 'Settings → General settings',
             'field' => 'contact.address → general.address',
@@ -213,7 +213,7 @@ it('replaces the untouched Phase 1 address with the to-fill placeholder, which t
     addressToFillMigration()->down();
     app()->forgetScopedInstances();
 
-    expect(app(GeneralSettings::class)->address)->toBe(phaseOneAddress());
+    expect(app(GeneralSettings::class)->address)->toEqual(phaseOneAddress());
 });
 
 it('keeps an address the owner edited, even one close to the Phase 1 text', function (): void {
@@ -226,7 +226,7 @@ it('keeps an address the owner edited, even one close to the Phase 1 text', func
     addressToFillMigration()->up();
     app()->forgetScopedInstances();
 
-    expect(app(GeneralSettings::class)->address)->toBe($edited)
+    expect(app(GeneralSettings::class)->address)->toEqual($edited)
         ->and(collect(ContentCheckCommand::audit())->firstWhere('field', 'contact.address → general.address'))->toBeNull();
     $this->artisan('asr:content-check', ['--fail' => true])->assertExitCode(0);
 });

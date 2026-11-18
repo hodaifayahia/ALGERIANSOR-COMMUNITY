@@ -47,7 +47,7 @@ it('logs the changed settings with the administrator who saved them', function (
         ->and($activity->description)->toBe('updated')
         ->and($activity->subject_type)->toBeNull()
         ->and($activity->causer?->is($admin))->toBeTrue()
-        ->and($activity->attribute_changes?->toArray())->toBe([
+        ->and($activity->attribute_changes?->toArray())->toEqual([
             'attributes' => ['primary_color' => '#0B5F66'],
             'old' => ['primary_color' => '#0E7C86'],
         ])
@@ -76,7 +76,7 @@ it('logs settings saved outside the admin pages without a causer', function (): 
     $activity = Activity::query()->inLog('settings')->sole();
 
     expect($activity->causer_id)->toBeNull()
-        ->and($activity->attribute_changes?->toArray())->toBe([
+        ->and($activity->attribute_changes?->toArray())->toEqual([
             'attributes' => ['news' => false],
             'old' => ['news' => true],
         ])
@@ -93,7 +93,7 @@ it('redacts encrypted settings in the activity log', function (): void {
 
     $activity = Activity::query()->inLog('settings')->sole();
 
-    expect($activity->attribute_changes?->toArray())->toBe([
+    expect($activity->attribute_changes?->toArray())->toEqual([
         'attributes' => ['api_token' => SettingsServiceProvider::REDACTED],
         'old' => ['api_token' => SettingsServiceProvider::REDACTED],
     ])

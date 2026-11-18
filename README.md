@@ -25,7 +25,7 @@
 | لوحات التحكم | Filament 5 (Livewire 4)، Filament Shield، spatie/laravel-permission |
 | الموقع العام | Vue 3، TypeScript 5.9، Inertia v2 (SSR)، Tailwind CSS v4، vue-i18n، Reka UI |
 | المحتوى والبيانات | spatie: medialibrary وtranslatable وactivitylog وsluggable وsettings |
-| قاعدة البيانات | SQLite أثناء التطوير، وMySQL 8.4 مع Redis/Valkey في الإنتاج |
+| قاعدة البيانات | MySQL 8.4 (التطوير والاختبارات والإنتاج، مع Redis/Valkey في الإنتاج)؛ SQLite للاختبارات السريعة |
 | الجودة | Pest، Larastan (المستوى 6)، Pint، ESLint، Prettier، GitHub Actions |
 
 تفاصيل التوافق والإصدارات في [`docs/stack-compatibility.md`](docs/stack-compatibility.md).
@@ -48,7 +48,7 @@ composer install
 npm ci
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
+bash scripts/mysql-start.sh          # MySQL 8.4 محلي (أو SQLite: انظر ‎.env.example)
 php artisan migrate --seed
 php artisan storage:link
 npm run build
@@ -184,7 +184,7 @@ verified recognition for your impact.
 | Dashboards | Filament 5 (Livewire 4), Filament Shield, spatie/laravel-permission |
 | Public site | Vue 3, TypeScript 5.9, Inertia v2 (SSR), Tailwind CSS v4, vue-i18n, Reka UI |
 | Content and data | spatie medialibrary, translatable, activitylog, sluggable, settings |
-| Database | SQLite in development; MySQL 8.4 with Redis/Valkey in production |
+| Database | MySQL 8.4 in development, tests and production (with Redis/Valkey in production); SQLite for fast tests |
 | Quality | Pest, Larastan (level 6), Pint, ESLint, Prettier, GitHub Actions |
 
 Versions and compatibility notes: [`docs/stack-compatibility.md`](docs/stack-compatibility.md).
@@ -205,7 +205,7 @@ composer install
 npm ci
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
+bash scripts/mysql-start.sh          # local MySQL 8.4 (or SQLite: see .env.example)
 php artisan migrate --seed
 php artisan storage:link
 npm run build

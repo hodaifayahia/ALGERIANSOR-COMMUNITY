@@ -28,7 +28,7 @@ test('settings classes are registered with their group', function (string $class
 
 test('the settings migrations store the documented defaults', function (string $class): void {
     /** @var class-string<AsrSettings> $class */
-    expect(app($class)->toArray())->toBe($class::defaults());
+    expect(app($class)->toArray())->toEqual($class::defaults());
 })->with('settings classes');
 
 test('the general defaults name the platform in three languages', function (): void {
@@ -39,7 +39,7 @@ test('the general defaults name the platform in three languages', function (): v
         ->and($general->translated('site_name', 'en'))->toBe('Algerian Social Responsibility Platform')
         ->and($general->translated('site_short_name'))->toBe('ASR')
         ->and($general->translated('tagline', 'en'))->toBe('Learn it, live it, prove it')
-        ->and(array_keys($general->social_links))->toBe(GeneralSettings::socialNetworks());
+        ->and(array_keys($general->social_links))->toEqualCanonicalizing(GeneralSettings::socialNetworks());
 });
 
 test('branding defaults to the brand anchors', function (): void {

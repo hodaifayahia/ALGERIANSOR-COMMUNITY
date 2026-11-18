@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\Locale;
 use App\Enums\MemberType;
 use App\Models\Concerns\HasPublicUuid;
+use App\Models\Concerns\LogsTranslatableActivity;
 use App\Models\Scopes\InstitutionScope;
 use Database\Factories\InstitutionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -16,7 +17,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
-use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
@@ -78,7 +78,7 @@ use Spatie\Translatable\HasTranslations;
 class Institution extends Model implements HasMedia
 {
     /** @use HasFactory<InstitutionFactory> */
-    use HasFactory, HasPublicUuid, HasSlug, HasTranslations, InteractsWithMedia, LogsActivity {
+    use HasFactory, HasPublicUuid, HasSlug, HasTranslations, InteractsWithMedia, LogsTranslatableActivity {
         HasSlug::resolveRouteBindingQuery insteadof HasPublicUuid;
         HasPublicUuid::resolveRouteBindingQuery as protected resolveUuidRouteBindingQuery;
     }

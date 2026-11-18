@@ -26,7 +26,8 @@ wsl -d Ubuntu --cd /home/houdaifa/app -- bash scripts/run php artisan test --com
 
 Edit files from Windows through `\\wsl.localhost\Ubuntu\home\houdaifa\app\...`. The full production-like stack
 (system PHP, MySQL 8.4, Valkey/Redis, Meilisearch, Chromium libraries, Supervisor) is installed by the user with
-`sudo bash scripts/setup-wsl.sh`; it prints the `.env` lines to switch from SQLite.
+`sudo bash scripts/setup-wsl.sh`; it prints the `.env` lines to switch from SQLite. Without sudo, the local database
+is the user-space MySQL 8.4 of `bash scripts/mysql-start.sh` (stop: `bash scripts/mysql-stop.sh`; ADR-132).
 
 ## 2. Daily commands
 
@@ -115,8 +116,8 @@ someone else's database. If the browser says "Unable to locate file in Vite mani
   bash scripts/run env VIEW_COMPILED_PATH=/tmp/asr-views-$USER php artisan test --compact tests/Feature/Core
   ```
 
-- Against MySQL (after `scripts/setup-wsl.sh`):
-  `bash scripts/run env DB_CONNECTION=mysql DB_DATABASE=asr_platform_testing DB_USERNAME=asr DB_PASSWORD=… php artisan test`.
+- Against MySQL 8.4 (start it with `bash scripts/mysql-start.sh`): `bash scripts/run composer test:mysql` (full suite
+  on `asr_testing`, 4 parallel processes; ADR-132).
 - **Pint:** `vendor/bin/pint --format agent <paths>` on the files you changed. `pint --dirty` formats every uncommitted
   file of the working tree; avoid it while other people's changes are uncommitted.
 - **Larastan:** `vendor/bin/phpstan analyse <paths> --memory-limit=768M` for your files, `composer analyse` for the

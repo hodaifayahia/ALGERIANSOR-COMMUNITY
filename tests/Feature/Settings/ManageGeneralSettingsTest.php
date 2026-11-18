@@ -39,12 +39,12 @@ it('saves the names, contact details and social links', function (): void {
 
     $settings = app(GeneralSettings::class)->refresh();
 
-    expect($settings->site_name)->toBe(['ar' => 'منصة المسؤولية الاجتماعية بغرداية', 'fr' => 'Plateforme RSE de Ghardaïa', 'en' => null])
-        ->and($settings->site_short_name)->toBe(['ar' => 'م.م.ج', 'fr' => null, 'en' => 'ASR'])
-        ->and($settings->address)->toBe(['ar' => 'جامعة غرداية، الجزائر', 'fr' => 'Université de Ghardaïa', 'en' => null])
+    expect($settings->site_name)->toEqual(['ar' => 'منصة المسؤولية الاجتماعية بغرداية', 'fr' => 'Plateforme RSE de Ghardaïa', 'en' => null])
+        ->and($settings->site_short_name)->toEqual(['ar' => 'م.م.ج', 'fr' => null, 'en' => 'ASR'])
+        ->and($settings->address)->toEqual(['ar' => 'جامعة غرداية، الجزائر', 'fr' => 'Université de Ghardaïa', 'en' => null])
         ->and($settings->contact_email)->toBe('asr@univ-ghardaia.dz')
         ->and($settings->contact_phone)->toBe('+213 29 88 00 00')
-        ->and($settings->social_links)->toBe([
+        ->and($settings->social_links)->toEqual([
             'email' => 'media@univ-ghardaia.dz',
             'youtube' => 'https://www.youtube.com/@asr-ghardaia',
             'facebook' => 'https://m.facebook.com/asr.ghardaia',
@@ -81,7 +81,7 @@ it('requires the Arabic version of the translated texts', function (): void {
         'field' => __('settings.general.fields.site_name'),
         'locale' => Locale::Ar->getLabel(),
     ]))
-        ->and(app(GeneralSettings::class)->refresh()->site_name)->toBe(GeneralSettings::defaults()['site_name']);
+        ->and(app(GeneralSettings::class)->refresh()->site_name)->toEqual(GeneralSettings::defaults()['site_name']);
 });
 
 it('rejects social links that are not secure links to the network', function (string $network, string $url): void {

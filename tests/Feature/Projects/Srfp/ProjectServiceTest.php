@@ -217,7 +217,7 @@ describe('submission', function (): void {
         $review->refresh();
         expect($project->fresh()->status)->toBe(ProjectStatus::UnderReview)
             ->and($review->submitted_at)->toBeNull()
-            ->and($review->scores)->toBe(['relevance' => 4, 'feasibility' => 4, 'impact' => 4, 'innovation' => 4, 'sustainability' => 4]);
+            ->and($review->scores)->toEqual(['relevance' => 4, 'feasibility' => 4, 'impact' => 4, 'innovation' => 4, 'sustainability' => 4]);
         Notification::assertSentTo($world->reviewer['a'], ReviewAssigned::class);
 
         $fresh = srfpComplete(Project::factory()->withTeam($world->lead['a'])->needsChanges()->create());
