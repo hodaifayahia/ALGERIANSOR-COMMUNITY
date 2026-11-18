@@ -45,6 +45,9 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+        // Fixed QA accounts (docs/qa/ACCOUNTS.md), in the qa environment only.
+        $this->call(QaAccountsSeeder::class);
+
         // Public site rows (Phase 3), in every environment; showcase data is read at runtime, never seeded.
         $this->call(PublicSiteSeeder::class);
     }

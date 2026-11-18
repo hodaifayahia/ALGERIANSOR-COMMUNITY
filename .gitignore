@@ -4,6 +4,8 @@
 .env.backup
 .env.production
 .env.hostinger
+.env.qa
+/storage/qa
 /deploy.env
 .phpactor.json
 .phpunit.result.cache

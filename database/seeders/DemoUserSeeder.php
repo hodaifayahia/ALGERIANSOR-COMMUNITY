@@ -43,12 +43,13 @@ class DemoUserSeeder extends Seeder
 
     /**
      * The only environments seeded with demo content (owner decision: demo content in local and demo
-     * environments; `testing` for the test suite). Every account shares the documented password, so a
-     * staging, preview or production server must never receive them. Every demo seeder checks this list.
+     * environments; `testing` for the test suite; `qa` for the QA environment, docs/qa/README.md). Every account
+     * shares the documented password, so a staging, preview or production server must never receive them. Every
+     * demo seeder checks this list.
      *
      * @var list<string>
      */
-    public const array ENVIRONMENTS = ['local', 'testing', 'demo'];
+    public const array ENVIRONMENTS = ['local', 'testing', 'demo', 'qa'];
 
     public const int FAKER_SEED = 20261116;
 

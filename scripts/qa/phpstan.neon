@@ -1,0 +1,7 @@
+# Larastan for the QA run: the project configuration with fewer workers (WSL has about 6 GB of memory).
+includes:
+    - ../../phpstan.neon
+
+parameters:
+    parallel:
+        maximumNumberOfProcesses: 2

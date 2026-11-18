@@ -77,6 +77,10 @@
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test --parallel --processes=4"
         ],
+        "qa": [
+            "Composer\\Config::disableProcessTimeout",
+            "bash scripts/qa/run.sh"
+        ],
         "lint": "@php vendor/bin/pint --test",
         "format": "@php vendor/bin/pint",
         "analyse": [
