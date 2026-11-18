@@ -2015,3 +2015,21 @@ Deviations from the Phase 9 contract reported by Core and the four tracks and ac
   lowercases `skills` and the term; MySQL returns JSON in a normalized form, so logged raw translation values are
   canonicalized (`App\Models\Concerns\LogsTranslatableActivity`, sorted keys) and unchanged translations no longer
   appear in "updated" activity entries.
+
+## ADR-133 — QA fix loop: deviations from earlier contracts (QA plan, master prompt #3)
+
+- **Status:** accepted · post-v1.0.0 (QA bugs in `docs/qa/BUGS.md`)
+- **News cover (QA-003):** supersedes "cover on the public disk" (Phase 8 contract, ADR P8-F). The cover follows the
+  Phase 3 public image rule (ADR P3-N, `HasPublicImageConversions`): original on the private `local` disk, only the
+  re-encoded `card` WebP (no EXIF/GPS) on the public disk. Reason: photo metadata (GPS, camera, date) was publicly
+  downloadable (Law 18-07, minimal data). No data migration: no production install existed.
+- **Owner contact details (QA-006):** the contact e-mail and the six social accounts given in the QA plan §8 are
+  recorded in the company-profile manifest as `known` (source: owner), become `GeneralSettings` defaults, and the
+  settings migration `2026_11_24_100000_fill_owner_contact_details` fills them only where an installation still has
+  empty or `[TO FILL` values (administrator edits are never replaced; `down()` clears only untouched values).
+- **API (QA-004, QA-005):** `SetLocale` also runs in the `api` group (no session: `Accept-Language`, then Arabic), as
+  docs/api.md always said; authenticated v1 routes require the token ability `mobile` (Sanctum `CheckAbilities`).
+- **Migrations (QA-002):** every migration and settings migration has a `down()`; `scripts/qa/build-check.sh` rolls the
+  79 migrations back one step at a time on MySQL and migrates again.
+- **Unchanged, pending owner decisions:** wrong-panel redirect (302, not 403), agreement reminders/expiry/transitions
+  (Phase 8 non-goals), messaging to the national admin.

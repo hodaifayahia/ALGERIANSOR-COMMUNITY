@@ -11,7 +11,7 @@ section would publish one or a field required for production is empty.
 - **Required for production**: `yes`, `no`, or `when signed` (required once the agreement is signed or active).
 - Fields with an arrow are stored elsewhere (`target`): edit them where the admin location says.
 
-## Fields (49)
+## Fields (42)
 
 | Key | Label (en) | Label (ar) | Status | Where shown | Required for production | Type | Admin location |
 |---|---|---|---|---|---|---|---|
@@ -44,19 +44,12 @@ section would publish one or a field required for production is empty.
 | `agreement.signatories` | Signatories | الموقِّعون | to_fill | Partnership agreement | when signed | repeater | Partnerships → Agreements → ASR agreement |
 | `agreement.responsible_persons` | Persons responsible for follow-up | المسؤولون عن المتابعة | to_fill | — | no | text | Partnerships → Agreements → ASR agreement |
 | `agreement.document` | Agreement document (PDF) | نص الاتفاقية (PDF) | to_fill | — | no | file | Partnerships → Agreements → ASR agreement |
-| `contact.email → general.contact_email` | Contact email | البريد الإلكتروني للتواصل | to_fill | Footer, Contact details, Fact sheet | yes | email | Settings → General settings |
 | `contact.phone → general.contact_phone` | Phone | رقم الهاتف | to_fill | Footer, Contact details | no | phone | Settings → General settings |
 | `contact.address → general.address` | Address | العنوان | to_fill | Footer, Contact details | yes | textarea | Settings → General settings |
 | `contact.map_coordinates` | Map coordinates | إحداثيات الخريطة | to_fill | Contact details, Footer | no | coordinates | Website → Company profile → Contact extras |
 | `contact.office_hours` | Office hours | أوقات الاستقبال | to_fill | Contact details | no | text | Website → Company profile → Contact extras |
 | `contact.response_time_note` | Usual response time | مدة الرد المعتادة | to_fill | Contact details | yes | text | Website → Company profile → Contact extras |
 | `contact.press_email` | Press email | بريد التواصل الإعلامي | to_fill | Contact details, Official descriptions | no | email | Website → Company profile → Contact extras |
-| `social_links.email → general.social_links.email` | Email | البريد الإلكتروني | to_fill | Footer, News and social media, Contact details | no | email | Settings → General settings |
-| `social_links.youtube → general.social_links.youtube` | YouTube | يوتيوب | to_fill | Footer, News and social media, Contact details | no | url | Settings → General settings |
-| `social_links.facebook → general.social_links.facebook` | Facebook | فيسبوك | to_fill | Footer, News and social media, Contact details | no | url | Settings → General settings |
-| `social_links.x → general.social_links.x` | X | إكس | to_fill | Footer, News and social media, Contact details | no | url | Settings → General settings |
-| `social_links.instagram → general.social_links.instagram` | Instagram | إنستغرام | to_fill | Footer, News and social media, Contact details | no | url | Settings → General settings |
-| `social_links.tiktok → general.social_links.tiktok` | TikTok | تيك توك | to_fill | Footer, News and social media, Contact details | no | url | Settings → General settings |
 | `social_links.featured_youtube_video` | Video featured in the social block | الفيديو المعروض في قسم التواصل الاجتماعي | to_fill | News and social media | no | url | Website → Company profile → Contact extras |
 | `social_links.explainer_video` | Explainer video (60 to 90 seconds) | الفيديو التعريفي (60 إلى 90 ثانية) | to_fill | How it works | no | url | Website → Company profile → Contact extras |
 | `press_kit.company_boilerplate_short` | Short official company boilerplate | نبذة رسمية قصيرة عن الشركة | to_fill | Official descriptions, Fact sheet | yes | textarea | Website → Company profile → Press |

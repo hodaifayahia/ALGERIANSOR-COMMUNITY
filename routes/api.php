@@ -5,16 +5,19 @@ use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\TokenController;
 use App\Http\Middleware\EnsureApiAccountIsActive;
+use App\Support\Api\ApiTokenIssuer;
 use Illuminate\Support\Facades\Route;
+use Laravel\Sanctum\Http\Middleware\CheckAbilities;
 
 /*
 |--------------------------------------------------------------------------
 | Minimal mobile API (Phase 9 contract §8.3, ADR P9-G/H)
 |--------------------------------------------------------------------------
 |
-| Sanctum bearer tokens (ability `mobile`), the signed-in member, devices for future push messages and the database
-| notifications. Every authenticated route runs the panel access rule (EnsureApiAccountIsActive), resolves the
-| institution view and is throttled per member. Errors render as JSON (bootstrap/app.php).
+| Sanctum bearer tokens (ability `mobile`, required on every authenticated route: QA-005), the signed-in member,
+| devices for future push messages and the database notifications. Every authenticated route runs the panel access
+| rule (EnsureApiAccountIsActive), resolves the institution view and is throttled per member. Errors render as JSON
+| (bootstrap/app.php).
 |
 */
 
@@ -23,7 +26,13 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         ->middleware('throttle:api-tokens')
         ->name('tokens.store');
 
-    Route::middleware(['auth:sanctum', EnsureApiAccountIsActive::class, 'institution', 'throttle:api'])->group(function (): void {
+    Route::middleware([
+        'auth:sanctum',
+        CheckAbilities::class.':'.ApiTokenIssuer::ABILITY,
+        EnsureApiAccountIsActive::class,
+        'institution',
+        'throttle:api',
+    ])->group(function (): void {
         Route::delete('tokens/current', [TokenController::class, 'destroy'])->name('tokens.destroy');
 
         Route::get('me', MeController::class)->name('me');

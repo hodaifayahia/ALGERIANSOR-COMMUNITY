@@ -56,7 +56,7 @@ it('renders the terms summary', function (): void {
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
             ->component('legal/Terms')
             ->where('consentVersion', config('asr.privacy.consent_version'))
-            ->where('contactEmail', null));
+            ->where('contactEmail', GeneralSettings::OWNER_CONTACT_EMAIL));
 });
 
 it('gives the pending page the account details and the support address', function (): void {
@@ -75,6 +75,7 @@ it('gives the pending page the account details and the support address', functio
 });
 
 it('leaves the support address out when none is configured', function (): void {
+    GeneralSettings::fake(['contact_email' => null]);
     $teacher = User::factory()->pending()->teacher()->create();
 
     $this->actingAs($teacher)

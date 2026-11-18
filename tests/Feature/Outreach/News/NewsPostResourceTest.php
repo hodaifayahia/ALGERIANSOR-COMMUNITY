@@ -9,14 +9,15 @@ use App\Support\News\NewsException;
 use App\Support\News\NewsService;
 use Filament\Actions\ForceDeleteAction;
 use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\Feature\Outreach\Support\OutreachWorld;
+use Tests\Feature\PublicSite\Content\Support\ContentFixtures;
 
 /*
- * News articles in /admin (Phase 8 contract §8.2, ADR P8-F): CRUD by administrators and the media cell (never permanent
- * deletion for the media cell), slug rules, sanitized bodies, cover on the public disk, publish now / unpublish.
+ * News articles in /admin (Phase 8 contract §8.2, ADR P8-F, QA-003): CRUD by administrators and the media cell (never
+ * permanent deletion for the media cell), slug rules, sanitized bodies, cover original private with a public
+ * re-encoded card (no EXIF/GPS), publish now / unpublish.
  */
 
 beforeEach(function (): void {
@@ -131,21 +132,33 @@ it('updates an article and keeps its slug when the field is emptied', function (
         ->and($post->is_featured)->toBeFalse();
 });
 
-it('stores the cover on the public disk with its card conversion', function (): void {
+it('keeps the cover original private and publishes only its re-encoded card conversion (QA-003)', function (): void {
     Storage::fake('public');
+    Storage::fake('local');
     $this->actingAs($this->world->national);
     $post = $this->world->publishedPost;
+    $upload = ContentFixtures::jpegWithGps('cover.jpg', 1600, 900);
+
+    expect(exif_read_data($upload->getRealPath()))->toHaveKey('GPSLatitude');
 
     Livewire::test(EditNewsPost::class, ['record' => $post->getRouteKey()])
-        ->fillForm(['cover' => UploadedFile::fake()->image('cover.jpg', 1600, 900)])
+        ->fillForm(['cover' => $upload])
         ->call('save')
         ->assertHasNoFormErrors();
 
     $cover = $post->refresh()->getFirstMedia(NewsPost::COVER_COLLECTION);
+    $publicFiles = Storage::disk('public')->allFiles();
 
     expect($cover)->not->toBeNull()
-        ->and($cover?->disk)->toBe('public')
-        ->and($post->coverUrl())->toContain('card');
+        ->and($cover?->disk)->toBe('local')
+        ->and(Storage::disk('local')->exists((string) $cover?->getPathRelativeToRoot()))->toBeTrue()
+        ->and($post->coverUrl())->toContain('card')
+        ->and($publicFiles)->not->toBeEmpty()
+        ->and(collect($publicFiles)->filter(fn (string $path): bool => basename($path) === 'cover.jpg')->all())->toBe([]);
+
+    foreach ($publicFiles as $path) {
+        expect(ContentFixtures::hasGpsMetadata(Storage::disk('public')->path($path)))->toBeFalse("{$path} keeps metadata");
+    }
 });
 
 it('publishes now and unpublishes from the list', function (): void {

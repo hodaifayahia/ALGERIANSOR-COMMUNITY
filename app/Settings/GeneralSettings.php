@@ -10,6 +10,25 @@ use App\Support\PublicSite\LocalizedValue;
  */
 class GeneralSettings extends AsrSettings
 {
+    /**
+     * Contact e-mail provided by the owner (QA plan §8; company-profile manifest `contact.email`).
+     */
+    public const string OWNER_CONTACT_EMAIL = 'algeriansorcommunity@gmail.com';
+
+    /**
+     * Social accounts provided by the owner (QA plan §8; manifest `social_links.*`).
+     *
+     * @var array<string, string>
+     */
+    public const array OWNER_SOCIAL_LINKS = [
+        'email' => self::OWNER_CONTACT_EMAIL,
+        'youtube' => 'https://www.youtube.com/@ALGERIANSORCOMMUNITY',
+        'facebook' => 'https://www.facebook.com/profile.php?id=61591025387076',
+        'x' => 'https://x.com/ALGERIANSOR',
+        'instagram' => 'https://www.instagram.com/algeriansor_community/',
+        'tiktok' => 'https://www.tiktok.com/@algeriansor_community',
+    ];
+
     /** @var array<string, string> */
     public array $site_name;
 
@@ -77,17 +96,10 @@ class GeneralSettings extends AsrSettings
                 'fr' => 'Apprendre, vivre, prouver',
                 'en' => 'Learn it, live it, prove it',
             ],
-            'contact_email' => null,
+            'contact_email' => self::OWNER_CONTACT_EMAIL,
             'contact_phone' => null,
             'address' => self::manifestAddress(),
-            'social_links' => [
-                'email' => null,
-                'youtube' => null,
-                'facebook' => null,
-                'x' => null,
-                'instagram' => null,
-                'tiktok' => null,
-            ],
+            'social_links' => self::OWNER_SOCIAL_LINKS,
             'logo_light_path' => null,
             'logo_dark_path' => null,
             'favicon_path' => null,

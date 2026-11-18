@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Locale;
 use App\Enums\NewsCategory;
+use App\Models\Concerns\HasPublicImageConversions;
 use App\Models\Concerns\HasPublicUuid;
 use App\Models\Concerns\LogsPlatformActivity;
 use App\Models\Contracts\PlatformLevel;
@@ -28,7 +29,8 @@ use Spatie\Translatable\HasTranslations;
 /**
  * A news article (Phase 8 contract §4, ADR P8-F): platform-level public content managed by administrators and the
  * media cell. `published_at` null = draft, in the future = scheduled; one ASCII slug for every locale; sanitized HTML
- * bodies per locale; cover on the public disk.
+ * bodies per locale; cover original on the private disk, only its re-encoded `card` conversion (no EXIF/GPS) is
+ * public (ADR P3-N public image rule, QA-003).
  *
  * @property int $id
  * @property string $uuid
@@ -58,7 +60,7 @@ use Spatie\Translatable\HasTranslations;
 class NewsPost extends Model implements HasMedia, PlatformLevel
 {
     /** @use HasFactory<NewsPostFactory> */
-    use HasFactory, HasPublicUuid, HasTranslations, InteractsWithMedia, LogsPlatformActivity, SoftDeletes;
+    use HasFactory, HasPublicImageConversions, HasPublicUuid, HasTranslations, InteractsWithMedia, LogsPlatformActivity, SoftDeletes;
 
     public const string COVER_COLLECTION = 'cover';
 
@@ -153,9 +155,8 @@ class NewsPost extends Model implements HasMedia, PlatformLevel
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection(self::COVER_COLLECTION)
-            ->singleFile()
-            ->useDisk('public')
+        // Original on the private disk, conversions (re-encoded by GD, metadata dropped) on the public disk.
+        $this->addPublicImageCollection(self::COVER_COLLECTION)
             ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
     }
 

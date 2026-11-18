@@ -22,7 +22,7 @@ use Filament\Support\Icons\Heroicon;
  * A news article (Phase 8 contract §8.2, ADR P8-F): title, excerpt and body per language (Arabic required, rich text
  * with a limited toolbar and no attachments; sanitized by NewsService on save); one ASCII slug (unique including
  * trashed articles, generated when empty), category, publication date (empty = draft, future = scheduled), featured
- * flag; cover image on the public disk.
+ * flag; cover image (original private, re-encoded public `card`, QA-003).
  */
 class NewsPostForm
 {
@@ -94,8 +94,6 @@ class NewsPostForm
                                 'size' => (string) round(self::maxKilobytes() / 1024, 1),
                             ]))
                             ->collection(NewsPost::COVER_COLLECTION)
-                            ->disk('public')
-                            ->visibility('public')
                             ->conversion('card')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

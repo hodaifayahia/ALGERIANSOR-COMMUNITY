@@ -92,7 +92,8 @@ it('rejects social links that are not secure links to the network', function (st
         ->call('save')
         ->assertHasFormErrors(["social_links.{$network}"]);
 
-    expect(app(GeneralSettings::class)->refresh()->social_links[$network])->toBeNull();
+    // The refused link is not stored: the shipped value (the owner's account, QA-006) stays.
+    expect(app(GeneralSettings::class)->refresh()->social_links[$network])->toBe(GeneralSettings::OWNER_SOCIAL_LINKS[$network]);
 })->with([
     'plain http' => ['youtube', 'http://www.youtube.com/@asr-ghardaia'],
     'another site' => ['facebook', 'https://facebook.example.com/asr'],
@@ -121,7 +122,8 @@ it('rejects a contact e-mail that is not an address', function (): void {
         ->call('save')
         ->assertHasFormErrors(['contact_email' => 'email']);
 
-    expect(app(GeneralSettings::class)->refresh()->contact_email)->toBeNull();
+    // The refused address is not stored: the shipped one (QA-006) stays.
+    expect(app(GeneralSettings::class)->refresh()->contact_email)->toBe(GeneralSettings::OWNER_CONTACT_EMAIL);
 });
 
 it('stores uploaded logos and the favicon on the public disk under brand/', function (): void {

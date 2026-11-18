@@ -46,6 +46,7 @@ it('gives the verification notice the programme contact address', function (): v
 });
 
 it('leaves the contact address out of the verification notice when none is configured', function (): void {
+    GeneralSettings::fake(['contact_email' => null]);
     $student = User::factory()->unverified()->student()->create();
 
     $this->actingAs($student)

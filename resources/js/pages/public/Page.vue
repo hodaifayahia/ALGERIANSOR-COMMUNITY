@@ -13,7 +13,11 @@ import type { PublicPageProps, PublicSection, SectionTypeValue } from '@/types';
  */
 const props = defineProps<PublicPageProps>();
 
-const sectionModules = import.meta.glob<{ default: Component }>('../../components/sections/*Section.vue');
+// FallbackSection is imported statically above: left out of the lazy glob so Vite can split the others (QA-007).
+const sectionModules = import.meta.glob<{ default: Component }>([
+    '../../components/sections/*Section.vue',
+    '!../../components/sections/FallbackSection.vue',
+]);
 
 const definitions = new Map<string, Component>();
 
