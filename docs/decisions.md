@@ -2031,5 +2031,7 @@ Deviations from the Phase 9 contract reported by Core and the four tracks and ac
   docs/api.md always said; authenticated v1 routes require the token ability `mobile` (Sanctum `CheckAbilities`).
 - **Migrations (QA-002):** every migration and settings migration has a `down()`; `scripts/qa/build-check.sh` rolls the
   79 migrations back one step at a time on MySQL and migrates again.
+- **Deploy (QA-008):** settings are cached without expiry, so `deploy-hostinger.sh` runs `settings:clear-cache` after
+  the migrations (site in maintenance mode) and on rollback; docs/DEPLOYMENT.md lists the step.
 - **Unchanged, pending owner decisions:** wrong-panel redirect (302, not 403), agreement reminders/expiry/transitions
   (Phase 8 non-goals), messaging to the national admin.

@@ -54,6 +54,7 @@ npm ci && npm run build            # client + SSR bundle (or build in CI and upl
 php artisan down                   # updates only
 php artisan migrate --force
 php artisan db:seed --force        # first deployment only: roles, permissions, primary institution, faculties, causes, badges (no demo data)
+php artisan settings:clear-cache   # settings are cached without expiry: settings migrations only apply once it is cleared
 php artisan storage:link
 php artisan asr:content-check --fail
 php artisan asr:og-images

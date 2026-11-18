@@ -185,6 +185,8 @@ $PHP artisan migrate --force
 if [ "$FIRST_DEPLOY" = "1" ]; then
     $PHP artisan db:seed --force   # roles, permissions, primary institution, faculties, causes, badges (no demo data in production)
 fi
+# Settings are cached without expiry: drop the cache so settings migrations reach the site (QA-008).
+$PHP artisan settings:clear-cache
 
 # public/storage link (shell ln: PHP's symlink() is often disabled on shared hosting).
 rm -rf public/storage && ln -s "$HOME/$APP_DIR/shared/storage/app/public" public/storage
@@ -222,7 +224,7 @@ current="$(basename "$(readlink -f "$HOME/$APP_DIR/current")")"
 previous="$(ls -1d */ | sed 's#/##' | sort | awk -v c="$current" '$0 < c' | tail -1)"
 [ -n "$previous" ] || { echo "No previous release to roll back to."; exit 1; }
 ln -sfn "$HOME/$APP_DIR/releases/$previous" "$HOME/$APP_DIR/current.tmp" && mv -Tf "$HOME/$APP_DIR/current.tmp" "$HOME/$APP_DIR/current"
-cd "$HOME/$APP_DIR/current" && $PHP artisan optimize && $PHP artisan queue:restart || true
+cd "$HOME/$APP_DIR/current" && $PHP artisan optimize && $PHP artisan settings:clear-cache && $PHP artisan queue:restart || true
 echo "Now live: $previous (was $current). Database migrations are NOT rolled back."
 EOF
     } | remote bash -s
