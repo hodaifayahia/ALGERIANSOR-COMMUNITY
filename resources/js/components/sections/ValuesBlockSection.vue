@@ -31,14 +31,13 @@ const sourceKey = (key: 'verse' | 'hadith'): string =>
             <figure
                 v-for="quote in quotes"
                 :key="quote.key"
-                class="relative flex flex-col gap-4 overflow-hidden rounded-card bg-white px-6 py-8 text-center shadow-soft dark:bg-ink-900"
+                class="flex flex-col gap-4 rounded-xl border border-sand-200 bg-white px-6 py-8 text-center dark:border-ink-800 dark:bg-ink-900"
             >
-                <div class="pointer-events-none absolute inset-0 bg-zellige opacity-30" aria-hidden="true" />
-                <blockquote class="relative flex flex-col gap-3">
+                <blockquote class="flex flex-col gap-3">
                     <p
                         lang="ar"
                         dir="rtl"
-                        class="font-display text-2xl leading-loose text-primary-900 sm:text-3xl dark:text-primary-100"
+                        class="text-2xl leading-loose font-semibold text-ink-900 sm:text-3xl dark:text-sand-50"
                     >
                         {{ quote.text }}
                     </p>
@@ -46,7 +45,7 @@ const sourceKey = (key: 'verse' | 'hadith'): string =>
                         {{ quote.translation }}
                     </p>
                 </blockquote>
-                <figcaption class="relative text-sm font-semibold text-accent-800 dark:text-accent-200">
+                <figcaption class="text-sm font-semibold text-primary-700 dark:text-primary-300">
                     {{ sourceKey(quote.key) }}
                 </figcaption>
             </figure>

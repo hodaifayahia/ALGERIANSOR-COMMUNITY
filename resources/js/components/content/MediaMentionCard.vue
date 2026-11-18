@@ -35,7 +35,7 @@ const date = computed(() => formatDate(props.mention.published_on, locale.value)
 
 <template>
     <article
-        class="flex h-full flex-col gap-4 rounded-2xl border border-sand-200 bg-white p-6 dark:border-ink-700 dark:bg-ink-900"
+        class="flex h-full flex-col gap-4 rounded-xl border border-sand-200 bg-white p-6 dark:border-ink-700 dark:bg-ink-900"
     >
         <div class="flex items-center gap-3">
             <span

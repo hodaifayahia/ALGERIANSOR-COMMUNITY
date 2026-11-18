@@ -20,9 +20,9 @@ const validUntil = computed(() => formatDate(props.agreement.expires_on, locale.
 
 <template>
     <article
-        class="flex h-full gap-4 rounded-2xl border border-sand-200 bg-white p-5 dark:border-ink-700 dark:bg-ink-900"
+        class="flex h-full gap-4 rounded-xl border border-sand-200 bg-white p-5 dark:border-ink-700 dark:bg-ink-900"
     >
-        <IconBadge name="handshake" tone="secondary" />
+        <IconBadge name="handshake" tone="neutral" />
         <div class="flex min-w-0 flex-col gap-1">
             <h4 v-bind="langAttrs(agreement.title_lang)" class="font-semibold text-ink-900 dark:text-sand-50">
                 {{ agreement.title }}

@@ -21,7 +21,7 @@ const roleLine = computed(() => props.item.role ?? t(`content.testimonials.roles
 
 <template>
     <figure
-        class="flex h-full flex-col gap-5 rounded-2xl border border-sand-200 bg-white p-6 shadow-sm dark:border-ink-700 dark:bg-ink-900"
+        class="flex h-full flex-col gap-5 rounded-xl border border-sand-200 bg-white p-6 dark:border-ink-700 dark:bg-ink-900"
     >
         <Quote class="size-8 text-primary-600 rtl:-scale-x-100 dark:text-primary-300" aria-hidden="true" />
         <blockquote

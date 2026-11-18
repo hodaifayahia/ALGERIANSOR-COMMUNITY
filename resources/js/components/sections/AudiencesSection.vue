@@ -44,7 +44,7 @@ const cards = computed(() => props.section.data.cards);
             <li
                 v-for="card in cards"
                 :key="card.key"
-                class="flex flex-col overflow-hidden rounded-card border border-sand-200 bg-white shadow-soft dark:border-ink-800 dark:bg-ink-900"
+                class="flex flex-col overflow-hidden rounded-xl border border-sand-200 bg-white dark:border-ink-800 dark:bg-ink-900"
             >
                 <ResponsiveImage
                     v-if="card.image"
@@ -54,7 +54,7 @@ const cards = computed(() => props.section.data.cards);
                 />
                 <div class="flex flex-1 flex-col gap-3 p-5">
                     <div class="flex items-center gap-3">
-                        <IconBadge :name="card.icon" />
+                        <IconBadge :name="card.icon" tone="neutral" />
                         <h3 class="text-lg font-bold text-ink-900 dark:text-sand-50">{{ card.title }}</h3>
                     </div>
                     <p

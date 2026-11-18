@@ -3,8 +3,8 @@
 use Symfony\Component\Finder\Finder;
 
 /*
- * Font subsets (Phase 3 contract §10.4, §10.6): resources/css/brand/fonts.css bundles only the Arabic and Latin
- * subsets of IBM Plex Sans Arabic and Amiri, for the weights the templates use, plus Inter's variable `wght.css`
+ * Font subsets (Phase 3 contract §10.4, §10.6): resources/css/brand/fonts.css bundles only the Arabic subset of
+ * Noto Sans Arabic (one variable file for every weight), plus Inter's variable `wght.css`
  * (whose faces carry unicode ranges). Every face keeps `font-display: swap` and declares a unicode range, so a
  * browser downloads a file only for the characters a page shows; no font comes from a third-party host.
  */
@@ -56,7 +56,7 @@ it('declares only Arabic and Latin subset files that exist', function (): void {
         expect($face['urls'])->not->toBeEmpty();
 
         foreach ($face['urls'] as $url) {
-            expect($url)->toMatch('#^\.\./\.\./\.\./node_modules/@fontsource/(ibm-plex-sans-arabic|amiri)/files/\1-(arabic|latin)-\d{3}-normal\.woff2?$#');
+            expect($url)->toBe('../../../node_modules/@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2');
 
             $file = realpath(base_path('resources/css/brand').'/'.$url);
 
@@ -73,28 +73,16 @@ it('keeps swap display and a unicode range on every face', function (): void {
     }
 });
 
-it('bundles the weights the templates use and no other', function (): void {
-    $weights = static function (string $family, string $subset): array {
-        $found = [];
+it('bundles one variable Noto Sans Arabic face covering the weights the templates use', function (): void {
+    $faces = frontendFontFaces();
 
-        foreach (frontendFontFaces() as $face) {
-            if ($face['family'] === $family && preg_match("/-{$subset}-\\d{3}-normal\\.woff2?$/", $face['urls'][0]) === 1) {
-                $found[] = (int) $face['weight'];
-            }
-        }
+    expect(array_column($faces, 'family'))->toBe(['Noto Sans Arabic'])
+        ->and(frontendFontsCss())->toMatch('/font-weight:\s*100 900;/')
+        ->and(frontendFontsCss())->not->toContain('Amiri')
+        ->and(frontendFontsCss())->not->toContain('IBM Plex');
 
-        sort($found);
-
-        return $found;
-    };
-
-    expect($weights('IBM Plex Sans Arabic', 'arabic'))->toBe([400, 500, 600, 700])
-        ->and($weights('IBM Plex Sans Arabic', 'latin'))->toBe([400, 500, 600, 700])
-        ->and($weights('Amiri', 'arabic'))->toBe([400, 700])
-        ->and($weights('Amiri', 'latin'))->toBe([400]);
-
-    // Weight utilities of the templates: thin…light (100–300) and extrabold/black (800–900) would need faces that
-    // are not bundled; medium, semibold and bold must each be in use, or their faces should be dropped.
+    // Weight utilities of the templates stay within the regular…bold range of the interface (no thin or black
+    // text), and medium, semibold and bold are each in use.
     $templates = Finder::create()->files()->in([base_path('resources/js'), base_path('resources/views')])
         ->name(['*.vue', '*.ts', '*.blade.php']);
 

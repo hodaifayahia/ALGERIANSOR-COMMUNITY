@@ -48,12 +48,6 @@ const { t } = useI18n();
 const { formatDate } = useLocale();
 
 const data = computed(() => props.section.data);
-
-const tones: Record<string, 'primary' | 'secondary' | 'accent'> = {
-    faculty: 'primary',
-    algeriansor: 'accent',
-    students: 'secondary',
-};
 </script>
 
 <template>
@@ -63,7 +57,7 @@ const tones: Record<string, 'primary' | 'secondary' | 'accent'> = {
                 <li
                     v-for="(party, index) in data.parties"
                     :key="party.key"
-                    class="relative flex flex-col items-center gap-3 rounded-card border border-sand-200 bg-white p-6 text-center shadow-soft dark:border-ink-800 dark:bg-ink-900"
+                    class="relative flex flex-col items-center gap-3 rounded-xl border border-sand-200 bg-white p-6 text-center dark:border-ink-800 dark:bg-ink-900"
                 >
                     <span
                         v-if="index < data.parties.length - 1"
@@ -78,7 +72,7 @@ const tones: Record<string, 'primary' | 'secondary' | 'accent'> = {
                         loading="lazy"
                         decoding="async"
                     />
-                    <IconBadge v-else :name="party.icon" :tone="tones[party.key] ?? 'primary'" />
+                    <IconBadge v-else :name="party.icon" tone="neutral" />
                     <h3 class="text-lg font-bold text-ink-900 dark:text-sand-50">
                         <a v-if="party.url" :href="party.url" rel="noopener" class="underline-offset-4 hover:underline">
                             {{ party.name }}
@@ -90,7 +84,7 @@ const tones: Record<string, 'primary' | 'secondary' | 'accent'> = {
                     </p>
                     <p
                         v-if="party.role"
-                        class="rounded-full bg-sand-100 px-3 py-1 text-sm font-semibold text-primary-800 dark:bg-ink-800 dark:text-primary-200"
+                        class="rounded-full bg-sand-100 px-3 py-1 text-sm font-semibold text-ink-700 dark:bg-ink-800 dark:text-sand-200"
                     >
                         {{ party.role }}
                     </p>
@@ -106,10 +100,10 @@ const tones: Record<string, 'primary' | 'secondary' | 'accent'> = {
 
             <figcaption
                 v-if="data.agreement"
-                class="mx-auto flex flex-col items-center gap-2 rounded-card bg-primary-50 px-5 py-4 text-center sm:flex-row sm:gap-4 dark:bg-primary-950"
+                class="mx-auto flex flex-col items-center gap-2 rounded-xl border border-sand-200 bg-white px-5 py-4 text-center sm:flex-row sm:gap-4 dark:border-ink-800 dark:bg-ink-900"
             >
-                <span class="inline-flex items-center gap-2 font-semibold text-primary-900 dark:text-primary-100">
-                    <BadgeCheck class="size-5" aria-hidden="true" />
+                <span class="inline-flex items-center gap-2 font-semibold text-ink-900 dark:text-sand-50">
+                    <BadgeCheck class="size-5 text-primary-600 dark:text-primary-400" aria-hidden="true" />
                     <span v-if="data.agreement.label">{{ data.agreement.label }}:</span>
                     {{ t(`landing.partnership.statuses.${data.agreement.status}`) }}
                 </span>

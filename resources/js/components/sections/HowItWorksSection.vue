@@ -44,11 +44,11 @@ const poster = computed<ImageSource | null>(() =>
             <li
                 v-for="(step, index) in data.steps"
                 :key="step.key"
-                class="relative flex flex-col gap-3 rounded-card bg-white p-6 shadow-soft dark:bg-ink-900"
+                class="relative flex flex-col gap-3 rounded-xl border border-sand-200 bg-white p-6 dark:border-ink-800 dark:bg-ink-900"
             >
                 <div class="flex items-center justify-between gap-3">
-                    <IconBadge :name="step.icon" tone="secondary" />
-                    <span class="font-display text-4xl text-sand-300 tabular-nums dark:text-ink-700" aria-hidden="true">
+                    <IconBadge :name="step.icon" tone="neutral" />
+                    <span class="text-3xl font-bold text-sand-300 tabular-nums dark:text-ink-700" aria-hidden="true">
                         {{ formatNumber(index + 1) }}
                     </span>
                 </div>

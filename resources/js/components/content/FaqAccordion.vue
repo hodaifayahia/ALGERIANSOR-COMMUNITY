@@ -28,7 +28,7 @@ withDefaults(
         >
             <AccordionHeader :as="headingLevel" class="m-0">
                 <AccordionTrigger
-                    class="group flex min-h-12 w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-start font-semibold text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:text-sand-50"
+                    class="group flex min-h-12 w-full items-center justify-between gap-4 rounded-xl px-5 py-4 text-start font-semibold text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:text-sand-50"
                 >
                     <span v-bind="langAttrs(item.question_lang)">{{ item.question }}</span>
                     <ChevronDown

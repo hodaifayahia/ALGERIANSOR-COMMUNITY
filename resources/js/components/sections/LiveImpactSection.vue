@@ -41,8 +41,11 @@ const updatedAt = computed(() =>
 </script>
 
 <template>
-    <SectionShell :section="section" tone="primary" centered>
-        <div v-if="isEmpty" class="mx-auto max-w-2xl rounded-card bg-white dark:bg-ink-900">
+    <SectionShell :section="section" centered>
+        <div
+            v-if="isEmpty"
+            class="mx-auto max-w-2xl rounded-xl border border-sand-200 bg-white dark:border-ink-800 dark:bg-ink-900"
+        >
             <EmptyState
                 icon="chart-column-increasing"
                 :text="t('landing.impact.empty_state')"
@@ -55,7 +58,7 @@ const updatedAt = computed(() =>
                 <li
                     v-for="metric in data.metrics"
                     :key="metric.key"
-                    class="rounded-card bg-white p-5 text-center text-ink-900 shadow-soft dark:bg-ink-900 dark:text-sand-50"
+                    class="rounded-xl border border-sand-200 bg-white p-5 text-center text-ink-900 dark:border-ink-800 dark:bg-ink-900 dark:text-sand-50"
                 >
                     <AnimatedCounter :value="metric.value" :label="metric.label" />
                 </li>
@@ -65,7 +68,7 @@ const updatedAt = computed(() =>
                 <div
                     v-for="chart in data.charts"
                     :key="chart.key"
-                    class="flex flex-col gap-4 rounded-card bg-white p-5 text-start text-ink-900 shadow-soft dark:bg-ink-900 dark:text-sand-50"
+                    class="flex flex-col gap-4 rounded-xl border border-sand-200 bg-white p-5 text-start text-ink-900 dark:border-ink-800 dark:bg-ink-900 dark:text-sand-50"
                 >
                     <h3 class="font-bold text-ink-900 dark:text-sand-50">{{ chart.label }}</h3>
                     <LineChart v-if="chart.kind === 'line'" :title="chart.label" :series="chart.series" />
@@ -73,12 +76,12 @@ const updatedAt = computed(() =>
                 </div>
             </div>
 
-            <div class="flex flex-col items-center gap-3 text-sm text-white/85">
+            <div class="flex flex-col items-center gap-3 text-sm text-ink-600 dark:text-ink-300">
                 <p v-if="updatedAt">{{ t('landing.impact.updated_at', { time: updatedAt }) }}</p>
                 <LandingLink
                     v-if="data.report_href"
                     :href="data.report_href"
-                    class="inline-flex items-center gap-2 text-base font-semibold text-white underline underline-offset-4 hover:decoration-2"
+                    class="inline-flex items-center gap-2 text-base font-semibold text-primary-700 underline underline-offset-4 hover:decoration-2 dark:text-primary-300"
                 >
                     {{ t('landing.impact.full_report') }}
                     <ArrowRight class="size-4" :class="mirrorClass" aria-hidden="true" />

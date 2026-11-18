@@ -89,7 +89,7 @@ const decorative = (image: ImageSource): ImageSource => ({ ...image, alt: '' });
                     <li
                         v-for="event in data.events"
                         :key="event.key"
-                        class="flex gap-4 rounded-card bg-white p-4 shadow-soft dark:bg-ink-900"
+                        class="flex gap-4 rounded-xl border border-sand-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900"
                     >
                         <ResponsiveImage
                             v-if="event.image"
@@ -132,7 +132,7 @@ const decorative = (image: ImageSource): ImageSource => ({ ...image, alt: '' });
                             </p>
                             <p
                                 v-if="event.spots_left !== null"
-                                class="flex items-center gap-1.5 text-sm text-secondary-700 dark:text-secondary-300"
+                                class="flex items-center gap-1.5 text-sm text-ink-600 dark:text-ink-300"
                             >
                                 <Users class="size-4 shrink-0" aria-hidden="true" />
                                 {{
@@ -146,7 +146,7 @@ const decorative = (image: ImageSource): ImageSource => ({ ...image, alt: '' });
                 </ul>
                 <p
                     v-else
-                    class="rounded-card border border-dashed border-sand-300 p-4 text-sm text-ink-600 dark:border-ink-700 dark:text-ink-300"
+                    class="rounded-xl border border-dashed border-sand-300 p-4 text-sm text-ink-600 dark:border-ink-700 dark:text-ink-300"
                 >
                     {{ t('landing.featured_now.events.empty_state') }}
                 </p>
@@ -160,7 +160,7 @@ const decorative = (image: ImageSource): ImageSource => ({ ...image, alt: '' });
                     <li
                         v-for="opportunity in data.opportunities"
                         :key="opportunity.key"
-                        class="flex flex-col gap-1 rounded-card bg-white p-4 shadow-soft dark:bg-ink-900"
+                        class="flex flex-col gap-1 rounded-xl border border-sand-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900"
                     >
                         <p class="font-semibold text-ink-900 dark:text-sand-50">
                             <LandingLink
@@ -175,7 +175,7 @@ const decorative = (image: ImageSource): ImageSource => ({ ...image, alt: '' });
                         <p v-if="opportunity.summary" class="line-clamp-2 text-sm text-ink-600 dark:text-ink-300">
                             {{ opportunity.summary }}
                         </p>
-                        <p v-if="opportunity.deadline" class="text-sm font-medium text-accent-800 dark:text-accent-200">
+                        <p v-if="opportunity.deadline" class="text-sm font-medium text-ink-700 dark:text-ink-200">
                             {{
                                 t('landing.featured_now.opportunities.deadline', {
                                     date: formatDate(opportunity.deadline, { dateStyle: 'medium' }),
@@ -193,7 +193,7 @@ const decorative = (image: ImageSource): ImageSource => ({ ...image, alt: '' });
                 </ul>
                 <p
                     v-else
-                    class="rounded-card border border-dashed border-sand-300 p-4 text-sm text-ink-600 dark:border-ink-700 dark:text-ink-300"
+                    class="rounded-xl border border-dashed border-sand-300 p-4 text-sm text-ink-600 dark:border-ink-700 dark:text-ink-300"
                 >
                     {{ t('landing.featured_now.opportunities.empty_state') }}
                 </p>
@@ -205,7 +205,7 @@ const decorative = (image: ImageSource): ImageSource => ({ ...image, alt: '' });
                 </h3>
                 <article
                     v-if="data.story"
-                    class="flex flex-col overflow-hidden rounded-card bg-white shadow-soft dark:bg-ink-900"
+                    class="flex flex-col overflow-hidden rounded-xl border border-sand-200 bg-white dark:border-ink-800 dark:bg-ink-900"
                 >
                     <ResponsiveImage
                         v-if="data.story.image"
@@ -241,9 +241,9 @@ const decorative = (image: ImageSource): ImageSource => ({ ...image, alt: '' });
                         </dl>
                         <blockquote
                             v-if="data.story.quote"
-                            class="flex gap-2 border-s-4 border-accent-400 ps-3 text-sm text-ink-700 dark:text-ink-200"
+                            class="flex gap-2 border-s-2 border-sand-300 ps-3 text-sm text-ink-700 dark:border-ink-700 dark:text-ink-200"
                         >
-                            <Quote class="size-4 shrink-0 text-accent-500" aria-hidden="true" />
+                            <Quote class="size-4 shrink-0 text-ink-400" aria-hidden="true" />
                             <div>
                                 <p>{{ data.story.quote }}</p>
                                 <footer
@@ -258,7 +258,7 @@ const decorative = (image: ImageSource): ImageSource => ({ ...image, alt: '' });
                 </article>
                 <p
                     v-else
-                    class="rounded-card border border-dashed border-sand-300 p-4 text-sm text-ink-600 dark:border-ink-700 dark:text-ink-300"
+                    class="rounded-xl border border-dashed border-sand-300 p-4 text-sm text-ink-600 dark:border-ink-700 dark:text-ink-300"
                 >
                     {{ t('landing.featured_now.story.empty_state') }}
                 </p>

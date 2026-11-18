@@ -15,7 +15,7 @@
         * { box-sizing: border-box; }
         html, body { margin: 0; padding: 0; background: #f4f1ea; color: #1f2a30; }
         body {
-            font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Noto Sans', Arial, sans-serif;
+            font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, 'Noto Sans', Arial, sans-serif;
             font-size: 11pt; line-height: 1.55;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;

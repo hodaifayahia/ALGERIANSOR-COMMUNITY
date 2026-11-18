@@ -76,7 +76,7 @@ const points = computed(() => [
                     <p class="text-sm font-semibold tracking-wide text-primary-100 uppercase">
                         {{ t('brand.program') }}
                     </p>
-                    <p class="font-display text-4xl leading-snug xl:text-5xl">{{ app.tagline }}</p>
+                    <p class="text-4xl leading-snug font-bold xl:text-5xl">{{ app.tagline }}</p>
                     <p class="text-lg leading-relaxed text-primary-50">{{ t('brand.auth_text') }}</p>
                     <ul class="flex flex-col gap-4">
                         <li v-for="point in points" :key="point.text" class="flex items-start gap-3">

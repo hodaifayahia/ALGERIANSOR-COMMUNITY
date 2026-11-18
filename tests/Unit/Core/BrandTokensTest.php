@@ -62,9 +62,11 @@ test('the brand tokens define the fonts, radii and shadows', function (string $t
 test('the font stacks start with the bundled families', function (): void {
     $tokens = brandFile('resources/css/brand/tokens.css');
 
-    expect($tokens)->toMatch("/--font-sans:\\s*'Inter Variable',\\s*'IBM Plex Sans Arabic'/")
-        ->toMatch("/--font-arabic:\\s*'IBM Plex Sans Arabic',\\s*'Inter Variable'/")
-        ->toMatch("/--font-display:\\s*'Amiri',\\s*serif/");
+    expect($tokens)->toMatch("/--font-sans:\\s*'Inter Variable',\\s*'Noto Sans Arabic'/")
+        ->toMatch("/--font-arabic:\\s*'Noto Sans Arabic',\\s*'Inter Variable'/")
+        ->toMatch("/--font-display:\\s*'Noto Sans Arabic',\\s*'Inter Variable'/")
+        ->not->toContain('IBM Plex')
+        ->not->toContain('Amiri');
 });
 
 test('the base styles give Arabic text a 1.8 line height and provide the zellige pattern', function (): void {

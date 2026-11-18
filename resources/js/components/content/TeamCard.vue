@@ -18,7 +18,7 @@ const { t } = useI18n();
 
 <template>
     <article
-        class="flex h-full flex-col items-center gap-3 rounded-2xl border border-sand-200 bg-white p-6 text-center dark:border-ink-700 dark:bg-ink-900"
+        class="flex h-full flex-col items-center gap-3 rounded-xl border border-sand-200 bg-white p-6 text-center dark:border-ink-700 dark:bg-ink-900"
     >
         <ContentAvatar
             :photo="member.photo"

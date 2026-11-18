@@ -19,7 +19,7 @@
 @theme inline {
     /* Filament's --font-family (PHP: Inter Variable) first, then the Arabic face for Arabic glyphs in Latin pages. */
     --font-sans:
-        var(--font-family), 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        var(--font-family), 'Noto Sans Arabic', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
         'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
     /* secondary and accent follow BrandingSettings too: Filament registers them as runtime variables. */

@@ -65,10 +65,7 @@ const statements = computed(() =>
     <SectionShell :section="section" tone="sand">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div class="flex flex-col gap-5">
-                <p
-                    v-if="data.tagline"
-                    class="font-display text-2xl leading-snug text-primary-800 dark:text-primary-200"
-                >
+                <p v-if="data.tagline" class="text-2xl leading-snug font-bold text-ink-900 dark:text-sand-50">
                     {{ data.tagline }}
                 </p>
                 <p
@@ -80,7 +77,7 @@ const statements = computed(() =>
                 </p>
                 <div
                     v-if="data.founding_story"
-                    class="rounded-card border-s-4 border-accent-500 bg-white p-5 shadow-soft dark:bg-ink-900"
+                    class="rounded-xl border border-sand-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900"
                 >
                     <h3 v-if="data.story_heading" class="mb-2 font-semibold text-ink-900 dark:text-sand-50">
                         {{ data.story_heading }}
@@ -107,9 +104,9 @@ const statements = computed(() =>
                     <article
                         v-for="statement in statements"
                         :key="statement.key"
-                        class="flex flex-col gap-3 rounded-card bg-white p-6 shadow-card dark:bg-ink-900"
+                        class="flex flex-col gap-3 rounded-xl border border-sand-200 bg-white p-6 dark:border-ink-800 dark:bg-ink-900"
                     >
-                        <IconBadge :name="statement.icon" />
+                        <IconBadge :name="statement.icon" tone="neutral" />
                         <h3 v-if="statement.label" class="text-lg font-bold text-ink-900 dark:text-sand-50">
                             {{ statement.label }}
                         </h3>
@@ -127,9 +124,9 @@ const statements = computed(() =>
                         <li
                             v-for="value in data.values"
                             :key="value.title"
-                            class="flex gap-3 rounded-card bg-white/70 p-4 dark:bg-ink-900/70"
+                            class="flex gap-3 rounded-xl border border-sand-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900"
                         >
-                            <IconBadge :name="value.icon" tone="secondary" class="shrink-0" />
+                            <IconBadge :name="value.icon" tone="neutral" class="shrink-0" />
                             <div class="flex flex-col gap-1">
                                 <p class="font-semibold text-ink-900 dark:text-sand-50">{{ value.title }}</p>
                                 <p v-if="value.description" class="text-sm text-ink-600 dark:text-ink-300">

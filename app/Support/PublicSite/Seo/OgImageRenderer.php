@@ -238,7 +238,7 @@ class OgImageRenderer
     {
         $parts = [$this->fontFamily()];
 
-        foreach (glob($this->fontDirectory().'/*.{woff,ttf,otf}', GLOB_BRACE) ?: [] as $file) {
+        foreach (glob($this->fontDirectory().'/*.{woff2,woff,ttf,otf}', GLOB_BRACE) ?: [] as $file) {
             $parts[] = basename($file).':'.(hash_file('sha256', $file) ?: '');
         }
 
@@ -254,7 +254,7 @@ class OgImageRenderer
 
     public function fontFamily(): string
     {
-        return (string) config('asr.seo.og_font_family', 'IBM Plex Sans Arabic');
+        return (string) config('asr.seo.og_font_family', 'Noto Sans Arabic');
     }
 
     /**

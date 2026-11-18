@@ -211,8 +211,8 @@ return [
     ],
 
     'seo' => [
-        'og_font_family' => env('ASR_OG_FONT', 'IBM Plex Sans Arabic'),
-        // Holds fonts.conf and the committed brand WOFF files used to render Open Graph images.
+        'og_font_family' => env('ASR_OG_FONT', 'Noto Sans Arabic'),
+        // Holds fonts.conf and the committed brand WOFF2 files used to render Open Graph images.
         'og_font_dir' => env('ASR_OG_FONT_DIR', resource_path('fonts/og')),
     ],
 

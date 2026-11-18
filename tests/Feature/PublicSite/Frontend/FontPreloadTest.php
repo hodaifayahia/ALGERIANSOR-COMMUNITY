@@ -11,8 +11,7 @@ use Illuminate\Support\Facades\Vite;
  */
 
 const FRONTEND_PRELOADED_FONTS = [
-    'node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2',
-    'node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2',
+    'node_modules/@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2',
 ];
 
 /**
@@ -57,15 +56,14 @@ afterEach(function (): void {
     app()->usePublicPath($this->originalPublicPath);
 });
 
-it('preloads the Arabic regular and bold subsets on Arabic pages of a production build', function (): void {
+it('preloads the variable Arabic subset on Arabic pages of a production build', function (): void {
     $this->temporaryPublicPath = frontendPublicPathWithManifest(FRONTEND_PRELOADED_FONTS);
     app()->usePublicPath($this->temporaryPublicPath);
 
     $html = $this->get('/')->assertOk()->getContent();
 
-    expect(substr_count($html, 'as="font"'))->toBe(2)
-        ->and($html)->toContain('<link rel="preload" href="'.asset('build/assets/font-0.woff2').'" as="font" type="font/woff2" crossorigin>')
-        ->and($html)->toContain('<link rel="preload" href="'.asset('build/assets/font-1.woff2').'" as="font" type="font/woff2" crossorigin>');
+    expect(substr_count($html, 'as="font"'))->toBe(1)
+        ->and($html)->toContain('<link rel="preload" href="'.asset('build/assets/font-0.woff2').'" as="font" type="font/woff2" crossorigin>');
 });
 
 it('preloads no font on French and English pages', function (string $path): void {

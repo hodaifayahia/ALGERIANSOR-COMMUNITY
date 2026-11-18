@@ -67,7 +67,7 @@ function withAlt(image: ImageSource, label: string): ImageSource {
                     {{ tab.label }}
                     <span
                         v-if="!tab.available"
-                        class="rounded-full bg-accent-100 px-2 py-0.5 text-xs text-accent-900 dark:bg-accent-950 dark:text-accent-100"
+                        class="rounded-full bg-sand-100 px-2 py-0.5 text-xs text-ink-700 dark:bg-ink-800 dark:text-sand-200"
                     >
                         {{ t('landing.common.coming_soon') }}
                     </span>
@@ -78,14 +78,14 @@ function withAlt(image: ImageSource, label: string): ImageSource {
                 v-for="tab in tabs"
                 :key="tab.key"
                 :value="tab.key"
-                class="grid gap-8 rounded-[1.5rem] bg-white p-5 shadow-card focus-visible:outline-2 focus-visible:outline-primary-600 sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center dark:bg-ink-900"
+                class="grid gap-8 rounded-xl border border-sand-200 bg-white p-5 focus-visible:outline-2 focus-visible:outline-primary-600 sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center dark:border-ink-800 dark:bg-ink-900"
             >
                 <div class="flex flex-col gap-4">
                     <h3 v-if="tab.title" class="text-2xl font-bold text-ink-900 dark:text-sand-50">{{ tab.title }}</h3>
                     <ul class="flex flex-col gap-3">
                         <li v-for="(bullet, index) in tab.bullets" :key="index" class="flex gap-3">
                             <Check
-                                class="mt-1 size-5 shrink-0 text-secondary-600 dark:text-secondary-400"
+                                class="mt-1 size-5 shrink-0 text-primary-600 dark:text-primary-400"
                                 aria-hidden="true"
                             />
                             <span class="leading-relaxed text-ink-700 dark:text-ink-200">{{ bullet }}</span>
@@ -108,7 +108,7 @@ function withAlt(image: ImageSource, label: string): ImageSource {
                 <div class="relative flex items-end gap-4">
                     <figure
                         v-if="tab.web_image"
-                        class="flex-1 overflow-hidden rounded-2xl border border-sand-200 bg-sand-50 dark:border-ink-700 dark:bg-ink-950"
+                        class="flex-1 overflow-hidden rounded-xl border border-sand-200 bg-sand-50 dark:border-ink-700 dark:bg-ink-950"
                     >
                         <div
                             class="flex gap-1.5 border-b border-sand-200 px-3 py-2 dark:border-ink-700"

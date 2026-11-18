@@ -53,7 +53,7 @@ it('escapes admin-entered text before it enters the Pango markup', function (): 
 
     expect($markup)->toContain('&lt;b&gt;Title &amp; &quot;more&quot;&lt;/b&gt;')
         ->and($markup)->not->toContain('<b>')
-        ->and($markup)->toStartWith('<span font_family="IBM Plex Sans Arabic"');
+        ->and($markup)->toStartWith('<span font_family="Noto Sans Arabic"');
 });
 
 it('reuses an already generated file', function (): void {

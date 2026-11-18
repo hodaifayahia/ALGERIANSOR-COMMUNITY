@@ -37,7 +37,7 @@ final class InitialsAvatarProvider implements AvatarProvider
     /**
      * System fonts only: an SVG shown through an <img> element cannot use the page's web fonts.
      */
-    private const string FONT_FAMILY = "'IBM Plex Sans Arabic', 'Inter Variable', system-ui, 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Noto Sans', sans-serif";
+    private const string FONT_FAMILY = "'Noto Sans Arabic', 'Inter Variable', system-ui, 'Segoe UI', Tahoma, 'Noto Sans', sans-serif";
 
     public function get(Model|Authenticatable $record): string
     {

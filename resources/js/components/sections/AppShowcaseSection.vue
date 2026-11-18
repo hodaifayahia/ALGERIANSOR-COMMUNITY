@@ -67,7 +67,7 @@ const screens = computed(() =>
 </script>
 
 <template>
-    <SectionShell :section="section" tone="ink">
+    <SectionShell :section="section">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-start">
             <ScrollCarousel
                 v-if="screens.length"
@@ -78,7 +78,7 @@ const screens = computed(() =>
                 <template #item="{ item }">
                     <div>
                         <PhoneMockup :image="item.image" :label="item.label" />
-                        <p class="mt-3 text-center text-sm font-medium text-ink-300">
+                        <p class="mt-3 text-center text-sm font-medium text-ink-600 dark:text-ink-300">
                             {{ item.label }}
                         </p>
                     </div>
@@ -88,7 +88,7 @@ const screens = computed(() =>
             <div class="flex flex-col gap-8">
                 <div
                     v-if="data.release"
-                    class="flex flex-col gap-5 rounded-card bg-white p-6 shadow-card sm:flex-row sm:items-center dark:bg-ink-900"
+                    class="flex flex-col gap-5 rounded-xl border border-sand-200 bg-white p-6 sm:flex-row sm:items-center dark:border-ink-800 dark:bg-ink-900"
                 >
                     <img
                         v-if="data.release.qr"
@@ -96,7 +96,7 @@ const screens = computed(() =>
                         :alt="t('landing.app_showcase.qr_caption')"
                         width="144"
                         height="144"
-                        class="size-36 shrink-0 rounded-xl bg-white p-2"
+                        class="size-36 shrink-0 rounded-xl border border-sand-200 bg-white p-2 dark:border-ink-800"
                         loading="lazy"
                         decoding="async"
                     />
@@ -159,11 +159,11 @@ const screens = computed(() =>
 
                 <div
                     v-else-if="data.prerelease"
-                    class="flex flex-col gap-3 rounded-card border border-accent-300 bg-accent-50 p-6 dark:border-accent-800 dark:bg-accent-950"
+                    class="flex flex-col gap-3 rounded-xl border border-sand-200 bg-white p-6 dark:border-ink-800 dark:bg-ink-900"
                 >
                     <span
                         v-if="data.prerelease.badge"
-                        class="w-fit rounded-full bg-accent-500 px-3 py-1 text-xs font-bold text-ink-950"
+                        class="w-fit rounded-full bg-sand-100 px-3 py-1 text-xs font-semibold text-ink-700 dark:bg-ink-800 dark:text-sand-200"
                     >
                         {{ data.prerelease.badge }}
                     </span>
@@ -178,7 +178,6 @@ const screens = computed(() =>
                         :href="data.prerelease.cta_href"
                         placement="app_showcase"
                         event="cta_newsletter"
-                        variant="secondary"
                         size="md"
                         class="w-fit"
                     >
@@ -188,18 +187,18 @@ const screens = computed(() =>
                 </div>
 
                 <div v-if="data.advantages.length" class="flex flex-col gap-4">
-                    <h3 v-if="data.advantages_heading" class="text-lg font-bold text-sand-50">
+                    <h3 v-if="data.advantages_heading" class="text-lg font-bold text-ink-900 dark:text-sand-50">
                         {{ data.advantages_heading }}
                     </h3>
                     <ul class="grid gap-4 sm:grid-cols-2">
                         <li v-for="advantage in data.advantages" :key="advantage.key" class="flex gap-3">
-                            <IconBadge :name="advantage.icon" class="shrink-0" />
+                            <IconBadge :name="advantage.icon" tone="neutral" class="shrink-0" />
                             <div class="flex flex-col gap-1">
-                                <p class="font-semibold text-sand-50">{{ advantage.title }}</p>
+                                <p class="font-semibold text-ink-900 dark:text-sand-50">{{ advantage.title }}</p>
                                 <p
                                     v-if="advantage.text"
                                     v-bind="langAttrs(advantage.text_lang)"
-                                    class="text-sm leading-relaxed text-ink-300"
+                                    class="text-sm leading-relaxed text-ink-600 dark:text-ink-300"
                                 >
                                     {{ advantage.text }}
                                 </p>

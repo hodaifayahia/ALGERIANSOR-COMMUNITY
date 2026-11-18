@@ -341,7 +341,7 @@ it('keeps every text of a section readable on its background in light and dark m
     expect(sectionGuardContrastViolations($file))->toBe([]);
 })->with(sectionGuardFiles());
 
-it('places the live impact empty state on a solid surface on the dark primary tone', function (): void {
+it('places the live impact empty state on a solid card surface', function (): void {
     $elements = sectionGuardElements(sectionGuardSource('LiveImpactSection.vue'));
     $emptyState = collect($elements)->firstWhere('tag', 'EmptyState');
 
@@ -376,29 +376,21 @@ it('sizes carousel slides through the carousel, never from inside the slide', fu
     fn (array $file): bool => str_contains(sectionGuardSource($file[0]), '<ScrollCarousel'),
 ));
 
-it('keeps the hero video pause button exposed, focusable only when visible and above the overlays', function (): void {
-    $elements = sectionGuardElements(sectionGuardSource('HeroSection.vue'));
-    $video = collect($elements)->firstWhere('tag', 'BackgroundVideo');
+it('keeps the hero minimal: one h1, one supporting sentence, two calls to action and one image', function (): void {
+    $source = sectionGuardSource('HeroSection.vue');
+    $elements = collect(sectionGuardElements($source));
 
-    expect($video)->not->toBeNull()
-        ->and($video['attributes'])->toContain(":label=\"data.video_label || t('landing.hero.background_video')\"");
+    expect($elements->where('tag', 'h1'))->toHaveCount(1)
+        ->and($elements->where('tag', 'p'))->toHaveCount(1)
+        ->and($elements->where('tag', 'ResponsiveImage'))->toHaveCount(1)
+        // The signed-in and guest primary buttons are alternatives (v-if / v-else-if): two buttons at most show.
+        ->and($elements->where('tag', 'LandingButton'))->toHaveCount(3)
+        ->and($source)->toContain('v-else-if="data.primary_cta && data.primary_href"');
 
-    for ($index = $video['parent']; $index !== null; $index = $elements[$index]['parent']) {
-        expect($elements[$index]['attributes'])->not->toMatch('/(?:^|\s):?aria-hidden=/')
-            ->and(preg_grep('/^-z-/', $elements[$index]['classes']))->toBe([]);
+    foreach (['BackgroundVideo', 'AnimatedCounter', 'PhoneMockup', 'ScrollCarousel', 'h2', 'ul'] as $removed) {
+        expect($elements->where('tag', $removed))->toBeEmpty("The hero no longer renders <{$removed}>.");
     }
 
-    // The overlays, content grid and counters painted after the video layer have no z-index: the toggle needs one.
-    expect($elements[$video['parent']]['classes'])->toContain('[&_button]:z-20', '[&_button]:top-3', '[&_button]:bottom-auto');
-
-    $decorative = array_filter(
-        $elements,
-        fn (array $element): bool => $element['parent'] === $video['parent'] && $element['tag'] !== 'BackgroundVideo',
-    );
-
-    expect($decorative)->not->toBeEmpty();
-
-    foreach ($decorative as $element) {
-        expect($element['attributes'])->toContain('aria-hidden="true"');
-    }
+    // One brand colour, no gradients, patterns or decorative display face.
+    expect($source)->not->toMatch('/\b(?:bg-linear|bg-zellige|font-display|secondary-|accent-)/');
 });

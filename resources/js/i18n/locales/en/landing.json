@@ -3,17 +3,12 @@
         "learn_more": "Learn more",
         "view_all": "View all",
         "coming_soon": "Coming soon",
-        "module_coming": "This module is being prepared and will open soon.",
-        "demo_badge": "Demo content"
+        "module_coming": "This module is being prepared and will open soon."
     },
     "hero": {
         "mockup_alt": "Screenshot of the platform app on a phone: {screen}",
-        "background_video": "Background video of the page",
         "trust": {
-            "in_partnership_with": "In partnership with",
-            "university_logo_alt": "University of Ghardaïa logo",
-            "company_logo_alt": "ALGERIANSOR COMMUNITY logo",
-            "counters_label": "Live figures from the platform"
+            "university_logo_alt": "University of Ghardaïa logo"
         },
         "screens": {
             "feed": "Feed",

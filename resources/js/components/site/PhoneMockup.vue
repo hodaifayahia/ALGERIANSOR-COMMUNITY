@@ -23,7 +23,7 @@ withDefaults(
 <template>
     <figure class="mx-auto w-56 max-w-full">
         <div
-            class="relative rounded-[2.5rem] border-[0.6rem] border-ink-900 bg-ink-900 shadow-card ring-1 ring-ink-950/20 dark:border-ink-700 dark:bg-ink-700 dark:ring-white/10"
+            class="relative rounded-[2.5rem] border-[0.6rem] border-ink-900 bg-ink-900 ring-1 ring-ink-950/20 dark:border-ink-700 dark:bg-ink-700 dark:ring-white/10"
         >
             <span
                 class="absolute inset-x-0 top-1.5 z-10 mx-auto h-4 w-1/3 rounded-full bg-ink-900 dark:bg-ink-700"

@@ -39,24 +39,20 @@ const shell = computed<PublicSection<FinalCtaData>>(() => ({
     eyebrow: null,
 }));
 const headingId = computed(() => `${props.section.anchor ?? props.section.id}-heading`);
-const lightOutline =
-    'border border-white/40 bg-transparent text-white hover:bg-white/10 dark:border-white/40 dark:bg-transparent dark:text-white dark:hover:bg-white/10';
 </script>
 
 <template>
     <SectionShell :section="shell">
         <div
-            class="relative overflow-hidden rounded-[2rem] bg-linear-to-br from-primary-700 to-secondary-800 px-6 py-12 text-white sm:px-12"
+            class="rounded-xl border border-sand-200 bg-white px-6 py-10 text-ink-900 sm:px-10 dark:border-ink-800 dark:bg-ink-900 dark:text-sand-50"
             role="group"
             :aria-labelledby="section.heading ? headingId : undefined"
         >
-            <div
-                class="pointer-events-none absolute inset-0 bg-zellige opacity-60 brightness-0 invert"
-                aria-hidden="true"
-            />
-            <div class="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                 <div class="flex max-w-2xl flex-col gap-3">
-                    <p v-if="section.eyebrow" class="text-sm font-semibold text-primary-100">{{ section.eyebrow }}</p>
+                    <p v-if="section.eyebrow" class="text-sm font-semibold text-primary-700 dark:text-primary-300">
+                        {{ section.eyebrow }}
+                    </p>
                     <h2
                         v-if="section.heading"
                         :id="headingId"
@@ -65,7 +61,11 @@ const lightOutline =
                     >
                         {{ section.heading }}
                     </h2>
-                    <p v-if="data.text" v-bind="langAttrs(data.text_lang)" class="text-lg text-primary-50">
+                    <p
+                        v-if="data.text"
+                        v-bind="langAttrs(data.text_lang)"
+                        class="text-lg text-ink-600 dark:text-ink-300"
+                    >
                         {{ data.text }}
                     </p>
                 </div>
@@ -74,7 +74,6 @@ const lightOutline =
                         v-if="data.join && data.primary_href"
                         :href="data.primary_href"
                         placement="final_cta"
-                        variant="accent"
                     >
                         {{ data.join }}
                         <ArrowRight class="size-5" :class="mirrorClass" aria-hidden="true" />
@@ -83,8 +82,7 @@ const lightOutline =
                         v-if="data.secondary_label && data.secondary_href"
                         :href="data.secondary_href"
                         placement="final_cta"
-                        variant="ghost"
-                        :class="lightOutline"
+                        variant="outline"
                     >
                         {{ data.secondary_label }}
                     </LandingButton>
@@ -94,8 +92,7 @@ const lightOutline =
                             :href="data.app_href"
                             placement="final_cta"
                             event="cta_download_app"
-                            variant="ghost"
-                            :class="lightOutline"
+                            variant="outline"
                         >
                             <Smartphone class="size-5" aria-hidden="true" />
                             {{ data.download }}
@@ -105,8 +102,7 @@ const lightOutline =
                             :href="data.contact_href"
                             placement="final_cta"
                             event="cta_contact"
-                            variant="ghost"
-                            :class="lightOutline"
+                            variant="outline"
                         >
                             <Mail class="size-5" aria-hidden="true" />
                             {{ data.contact }}

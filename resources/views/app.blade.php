@@ -47,12 +47,12 @@
         <link rel="apple-touch-icon" href="{{ asset(\App\Support\Brand\BrandAssets::APPLE_TOUCH_ICON) }}">
 
         {{--
-            Font preloads (Phase 3 contract §10.6, T1): the above-the-fold Arabic subsets of IBM Plex Sans Arabic
-            (regular text and bold headings), on Arabic pages only, from a production build only (the files must be in
+            Font preloads (Phase 3 contract §10.6, T1): the above-the-fold Arabic subset of Noto Sans Arabic
+            (one variable file covers regular text and bold headings), on Arabic pages only, from a production build only (the files must be in
             the Vite manifest). Nothing else is preloaded here.
         --}}
         @if ($locale === \App\Enums\Locale::Ar && file_exists(public_path('build/manifest.json')) && ! file_exists(public_path('hot')))
-            @foreach (['node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2', 'node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2'] as $fontFile)
+            @foreach (['node_modules/@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2'] as $fontFile)
                 @php
                     try {
                         $fontUrl = \Illuminate\Support\Facades\Vite::asset($fontFile);

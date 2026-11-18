@@ -65,7 +65,7 @@ const direction = (lang: LocaleCode | null): 'rtl' | 'ltr' | undefined =>
                     <li
                         v-for="item in section.data.news"
                         :key="item.key"
-                        class="flex flex-col overflow-hidden rounded-card border border-sand-200 bg-white shadow-xs dark:border-ink-800 dark:bg-ink-900"
+                        class="flex flex-col overflow-hidden rounded-xl border border-sand-200 bg-white shadow-xs dark:border-ink-800 dark:bg-ink-900"
                     >
                         <ResponsiveImage
                             v-if="item.image"
@@ -113,7 +113,7 @@ const direction = (lang: LocaleCode | null): 'rtl' | 'ltr' | undefined =>
             <div class="grid gap-10 lg:grid-cols-2">
                 <section
                     :aria-labelledby="`${headingId}-newsletter`"
-                    class="flex flex-col gap-4 rounded-card border border-sand-200 bg-sand-50 p-6 dark:border-ink-800 dark:bg-ink-950"
+                    class="flex flex-col gap-4 rounded-xl border border-sand-200 bg-sand-50 p-6 dark:border-ink-800 dark:bg-ink-950"
                 >
                     <h3 :id="`${headingId}-newsletter`" class="text-xl font-bold text-ink-900 dark:text-sand-50">
                         {{ section.data.newsletter_heading ?? t('engage.newsletter.heading') }}

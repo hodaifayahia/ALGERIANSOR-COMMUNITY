@@ -29,7 +29,7 @@
                 {{ __('asr.program') }}
             </p>
 
-            <h2 id="asr-programme-heading" class="font-display text-2xl leading-snug text-white sm:text-3xl">
+            <h2 id="asr-programme-heading" class="text-2xl font-bold leading-snug text-white sm:text-3xl">
                 {{ __('asr.tagline') }}
             </h2>
 

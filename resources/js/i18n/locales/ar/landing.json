@@ -3,17 +3,12 @@
         "learn_more": "اعرف المزيد",
         "view_all": "عرض الكل",
         "coming_soon": "قريبًا",
-        "module_coming": "هذه الوحدة قيد الإعداد وستُفتح قريبًا.",
-        "demo_badge": "محتوى تجريبي"
+        "module_coming": "هذه الوحدة قيد الإعداد وستُفتح قريبًا."
     },
     "hero": {
         "mockup_alt": "لقطة شاشة من تطبيق المنصة على هاتف: {screen}",
-        "background_video": "فيديو في خلفية الصفحة",
         "trust": {
-            "in_partnership_with": "بالشراكة مع",
-            "university_logo_alt": "شعار جامعة غرداية",
-            "company_logo_alt": "شعار ALGERIANSOR COMMUNITY",
-            "counters_label": "أرقام حية من المنصة"
+            "university_logo_alt": "شعار جامعة غرداية"
         },
         "screens": {
             "feed": "آخر المنشورات",
