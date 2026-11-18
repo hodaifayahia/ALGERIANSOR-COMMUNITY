@@ -71,14 +71,11 @@ No account is seeded in production. Create the first platform administrator once
 authentication (the admin panel requires it):
 
 ```bash
-php artisan tinker
->>> $u = App\Models\User::query()->forceCreate(['name' => '…', 'email' => '…', 'password' => Hash::make('…'),
-...     'status' => App\Enums\AccountStatus::Active, 'email_verified_at' => now(), 'onboarded_at' => now(),
-...     'privacy_consent_at' => now(), 'terms_accepted_at' => now(), 'consent_version' => config('asr.privacy.consent_version')]);
->>> $u->assignRole('admin');
+php artisan asr:create-admin      # asks for the name, Arabic name, e-mail and password (min. 12 characters)
 ```
 
-Try this on staging first. Further administrators are created from Admin → Users.
+Further administrators are created from Admin → Users. Hostinger: see `deploy.md` at the project root
+(`bash deploy-hostinger.sh admin`).
 
 ## 5. Background services
 
