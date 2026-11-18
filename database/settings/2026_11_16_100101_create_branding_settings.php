@@ -13,4 +13,11 @@ return new class extends SettingsMigration
             $blueprint->add('accent_color', '#C8892B');
         });
     }
+
+    public function down(): void
+    {
+        foreach (['primary_color', 'secondary_color', 'accent_color'] as $property) {
+            $this->migrator->deleteIfExists('branding.'.$property);
+        }
+    }
 };

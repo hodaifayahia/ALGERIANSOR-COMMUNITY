@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# The user-space Ubuntu PHP 8.5 with pcov (scripts/qa/install-coverage-php.sh), for coverage runs only.
+# The ini and libraries are passed through the environment so parallel test workers (started with PHP_BINARY,
+# without this wrapper's arguments) load the same extensions.
+ROOT="${ASR_TOOLCHAIN:-$HOME/.local/share/asr-toolchain}/qa/php"
+export LD_LIBRARY_PATH="$ROOT/usr/lib/x86_64-linux-gnu:$ROOT/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PHPRC="$ROOT/php.ini"
+export PHP_INI_SCAN_DIR=""
+exec "$ROOT/usr/bin/php8.5" "$@"

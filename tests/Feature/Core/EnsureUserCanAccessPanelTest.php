@@ -171,6 +171,19 @@ it('keeps partners out of the other panels', function (string $panel): void {
     $this->actingAs(createUser(Role::Partner))->get("/{$panel}")->assertRedirect('/partner');
 })->with(['admin', 'teacher', 'student']);
 
+it('sends media cell members requesting a participant or partner panel to their home panel', function (Closure $makeMember, string $homePanel, string $panel): void {
+    $response = $this->actingAs($makeMember())->get("/{$panel}");
+
+    if ($panel === $homePanel) {
+        $response->assertOk();
+    } else {
+        $response->assertRedirect("/{$homePanel}");
+    }
+})->with([
+    'media cell only' => [fn (): User => tap(User::factory()->create())->assignRole(Role::MediaCell->value), 'admin'],
+    'student in the media cell (demo)' => [fn (): User => User::factory()->student()->mediaCell()->create(), 'student'],
+])->with(['teacher', 'student', 'partner']);
+
 it('runs the access check before Filament authentication', function (string $panel): void {
     $route = Route::getRoutes()->getByName("filament.{$panel}.pages.dashboard");
     expect($route)->not->toBeNull();

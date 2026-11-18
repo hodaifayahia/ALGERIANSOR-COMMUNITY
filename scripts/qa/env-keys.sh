@@ -8,7 +8,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
 used="$(
     {
-        grep -rhoP "env\(\s*['\"]\K[A-Z][A-Z0-9_]+" app bootstrap config routes database resources/views 2>/dev/null
+        grep -rhoP "(?<![\w>:])env\(\s*['\"]\K[A-Z][A-Z0-9_]+" app bootstrap config routes database resources/views 2>/dev/null
         grep -rhoP "import\.meta\.env\.\K VITE_[A-Z0-9_]+" resources/js 2>/dev/null
         grep -rhoP "import\.meta\.env\.\KVITE_[A-Z0-9_]+" resources/js 2>/dev/null
     } | tr -d ' ' | sort -u

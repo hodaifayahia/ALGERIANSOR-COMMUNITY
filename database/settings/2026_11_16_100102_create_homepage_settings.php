@@ -32,4 +32,11 @@ return new class extends SettingsMigration
             $blueprint->add('show_live_counters', true);
         });
     }
+
+    public function down(): void
+    {
+        foreach (['hero_title', 'hero_subtitle', 'hero_primary_cta', 'hero_secondary_cta', 'show_values_block', 'show_live_counters'] as $property) {
+            $this->migrator->deleteIfExists('homepage.'.$property);
+        }
+    }
 };

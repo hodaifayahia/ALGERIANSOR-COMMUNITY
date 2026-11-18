@@ -15,4 +15,11 @@ return new class extends SettingsMigration
             $blueprint->add('staff_require_approval', false);
         });
     }
+
+    public function down(): void
+    {
+        foreach (['registration_open', 'restrict_email_domains', 'allowed_email_domains', 'teachers_require_approval', 'staff_require_approval'] as $property) {
+            $this->migrator->deleteIfExists('registration.'.$property);
+        }
+    }
 };

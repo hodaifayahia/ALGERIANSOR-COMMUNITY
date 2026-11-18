@@ -69,7 +69,9 @@ step npm-audit "npm audit (high and critical)" npm audit --audit-level=high
 step forbidden "Forbidden strings in production paths" bash scripts/qa/forbidden-strings.sh
 step env-keys ".env.example lists every variable" bash scripts/qa/env-keys.sh
 step pest "Pest suite (SQLite, 8 processes)" php artisan test --parallel --processes=8
+step coverage "Coverage (pcov): app/Policies and app/Actions ≥ 80%" bash scripts/qa/coverage.sh
 step build "Front-end build (client + SSR)" npm run build
+step build-check "Deploy path on a clean copy (no-dev install, caches, migration rollback)" bash scripts/qa/build-check.sh
 
 if [ -f .env.qa ]; then
     step content-check "Public content has no placeholders (QA data)" qa_artisan asr:content-check --fail

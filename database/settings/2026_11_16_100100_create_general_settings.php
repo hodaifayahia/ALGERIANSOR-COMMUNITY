@@ -43,4 +43,11 @@ return new class extends SettingsMigration
             $blueprint->add('favicon_path', null);
         });
     }
+
+    public function down(): void
+    {
+        foreach (['site_name', 'site_short_name', 'tagline', 'contact_email', 'contact_phone', 'address', 'social_links', 'logo_light_path', 'logo_dark_path', 'favicon_path'] as $property) {
+            $this->migrator->deleteIfExists('general.'.$property);
+        }
+    }
 };

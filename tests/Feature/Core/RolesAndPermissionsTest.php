@@ -109,6 +109,24 @@ test('the seeder gives the admin every permission and the other roles their list
         ->and(RoleModel::findByName(Role::Student->value)->permissions)->toBeEmpty();
 });
 
+test('every seeded role holds exactly the permissions the config lists for it', function (Role $role): void {
+    /** @var list<string> $configured */
+    $configured = config("asr-permissions.roles.{$role->value}");
+    $roleModel = RoleModel::findByName($role->value);
+    $member = tap(User::factory()->create())->assignRole($role->value);
+
+    expect($configured)->toBeArray();
+
+    foreach (config('asr-permissions.permissions') as $permission) {
+        $expected = in_array($permission, $configured, true);
+
+        expect($roleModel->hasPermissionTo($permission))->toBe($expected, "role [{$role->value}] permission [{$permission}]")
+            ->and($member->checkPermissionTo($permission))->toBe($expected, "member with only [{$role->value}] permission [{$permission}]");
+    }
+
+    expect($roleModel->permissions->pluck('name')->all())->toEqualCanonicalizing($configured);
+})->with(fn (): array => Role::cases());
+
 test('the seeder is idempotent, repairs drifted roles and deletes permissions absent from the config', function (): void {
     RoleModel::findByName(Role::Teacher->value)->givePermissionTo('ViewAny:User');
     RoleModel::findByName(Role::Admin->value)->revokePermissionTo('Delete:User');
