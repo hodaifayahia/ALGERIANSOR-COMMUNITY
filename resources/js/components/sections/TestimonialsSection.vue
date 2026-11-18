@@ -26,7 +26,7 @@ const { t } = useI18n();
             v-if="section.data.items.length > 0"
             :label="section.heading ?? t('content.testimonials.label')"
             :items="section.data.items"
-            slide-class="w-[85%] max-w-md sm:w-96"
+            slide-class="w-80 sm:w-96"
         >
             <template #item="{ item }">
                 <div class="h-full">

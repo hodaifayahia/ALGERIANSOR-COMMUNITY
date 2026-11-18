@@ -1,33 +1,33 @@
 <script setup lang="ts" generic="TItem">
-import { ChevronLeft, ChevronRight } from '@lucide/vue';
-import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef } from 'vue';
+import { Pause, Play } from '@lucide/vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { mirrorClass } from '@/composables/useDirection';
-import { prefersReducedMotion } from '@/composables/useMotion';
 import { cn } from '@/lib/utils';
 
 /**
- * Accessible horizontal carousel (contract §10.3, WAI-ARIA carousel pattern), never auto-rotating.
+ * Infinite horizontal showcase (contract §10.3): the slides loop continuously instead of a horizontal scroller.
  *
- * - CSS scroll-snap list: touch swipe and trackpad scrolling are native (no script needed), and every slide is in
- *   the server-rendered markup.
- * - Previous / next buttons (icons mirrored in Arabic), arrow keys, Home and End on the focusable track; the visible
- *   slide is announced in a polite live region after a button or key press. At the ends the buttons are marked
- *   unavailable with `aria-disabled` (never `disabled`, which would drop keyboard focus to the page body) and do
- *   nothing; a step past either end neither scrolls nor announces a slide that does not exist.
+ * - Shares the marquee CSS of resources/css/app.css (`asr-marquee*`): the track holds identical copies side by side
+ *   and moves by half its width, towards the start in left-to-right pages and towards the end in Arabic.
+ * - The first copy is the real list; every other copy is `aria-hidden` and `inert`, so assistive technologies and
+ *   the keyboard meet each slide once. Short lists are repeated so the loop never shows an empty gap.
+ * - Pauses on hover and keyboard focus, with a visible pause / play button (WCAG 2.2.2). Under
+ *   `prefers-reduced-motion` it becomes a static wrapped grid and the copies and the button are hidden.
  * - Region `aria-roledescription="carousel"`, slides `role="group"` + `aria-roledescription="slide"` labelled
  *   "n of m" (`ui.slide_status`).
  *
- * `slideClass` sets the slide width (default: most of the width on phones, two then three slides on wider screens).
+ * `slideClass` sets the slide width; it must be a fixed width (a percentage has no meaning in a looping track).
  */
 const props = withDefaults(
     defineProps<{
         label: string;
         items: TItem[];
         slideClass?: string;
+        secondsPerSlide?: number;
     }>(),
     {
-        slideClass: 'w-[85%] sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]',
+        slideClass: 'w-72 sm:w-80',
+        secondsPerSlide: 6,
     },
 );
 
@@ -35,170 +35,66 @@ defineSlots<{
     item(props: { item: TItem; index: number }): unknown;
 }>();
 
-const { t } = useI18n();
-const trackId = useId();
-const track = useTemplateRef<HTMLUListElement>('track');
+/** Each half of the track holds at least this many slides, so it is wider than the viewport. */
+const MIN_SLIDES_PER_HALF = 6;
 
-const current = ref(0);
-const atStart = ref(true);
-const atEnd = ref(false);
-const announcement = ref('');
+const { t } = useI18n();
+const paused = ref(false);
 
 const total = computed(() => props.items.length);
 
-let observer: IntersectionObserver | null = null;
-const visible = new Set<number>();
+/** An even number of copies, so the two halves of the track are identical and the loop is seamless. */
+const copies = computed(() => {
+    const perHalf = Math.max(1, Math.ceil(MIN_SLIDES_PER_HALF / Math.max(1, total.value)));
 
-function slides(): HTMLElement[] {
-    return track.value ? Array.from(track.value.children as HTMLCollectionOf<HTMLElement>) : [];
-}
-
-function updateEnds(): void {
-    if (visible.size === 0) {
-        return;
-    }
-
-    const indexes = [...visible];
-
-    current.value = Math.min(...indexes);
-    atStart.value = visible.has(0);
-    atEnd.value = visible.has(total.value - 1);
-}
-
-function goTo(index: number, announce = true): void {
-    const clamped = Math.max(0, Math.min(index, total.value - 1));
-    const target = slides()[clamped];
-
-    if (clamped !== index || !target || !track.value) {
-        return;
-    }
-
-    // Scrolls the track only (never the page), in either reading direction.
-    const trackBox = track.value.getBoundingClientRect();
-    const targetBox = target.getBoundingClientRect();
-    const isRtl = getComputedStyle(track.value).direction === 'rtl';
-    const offset = isRtl ? targetBox.right - trackBox.right : targetBox.left - trackBox.left;
-
-    track.value.scrollBy({ left: offset, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-
-    if (announce) {
-        announcement.value = t('ui.slide_status', { current: clamped + 1, total: total.value });
-    }
-}
-
-function previous(): void {
-    if (atStart.value) {
-        return;
-    }
-
-    goTo(current.value - 1);
-}
-
-function next(): void {
-    if (atEnd.value) {
-        return;
-    }
-
-    goTo(current.value + 1);
-}
-
-function onKeydown(event: KeyboardEvent): void {
-    if (event.target !== track.value) {
-        return;
-    }
-
-    const isRtl = track.value ? getComputedStyle(track.value).direction === 'rtl' : false;
-    const forward = isRtl ? 'ArrowLeft' : 'ArrowRight';
-    const backward = isRtl ? 'ArrowRight' : 'ArrowLeft';
-
-    const actions: Record<string, () => void> = {
-        [forward]: next,
-        [backward]: previous,
-        Home: () => goTo(0),
-        End: () => goTo(total.value - 1),
-    };
-
-    const action = actions[event.key];
-
-    if (action) {
-        event.preventDefault();
-        action();
-    }
-}
-
-onMounted(() => {
-    if (!track.value || typeof IntersectionObserver === 'undefined') {
-        return;
-    }
-
-    observer = new IntersectionObserver(
-        (entries) => {
-            for (const entry of entries) {
-                const index = slides().indexOf(entry.target as HTMLElement);
-
-                if (entry.isIntersecting) {
-                    visible.add(index);
-                } else {
-                    visible.delete(index);
-                }
-            }
-
-            updateEnds();
-        },
-        { root: track.value, threshold: 0.6 },
-    );
-
-    slides().forEach((slide) => observer?.observe(slide));
+    return Array.from({ length: perHalf * 2 }, (_, copy) => copy);
 });
 
-onBeforeUnmount(() => observer?.disconnect());
+/** One half of the track passes in this time: the same speed per slide whatever the number of slides. */
+const duration = computed(() => `${Math.max(20, (total.value * copies.value.length * props.secondsPerSlide) / 2)}s`);
 </script>
 
 <template>
-    <div role="region" :aria-roledescription="t('ui.carousel')" :aria-label="label" class="flex flex-col gap-4">
-        <ul
-            :id="trackId"
-            ref="track"
-            tabindex="0"
-            :aria-label="label"
-            class="flex snap-x snap-mandatory scrollbar-thin gap-4 overflow-x-auto overscroll-x-contain pb-3 focus-visible:outline-offset-4"
-            @keydown="onKeydown"
-        >
-            <li
-                v-for="(item, index) in items"
-                :key="index"
-                role="group"
-                :aria-roledescription="t('ui.slide')"
-                :aria-label="t('ui.slide_status', { current: index + 1, total })"
-                :class="cn('shrink-0 snap-start', props.slideClass)"
-            >
-                <slot name="item" :item="item" :index="index" />
-            </li>
-        </ul>
-
-        <div v-if="total > 1" class="flex items-center justify-end gap-2">
-            <button
-                type="button"
-                :aria-controls="trackId"
-                :aria-label="t('ui.previous')"
-                :aria-disabled="atStart ? 'true' : undefined"
-                class="inline-flex size-11 items-center justify-center rounded-full border border-sand-300 bg-white text-ink-800 transition-colors hover:bg-sand-100 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 dark:border-ink-700 dark:bg-ink-900 dark:text-sand-100 dark:hover:bg-ink-800"
-                @click="previous"
-            >
-                <ChevronLeft :class="cn('size-5', mirrorClass)" aria-hidden="true" />
-            </button>
-            <button
-                type="button"
-                :aria-controls="trackId"
-                :aria-label="t('ui.next')"
-                :aria-disabled="atEnd ? 'true' : undefined"
-                class="inline-flex size-11 items-center justify-center rounded-full border border-sand-300 bg-white text-ink-800 transition-colors hover:bg-sand-100 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 dark:border-ink-700 dark:bg-ink-900 dark:text-sand-100 dark:hover:bg-ink-800"
-                @click="next"
-            >
-                <ChevronRight :class="cn('size-5', mirrorClass)" aria-hidden="true" />
-            </button>
+    <div
+        role="region"
+        :aria-roledescription="t('ui.carousel')"
+        :aria-label="label"
+        class="asr-marquee flex min-w-0 flex-col gap-4"
+        :data-paused="String(paused)"
+        :style="{ '--asr-marquee-duration': duration }"
+    >
+        <div class="asr-marquee-viewport overflow-hidden mask-x-from-90% py-1">
+            <div class="asr-marquee-track flex w-max">
+                <ul
+                    v-for="copy in copies"
+                    :key="copy"
+                    :aria-label="copy === 0 ? label : undefined"
+                    :aria-hidden="copy === 0 ? undefined : 'true'"
+                    :inert="copy !== 0 || undefined"
+                    class="asr-marquee-copy flex shrink-0 items-stretch gap-4 pe-4"
+                >
+                    <li
+                        v-for="(item, index) in items"
+                        :key="index"
+                        role="group"
+                        :aria-roledescription="t('ui.slide')"
+                        :aria-label="t('ui.slide_status', { current: index + 1, total })"
+                        :class="cn('shrink-0', props.slideClass)"
+                    >
+                        <slot name="item" :item="item" :index="index" />
+                    </li>
+                </ul>
+            </div>
         </div>
 
-        <p class="sr-only" aria-live="polite" aria-atomic="true">{{ announcement }}</p>
+        <button
+            type="button"
+            class="asr-marquee-toggle inline-flex h-9 items-center gap-2 self-center rounded-full border border-sand-300 bg-white px-3 text-sm font-medium text-ink-800 hover:bg-sand-100 dark:border-ink-700 dark:bg-ink-900 dark:text-sand-100 dark:hover:bg-ink-800"
+            @click="paused = !paused"
+        >
+            <Play v-if="paused" class="size-4" aria-hidden="true" />
+            <Pause v-else class="size-4" aria-hidden="true" />
+            {{ paused ? t('ui.resume_motion') : t('ui.pause_motion') }}
+        </button>
     </div>
 </template>

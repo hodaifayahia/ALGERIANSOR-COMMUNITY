@@ -14,7 +14,7 @@ import { formatFileSize } from '@/lib/format';
 import type { ImageSource, LocaleCode, PublicPageKey, PublicSection } from '@/types';
 
 /**
- * The Android app showcase (contract §3.2 `app_showcase`): screens in phone mockups (an accessible carousel), the
+ * The Android app showcase (contract §3.2 `app_showcase`): screens in phone mockups (an infinite marquee), the
  * advantages, then either the current release (APK download, QR code, version, size, date) or the "coming soon"
  * block that invites visitors to the newsletter.
  */

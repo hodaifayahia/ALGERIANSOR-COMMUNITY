@@ -53,15 +53,12 @@ function withAlt(image: ImageSource, label: string): ImageSource {
             activation-mode="manual"
             class="flex flex-col gap-6"
         >
-            <TabsList
-                :aria-label="section.data.tablist_label ?? undefined"
-                class="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
-            >
+            <TabsList :aria-label="section.data.tablist_label ?? undefined" class="flex flex-wrap gap-2">
                 <TabsTrigger
                     v-for="tab in tabs"
                     :key="tab.key"
                     :value="tab.key"
-                    class="inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-sand-300 bg-white px-4 text-sm font-semibold text-ink-700 transition-colors hover:bg-sand-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 data-[state=active]:border-primary-600 data-[state=active]:bg-primary-600 data-[state=active]:text-white dark:border-ink-700 dark:bg-ink-900 dark:text-sand-100 dark:hover:bg-ink-800"
+                    class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-sand-300 bg-white px-4 text-sm font-semibold text-ink-700 transition-colors hover:bg-sand-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 data-[state=active]:border-primary-600 data-[state=active]:bg-primary-600 data-[state=active]:text-white dark:border-ink-700 dark:bg-ink-900 dark:text-sand-100 dark:hover:bg-ink-800"
                 >
                     <component :is="resolveIcon(tab.icon)" class="size-4" aria-hidden="true" />
                     {{ tab.label }}

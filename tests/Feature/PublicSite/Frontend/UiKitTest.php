@@ -78,39 +78,31 @@ it('types the preload of a responsive image for the format the picture picks fir
         ->toContain(':height="image.height ?? undefined"');
 });
 
-it('never rotates the carousel by itself and labels its slides', function (): void {
+it('loops the carousel as a CSS marquee and labels its slides', function (): void {
     $carousel = frontendComponentSource('site/ScrollCarousel.vue');
 
     expect($carousel)
-        ->not->toMatch('/setInterval|setTimeout|autoplay/i')
+        ->not->toMatch('/setInterval|setTimeout|overflow-x-auto/i')
+        ->toContain('asr-marquee-track flex w-max')
         ->toContain(':aria-roledescription="t(\'ui.carousel\')"')
         ->toContain('role="group"')
         ->toContain(':aria-roledescription="t(\'ui.slide\')"')
-        ->toContain("t('ui.slide_status', { current: index + 1, total })")
-        ->toContain('aria-live="polite"');
+        ->toContain("t('ui.slide_status', { current: index + 1, total })");
 });
 
-it('keeps keyboard focus on the carousel buttons at the ends by marking them aria-disabled', function (): void {
+it('lets the visitor pause the carousel and hides its copies from assistive technologies', function (): void {
     $carousel = frontendComponentSource('site/ScrollCarousel.vue');
 
     expect($carousel)
-        ->not->toMatch('/\s:?disabled="/')
-        ->not->toMatch('/(?<![-\w])disabled:/')
-        ->toContain(':aria-disabled="atStart ? \'true\' : undefined"')
-        ->toContain(':aria-disabled="atEnd ? \'true\' : undefined"')
-        ->toContain('aria-disabled:cursor-not-allowed aria-disabled:opacity-40')
-        ->toMatch('/function previous\(\): void \{\s+if \(atStart\.value\) \{\s+return;\s+\}/')
-        ->toMatch('/function next\(\): void \{\s+if \(atEnd\.value\) \{\s+return;\s+\}/');
+        ->toContain(':aria-hidden="copy === 0 ? undefined : \'true\'"')
+        ->toContain(':inert="copy !== 0 || undefined"')
+        ->toContain("t('ui.resume_motion')")
+        ->toContain("t('ui.pause_motion')");
 });
 
-it('never announces a carousel slide outside the first to the last', function (): void {
-    $carousel = frontendComponentSource('site/ScrollCarousel.vue');
-
-    expect($carousel)
-        ->toContain('const clamped = Math.max(0, Math.min(index, total.value - 1));')
-        ->toContain('if (clamped !== index || !target || !track.value) {')
-        ->toContain("t('ui.slide_status', { current: clamped + 1, total: total.value })")
-        ->not->toContain("t('ui.slide_status', { current: index + 1, total: total.value })");
+it('uses an even number of carousel copies so the loop is seamless', function (): void {
+    expect(frontendComponentSource('site/ScrollCarousel.vue'))
+        ->toContain('Array.from({ length: perHalf * 2 }');
 });
 
 it('lets the visitor pause the marquee and hides its duplicate from assistive technologies', function (): void {
