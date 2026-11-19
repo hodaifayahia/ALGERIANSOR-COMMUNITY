@@ -12,7 +12,6 @@ const mobileBarDismissed = ref(false);
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import {
     ArrowUp,
-    ChevronDown,
     Download,
     ExternalLink,
     FlaskConical,
@@ -30,6 +29,7 @@ import { useI18n } from 'vue-i18n';
 import AppLogo from '@/components/brand/AppLogo.vue';
 import ConsentBanner, { openConsentSettings } from '@/components/consent/ConsentBanner.vue';
 import FlashMessages from '@/components/FlashMessages.vue';
+import NavMenu from '@/components/site/NavMenu.vue';
 import Button from '@/components/ui/Button.vue';
 import LocaleSwitcher from '@/components/ui/LocaleSwitcher.vue';
 import ThemeToggle from '@/components/ui/ThemeToggle.vue';
@@ -45,10 +45,10 @@ import type { SiteNavKey } from '@/types';
  * Layout of every public page (Phase 3 contract §4.4, §10.1, §10.7, §10.8), built from the shared `site` prop:
  *
  * - demo ribbon in the showcase environments (`site.demo`);
- * - sticky header: logo, main navigation (`site.nav`, the three audience pages grouped under a "For you"
- *   disclosure, then the later-phase modules of `site.module_nav`), language switcher, appearance, sign-in and
- *   "Join now" (or "My space" and sign-out). Below `lg` the navigation moves into the panel of the menu button;
- *   from `md` the account actions stay in the header, so the panel does not repeat them;
+ * - sticky header, kept short: logo, four navigation entries (About, a "For you" menu with the three audience pages,
+ *   an "Explore" menu with Impact, the app and the modules of `site.module_nav`, Contact), a compact language menu,
+ *   appearance, sign-in and "Join now" (or "My space" and sign-out). Below `lg` the navigation moves into the panel
+ *   of the menu button; from `md` the account actions stay in the header, so the panel does not repeat them;
  * - a dismissible language suggestion when the browser prefers another language (`site.suggested_locale`);
  * - footer: programme, partnership and university (its logo once uploaded, else its name as text), company
  *   facts from the CMS, site links, contact details and social links, the Android app, the language, legal links
@@ -71,6 +71,9 @@ const LANGUAGE_SUGGESTION_STORAGE_KEY = 'asr_language_suggestion_dismissed';
 
 const AUDIENCE_KEYS: readonly SiteNavKey[] = ['for_students', 'for_teachers', 'for_partners'];
 
+/** Entries of `site.nav` shown in the "Explore" menu (with the modules) rather than in the header bar. */
+const EXPLORE_KEYS: readonly SiteNavKey[] = ['impact', 'app'];
+
 const page = usePage();
 const { t } = useI18n();
 const { direction, locale, locales } = useLocale();
@@ -85,10 +88,6 @@ const year = new Date().getFullYear();
 const menuOpen = ref(false);
 const menuToggle = useTemplateRef<HTMLButtonElement>('menuToggle');
 const menuPanel = useTemplateRef<HTMLDivElement>('menuPanel');
-
-const forYouOpen = ref(false);
-const forYouRoot = useTemplateRef<HTMLLIElement>('forYouRoot');
-const forYouToggle = useTemplateRef<HTMLButtonElement>('forYouToggle');
 
 const suggestionDismissed = ref(false);
 const consentDecidedHere = ref(false);
@@ -110,22 +109,38 @@ function isCurrent(url: string): boolean {
 }
 
 const isAudience = (key: SiteNavKey): boolean => AUDIENCE_KEYS.includes(key);
+const isExplore = (key: SiteNavKey): boolean => EXPLORE_KEYS.includes(key);
+const isTopLevel = (key: SiteNavKey): boolean => !isAudience(key) && !isExplore(key);
 
-/** Header entries before and after the "For you" group, in the order of `site.nav`. */
+/** Header entries before and after the two menus, in the order of `site.nav`. */
 const firstAudienceIndex = computed(() => {
     const index = site.value.nav.findIndex((item) => isAudience(item.key));
 
     return index === -1 ? site.value.nav.length : index;
 });
 const navBefore = computed(() =>
-    site.value.nav.slice(0, firstAudienceIndex.value).filter((item) => !isAudience(item.key)),
+    site.value.nav.slice(0, firstAudienceIndex.value).filter((item) => isTopLevel(item.key)),
 );
-const navAfter = computed(() => site.value.nav.slice(firstAudienceIndex.value).filter((item) => !isAudience(item.key)));
-const audienceNav = computed(() => site.value.nav.filter((item) => isAudience(item.key)));
-const audienceIsCurrent = computed(() => audienceNav.value.some((item) => isCurrent(item.url)));
+const navAfter = computed(() => site.value.nav.slice(firstAudienceIndex.value).filter((item) => isTopLevel(item.key)));
 
 /** Later-phase modules (Initiatives, Events…): only those the server lists as available (none in Phase 3). */
 const moduleNav = computed(() => site.value.module_nav);
+
+const audienceItems = computed(() =>
+    site.value.nav
+        .filter((item) => isAudience(item.key))
+        .map((item) => ({ key: item.key, label: t(`nav.${item.key}`), url: item.url })),
+);
+const exploreItems = computed(() => [
+    ...site.value.nav
+        .filter((item) => isExplore(item.key))
+        .map((item) => ({ key: item.key, label: t(`nav.${item.key}`), url: item.url })),
+    ...moduleNav.value.map((item) => ({
+        key: `module-${item.key}`,
+        label: t(`nav.modules.${item.key}`),
+        url: item.url,
+    })),
+]);
 
 const footerLinks = computed(() => [
     { key: 'about', url: site.value.urls.about },
@@ -171,22 +186,10 @@ function closeMenu(): void {
     menuOpen.value = false;
 }
 
-function closeForYou(returnFocus = false): void {
-    forYouOpen.value = false;
-
-    if (returnFocus) {
-        forYouToggle.value?.focus();
-    }
-}
-
-/** Escape closes the open menu or disclosure; focus that was inside it goes back to its button instead of being lost. */
+/** Escape closes the open menu; focus that was inside it goes back to its button instead of being lost. */
 function onKeydown(event: KeyboardEvent): void {
     if (event.key !== 'Escape') {
         return;
-    }
-
-    if (forYouOpen.value) {
-        closeForYou(forYouRoot.value?.contains(document.activeElement) ?? false);
     }
 
     if (menuOpen.value) {
@@ -200,20 +203,7 @@ function onKeydown(event: KeyboardEvent): void {
     }
 }
 
-/** The "For you" disclosure closes when focus leaves it (WAI-ARIA disclosure navigation). */
-function onForYouFocusOut(event: FocusEvent): void {
-    const next = event.relatedTarget as Node | null;
-
-    if (next !== null && !(forYouRoot.value?.contains(next) ?? false)) {
-        closeForYou();
-    }
-}
-
-function onDocumentClick(event: MouseEvent): void {
-    if (forYouOpen.value && !(forYouRoot.value?.contains(event.target as Node) ?? false)) {
-        closeForYou();
-    }
-
+function onDocumentClick(): void {
     // The consent banner writes its cookie in its own click handler, which runs before this one.
     if (consentPending.value) {
         consentDecidedHere.value = analyticsConsent() !== 'unset';
@@ -239,10 +229,7 @@ let stopNavigateListener: (() => void) | null = null;
 onMounted(() => {
     window.addEventListener('keydown', onKeydown);
     document.addEventListener('click', onDocumentClick);
-    stopNavigateListener = router.on('navigate', () => {
-        closeMenu();
-        closeForYou();
-    });
+    stopNavigateListener = router.on('navigate', () => closeMenu());
 
     try {
         const dismissed = window.localStorage.getItem(LANGUAGE_SUGGESTION_STORAGE_KEY);
@@ -318,50 +305,18 @@ onBeforeUnmount(() => {
                                     {{ t(`nav.${item.key}`) }}
                                 </Link>
                             </li>
-                            <li
-                                v-if="audienceNav.length > 0"
-                                ref="forYouRoot"
-                                class="relative"
-                                @focusout="onForYouFocusOut"
-                            >
-                                <button
-                                    ref="forYouToggle"
-                                    type="button"
-                                    aria-controls="site-for-you-menu"
-                                    :aria-expanded="forYouOpen"
-                                    :class="
-                                        cn(
-                                            'inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap text-ink-700 hover:bg-sand-100 hover:text-ink-900 dark:text-sand-200 dark:hover:bg-ink-800 dark:hover:text-sand-50',
-                                            audienceIsCurrent
-                                                ? 'bg-primary-50 text-primary-800 dark:bg-primary-950 dark:text-primary-200'
-                                                : '',
-                                        )
-                                    "
-                                    @click="forYouOpen = !forYouOpen"
-                                >
-                                    {{ t('nav.for_you') }}
-                                    <ChevronDown
-                                        :class="cn('size-4 transition-transform', forYouOpen ? 'rotate-180' : '')"
-                                        aria-hidden="true"
-                                    />
-                                </button>
-                                <ul
-                                    v-show="forYouOpen"
-                                    id="site-for-you-menu"
-                                    class="absolute start-0 top-full z-50 mt-2 flex w-60 flex-col gap-0.5 rounded-card border border-sand-200 bg-white p-2 shadow-card dark:border-ink-700 dark:bg-ink-900"
-                                >
-                                    <li v-for="item in audienceNav" :key="item.key">
-                                        <Link
-                                            :href="item.url"
-                                            :aria-current="isCurrent(item.url) ? 'page' : undefined"
-                                            class="flex rounded-lg px-3 py-2.5 text-sm font-medium text-ink-800 hover:bg-sand-100 aria-[current=page]:bg-primary-50 aria-[current=page]:text-primary-800 dark:text-sand-100 dark:hover:bg-ink-800 dark:aria-[current=page]:bg-primary-950 dark:aria-[current=page]:text-primary-200"
-                                            @click="closeForYou()"
-                                        >
-                                            {{ t(`nav.${item.key}`) }}
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </li>
+                            <NavMenu
+                                v-if="audienceItems.length > 0"
+                                :label="t('nav.for_you')"
+                                :items="audienceItems"
+                                :is-current="isCurrent"
+                            />
+                            <NavMenu
+                                v-if="exploreItems.length > 0"
+                                :label="t('nav.explore')"
+                                :items="exploreItems"
+                                :is-current="isCurrent"
+                            />
                             <li v-for="item in navAfter" :key="item.key">
                                 <Link
                                     :href="item.url"
@@ -371,20 +326,11 @@ onBeforeUnmount(() => {
                                     {{ t(`nav.${item.key}`) }}
                                 </Link>
                             </li>
-                            <li v-for="item in moduleNav" :key="`module-${item.key}`">
-                                <Link
-                                    :href="item.url"
-                                    :aria-current="isCurrent(item.url) ? 'page' : undefined"
-                                    class="inline-flex items-center rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap text-ink-700 hover:bg-sand-100 hover:text-ink-900 aria-[current=page]:bg-primary-50 aria-[current=page]:text-primary-800 dark:text-sand-200 dark:hover:bg-ink-800 dark:hover:text-sand-50 dark:aria-[current=page]:bg-primary-950 dark:aria-[current=page]:text-primary-200"
-                                >
-                                    {{ t(`nav.modules.${item.key}`) }}
-                                </Link>
-                            </li>
                         </ul>
                     </nav>
 
-                    <div class="flex items-center gap-2">
-                        <LocaleSwitcher class="hidden sm:block" />
+                    <div class="flex items-center gap-1.5">
+                        <LocaleSwitcher variant="menu" class="hidden sm:block" />
                         <ThemeToggle />
 
                         <div class="hidden items-center gap-2 md:flex">
@@ -440,19 +386,27 @@ onBeforeUnmount(() => {
                                     {{ t(`nav.${item.key}`) }}
                                 </Link>
                             </li>
-                            <li v-if="audienceNav.length > 0" class="flex flex-col gap-1 py-1">
+                            <li
+                                v-for="group in [
+                                    { key: 'for_you', items: audienceItems },
+                                    { key: 'explore', items: exploreItems },
+                                ]"
+                                v-show="group.items.length > 0"
+                                :key="group.key"
+                                class="flex flex-col gap-1 py-1"
+                            >
                                 <p class="px-3 pt-2 text-xs font-semibold text-ink-600 dark:text-ink-300">
-                                    {{ t('nav.for_you') }}
+                                    {{ t(`nav.${group.key}`) }}
                                 </p>
-                                <ul class="grid grid-cols-1 gap-1 sm:grid-cols-3">
-                                    <li v-for="item in audienceNav" :key="item.key">
+                                <ul class="flex flex-col gap-1">
+                                    <li v-for="item in group.items" :key="item.key">
                                         <Link
                                             :href="item.url"
                                             :aria-current="isCurrent(item.url) ? 'page' : undefined"
-                                            class="flex rounded-lg border border-sand-200 bg-white px-3 py-2.5 text-base font-medium text-ink-800 hover:bg-sand-100 aria-[current=page]:border-primary-300 aria-[current=page]:bg-primary-50 aria-[current=page]:text-primary-800 dark:border-ink-800 dark:bg-ink-900 dark:text-sand-100 dark:hover:bg-ink-800 dark:aria-[current=page]:border-primary-800 dark:aria-[current=page]:bg-primary-950 dark:aria-[current=page]:text-primary-200"
+                                            class="flex rounded-lg px-3 py-2.5 text-base font-medium text-ink-800 hover:bg-sand-100 aria-[current=page]:bg-primary-50 aria-[current=page]:text-primary-800 dark:text-sand-100 dark:hover:bg-ink-800 dark:aria-[current=page]:bg-primary-950 dark:aria-[current=page]:text-primary-200"
                                             @click="closeMenu"
                                         >
-                                            {{ t(`nav.${item.key}`) }}
+                                            {{ item.label }}
                                         </Link>
                                     </li>
                                 </ul>
@@ -465,16 +419,6 @@ onBeforeUnmount(() => {
                                     @click="closeMenu"
                                 >
                                     {{ t(`nav.${item.key}`) }}
-                                </Link>
-                            </li>
-                            <li v-for="item in moduleNav" :key="`module-${item.key}`">
-                                <Link
-                                    :href="item.url"
-                                    :aria-current="isCurrent(item.url) ? 'page' : undefined"
-                                    class="flex rounded-lg px-3 py-2.5 text-base font-medium text-ink-800 hover:bg-sand-100 aria-[current=page]:bg-primary-50 aria-[current=page]:text-primary-800 dark:text-sand-100 dark:hover:bg-ink-800 dark:aria-[current=page]:bg-primary-950 dark:aria-[current=page]:text-primary-200"
-                                    @click="closeMenu"
-                                >
-                                    {{ t(`nav.modules.${item.key}`) }}
                                 </Link>
                             </li>
                         </ul>

@@ -63,8 +63,11 @@ it('links the legal pages through the localized site URLs', function (): void {
 it('renders module links only from site.module_nav', function (): void {
     $source = frontendPublicLayoutSource();
 
+    // Header and menu panel read the modules through the "Explore" items; the footer lists them directly.
     expect($source)->toContain('const moduleNav = computed(() => site.value.module_nav);')
-        ->and(substr_count($source, 'v-for="item in moduleNav"'))->toBe(3);
+        ->toContain('...moduleNav.value.map((item) => ({')
+        ->toContain(':items="exploreItems"')
+        ->and(substr_count($source, 'v-for="item in moduleNav"'))->toBe(1);
 
     // No hard-coded module list: every module label is read through the key the server sent.
     foreach (['community', 'events', 'initiatives', 'projects', 'incubator', 'talents', 'academy', 'news', 'agreements', 'announcements'] as $module) {
