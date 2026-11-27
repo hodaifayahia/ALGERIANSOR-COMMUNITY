@@ -14,7 +14,8 @@ use Illuminate\Support\Str;
 /**
  * Wiring of the Phase 9 quality pass (contract §5.2, §8.3): the device policy and the API limiters. `api`: every
  * authenticated API call, per member (per IP without one). `api-tokens`: token requests, per e-mail address and IP,
- * plus a wider cap per IP.
+ * plus a wider cap per IP and a cap per e-mail address whatever the IP (so the password and two-factor code of one
+ * account cannot be guessed faster by spreading the requests over many addresses).
  */
 class QualityServiceProvider extends ServiceProvider
 {
@@ -31,6 +32,8 @@ class QualityServiceProvider extends ServiceProvider
                 ->by('api-tokens|'.Str::lower(Str::transliterate($request->string('email')->toString())).'|'.$request->ip()),
             Limit::perMinute(max(1, (int) config('asr.api.login_per_minute_per_ip', 20)))
                 ->by('api-tokens-ip|'.$request->ip()),
+            Limit::perMinute(max(1, (int) config('asr.api.login_per_minute_per_email', 10)))
+                ->by('api-tokens-email|'.Str::lower(Str::transliterate($request->string('email')->toString()))),
         ]);
     }
 }

@@ -4,6 +4,7 @@ use App\Enums\Locale;
 use App\Enums\Role;
 use App\Settings\BrandingSettings;
 use App\Settings\GeneralSettings;
+use App\Support\Brand\IllustratedAvatars;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia;
 
@@ -57,7 +58,7 @@ it('shares the signed-in member', function (): void {
                 'display_name' => 'أمينة بن عيسى',
                 'initials' => "أ\u{200C}ع",
                 'email' => $student->email,
-                'avatar_url' => null,
+                'avatar_url' => IllustratedAvatars::urlFor($student),
                 'role' => 'student',
                 'home_url' => url('/student'),
                 'email_verified' => true,

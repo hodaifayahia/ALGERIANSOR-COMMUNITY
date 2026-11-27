@@ -6,7 +6,7 @@ import ContentAvatar from './ContentAvatar.vue';
 import { langAttrs, type TeamMemberItem } from './types';
 
 /**
- * A team member: photo (only with consent) or initials, name in the page's script with the other spelling under it,
+ * A team member: photo (only with consent) or illustrated avatar, name in the page's script with the other spelling under it,
  * role, short bio and LinkedIn profile.
  */
 defineProps<{
@@ -23,6 +23,7 @@ const { t } = useI18n();
         <ContentAvatar
             :photo="member.photo"
             :initials="member.initials"
+            :seed="member.name"
             :alt="t('content.team.photo_alt', { name: member.name })"
             size="lg"
         />

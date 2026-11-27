@@ -26,9 +26,20 @@ test('the published Livewire config is a full copy of the package config', funct
 
     $comparable = fn (array $config): array => array_diff_key($config, ['temporary_file_upload' => true]);
 
+    // ASR changes: the 100 MB ceiling and upload time (above), the upload throttle and no SVG previews (security review).
+    $asrKeys = ['rules' => true, 'max_upload_time' => true, 'middleware' => true, 'preview_mimes' => true];
+
     expect($comparable($published))->toEqual($comparable($package))
-        ->and(array_diff_key($published['temporary_file_upload'], ['rules' => true, 'max_upload_time' => true]))
-        ->toEqual(array_diff_key($package['temporary_file_upload'], ['rules' => true, 'max_upload_time' => true]));
+        ->and(array_diff_key($published['temporary_file_upload'], $asrKeys))
+        ->toEqual(array_diff_key($package['temporary_file_upload'], $asrKeys));
+});
+
+test('temporary uploads are throttled and never previewed as SVG', function (): void {
+    $package = require base_path('vendor/livewire/livewire/config/livewire.php');
+
+    expect(config('livewire.temporary_file_upload.middleware'))->toBe('throttle:20,1')
+        ->and(config('livewire.temporary_file_upload.preview_mimes'))
+        ->toEqual(array_values(array_diff($package['temporary_file_upload']['preview_mimes'], ['svg'])));
 });
 
 test('every per-field limit stays under the ceiling', function (): void {

@@ -191,6 +191,21 @@ $PHP artisan settings:clear-cache
 # public/storage link (shell ln: PHP's symlink() is often disabled on shared hosting).
 rm -rf public/storage && ln -s "$HOME/$APP_DIR/shared/storage/app/public" public/storage
 
+# Uploaded files must never run as code: LiteSpeed/Apache execute any .php under the web root, and SVG/HTML could
+# run scripts on the site's origin. Refuse scripts and sandbox markup in the public disk.
+cat > "$HOME/$APP_DIR/shared/storage/app/public/.htaccess" <<'HTACCESS'
+Options -Indexes -ExecCGI
+RemoveHandler .php .php3 .php4 .php5 .php7 .php8 .phtml .pht .phar .phps
+RemoveType .php .php3 .php4 .php5 .php7 .php8 .phtml .pht .phar .phps
+<FilesMatch "(?i)\.(php\d?|phtml|pht|phar|phps|cgi|pl|py|sh|bash|asp|aspx|jsp|shtml|htaccess|user\.ini)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.(svgz?|html?|xhtml|xml)$">
+    Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox"
+    Header always set X-Content-Type-Options "nosniff"
+</FilesMatch>
+HTACCESS
+
 $PHP artisan optimize
 $PHP artisan filament:optimize
 $PHP artisan asr:og-images || echo "Note: Open Graph images were not generated (needs Imagick with Pango); pages still work."
@@ -201,9 +216,9 @@ cd "$HOME/$APP_DIR/current"
 $PHP artisan up || true
 $PHP artisan queue:restart || true
 
-# Keep the newest releases only.
+# Keep the newest releases only (on the first release grep finds nothing: not an error under pipefail).
 cd "$HOME/$APP_DIR/releases"
-ls -1d */ 2>/dev/null | sed 's#/##' | sort | grep -v "^$STAMP\$" | head -n -"$((KEEP - 1))" | xargs -r rm -rf
+{ ls -1d */ 2>/dev/null | sed 's#/##' | sort | grep -v "^$STAMP\$" | head -n -"$((KEEP - 1))" | xargs -r rm -rf; } || true
 echo "Live release: $STAMP ($(cat "$HOME/$APP_DIR/current/REVISION" | cut -c1-7))"
 EOF
     } | remote bash -s

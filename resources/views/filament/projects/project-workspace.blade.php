@@ -82,7 +82,7 @@
                                 <li wire:key="review-{{ $loop->iteration }}" class="flex flex-col gap-2 py-3">
                                     <div class="flex flex-wrap items-center gap-2">
                                         <span class="text-sm font-medium text-gray-950 dark:text-white">
-                                            {{ __('projects.workspace.reviewer_n', ['n' => \Illuminate\Support\Number::format($loop->iteration, locale: app()->getLocale())]) }}
+                                            {{ __('projects.workspace.reviewer_n', ['n' => \Illuminate\Support\Number::format($loop->iteration, locale: \Illuminate\Support\Number::defaultLocale())]) }}
                                         </span>
                                         @if ($review->recommendation)
                                             <x-filament::badge :color="$review->recommendation->getColor()">{{ $review->recommendation->getLabel() }}</x-filament::badge>

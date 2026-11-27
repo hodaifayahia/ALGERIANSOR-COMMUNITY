@@ -1,19 +1,25 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import ResponsiveImage from '@/components/site/ResponsiveImage.vue';
+import { illustratedAvatarFor } from '@/lib/avatars';
 import type { ImageSource } from '@/types';
 
 /**
- * A person's photo (published only with consent, re-encoded conversions) or, without one, their initials.
+ * A person's photo (published only with consent, re-encoded conversions) or, without one, an illustrated avatar picked
+ * from their name (`seed`, else the initials), so the same person always gets the same picture.
  */
-withDefaults(
+const props = withDefaults(
     defineProps<{
         photo: ImageSource | null;
         initials: string;
         alt: string;
         size?: 'md' | 'lg';
+        seed?: string | null;
     }>(),
-    { size: 'md' },
+    { size: 'md', seed: null },
 );
+
+const illustration = computed(() => illustratedAvatarFor(props.seed || props.initials));
 </script>
 
 <template>
@@ -29,6 +35,15 @@ withDefaults(
             :sizes="size === 'lg' ? '96px' : '48px'"
             img-class="size-full object-cover"
         />
-        <span v-else aria-hidden="true">{{ initials }}</span>
+        <img
+            v-else
+            :src="illustration"
+            alt=""
+            :width="size === 'lg' ? 96 : 48"
+            :height="size === 'lg' ? 96 : 48"
+            loading="lazy"
+            decoding="async"
+            class="size-full object-cover"
+        />
     </span>
 </template>

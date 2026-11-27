@@ -4,16 +4,20 @@ namespace App\Filament\Shared\Pages\Auth\Concerns;
 
 use App\Models\Cause;
 use App\Models\User;
+use App\Support\Brand\IllustratedAvatars;
 use Filament\Forms\Components\CheckboxList;
+use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
 /**
- * Form components shared by the onboarding wizard and the profile page: the profile photo upload and
- * the cause picker (local causes of the member's institution and the UN SDGs, rendered as cards in their own colours).
+ * Form components shared by the onboarding wizard and the profile page: the profile photo upload, the illustrated
+ * avatar picker and the cause picker (local causes of the member's institution and the UN SDGs, rendered as cards in
+ * their own colours).
  *
  * Causes are loaded and synced by hand (not through `relationship()`) so the card view gets the full
  * cause data and causes deactivated by an administrator are kept instead of being silently detached.
@@ -47,6 +51,25 @@ trait InteractsWithProfileForm
             ->maxSize($maxKilobytes)
             ->imageEditor()
             ->circleCropper();
+    }
+
+    /**
+     * The nine illustrated avatars as radio options (native radios: keyboard and screen-reader friendly). The picked one
+     * is the member's picture wherever they have no photo; an uploaded photo always takes precedence.
+     */
+    protected function getAvatarPresetFormComponent(): Radio
+    {
+        return Radio::make('avatar_preset')
+            ->label(__('profile.fields.avatar_preset.label'))
+            ->helperText(__('profile.fields.avatar_preset.helper'))
+            ->options(fn (): array => collect(IllustratedAvatars::presets())
+                ->mapWithKeys(fn (int $preset): array => [$preset => new HtmlString(sprintf(
+                    '<img src="%s" alt="%s" width="56" height="56" loading="lazy" class="size-14 rounded-full bg-gray-50 ring-1 ring-gray-200 dark:bg-white/5 dark:ring-white/10">',
+                    e(IllustratedAvatars::url($preset)),
+                    e(__('profile.fields.avatar_preset.option', ['number' => $preset])),
+                ))])
+                ->all())
+            ->inline();
     }
 
     /**

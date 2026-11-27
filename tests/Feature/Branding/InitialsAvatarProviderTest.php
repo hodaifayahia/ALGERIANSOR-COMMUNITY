@@ -5,12 +5,12 @@ use App\Filament\AvatarProviders\InitialsAvatarProvider;
 use App\Models\User;
 use App\Support\Brand\BrandColors;
 use App\Support\Brand\Contrast;
-use Filament\Facades\Filament;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 /*
- * App\Filament\AvatarProviders\InitialsAvatarProvider: the default avatar of members without a photo.
+ * App\Filament\AvatarProviders\InitialsAvatarProvider: the initials avatar of records that are not members (members
+ * without a photo get their illustrated avatar, see IllustratedAvatarsTest).
  */
 
 function brandAvatarSvg(string $dataUri): string
@@ -45,10 +45,8 @@ it('uses Arabic initials when the display name is Arabic', function (): void {
 
 it('refers to no other site', function (): void {
     $user = createUser(Role::Student);
-    Filament::setCurrentPanel('student');
 
-    $avatar = Filament::getUserAvatarUrl($user);
-    $svg = brandAvatarSvg($avatar);
+    $svg = brandAvatarSvg((new InitialsAvatarProvider)->get($user));
 
     expect(str_replace('xmlns="http://www.w3.org/2000/svg"', '', $svg))
         ->not->toContain('http')

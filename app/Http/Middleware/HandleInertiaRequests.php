@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Settings\BrandingSettings;
 use App\Settings\GeneralSettings;
 use App\Support\Brand\BrandAssets;
+use App\Support\Brand\IllustratedAvatars;
 use App\Support\PublicSite\SiteChrome;
 use Closure;
 use Filament\Facades\Filament;
@@ -133,7 +134,8 @@ class HandleInertiaRequests extends Middleware
             'display_name' => $user->display_name,
             'initials' => $user->initials,
             'email' => $user->email,
-            'avatar_url' => $user->getFilamentAvatarUrl(),
+            // The photo, or else the member's illustrated avatar: the account pages always have a picture to show.
+            'avatar_url' => $user->getFilamentAvatarUrl() ?? IllustratedAvatars::urlFor($user),
             'role' => $user->primaryRole()?->value,
             'home_url' => $user->homeUrl(),
             'email_verified' => $user->hasVerifiedEmail(),

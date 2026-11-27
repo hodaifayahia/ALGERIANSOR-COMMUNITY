@@ -33,6 +33,11 @@ return [
             'label' => 'Photo de profil',
             'helper' => 'JPG, PNG ou WebP, :size Mo maximum. Vous pourrez la recadrer après l’avoir choisie.',
         ],
+        'avatar_preset' => [
+            'label' => 'Avatar illustré',
+            'helper' => 'Choisissez l’avatar qui vous représente : il s’affiche partout tant que vous n’avez pas de photo de profil. Si vous ajoutez une photo, c’est elle qui s’affiche.',
+            'option' => 'Avatar n° :number',
+        ],
         'causes' => [
             'label' => 'Les causes qui me tiennent à cœur',
             'helper' => 'Choisissez jusqu’à :max causes.',

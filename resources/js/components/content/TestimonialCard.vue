@@ -7,7 +7,7 @@ import ContentAvatar from './ContentAvatar.vue';
 import { langAttrs, type TestimonialItem } from './types';
 
 /**
- * One testimonial: the quote, the author (photo only with consent, else initials), their role or audience, the
+ * One testimonial: the quote, the author (photo only with consent, else an illustrated avatar), their role or audience, the
  * context line and, with video consent, the click-to-load YouTube video.
  */
 const props = defineProps<{
@@ -37,7 +37,7 @@ const roleLine = computed(() => props.item.role ?? t(`content.testimonials.roles
             :poster="item.photo ? { ...item.photo, alt: '' } : null"
         />
         <figcaption class="flex items-center gap-3">
-            <ContentAvatar :photo="item.photo" :initials="item.initials" alt="" />
+            <ContentAvatar :photo="item.photo" :initials="item.initials" :seed="item.name" alt="" />
             <span class="flex min-w-0 flex-col">
                 <span v-bind="langAttrs(item.name_lang)" class="font-semibold text-ink-900 dark:text-sand-50">
                     {{ item.name }}

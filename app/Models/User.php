@@ -67,6 +67,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Carbon|null $approved_at
  * @property int|null $approved_by
  * @property Locale $locale
+ * @property int|null $avatar_preset Illustrated avatar picked on the profile page (1-9, App\Support\Brand\IllustratedAvatars)
  * @property Carbon|null $last_login_at
  * @property Carbon|null $onboarded_at
  * @property Carbon|null $privacy_consent_at
@@ -99,6 +100,7 @@ use Spatie\Permission\Traits\HasRoles;
     'approved_at',
     'approved_by',
     'locale',
+    'avatar_preset',
     'last_login_at',
     'onboarded_at',
     'privacy_consent_at',
@@ -191,6 +193,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasLocale
             'status_changed_at' => 'datetime',
             'approved_at' => 'datetime',
             'locale' => Locale::class,
+            'avatar_preset' => 'integer',
             'last_login_at' => 'datetime',
             'onboarded_at' => 'datetime',
             'privacy_consent_at' => 'datetime',

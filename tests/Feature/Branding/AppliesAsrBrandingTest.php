@@ -2,11 +2,12 @@
 
 use App\Enums\Locale;
 use App\Enums\Role;
-use App\Filament\AvatarProviders\InitialsAvatarProvider;
+use App\Filament\AvatarProviders\IllustratedAvatarProvider;
 use App\Filament\Concerns\AppliesAsrBranding;
 use App\Models\User;
 use App\Settings\GeneralSettings;
 use App\Support\Brand\BrandColors;
+use App\Support\Brand\IllustratedAvatars;
 use Filament\Enums\ThemeMode;
 use Filament\Facades\Filament;
 use Filament\FontProviders\LocalFontProvider;
@@ -41,7 +42,7 @@ it('configures the brand, colours, theme, fonts, dark mode, avatars and layout o
         ->and($panel?->hasDarkMode())->toBeTrue()
         ->and($panel?->isDarkModeForced())->toBeFalse()
         ->and($panel?->getDefaultThemeMode())->toBe(ThemeMode::System)
-        ->and($panel?->getDefaultAvatarProvider())->toBe(InitialsAvatarProvider::class)
+        ->and($panel?->getDefaultAvatarProvider())->toBe(IllustratedAvatarProvider::class)
         ->and($panel?->isSidebarCollapsibleOnDesktop())->toBeTrue()
         ->and($panel?->getMaxContentWidth())->toBe(Width::ScreenTwoExtraLarge);
 })->with('panel ids');
@@ -109,10 +110,12 @@ it('offers every language in the user menu, written in itself, with the current 
 ]);
 
 it('loads no font, avatar or script from a third-party host', function (Closure $makeMember, string $panel): void {
-    $this->actingAs($makeMember())
+    $member = $makeMember();
+
+    $this->actingAs($member)
         ->get("/{$panel}")
         ->assertOk()
-        ->assertSee('data:image/svg+xml;base64,', false)
+        ->assertSee(IllustratedAvatars::urlFor($member), false)
         ->assertDontSee('fonts.bunny.net', false)
         ->assertDontSee('fonts.googleapis.com', false)
         ->assertDontSee('fonts.gstatic.com', false)

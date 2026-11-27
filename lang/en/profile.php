@@ -33,6 +33,11 @@ return [
             'label' => 'Profile photo',
             'helper' => 'JPG, PNG or WebP, up to :size MB. You can crop it after choosing it.',
         ],
+        'avatar_preset' => [
+            'label' => 'Illustrated avatar',
+            'helper' => 'Pick the avatar that represents you: it is shown everywhere as long as you have no profile photo. If you upload a photo, the photo is shown instead.',
+            'option' => 'Avatar no. :number',
+        ],
         'causes' => [
             'label' => 'Causes I care about',
             'helper' => 'Choose up to :max causes.',

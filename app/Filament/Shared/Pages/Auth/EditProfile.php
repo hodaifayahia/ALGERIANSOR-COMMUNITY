@@ -17,6 +17,7 @@ use App\Models\UserProfile;
 use App\Rules\AlgerianPhoneNumber;
 use App\Rules\ProfileFields;
 use App\Support\Api\ApiTokenIssuer;
+use App\Support\Brand\IllustratedAvatars;
 use App\Support\Institutions\ScopedRules;
 use Closure;
 use Filament\Auth\Pages\EditProfile as BaseEditProfile;
@@ -48,7 +49,7 @@ use SensitiveParameter;
 /**
  * Profile page of every panel (registered with `->profile(EditProfile::class, isSimple: false)`).
  *
- * Sections: identity (photo, names, e-mail, phone), academic details (institution and member type are read-only;
+ * Sections: identity (photo, illustrated avatar, names, e-mail, phone), academic details (institution and member type are read-only;
  * the department must belong to the faculty), interests and skills, preferences (language, profile visibility) and
  * password. Fields use the rules shared with registration and the admin user form (ProfileFields,
  * AlgerianPhoneNumber), so data entered there can be saved here again unchanged.
@@ -141,6 +142,9 @@ class EditProfile extends BaseEditProfile
             ->columns(2)
             ->schema([
                 $this->getAvatarFormComponent()
+                    ->columnSpanFull(),
+                $this->getAvatarPresetFormComponent()
+                    ->required()
                     ->columnSpanFull(),
                 TextInput::make('name_ar')
                     ->label(__('models.attributes.name_ar'))
@@ -383,6 +387,7 @@ class EditProfile extends BaseEditProfile
         $profile = $this->hasInstitution() ? $member->profile : null;
 
         return [
+            'avatar_preset' => IllustratedAvatars::presetFor($member),
             'name_ar' => $member->name_ar,
             'name' => $member->name,
             'email' => $member->email,
@@ -417,7 +422,7 @@ class EditProfile extends BaseEditProfile
 
         $previousLocale = $record->locale;
 
-        $record->fill(Arr::only($data, ['name_ar', 'name', 'locale', 'password']));
+        $record->fill(Arr::only($data, ['name_ar', 'name', 'avatar_preset', 'locale', 'password']));
         $passwordChanged = $record->isDirty('password');
         $record->save();
 

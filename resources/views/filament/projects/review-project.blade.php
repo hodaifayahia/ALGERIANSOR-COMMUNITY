@@ -44,7 +44,7 @@
                         @if ($project->budget_estimate !== null)
                             <div>
                                 <dt class="font-medium text-gray-950 dark:text-white">{{ __('models.attributes.budget_estimate') }}</dt>
-                                <dd class="text-gray-700 dark:text-gray-300">{{ \Illuminate\Support\Number::format((float) $project->budget_estimate, locale: app()->getLocale()) }}</dd>
+                                <dd class="text-gray-700 dark:text-gray-300">{{ \Illuminate\Support\Number::format((float) $project->budget_estimate, locale: \Illuminate\Support\Number::defaultLocale()) }}</dd>
                             </div>
                         @endif
                         @if ($project->duration_months !== null)
@@ -87,7 +87,7 @@
             <div class="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-950/5 dark:bg-gray-900 dark:ring-white/10">
                 <p class="text-sm font-semibold text-gray-950 dark:text-white" aria-live="polite">
                     @if ($total !== null)
-                        {{ __('projects.review.total', ['total' => \Illuminate\Support\Number::format($total, precision: 2, locale: app()->getLocale())]) }}
+                        {{ __('projects.review.total', ['total' => \Illuminate\Support\Number::format($total, precision: 2, locale: \Illuminate\Support\Number::defaultLocale())]) }}
                     @else
                         {{ __('projects.review.total_pending') }}
                     @endif

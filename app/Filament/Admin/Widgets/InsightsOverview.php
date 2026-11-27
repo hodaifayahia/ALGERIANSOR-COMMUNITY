@@ -76,11 +76,11 @@ class InsightsOverview extends StatsOverviewWidget
     }
 
     /**
-     * A number in the format of the interface language (French "1 234,5"), at most one decimal.
+     * A number in the format of the interface language (French "1 234,5", Latin digits in Arabic), at most one decimal.
      */
     protected function formatNumber(int|float $value): string
     {
-        $formatted = Number::format($value, maxPrecision: 1, locale: app()->getLocale());
+        $formatted = Number::format($value, maxPrecision: 1, locale: Number::defaultLocale());
 
         return $formatted === false ? (string) $value : $formatted;
     }

@@ -86,11 +86,12 @@ class MembersOverview extends StatsOverviewWidget
 
     /**
      * A count in the number format of the interface language, like Filament's numeric columns: French
-     * "1 234", not the English "1,234" (a decimal to French readers) that Number::format() falls back to.
+     * "1 234", not the English "1,234" (a decimal to French readers), and Latin digits in Arabic
+     * (Locale::numberLocale(), kept current by AppServiceProvider).
      */
     protected static function formatCount(int $count): string
     {
-        $formatted = Number::format($count, locale: app()->getLocale());
+        $formatted = Number::format($count, locale: Number::defaultLocale());
 
         return $formatted === false ? (string) $count : $formatted;
     }

@@ -2,7 +2,7 @@
 
 namespace App\Filament\Concerns;
 
-use App\Filament\AvatarProviders\InitialsAvatarProvider;
+use App\Filament\AvatarProviders\IllustratedAvatarProvider;
 use App\Support\Brand\BrandAssets;
 use App\Support\Brand\BrandColors;
 use App\Support\Brand\Palette;
@@ -49,7 +49,7 @@ trait AppliesAsrBranding
             ->font('Inter Variable', provider: LocalFontProvider::class)
             ->darkMode()
             ->defaultThemeMode(ThemeMode::System)
-            ->defaultAvatarProvider(InitialsAvatarProvider::class)
+            ->defaultAvatarProvider(IllustratedAvatarProvider::class)
             ->sidebarCollapsibleOnDesktop()
             ->renderHook(PanelsRenderHook::HEAD_START, fn (): View => view('filament.hooks.head', [
                 'usesBundledFavicon' => ! BrandAssets::hasCustomFavicon(),

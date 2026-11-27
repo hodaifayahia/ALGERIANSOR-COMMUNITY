@@ -98,6 +98,17 @@ enum Locale: string implements HasLabel
     }
 
     /**
+     * The ICU locale numbers are formatted with: Arabic always uses Latin digits (`ar@numbers=latn`), as written in
+     * Algeria and like the public site (resources/js/lib/format.ts). Plain `ar` gives Arabic-Indic digits with older
+     * ICU versions (such as the hosting's ICU 71) and Latin ones with newer ones: the explicit keyword keeps every server
+     * the same.
+     */
+    public function numberLocale(): string
+    {
+        return $this === self::Ar ? 'ar@numbers=latn' : $this->value;
+    }
+
+    /**
      * The Carbon locale: Algerian Arabic (`ar_DZ`, Algerian month names) when Carbon ships it, else the language code.
      */
     public function carbonLocale(): string

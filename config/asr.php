@@ -64,6 +64,7 @@ return [
         'per_minute' => 60,
         'login_per_minute' => 5,
         'login_per_minute_per_ip' => 20,
+        'login_per_minute_per_email' => 10,
         'devices_max' => 10,
         'notifications_per_page' => 20,
         'notifications_max_per_page' => 50,

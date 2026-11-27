@@ -70,6 +70,11 @@ class FortifyServiceProvider extends ServiceProvider
     private const string AUTHENTICATED_MEMBER = 'asr.authenticated_member';
 
     /**
+     * Sign-in attempts accepted per minute from one network address, whatever the account (password spraying cap).
+     */
+    public const int LOGIN_ATTEMPTS_PER_ADDRESS = 100;
+
+    /**
      * Minimum duration of a failed credentials check, so response times do not reveal registered e-mails.
      */
     private const int AUTHENTICATION_TIMEBOX_MICROSECONDS = 200_000;
@@ -302,12 +307,21 @@ class FortifyServiceProvider extends ServiceProvider
      *
      * Password confirmation is keyed by account (its route requires a signed-in member), so changing network does
      * not reset the count: a confirmed password unlocks the two-factor secrets (Fortify's `password.confirm` routes).
+     *
+     * Sign-in has two limits: five attempts per minute per account and address, and a wider cap per address so one
+     * address cannot try a common password on many accounts. The cap stays generous: a campus network may put many
+     * students behind one public address at the start of a class.
      */
     protected function configureRateLimiting(): void
     {
-        RateLimiter::for('login', fn (Request $request): Limit => Limit::perMinute(5)
-            ->by(Str::transliterate(Str::lower((string) $request->input(Fortify::username())).'|'.$request->ip()))
-            ->response($this->throttledResponse(Fortify::username(), 'account.throttle.login')));
+        RateLimiter::for('login', fn (Request $request): array => [
+            Limit::perMinute(5)
+                ->by(Str::transliterate(Str::lower((string) $request->input(Fortify::username())).'|'.$request->ip()))
+                ->response($this->throttledResponse(Fortify::username(), 'account.throttle.login')),
+            Limit::perMinute(self::LOGIN_ATTEMPTS_PER_ADDRESS)
+                ->by('login-address|'.$request->ip())
+                ->response($this->throttledResponse(Fortify::username(), 'account.throttle.login')),
+        ]);
 
         RateLimiter::for('two-factor', fn (Request $request): Limit => Limit::perMinute(5)
             ->by('two-factor|'.($request->session()->get('login.id') ?? $request->ip()))

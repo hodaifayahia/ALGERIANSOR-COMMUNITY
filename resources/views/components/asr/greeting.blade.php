@@ -1,6 +1,6 @@
 {{--
     ASR greeting: the hero of the member hubs. Time-of-day greeting in the member's language (app
-    timezone), profile photo or initials, optional eyebrow and subtitle, chips (default slot) and an
+    timezone), profile photo or illustrated avatar, optional eyebrow and subtitle, chips (default slot) and an
     aside (named slot), on a soft zellige background. It renders the page's <h1>.
 
     <x-asr.greeting :user="$member" :eyebrow="…" :subtitle="…">
@@ -23,7 +23,7 @@
         default => 'evening',
     };
 
-    $avatarUrl = $user->getFilamentAvatarUrl();
+    $avatarUrl = $user->getFilamentAvatarUrl() ?? \App\Support\Brand\IllustratedAvatars::urlFor($user);
 @endphp
 
 <section
@@ -42,7 +42,7 @@
                     alt=""
                     width="64"
                     height="64"
-                    class="size-14 shrink-0 rounded-full object-cover shadow-sm ring-4 ring-white sm:size-16 dark:ring-gray-900"
+                    class="size-14 shrink-0 rounded-full bg-primary-50 object-cover shadow-sm ring-4 ring-white sm:size-16 dark:bg-white/5 dark:ring-gray-900"
                 />
             @else
                 <span

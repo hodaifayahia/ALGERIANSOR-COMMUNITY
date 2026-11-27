@@ -18,6 +18,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
 
 /**
@@ -79,6 +80,17 @@ class EventResource extends Resource
         }
 
         return $query;
+    }
+
+    /**
+     * Deleted events stay reachable from their edit page (its restore and force delete actions), within the same
+     * scope as getEloquentQuery() (a teacher still only reaches their own events).
+     *
+     * @return Builder<Model>
+     */
+    public static function getRecordRouteBindingEloquentQuery(): Builder
+    {
+        return parent::getRecordRouteBindingEloquentQuery()->withoutGlobalScopes([SoftDeletingScope::class]);
     }
 
     public static function form(Schema $schema): Schema

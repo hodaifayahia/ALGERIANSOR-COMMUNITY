@@ -132,9 +132,9 @@ return [
         'disk' => env('LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK'), // Example: 'local', 's3'             | Default: 'default'
         'rules' => ['required', 'file', 'max:102400'],        // ASR (Phase 3, P3-P): 100 MB ceiling (the APK); each field keeps its own smaller maxSize()
         'directory' => null,                                  // Example: 'tmp'                     | Default: 'livewire-tmp'
-        'middleware' => null,                                 // Example: 'throttle:5,1'            | Default: 'throttle:60,1'
-        'preview_mimes' => [                                  // Supported file types for temporary pre-signed file URLs...
-            'png', 'gif', 'bmp', 'svg', 'wav', 'mp4',
+        'middleware' => 'throttle:20,1',                      // ASR: 20 uploads a minute per member (default 60), so repeated uploads cannot fill the disk
+        'preview_mimes' => [                                  // Supported file types for temporary pre-signed file URLs (ASR: no SVG, it can carry scripts)...
+            'png', 'gif', 'bmp', 'wav', 'mp4',
             'mov', 'avi', 'wmv', 'mp3', 'm4a',
             'jpg', 'jpeg', 'mpga', 'webp', 'wma',
         ],

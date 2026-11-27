@@ -45,6 +45,8 @@ use App\Policies\UserPolicy;
 use App\Policies\UserProfilePolicy;
 use BezhanSalleh\FilamentShield\Facades\FilamentShield;
 use Carbon\Carbon;
+use Filament\Schemas\Schema;
+use Filament\Tables\Table;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Events\LocaleUpdated;
@@ -53,6 +55,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Number;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
@@ -178,14 +181,21 @@ class AppServiceProvider extends ServiceProvider
         );
 
         Carbon::setLocale(Locale::default()->carbonLocale());
+        Number::useLocale(Locale::default()->numberLocale());
 
         Event::listen(LocaleUpdated::class, function (LocaleUpdated $event): void {
             $locale = Locale::tryFrom($event->locale);
 
             if ($locale !== null) {
                 Carbon::setLocale($locale->carbonLocale());
+                Number::useLocale($locale->numberLocale());
             }
         });
+
+        // Filament's numeric columns and entries otherwise format with `app.locale` (always Arabic, whatever the
+        // member's language) and the server's ICU default digits: use the number locale of the current language.
+        Table::configureUsing(fn (Table $table): Table => $table->defaultNumberLocale(fn (): string => Number::defaultLocale()));
+        Schema::configureUsing(fn (Schema $schema): Schema => $schema->defaultNumberLocale(fn (): string => Number::defaultLocale()));
     }
 
     /**
