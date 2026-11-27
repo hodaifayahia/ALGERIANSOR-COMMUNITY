@@ -376,23 +376,23 @@ it('sizes carousel slides through the carousel, never from inside the slide', fu
     fn (array $file): bool => str_contains(sectionGuardSource($file[0]), '<ScrollCarousel'),
 ));
 
-it('keeps the hero focused: one h1, one cover image and two calls to action (ADR-134)', function (): void {
+it('keeps the hero focused: one centred screen, one h1, two calls to action and no cover image (ADR-135)', function (): void {
     $source = sectionGuardSource('HeroSection.vue');
     $elements = collect(sectionGuardElements($source));
 
     expect($elements->where('tag', 'h1'))->toHaveCount(1)
-        // The cover is the page's LCP image: one, preloaded.
-        ->and($elements->where('tag', 'ResponsiveImage'))->toHaveCount(1)
-        ->and($source)->toContain('fetchpriority="high"')
         // The signed-in and guest primary buttons are alternatives (v-if / v-else-if): two buttons at most show.
         ->and($elements->where('tag', 'LandingButton'))->toHaveCount(3)
-        ->and($source)->toContain('v-else-if="data.primary_cta && data.primary_href"');
+        ->and($source)->toContain('v-else-if="data.primary_cta && data.primary_href"')
+        // The headline fills the first screen (below the 4rem header), centred.
+        ->and($source)->toContain('min-h-[calc(100svh-')
+        ->and($source)->toContain('text-center');
 
-    foreach (['BackgroundVideo', 'AnimatedCounter', 'PhoneMockup', 'ScrollCarousel', 'h2', 'ul'] as $removed) {
+    foreach (['ResponsiveImage', 'BackgroundVideo', 'AnimatedCounter', 'PhoneMockup', 'ScrollCarousel', 'h2', 'ul'] as $removed) {
         expect($elements->where('tag', $removed))->toBeEmpty("The hero does not render <{$removed}>.");
     }
 
-    // No gradients or decorative display face; the brand's zellige and accent frame the cover (ADR-134).
+    // No gradients or decorative display face; the brand's zellige and a Mozabite arch frame the headline (ADR-135).
     expect($source)->not->toMatch('/\b(?:bg-linear|bg-gradient|font-display)/');
 });
 

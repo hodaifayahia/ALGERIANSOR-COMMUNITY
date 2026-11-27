@@ -2049,3 +2049,16 @@ Deviations from the Phase 9 contract reported by Core and the four tracks and ac
   (`landing.hero.pillars.*`), not company facts. Guarded by `SectionComponentsTest`.
 - **Cover:** the bundled `hero-poster.svg` stays the vector default; the illustrated community is a `hero.poster` site
   image uploaded as content (replaceable in Admin > Site images).
+
+## ADR-135 — Home hero: one centred screen, no cover image (owner request, amends ADR-134)
+
+- **Status:** accepted · post-v1.0.0 · amends ADR-134
+- **Decision:** the home hero fills the first screen (`100svh` minus the 4rem header) and is centred: eyebrow, the `h1`
+  (lead and rotating word with its drawn underline), the supporting sentence and at most two calls to action. The cover
+  image and the pillar card are gone; the headline stands in a Mozabite arch (two outlines, filled with the page colour)
+  cut into a full-width zellige wall that fades out before the next section. A bottom row carries the partnership line
+  and, for a rotating headline, one progress bar per word (choosing one stops the rotation) and the pause button.
+- **Accessibility:** unchanged from ADR-134: the whole headline for screen readers, pause on hover, in a hidden tab, with
+  the pause button or a chosen word (WCAG 2.2.2), nothing moves with reduced motion. Guarded by `SectionComponentsTest`.
+- **Content:** the `hero.poster` site image and the section's cover upload are still presented but no longer shown on the
+  home hero (like the video and screens fields before them); the pillar copy (`landing.hero.pillars.*`) was removed.

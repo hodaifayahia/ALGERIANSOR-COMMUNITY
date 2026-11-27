@@ -17,25 +17,8 @@
             "chat": "Messagerie",
             "badges": "Badges"
         },
-        "pillars_label": "Les piliers du programme",
-        "pillars": {
-            "learn": {
-                "label": "En cours",
-                "title": "Les bases de la responsabilité sociale",
-                "text": "Ses notions et son cadre, avec vos enseignants."
-            },
-            "live": {
-                "label": "Sur le terrain",
-                "title": "Événements et initiatives",
-                "text": "Sur le campus et dans les quartiers, les ksour et les palmeraies de Ghardaïa."
-            },
-            "prove": {
-                "label": "Dans votre dossier",
-                "title": "Une reconnaissance vérifiée",
-                "text": "Heures, badges et certificats vérifiables par code QR."
-            }
-        },
         "rotation": {
+            "label": "Les mots du titre",
             "pause": "Mettre en pause le défilement du titre",
             "play": "Reprendre le défilement du titre"
         },
