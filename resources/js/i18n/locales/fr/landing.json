@@ -39,7 +39,7 @@
             "pause": "Mettre en pause le défilement du titre",
             "play": "Reprendre le défilement du titre"
         },
-        "partnership": "Un partenariat entre {university} et {company}"
+        "partnership": "Partenaires : {university} et {company}"
     },
     "partnership": {
         "statuses": {
