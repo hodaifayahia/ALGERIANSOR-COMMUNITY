@@ -182,7 +182,7 @@ const { stop } = useIntersectionObserver(root, ([entry]) => {
     <SectionShell :section="shell" class="relative isolate overflow-hidden">
         <div
             ref="root"
-            class="flex min-h-[calc(100svh-11rem)] flex-col items-center text-center sm:min-h-[calc(100svh-14rem)]"
+            class="flex min-h-[calc(100svh-15rem)] flex-col items-center text-center sm:min-h-[calc(100svh-18rem)] md:min-h-[calc(100svh-14rem)]"
             :aria-labelledby="headingId"
             role="group"
         >
@@ -196,11 +196,11 @@ const { stop } = useIntersectionObserver(root, ([entry]) => {
                 <div class="relative flex w-full flex-col items-center gap-7 px-2 sm:px-10">
                     <!-- The arch: an opening in the page colour, drawn twice like a ksar doorway; the section clips its foot. -->
                     <div
-                        class="pointer-events-none absolute inset-x-0 -top-20 -bottom-[100vh] -z-10 mx-auto w-full max-w-5xl rounded-t-[50%_9rem] border border-b-0 border-primary-200 bg-sand-50 sm:-top-16 sm:rounded-t-[50%_14rem] dark:border-primary-900 dark:bg-ink-950"
+                        class="pointer-events-none absolute inset-x-0 -top-14 -bottom-[100vh] -z-10 mx-auto w-full max-w-5xl rounded-t-[50%_8rem] border border-b-0 border-primary-200 bg-sand-50 sm:-top-16 sm:rounded-t-[50%_14rem] dark:border-primary-900 dark:bg-ink-950"
                         aria-hidden="true"
                     >
                         <div
-                            class="absolute inset-x-3 top-3 bottom-0 rounded-t-[50%_8.25rem] border border-b-0 border-accent-300/70 sm:rounded-t-[50%_13.25rem] dark:border-accent-700/50"
+                            class="absolute inset-x-3 top-3 bottom-0 rounded-t-[50%_7.25rem] border border-b-0 border-accent-300/70 sm:rounded-t-[50%_13.25rem] dark:border-accent-700/50"
                         />
                     </div>
 
