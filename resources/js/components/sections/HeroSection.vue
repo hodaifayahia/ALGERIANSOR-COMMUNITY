@@ -182,7 +182,7 @@ const { stop } = useIntersectionObserver(root, ([entry]) => {
     <SectionShell :section="shell" class="relative isolate overflow-hidden">
         <div
             ref="root"
-            class="flex min-h-[calc(100svh-15rem)] flex-col items-center text-center sm:min-h-[calc(100svh-18rem)] md:min-h-[calc(100svh-14rem)]"
+            class="flex min-h-[calc(100svh-15rem)] flex-col items-center pt-4 text-center sm:min-h-[calc(100svh-18rem)] sm:pt-0 md:min-h-[calc(100svh-14rem)]"
             :aria-labelledby="headingId"
             role="group"
         >
