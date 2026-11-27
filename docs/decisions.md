@@ -2035,3 +2035,17 @@ Deviations from the Phase 9 contract reported by Core and the four tracks and ac
   the migrations (site in maintenance mode) and on rollback; docs/DEPLOYMENT.md lists the step.
 - **Unchanged, pending owner decisions:** wrong-panel redirect (302, not 403), agreement reminders/expiry/transitions
   (Phase 8 non-goals), messaging to the national admin.
+
+## ADR-134 — Home hero redesign: rotating headline and the arch cover (owner request, post-v1.0.0)
+
+- **Status:** accepted · post-v1.0.0
+- **Decision:** the home hero is no longer the minimal text-and-image block. It keeps one `h1` (the A/B headline from
+  the admin), one preloaded cover image (`hero.poster`, framed by a Mozabite arch on the brand zellige) and at most two
+  calls to action. A headline written "lead: word, word, word" shows its lead and one word at a time; each word goes with
+  one pillar of the programme (learn, live, prove) on a card over the cover. The eyebrow and the partnership line
+  (university and company from the settings) are shown again. No counters, video, carousel, gradients or display face.
+- **Accessibility:** screen readers get the whole headline once; the rotation pauses on hover or focus, in a hidden tab,
+  with the pause button or a chosen pillar (WCAG 2.2.2) and never starts with reduced motion. Pillar copy is UI copy
+  (`landing.hero.pillars.*`), not company facts. Guarded by `SectionComponentsTest`.
+- **Cover:** the bundled `hero-poster.svg` stays the vector default; the illustrated community is a `hero.poster` site
+  image uploaded as content (replaceable in Admin > Site images).

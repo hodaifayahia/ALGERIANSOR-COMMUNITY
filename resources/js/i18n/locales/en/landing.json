@@ -16,7 +16,30 @@
             "hours_logging": "Logging volunteer hours",
             "chat": "Chat",
             "badges": "Badges"
-        }
+        },
+        "pillars_label": "The programme’s pillars",
+        "pillars": {
+            "learn": {
+                "label": "In class",
+                "title": "The foundations of social responsibility",
+                "text": "Its ideas and framework, with your teachers."
+            },
+            "live": {
+                "label": "In the field",
+                "title": "Events and initiatives",
+                "text": "On campus and across Ghardaïa’s neighbourhoods, ksour and palm groves."
+            },
+            "prove": {
+                "label": "On your record",
+                "title": "Verified recognition",
+                "text": "Hours, badges and certificates anyone can check with a QR code."
+            }
+        },
+        "rotation": {
+            "pause": "Pause the rotating headline",
+            "play": "Resume the rotating headline"
+        },
+        "partnership": "A partnership between {university} and {company}"
     },
     "partnership": {
         "statuses": {

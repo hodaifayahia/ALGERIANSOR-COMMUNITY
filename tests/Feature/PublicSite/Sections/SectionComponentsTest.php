@@ -376,21 +376,33 @@ it('sizes carousel slides through the carousel, never from inside the slide', fu
     fn (array $file): bool => str_contains(sectionGuardSource($file[0]), '<ScrollCarousel'),
 ));
 
-it('keeps the hero minimal: one h1, one supporting sentence, two calls to action and one image', function (): void {
+it('keeps the hero focused: one h1, one cover image and two calls to action (ADR-134)', function (): void {
     $source = sectionGuardSource('HeroSection.vue');
     $elements = collect(sectionGuardElements($source));
 
     expect($elements->where('tag', 'h1'))->toHaveCount(1)
-        ->and($elements->where('tag', 'p'))->toHaveCount(1)
+        // The cover is the page's LCP image: one, preloaded.
         ->and($elements->where('tag', 'ResponsiveImage'))->toHaveCount(1)
+        ->and($source)->toContain('fetchpriority="high"')
         // The signed-in and guest primary buttons are alternatives (v-if / v-else-if): two buttons at most show.
         ->and($elements->where('tag', 'LandingButton'))->toHaveCount(3)
         ->and($source)->toContain('v-else-if="data.primary_cta && data.primary_href"');
 
     foreach (['BackgroundVideo', 'AnimatedCounter', 'PhoneMockup', 'ScrollCarousel', 'h2', 'ul'] as $removed) {
-        expect($elements->where('tag', $removed))->toBeEmpty("The hero no longer renders <{$removed}>.");
+        expect($elements->where('tag', $removed))->toBeEmpty("The hero does not render <{$removed}>.");
     }
 
-    // One brand colour, no gradients, patterns or decorative display face.
-    expect($source)->not->toMatch('/\b(?:bg-linear|bg-zellige|font-display|secondary-|accent-)/');
+    // No gradients or decorative display face; the brand's zellige and accent frame the cover (ADR-134).
+    expect($source)->not->toMatch('/\b(?:bg-linear|bg-gradient|font-display)/');
+});
+
+it('rotates the headline accessibly: whole headline for screen readers, pause button, still with reduced motion', function (): void {
+    $source = sectionGuardSource('HeroSection.vue');
+
+    expect($source)->toContain('<span class="sr-only">{{ data.headline }}</span>')
+        ->and($source)->toContain("t('landing.hero.rotation.pause')")
+        ->and($source)->toContain("t('landing.hero.rotation.play')")
+        ->and($source)->toContain('usePreferredReducedMotion()')
+        ->and($source)->toContain('useDocumentVisibility()')
+        ->and($source)->toContain('motion-reduce:transition-none');
 });
