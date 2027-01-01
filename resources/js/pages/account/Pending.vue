@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
 import { Check, Clock, Hourglass, RefreshCw } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import { I18nT, useI18n } from 'vue-i18n';
 import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
@@ -9,7 +9,7 @@ import { useLocale } from '@/composables/useLocale';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { routes } from '@/lib/routes';
 
-const props = defineProps<{
+defineProps<{
     account: {
         status: string;
         status_label: string;
@@ -26,15 +26,11 @@ const { t } = useI18n();
 const { formatDate } = useLocale();
 const refreshing = ref(false);
 
-const timeline = computed(
-    () =>
-        [
-            { key: 'created', state: 'done' },
-            { key: 'verified', state: props.account.email_verified ? 'done' : 'current' },
-            { key: 'review', state: props.account.email_verified ? 'current' : 'upcoming' },
-            { key: 'access', state: 'upcoming' },
-        ] as const,
-);
+const timeline = [
+    { key: 'created', state: 'done' },
+    { key: 'review', state: 'current' },
+    { key: 'access', state: 'upcoming' },
+] as const;
 
 /** Reload the page: once approved, the server sends the member to their panel. */
 function refresh(): void {

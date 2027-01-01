@@ -4,7 +4,6 @@ namespace Tests\Feature\Integration\Support;
 
 use App\Models\Department;
 use App\Models\User;
-use Illuminate\Support\Facades\URL;
 use Laravel\Fortify\Fortify;
 use PragmaRX\Google2FA\Google2FA;
 
@@ -42,17 +41,6 @@ final class Journey
             'privacy_consent' => true,
             'terms' => true,
         ], $overrides);
-    }
-
-    /**
-     * The signed link of the verification e-mail (the URL Laravel's VerifyEmail notification builds).
-     */
-    public static function verificationUrl(User $user): string
-    {
-        return URL::temporarySignedRoute('verification.verify', now()->addMinutes(60), [
-            'id' => $user->getKey(),
-            'hash' => sha1($user->getEmailForVerification()),
-        ]);
     }
 
     /**

@@ -2,7 +2,7 @@ A short sheet to get started on the platform as a teacher. Scan the QR code to o
 
 ## Get started in five steps
 
-1. Select "Create your account", choose the "Teacher" profile, confirm your email and wait for your institution's approval if required.
+1. Select "Create your account", choose the "Teacher" profile and wait for your institution's approval if required.
 2. Complete "Set up your account" and your "Profile".
 3. Enable two-factor authentication from "Security".
 4. Select "Create a space" in "Spaces and clubs", then "Invite members".

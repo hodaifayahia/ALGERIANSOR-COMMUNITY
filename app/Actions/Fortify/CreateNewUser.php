@@ -26,7 +26,8 @@ use LogicException;
  * - closed: when RegistrationSettings::registration_open (platform-wide kill switch) is off, or when no institution
  *   accepts registrations;
  * - primary role: MemberType::defaultRole() (staff members get the student role);
- * - status: students are active (they still verify their e-mail); teachers and staff are pending while their
+ * - e-mail: confirmed at once, so no verification message is sent and the account can be used immediately (ADR-136);
+ * - status: students are active; teachers and staff are pending while their
  *   institution requires their approval (Institution::requiresApprovalFor()), and that institution's administrators
  *   are notified (national administrators when it has none);
  * - consent: privacy and terms timestamps plus `asr.privacy.consent_version` (Law 18-07 explicit consent);
@@ -62,7 +63,7 @@ class CreateNewUser implements CreatesNewUsers
         $status = $institution->requiresApprovalFor($memberType) ? AccountStatus::Pending : AccountStatus::Active;
 
         $user = DB::transaction(function () use ($data, $institution, $memberType, $status): User {
-            $user = User::create([
+            $user = new User([
                 'institution_id' => $institution->getKey(),
                 'name' => $data['name'],
                 'name_ar' => $data['name_ar'],
@@ -74,6 +75,7 @@ class CreateNewUser implements CreatesNewUsers
                 'terms_accepted_at' => now(),
                 'consent_version' => (string) config('asr.privacy.consent_version'),
             ]);
+            $user->forceFill(['email_verified_at' => now()])->save();
 
             $user->assignRole($memberType->defaultRole()->value);
 

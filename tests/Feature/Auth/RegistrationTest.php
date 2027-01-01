@@ -92,7 +92,7 @@ it('renders the registration wizard with its reference data', function (): void 
             ->has('skillSuggestions'));
 });
 
-it('registers a student who must then verify their e-mail', function (): void {
+it('registers a student whose account works at once, without a confirmation e-mail', function (): void {
     Notification::fake();
     $admin = createUser(Role::Admin);
     $department = Department::factory()->create();
@@ -102,7 +102,7 @@ it('registers a student who must then verify their e-mail', function (): void {
         ->post(route('register.store'), studentRegistration($department, [
             'causes' => $causes->pluck('id')->all(),
         ]))
-        ->assertRedirect(route('verification.notice'));
+        ->assertRedirect(url('/student'));
 
     $student = User::query()->where('email', 'amina.benaissa@univ-ghardaia.dz')->firstOrFail();
     $this->assertAuthenticatedAs($student);
@@ -112,7 +112,7 @@ it('registers a student who must then verify their e-mail', function (): void {
         ->name->toBe('Amina Benaissa')
         ->status->toBe(AccountStatus::Active)
         ->locale->toBe(Locale::Ar)
-        ->email_verified_at->toBeNull()
+        ->email_verified_at->not->toBeNull()
         ->consent_version->toBe(config('asr.privacy.consent_version'))
         ->privacy_consent_at->not->toBeNull()
         ->terms_accepted_at->not->toBeNull()
@@ -129,8 +129,17 @@ it('registers a student who must then verify their e-mail', function (): void {
         ->phone->toBe('0661234567')
         ->skills->toBe(['التصميم الجرافيكي', 'القيادة']);
 
-    Notification::assertSentTo($student, QueuedVerifyEmail::class);
+    Notification::assertNotSentTo($student, QueuedVerifyEmail::class);
     Notification::assertNotSentTo($admin, NewTeacherAwaitingApproval::class);
+});
+
+it('opens the page the visitor wanted before signing up', function (): void {
+    Notification::fake();
+    $department = Department::factory()->create();
+
+    $this->withSession(['url.intended' => url('/student/onboarding')])
+        ->post(route('register.store'), studentRegistration($department))
+        ->assertRedirect(url('/student/onboarding'));
 });
 
 it('stores the language the member registered in', function (): void {
@@ -153,11 +162,14 @@ it('registers a teacher as pending and notifies the active administrators', func
         'member_type' => 'teacher',
         'email' => 'youcef.bahmed@univ-ghardaia.dz',
         'employee_id' => 'ens-00412',
-    ]))->assertRedirect(route('verification.notice'));
+    ]))->assertRedirect(route('account.pending'));
 
     $teacher = User::query()->where('email', 'youcef.bahmed@univ-ghardaia.dz')->firstOrFail();
 
+    Notification::assertNotSentTo($teacher, QueuedVerifyEmail::class);
+
     expect($teacher->status)->toBe(AccountStatus::Pending)
+        ->and($teacher->hasVerifiedEmail())->toBeTrue()
         ->and($teacher->primaryRole())->toBe(Role::Teacher)
         ->and($teacher->profile)
         ->member_type->toBe(MemberType::Teacher)

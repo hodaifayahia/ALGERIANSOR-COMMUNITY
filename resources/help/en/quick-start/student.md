@@ -2,7 +2,7 @@ A short sheet to get started on the platform as a student. Scan the QR code to o
 
 ## Get started in five steps
 
-1. Select "Create your account" on the "Sign in" page, choose the "Student" profile, then confirm your email.
+1. Select "Create your account" on the "Sign in" page, then choose the "Student" profile.
 2. Complete "Set up your account": photo, interests, spaces and first action.
 3. Enable two-factor authentication from "Security" and keep your recovery codes.
 4. Join a space in "Spaces and clubs" and take part in discussions.

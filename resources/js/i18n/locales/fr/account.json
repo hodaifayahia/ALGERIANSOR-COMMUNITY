@@ -11,7 +11,6 @@
         "timeline": "Étapes de votre demande",
         "steps": {
             "created": "Création du compte",
-            "verified": "Confirmation de l’adresse e-mail",
             "review": "Examen par l’équipe du programme",
             "access": "Accès à votre espace"
         },

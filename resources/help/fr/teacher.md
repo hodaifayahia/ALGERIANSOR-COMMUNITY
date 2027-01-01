@@ -18,8 +18,7 @@ Vos droits découlent de vos rôles : vous êtes responsable des espaces que vou
 
 1. Cliquez sur « Créez votre compte » sur la page « Connexion » et choisissez le profil « Enseignant ».
 2. Indiquez votre faculté, votre département et, le cas échéant, votre matricule, puis acceptez les documents et cliquez sur « Créer mon compte ».
-3. Confirmez votre adresse e-mail à partir du message reçu.
-4. Votre établissement peut soumettre les comptes enseignants à l’approbation de l’administration : une page d’attente s’affiche alors jusqu’à ce que l’administrateur d’établissement valide votre compte, et vous en êtes notifié.
+3. Votre établissement peut soumettre les comptes enseignants à l’approbation de l’administration : une page d’attente s’affiche alors jusqu’à ce que l’administrateur d’établissement valide votre compte, et vous en êtes notifié.
 
 ### Configurer votre compte
 

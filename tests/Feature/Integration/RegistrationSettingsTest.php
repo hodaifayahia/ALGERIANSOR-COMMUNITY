@@ -50,7 +50,7 @@ it('enforces on /register the e-mail domains an institution restricts registrati
 
     $this->post(route('register.store'), Journey::registration($this->department, ['email' => 'Amina.Benaissa@Univ-Ghardaia.edu.dz']))
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('verification.notice'));
+        ->assertRedirect(url('/student'));
 
     expect(User::query()->where('email', 'amina.benaissa@univ-ghardaia.edu.dz')->exists())->toBeTrue();
 });

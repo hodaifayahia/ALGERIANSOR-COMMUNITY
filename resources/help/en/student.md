@@ -23,7 +23,8 @@ Some sections depend on the modules the administration has switched on, so do no
 2. Enter your name in Arabic and in Latin letters, your email address and a strong password.
 3. Choose the "Student" profile, then your faculty, department and level, and enter your student registration number.
 4. Pick the causes you care about, accept the privacy policy and the terms of use, then select "Create my account".
-5. Open the message you receive and confirm your address. A student account is active as soon as the email is confirmed.
+
+A student account is active as soon as it is created.
 
 Your institution may require a university address; if so, use your institutional email.
 
@@ -65,10 +66,6 @@ Create "My talent profile" with a professional headline, a short bio, your skill
 - Install the [Android app](/en/help/mobile-app) to receive notifications on your phone.
 
 ## Frequently asked questions
-
-### I did not receive the confirmation email. What should I do?
-
-Check your spam folder first. If it is not there, sign in and request a new confirmation email from the page that appears.
 
 ### I forgot my password. How do I recover it?
 

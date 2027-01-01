@@ -2062,3 +2062,13 @@ Deviations from the Phase 9 contract reported by Core and the four tracks and ac
   the pause button or a chosen word (WCAG 2.2.2), nothing moves with reduced motion. Guarded by `SectionComponentsTest`.
 - **Content:** the `hero.poster` site image and the section's cover upload are still presented but no longer shown on the
   home hero (like the video and screens fields before them); the pillar copy (`landing.hero.pillars.*`) was removed.
+
+## ADR-136 — Sign-up without e-mail verification (owner request)
+
+- **Status:** accepted · supersedes "Student → active, must verify email" (Phase 1 contract, Fortify section)
+- **Decision:** `CreateNewUser` stamps `email_verified_at` when the account is created, so Laravel sends no verification
+  message and the member goes straight to the page they wanted, their panel or the pending page. Fortify's
+  `emailVerification` feature stays on for accounts an administrator marks unverified and for older unverified accounts;
+  e-mail changes and partner invitations still confirm the address.
+- **Consequence:** `email_verified_at` no longer proves that a self-registered member owns the address. The
+  institution's e-mail domain restriction checks only what was typed, so approval is the real affiliation check.

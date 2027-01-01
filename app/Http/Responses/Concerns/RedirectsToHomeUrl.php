@@ -14,16 +14,11 @@ use Illuminate\Http\Request;
 trait RedirectsToHomeUrl
 {
     /**
-     * Back to the page the member wanted before signing in, if any, else their home.
+     * Back to the page the member wanted before signing in or up, if any, else their home.
      */
     protected function redirectToIntendedHome(Request $request): RedirectResponse
     {
         return redirect()->intended($this->homeUrl($request));
-    }
-
-    protected function redirectToHome(Request $request): RedirectResponse
-    {
-        return redirect()->to($this->homeUrl($request));
     }
 
     protected function homeUrl(Request $request): string

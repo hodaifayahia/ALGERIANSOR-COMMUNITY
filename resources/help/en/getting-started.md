@@ -4,9 +4,9 @@ This guide brings together the first steps shared by all members: creating and a
 
 1. Open the "Sign in" page and select "Create your account".
 2. Complete the three steps: "Account", then "University profile", then "Interests and consent".
-3. Select "Create my account", then confirm your address from the message you receive.
+3. Select "Create my account".
 
-A student account is active as soon as the email is confirmed. Teacher accounts may need approval from the institution's administration: a waiting page is shown until the account is approved. Partners do not create their own accounts: they receive an invitation once their partnership application is approved.
+A student account is active as soon as it is created. Teacher accounts may need approval from the institution's administration: a waiting page is shown until the account is approved. Partners do not create their own accounts: they receive an invitation once their partnership application is approved.
 
 ## Set up your account
 
@@ -36,10 +36,6 @@ The platform is available in Arabic, French and English. Change the language fro
 Open the "Search" page of your panel and type at least two characters. Results are grouped by type: spaces, posts, events, initiatives, projects, news, talents and announcements, and you only see what you are allowed to see. You can also use the search box at the top of the panel.
 
 ## Frequently asked questions
-
-### I did not receive the confirmation email.
-
-Check your spam folder, then request a new email from the page shown after you sign in.
 
 ### I lost my phone and cannot enter the verification code.
 

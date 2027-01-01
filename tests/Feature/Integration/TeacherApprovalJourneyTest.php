@@ -39,7 +39,7 @@ it('takes a teacher from registration through approval to the teacher workspace'
             'member_type' => 'teacher',
             'employee_id' => 'ENS-00412',
         ]))
-        ->assertRedirect(route('verification.notice'));
+        ->assertRedirect(route('account.pending'));
 
     $teacher = User::query()->where('email', 'youcef.bahmed@univ-ghardaia.dz')->sole();
 
@@ -52,9 +52,7 @@ it('takes a teacher from registration through approval to the teacher workspace'
     expect(collect(data_get($request->data, 'actions'))->pluck('url')->all())
         ->toContain(route('filament.admin.resources.users.view', ['record' => $teacher]));
 
-    // Once the address is verified, the teacher waits on the pending page and cannot open the panel yet.
-    $this->get(Journey::verificationUrl($teacher))->assertRedirect(route('account.pending'));
-
+    // Until the approval, the teacher waits on the pending page and cannot open the panel.
     $this->get(route('account.pending'))
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page

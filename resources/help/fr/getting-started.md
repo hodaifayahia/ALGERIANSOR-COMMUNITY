@@ -4,9 +4,9 @@ Ce guide réunit les premières étapes communes à tous les membres : créer et
 
 1. Ouvrez la page « Connexion » et cliquez sur « Créez votre compte ».
 2. Complétez les trois étapes : « Compte », puis « Parcours universitaire », puis « Centres d’intérêt et consentement ».
-3. Cliquez sur « Créer mon compte », puis confirmez votre adresse depuis le message reçu.
+3. Cliquez sur « Créer mon compte ».
 
-Le compte étudiant est actif dès la confirmation de l’e-mail. Les comptes enseignants peuvent nécessiter l’approbation de l’administration de l’établissement : une page d’attente s’affiche jusqu’à la validation. Les partenaires ne créent pas leur compte eux-mêmes : ils reçoivent une invitation après l’approbation de leur demande de partenariat.
+Le compte étudiant est actif dès sa création. Les comptes enseignants peuvent nécessiter l’approbation de l’administration de l’établissement : une page d’attente s’affiche jusqu’à la validation. Les partenaires ne créent pas leur compte eux-mêmes : ils reçoivent une invitation après l’approbation de leur demande de partenariat.
 
 ## Configurer votre compte
 
@@ -36,10 +36,6 @@ La plateforme est disponible en arabe, en français et en anglais. Changez de la
 Ouvrez la page « Recherche » de votre panneau et saisissez au moins deux caractères. Les résultats sont regroupés par type : espaces, publications, événements, initiatives, projets, actualités, talents et annonces, et vous ne voyez que ce que vous avez le droit de voir. Vous pouvez aussi utiliser le champ de recherche en haut du panneau.
 
 ## Questions fréquentes
-
-### Je n’ai pas reçu l’e-mail de confirmation.
-
-Vérifiez vos courriers indésirables, puis demandez un nouvel envoi depuis la page qui s’affiche après la connexion.
 
 ### J’ai perdu mon téléphone et ne peux plus saisir le code de vérification.
 

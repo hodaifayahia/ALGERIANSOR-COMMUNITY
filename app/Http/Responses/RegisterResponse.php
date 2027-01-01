@@ -9,8 +9,8 @@ use Laravel\Fortify\Contracts\RegisterResponse as RegisterResponseContract;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * After registration: User::homeUrl(), i.e. the e-mail verification notice for every new account.
- * A page the visitor wanted before signing up stays the intended URL, so it is opened after verification.
+ * After registration: the page the visitor wanted before signing up, else User::homeUrl() (the pending page for
+ * accounts awaiting approval, the member's panel otherwise).
  */
 class RegisterResponse implements RegisterResponseContract
 {
@@ -25,6 +25,6 @@ class RegisterResponse implements RegisterResponseContract
             return new JsonResponse('', 201);
         }
 
-        return $this->redirectToHome($request);
+        return $this->redirectToIntendedHome($request);
     }
 }

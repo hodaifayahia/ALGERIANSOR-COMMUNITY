@@ -58,7 +58,7 @@ it('takes a registration in B to its approval by B\'s administrator, unseen by A
         'employee_id' => 'ENS-00412',
         'level' => null,
         'student_id' => null,
-    ]))->assertSessionHasNoErrors()->assertRedirect(route('verification.notice'));
+    ]))->assertSessionHasNoErrors()->assertRedirect(route('account.pending'));
 
     // A fresh browser for the administrators (the session keeps the new member's password hash otherwise).
     Journey::signOut();

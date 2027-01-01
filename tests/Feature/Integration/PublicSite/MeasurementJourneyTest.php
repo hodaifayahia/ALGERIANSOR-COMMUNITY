@@ -61,7 +61,7 @@ function registerAs(Department $department, string $email, string $studentId, ar
 
     $request->post(route('register.store'), Journey::registration($department, ['email' => $email, 'student_id' => $studentId]))
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('verification.notice'));
+        ->assertRedirect(url('/student'));
 
     Journey::signOut();
     test()->flushSession();

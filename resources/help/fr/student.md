@@ -23,7 +23,8 @@ Certaines rubriques dépendent des modules activés par l’administration : ne 
 2. Saisissez votre nom en arabe et en caractères latins, votre adresse e-mail et un mot de passe robuste.
 3. Choisissez le profil « Étudiant », puis votre faculté, votre département et votre niveau, et saisissez votre numéro d’inscription.
 4. Sélectionnez les causes qui vous intéressent, acceptez la politique de confidentialité et les conditions d’utilisation, puis cliquez sur « Créer mon compte ».
-5. Ouvrez le message reçu et confirmez votre adresse. Le compte étudiant est actif dès la confirmation de l’e-mail.
+
+Le compte étudiant est actif dès sa création.
 
 Votre établissement peut exiger une adresse universitaire : utilisez alors votre e-mail institutionnel.
 
@@ -65,10 +66,6 @@ Créez « Mon profil de talents » avec un titre professionnel, une présentatio
 - Installez l’[application Android](/fr/help/mobile-app) pour recevoir les notifications sur votre téléphone.
 
 ## Questions fréquentes
-
-### Je n’ai pas reçu l’e-mail de confirmation, que faire ?
-
-Vérifiez d’abord vos courriers indésirables. Si vous ne le trouvez pas, connectez-vous et demandez un nouvel envoi depuis la page qui s’affiche.
 
 ### J’ai oublié mon mot de passe, comment le récupérer ?
 

@@ -18,8 +18,7 @@ Your rights come from your roles: you own the spaces you create, organise your e
 
 1. Select "Create your account" on the "Sign in" page and choose the "Teacher" profile.
 2. Enter your faculty, department and, if you have one, your staff number, then accept the documents and select "Create my account".
-3. Confirm your email address from the message you receive.
-4. Your institution may require administration approval for teacher accounts: a waiting page is then shown until the institution administrator approves your account, and you are notified.
+3. Your institution may require administration approval for teacher accounts: a waiting page is then shown until the institution administrator approves your account, and you are notified.
 
 ### Set up your account
 

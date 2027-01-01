@@ -110,7 +110,7 @@ it('registers the member and the profile in the chosen institution', function ()
 
     $this->post(route('register.store'), institutionRegistration($this->department, [
         'causes' => [$sharedCause->id, $localCause->id],
-    ]))->assertSessionHasNoErrors()->assertRedirect(route('verification.notice'));
+    ]))->assertSessionHasNoErrors()->assertRedirect(url('/student'));
 
     $member = registeredMember();
 

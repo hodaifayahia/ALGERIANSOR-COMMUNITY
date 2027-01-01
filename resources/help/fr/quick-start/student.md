@@ -2,7 +2,7 @@ Fiche abrégée pour bien démarrer sur la plateforme en tant qu’étudiant. Sc
 
 ## Démarrez en cinq étapes
 
-1. Cliquez sur « Créez votre compte » sur la page « Connexion », choisissez le profil « Étudiant », puis confirmez votre e-mail.
+1. Cliquez sur « Créez votre compte » sur la page « Connexion », puis choisissez le profil « Étudiant ».
 2. Complétez « Configurer votre compte » : photo, centres d’intérêt, espaces et première action.
 3. Activez la vérification en deux étapes depuis « Sécurité » et conservez les codes de récupération.
 4. Rejoignez un espace dans « Espaces et clubs » et participez aux discussions.

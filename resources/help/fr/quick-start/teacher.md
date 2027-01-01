@@ -2,7 +2,7 @@ Fiche abrégée pour bien démarrer sur la plateforme en tant qu’enseignant. S
 
 ## Démarrez en cinq étapes
 
-1. Cliquez sur « Créez votre compte », choisissez le profil « Enseignant », confirmez votre e-mail et attendez, si nécessaire, l’approbation de votre établissement.
+1. Cliquez sur « Créez votre compte », choisissez le profil « Enseignant » et attendez, si nécessaire, l’approbation de votre établissement.
 2. Complétez « Configurer votre compte » et votre « Profil ».
 3. Activez la vérification en deux étapes depuis « Sécurité ».
 4. Cliquez sur « Créer un espace » dans « Espaces et clubs », puis sur « Inviter des membres ».

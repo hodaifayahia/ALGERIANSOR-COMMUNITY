@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Changed
+
+- Sign-up no longer sends a confirmation e-mail: new accounts can be used at once (teachers still wait for their
+  institution's approval). Changing the address on the profile page still needs a confirmation (ADR-136).
+
 ## [1.0.0] - 2026-11-18
 
 First stable release (Phase 12). It bundles Phases 5 to 11, which were never tagged separately: messaging,
